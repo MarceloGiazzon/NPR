@@ -25,3 +25,7 @@ published version.
    https://raw.githubusercontent.com/MarceloGiazzon/NPR/main/catalog/cards/<id>.json  (for example https://raw.githubusercontent.com/MarceloGiazzon/NPR/main/catalog/cards/helpdesk.json)
 
 Read the index, pick the packs that match the need, read only their cards, then put the `use` line of each card in the model's `packs[]`. Prefer a catalog pack to re-modelling what it already covers.
+
+## License
+
+The packs and catalog files in this repository are licensed under the Apache License 2.0 (see [LICENSE](LICENSE)).
