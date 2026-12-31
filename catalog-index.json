@@ -1,7 +1,7 @@
 {
   "schemaVersion": "npdev-pack-catalog.v1",
   "repository": "https://github.com/MarceloGiazzon/NPR.git",
-  "generatedAt": "2026-11-22T01:30:17Z",
+  "generatedAt": "2026-12-31T01:17:49Z",
   "packs": [
     {
       "pack": "approvals",
@@ -19,6 +19,15 @@
         "approver",
         "requester"
       ]
+    },
+    {
+      "pack": "cep",
+      "version": "1.0.1",
+      "description": "NPDev data-type pack for Brazilian postal codes (CEP): defines the Cep domainType (8 digits, normalized by trimming whitespace and stripping the hyphen). Declares no concepts, capabilities, or roles; external postal-code address lookup (such as ViaCEP or Correios) is wired by the consuming app when needed.",
+      "category": "other",
+      "author": "NPDev",
+      "path": "packs/cep",
+      "from": "git+https://github.com/MarceloGiazzon/NPR.git//packs/cep@cep-1.0.1"
     },
     {
       "pack": "contacts",
