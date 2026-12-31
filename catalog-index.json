@@ -1,7 +1,7 @@
 {
   "schemaVersion": "npdev-pack-catalog.v1",
   "repository": "https://github.com/MarceloGiazzon/NPR.git",
-  "generatedAt": "2026-12-31T05:52:31Z",
+  "generatedAt": "2026-12-31T05:52:42Z",
   "packs": [
     {
       "pack": "approvals",
@@ -194,6 +194,29 @@
         "employee",
         "hrAdmin",
         "leaveApprover"
+      ]
+    },
+    {
+      "pack": "mrp",
+      "version": "1.0.1",
+      "description": "NPDev mrp pack: a ledger of planned make and buy orders. A mrpPlanner records the result of a planning run that was done elsewhere (a spreadsheet, an engine or by hand): what to make, what to buy, how much and by when, and firms each suggestion. A productionManager releases a MAKE order by pointing it at the production order of the production pack that realises it; a buyer releases a BUY order by pointing it at the purchase order of the purchasing pack. The productionManager and the buyer see an order only once it is firmed, and only their own kind. How many orders a run holds is derived by a rollup, never typed in. The pack does NOT plan: it does not net demand against stock, explode a bill of materials, offset lead times, create production or purchase orders, choose a supplier or check capacity. Tokens productionManager and buyer are the ones the production and purchasing packs already use; mrpPlanner is new.",
+      "category": "other",
+      "author": "NPDev",
+      "path": "packs/mrp",
+      "from": "git+https://github.com/MarceloGiazzon/NPR.git//packs/mrp@mrp-1.0.1",
+      "needs": [
+        "production",
+        "products",
+        "purchasing"
+      ],
+      "concepts": [
+        "MrpRun",
+        "PlannedOrder"
+      ],
+      "roles": [
+        "buyer",
+        "mrpPlanner",
+        "productionManager"
       ]
     },
     {

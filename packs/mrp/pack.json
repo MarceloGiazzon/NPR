@@ -1,0 +1,567 @@
+{
+  "$schema": "../../schemas/pack.schema.json",
+  "dslVersion": "3.0.0",
+  "pack": "mrp",
+  "version": "1.0.1",
+  "namespace": "com.npdev.mrp",
+  "description": "NPDev mrp pack: a ledger of planned make and buy orders. A mrpPlanner records the result of a planning run that was done elsewhere (a spreadsheet, an engine or by hand): what to make, what to buy, how much and by when, and firms each suggestion. A productionManager releases a MAKE order by pointing it at the production order of the production pack that realises it; a buyer releases a BUY order by pointing it at the purchase order of the purchasing pack. The productionManager and the buyer see an order only once it is firmed, and only their own kind. How many orders a run holds is derived by a rollup, never typed in. The pack does NOT plan: it does not net demand against stock, explode a bill of materials, offset lead times, create production or purchase orders, choose a supplier or check capacity. Tokens productionManager and buyer are the ones the production and purchasing packs already use; mrpPlanner is new.",
+  "category": "other",
+  "author": "NPDev",
+  "metadata": {
+    "summary": "Records planned make and buy orders, who firmed them and who released them to a production or purchase order.",
+    "reviewNotes": [
+      "This pack records planned orders made elsewhere; it calculates nothing. A roadmap summary that says it calculates what to produce and what to buy is untrue for this pack: net demand, bill-of-materials explosion, lead-time offsetting, supplier choice and capacity checks stay outside.",
+      "Roles: mrpPlanner (new) keeps runs and suggestions and firms them; productionManager (reused from production) releases MAKE orders; buyer (reused from purchasing) releases BUY orders. The app binds all three, plus the roles of the production, purchasing and products packs.",
+      "Visibility: the planner reads everything; the production manager reads only firmed or later MAKE orders and the buyer only firmed or later BUY orders. Neither reads the run itself: they see its run number as the label of an order. The planner reads production and purchase orders only by number, through the label lookup.",
+      "Locks: the planner can no longer change the content of a firmed order, cannot touch a released one and cannot add to or change orders of a closed run. The production manager and the buyer can set only productionOrder or purchaseOrder, and not after release. ADMIN passes every lock because resumed flows act as a trusted principal: keep ADMIN for a technical account.",
+      "A MAKE order is released only with a production order and a BUY order only with a purchase order; a MAKE order never carries a purchase order and a BUY order never a production order (invariants).",
+      "Known gaps: the planner can still cancel a FIRMED order; the production manager or buyer can re-save a released row without changes; a run can be closed while suggestions are still open (a rule cannot see sibling rows).",
+      "Deleting: MrpRun and PlannedOrder have their own access.delete rules. The planner deletes a run only while it is OPEN, and an order only while it is SUGGESTED and its run is still OPEN; a FIRMED, RELEASED or CANCELLED order stays for everyone but ADMIN, and the production manager and the buyer never delete. A run that holds orders cannot be deleted at all, ADMIN included (onDelete restrict; the concepts do not use soft delete, which would ignore restrict). The app needs no special DELETE grant to protect firmed or released orders.",
+      "Importing mrp also imports production (with bom), purchasing (with contacts) and products: the app must bind their roles too. Products have no row rule: the app grants read to the planner."
+    ]
+  },
+  "packs": [
+    {
+      "pack": "production",
+      "version": "^1.0"
+    },
+    {
+      "pack": "purchasing",
+      "version": "^3.0"
+    },
+    {
+      "pack": "products",
+      "version": "^2.0"
+    }
+  ],
+  "concepts": [
+    {
+      "name": "MrpRun",
+      "truthLevel": "T2",
+      "ui": {
+        "label": "Planning run"
+      },
+      "fields": [
+        {
+          "name": "runNumber",
+          "type": "string",
+          "required": true,
+          "unique": true,
+          "maxLength": 30,
+          "ui": {
+            "label": "Run number"
+          },
+          "access": {
+            "write": "$user.roles.contains('ADMIN') || $user.roles.contains(role('mrpPlanner')) && status != 'CLOSED' && status != 'CANCELLED'"
+          }
+        },
+        {
+          "name": "horizonFrom",
+          "type": "date",
+          "required": true,
+          "ui": {
+            "label": "Horizon from"
+          },
+          "access": {
+            "write": "$user.roles.contains('ADMIN') || $user.roles.contains(role('mrpPlanner')) && status != 'CLOSED' && status != 'CANCELLED'"
+          }
+        },
+        {
+          "name": "horizonTo",
+          "type": "date",
+          "required": true,
+          "ui": {
+            "label": "Horizon to"
+          },
+          "access": {
+            "write": "$user.roles.contains('ADMIN') || $user.roles.contains(role('mrpPlanner')) && status != 'CLOSED' && status != 'CANCELLED'"
+          }
+        },
+        {
+          "name": "source",
+          "type": "string",
+          "maxLength": 120,
+          "ui": {
+            "label": "Planning source (typed)"
+          },
+          "access": {
+            "write": "$user.roles.contains('ADMIN') || $user.roles.contains(role('mrpPlanner')) && status != 'CLOSED' && status != 'CANCELLED'"
+          }
+        },
+        {
+          "name": "notes",
+          "type": "string",
+          "maxLength": 500,
+          "ui": {
+            "label": "Notes"
+          }
+        },
+        {
+          "name": "plannedCount",
+          "type": "integer",
+          "default": 0,
+          "ui": {
+            "label": "Planned orders"
+          }
+        },
+        {
+          "name": "status",
+          "type": "enum",
+          "required": true,
+          "enumValues": [
+            "OPEN",
+            "CLOSED",
+            "CANCELLED"
+          ],
+          "default": "OPEN",
+          "ui": {
+            "label": "Status"
+          }
+        }
+      ],
+      "rollups": [
+        {
+          "field": "plannedCount",
+          "from": "mrp::PlannedOrder",
+          "via": "run",
+          "fn": "count"
+        }
+      ],
+      "invariants": [
+        {
+          "name": "HorizonEndsAfterStart",
+          "expr": "horizonTo >= horizonFrom"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "idx_mrp_mrprun_status",
+          "fields": [
+            "status"
+          ]
+        }
+      ],
+      "access": {
+        "read": "$user.roles.contains('ADMIN') || $user.roles.contains(role('mrpPlanner'))",
+        "write": "$user.roles.contains('ADMIN') || $user.roles.contains(role('mrpPlanner'))",
+        "delete": "$user.roles.contains('ADMIN') || $user.roles.contains(role('mrpPlanner')) && status == 'OPEN'"
+      },
+      "lifecycle": {
+        "statusField": "status",
+        "states": [
+          {
+            "value": "OPEN",
+            "label": "Open",
+            "initial": true
+          },
+          {
+            "value": "CLOSED",
+            "label": "Closed",
+            "terminal": true
+          },
+          {
+            "value": "CANCELLED",
+            "label": "Cancelled",
+            "terminal": true
+          }
+        ],
+        "transitions": [
+          {
+            "from": "OPEN",
+            "to": "CLOSED",
+            "event": "RunClosed",
+            "actionLabel": "Close the run",
+            "guard": "$user.roles.contains('ADMIN') || $user.roles.contains(role('mrpPlanner'))"
+          },
+          {
+            "from": "OPEN",
+            "to": "CANCELLED",
+            "event": "RunCancelled",
+            "actionLabel": "Cancel the run",
+            "guard": "$user.roles.contains('ADMIN') || $user.roles.contains(role('mrpPlanner'))"
+          }
+        ]
+      }
+    },
+    {
+      "name": "PlannedOrder",
+      "truthLevel": "T2",
+      "ui": {
+        "label": "Planned order"
+      },
+      "fields": [
+        {
+          "name": "run",
+          "type": "reference",
+          "required": true,
+          "reference": {
+            "target": "mrp::MrpRun",
+            "displayField": "runNumber",
+            "onDelete": "restrict"
+          },
+          "ui": {
+            "label": "Planning run"
+          },
+          "access": {
+            "write": "$user.roles.contains('ADMIN') || $user.roles.contains(role('mrpPlanner')) && status != 'FIRMED' && status != 'RELEASED' && status != 'CANCELLED'"
+          }
+        },
+        {
+          "name": "kind",
+          "type": "enum",
+          "required": true,
+          "enumValues": [
+            "MAKE",
+            "BUY"
+          ],
+          "ui": {
+            "label": "Make or buy"
+          },
+          "access": {
+            "write": "$user.roles.contains('ADMIN') || $user.roles.contains(role('mrpPlanner')) && status != 'FIRMED' && status != 'RELEASED' && status != 'CANCELLED'"
+          }
+        },
+        {
+          "name": "product",
+          "type": "reference",
+          "required": true,
+          "reference": {
+            "target": "products::Product",
+            "displayField": "name",
+            "onDelete": "restrict"
+          },
+          "ui": {
+            "label": "Product"
+          },
+          "access": {
+            "write": "$user.roles.contains('ADMIN') || $user.roles.contains(role('mrpPlanner')) && status != 'FIRMED' && status != 'RELEASED' && status != 'CANCELLED'"
+          }
+        },
+        {
+          "name": "quantity",
+          "type": "decimal",
+          "required": true,
+          "precision": 16,
+          "scale": 2,
+          "min": 0.01,
+          "ui": {
+            "label": "Quantity"
+          },
+          "access": {
+            "write": "$user.roles.contains('ADMIN') || $user.roles.contains(role('mrpPlanner')) && status != 'FIRMED' && status != 'RELEASED' && status != 'CANCELLED'"
+          }
+        },
+        {
+          "name": "needBy",
+          "type": "date",
+          "required": true,
+          "ui": {
+            "label": "Needed by"
+          },
+          "access": {
+            "write": "$user.roles.contains('ADMIN') || $user.roles.contains(role('mrpPlanner')) && status != 'FIRMED' && status != 'RELEASED' && status != 'CANCELLED'"
+          }
+        },
+        {
+          "name": "releaseBy",
+          "type": "date",
+          "ui": {
+            "label": "Release by"
+          },
+          "access": {
+            "write": "$user.roles.contains('ADMIN') || $user.roles.contains(role('mrpPlanner')) && status != 'FIRMED' && status != 'RELEASED' && status != 'CANCELLED'"
+          }
+        },
+        {
+          "name": "pegging",
+          "type": "string",
+          "maxLength": 200,
+          "ui": {
+            "label": "Demand served (typed)"
+          },
+          "access": {
+            "write": "$user.roles.contains('ADMIN') || $user.roles.contains(role('mrpPlanner')) && status != 'FIRMED' && status != 'RELEASED' && status != 'CANCELLED'"
+          }
+        },
+        {
+          "name": "productionOrder",
+          "type": "reference",
+          "reference": {
+            "target": "production::ProductionOrder",
+            "displayField": "orderNumber",
+            "onDelete": "restrict"
+          },
+          "ui": {
+            "label": "Production order"
+          },
+          "access": {
+            "write": "$user.roles.contains('ADMIN') || $user.roles.contains(role('productionManager')) && status != 'RELEASED' && status != 'CANCELLED'"
+          }
+        },
+        {
+          "name": "purchaseOrder",
+          "type": "reference",
+          "reference": {
+            "target": "purchasing::PurchaseOrder",
+            "displayField": "orderNumber",
+            "onDelete": "restrict"
+          },
+          "ui": {
+            "label": "Purchase order"
+          },
+          "access": {
+            "write": "$user.roles.contains('ADMIN') || $user.roles.contains(role('buyer')) && status != 'RELEASED' && status != 'CANCELLED'"
+          }
+        },
+        {
+          "name": "status",
+          "type": "enum",
+          "required": true,
+          "enumValues": [
+            "SUGGESTED",
+            "FIRMED",
+            "RELEASED",
+            "CANCELLED"
+          ],
+          "default": "SUGGESTED",
+          "ui": {
+            "label": "Status"
+          }
+        }
+      ],
+      "invariants": [
+        {
+          "name": "ReleaseNotAfterNeed",
+          "expr": "releaseBy == null || releaseBy <= needBy"
+        },
+        {
+          "name": "MakeReleasedHasProductionOrder",
+          "expr": "status != 'RELEASED' || kind != 'MAKE' || productionOrder != null"
+        },
+        {
+          "name": "BuyReleasedHasPurchaseOrder",
+          "expr": "status != 'RELEASED' || kind != 'BUY' || purchaseOrder != null"
+        },
+        {
+          "name": "MakeNeverPurchaseOrder",
+          "expr": "kind != 'MAKE' || purchaseOrder == null"
+        },
+        {
+          "name": "BuyNeverProductionOrder",
+          "expr": "kind != 'BUY' || productionOrder == null"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "idx_mrp_plannedorder_run",
+          "fields": [
+            "run"
+          ]
+        },
+        {
+          "name": "idx_mrp_plannedorder_product",
+          "fields": [
+            "product"
+          ]
+        },
+        {
+          "name": "idx_mrp_plannedorder_productionorder",
+          "fields": [
+            "productionOrder"
+          ]
+        },
+        {
+          "name": "idx_mrp_plannedorder_purchaseorder",
+          "fields": [
+            "purchaseOrder"
+          ]
+        },
+        {
+          "name": "idx_mrp_plannedorder_status",
+          "fields": [
+            "status"
+          ]
+        }
+      ],
+      "access": {
+        "read": "$user.roles.contains('ADMIN') || $user.roles.contains(role('mrpPlanner')) || $user.roles.contains(role('productionManager')) && kind == 'MAKE' && status != 'SUGGESTED' || $user.roles.contains(role('buyer')) && kind == 'BUY' && status != 'SUGGESTED'",
+        "write": "$user.roles.contains('ADMIN') || $user.roles.contains(role('mrpPlanner')) && status != 'RELEASED' && parentField('run', 'status') == 'OPEN' || $user.roles.contains(role('productionManager')) && kind == 'MAKE' && status == 'FIRMED' || $user.roles.contains(role('productionManager')) && kind == 'MAKE' && status == 'RELEASED' || $user.roles.contains(role('buyer')) && kind == 'BUY' && status == 'FIRMED' || $user.roles.contains(role('buyer')) && kind == 'BUY' && status == 'RELEASED'",
+        "delete": "$user.roles.contains('ADMIN') || $user.roles.contains(role('mrpPlanner')) && status == 'SUGGESTED' && parentField('run', 'status') == 'OPEN'"
+      },
+      "lifecycle": {
+        "statusField": "status",
+        "states": [
+          {
+            "value": "SUGGESTED",
+            "label": "Suggested",
+            "initial": true
+          },
+          {
+            "value": "FIRMED",
+            "label": "Firmed"
+          },
+          {
+            "value": "RELEASED",
+            "label": "Released",
+            "terminal": true
+          },
+          {
+            "value": "CANCELLED",
+            "label": "Cancelled",
+            "terminal": true
+          }
+        ],
+        "transitions": [
+          {
+            "from": "SUGGESTED",
+            "to": "FIRMED",
+            "event": "OrderFirmed",
+            "actionLabel": "Firm the order",
+            "guard": "$user.roles.contains('ADMIN') || $user.roles.contains(role('mrpPlanner'))"
+          },
+          {
+            "from": "FIRMED",
+            "to": "RELEASED",
+            "event": "OrderReleased",
+            "actionLabel": "Release the order",
+            "guard": "$user.roles.contains('ADMIN') || $user.roles.contains(role('productionManager')) || $user.roles.contains(role('buyer'))"
+          },
+          {
+            "from": "SUGGESTED",
+            "to": "CANCELLED",
+            "event": "OrderCancelled",
+            "actionLabel": "Cancel the order",
+            "guard": "$user.roles.contains('ADMIN') || $user.roles.contains(role('mrpPlanner'))"
+          },
+          {
+            "from": "FIRMED",
+            "to": "CANCELLED",
+            "event": "OrderCancelled",
+            "actionLabel": "Cancel the order",
+            "guard": "$user.roles.contains('ADMIN') || $user.roles.contains(role('mrpPlanner'))"
+          }
+        ]
+      }
+    }
+  ],
+  "events": [
+    {
+      "name": "RunClosed",
+      "payload": [
+        "runNumber",
+        "horizonFrom",
+        "horizonTo"
+      ]
+    },
+    {
+      "name": "RunCancelled",
+      "payload": [
+        "runNumber",
+        "horizonFrom",
+        "horizonTo"
+      ]
+    },
+    {
+      "name": "OrderFirmed",
+      "payload": [
+        "run",
+        "kind",
+        "product",
+        "quantity",
+        "needBy"
+      ]
+    },
+    {
+      "name": "OrderReleased",
+      "payload": [
+        "run",
+        "kind",
+        "product",
+        "quantity",
+        "needBy"
+      ]
+    },
+    {
+      "name": "OrderCancelled",
+      "payload": [
+        "run",
+        "kind",
+        "product",
+        "quantity",
+        "needBy"
+      ]
+    }
+  ],
+  "queries": [
+    {
+      "name": "OpenRuns",
+      "concept": "MrpRun",
+      "where": "status == 'OPEN'",
+      "orderBy": [
+        "horizonFrom"
+      ]
+    },
+    {
+      "name": "PlannedOrdersSuggested",
+      "concept": "PlannedOrder",
+      "where": "status == 'SUGGESTED'",
+      "orderBy": [
+        "needBy"
+      ]
+    },
+    {
+      "name": "OrdersToRelease",
+      "concept": "PlannedOrder",
+      "where": "status == 'FIRMED'",
+      "orderBy": [
+        "needBy"
+      ]
+    },
+    {
+      "name": "PlannedQuantityPerProduct",
+      "concept": "PlannedOrder",
+      "groupBy": [
+        "product",
+        "kind"
+      ],
+      "aggregates": [
+        {
+          "name": "plannedQuantity",
+          "fn": "sum",
+          "field": "quantity"
+        },
+        {
+          "name": "orders",
+          "fn": "count"
+        }
+      ]
+    }
+  ],
+  "screens": [
+    {
+      "name": "mrp-mrp-run-list",
+      "kind": "list",
+      "concept": "MrpRun",
+      "columns": [
+        "runNumber",
+        "horizonFrom",
+        "horizonTo",
+        "plannedCount",
+        "status"
+      ]
+    },
+    {
+      "name": "mrp-planned-order-list",
+      "kind": "list",
+      "concept": "PlannedOrder",
+      "columns": [
+        "run",
+        "kind",
+        "product",
+        "quantity",
+        "needBy",
+        "status"
+      ]
+    }
+  ]
+}
