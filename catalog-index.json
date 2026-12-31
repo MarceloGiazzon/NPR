@@ -1,7 +1,7 @@
 {
   "schemaVersion": "npdev-pack-catalog.v1",
   "repository": "https://github.com/MarceloGiazzon/NPR.git",
-  "generatedAt": "2026-12-31T05:41:38Z",
+  "generatedAt": "2026-12-31T05:42:57Z",
   "packs": [
     {
       "pack": "approvals",
@@ -257,6 +257,27 @@
       "from": "git+https://github.com/MarceloGiazzon/NPR.git//packs/ratings@ratings-1.0.1",
       "concepts": [
         "Rating"
+      ]
+    },
+    {
+      "pack": "receivables",
+      "version": "1.0.0",
+      "description": "Receivables, their installments and collection. A billingClerk issues receivables and their installments, seeing and changing only the ones they issued, until they are paid or cancelled; a receivablesManager sees every receivable and marks it paid, overdue or cancelled. A paid or cancelled receivable is locked for the clerk. Amounts are positive, the due date is not before the issue date, and an installment can only be added to a receivable the same clerk issued. The customer is the organization of the contacts pack; an installment may point at the payment of the payments pack that settled it. ADMIN reaches everything.",
+      "category": "finance",
+      "author": "NPDev",
+      "path": "packs/receivables",
+      "from": "git+https://github.com/MarceloGiazzon/NPR.git//packs/receivables@receivables-1.0.0",
+      "needs": [
+        "contacts",
+        "payments"
+      ],
+      "concepts": [
+        "Receivable",
+        "Installment"
+      ],
+      "roles": [
+        "billingClerk",
+        "receivablesManager"
       ]
     },
     {

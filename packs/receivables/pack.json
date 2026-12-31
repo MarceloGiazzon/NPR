@@ -1,0 +1,395 @@
+{
+  "$schema": "../../schemas/pack.schema.json",
+  "dslVersion": "3.0.0",
+  "pack": "receivables",
+  "version": "1.0.0",
+  "namespace": "com.npdev.receivables",
+  "description": "Receivables, their installments and collection. A billingClerk issues receivables and their installments, seeing and changing only the ones they issued, until they are paid or cancelled; a receivablesManager sees every receivable and marks it paid, overdue or cancelled. A paid or cancelled receivable is locked for the clerk. Amounts are positive, the due date is not before the issue date, and an installment can only be added to a receivable the same clerk issued. The customer is the organization of the contacts pack; an installment may point at the payment of the payments pack that settled it. ADMIN reaches everything.",
+  "category": "finance",
+  "author": "NPDev",
+  "metadata": {
+    "summary": "Money customers owe the company, split in installments. Clerks issue them; the receivables manager records payment, overdue and cancellation.",
+    "reviewNotes": [
+      "Say whether an installment marked paid must also mark its receivable paid when it is the last one (today a person does it).",
+      "Say whether overdue must be set automatically on the due date (today a person sets it).",
+      "Installments do not add up to the receivable's total by rule; say whether they must.",
+      "Say whether a clerk should see which payment settled an installment (today the payment label is blank for a clerk, because the payments pack shows a payment only to its manager, viewer or the operator who made it)."
+    ]
+  },
+  "packs": [
+    {
+      "pack": "contacts",
+      "version": "^2.0"
+    },
+    {
+      "pack": "payments",
+      "version": "^1.0"
+    }
+  ],
+  "concepts": [
+    {
+      "name": "Receivable",
+      "truthLevel": "T2",
+      "ui": {
+        "label": "Receivable"
+      },
+      "fields": [
+        {
+          "name": "documentNumber",
+          "type": "string",
+          "required": true,
+          "unique": true,
+          "maxLength": 40,
+          "ui": {
+            "label": "Document number"
+          }
+        },
+        {
+          "name": "customer",
+          "type": "reference",
+          "reference": {
+            "target": "contacts::Organization",
+            "displayField": "name",
+            "onDelete": "restrict"
+          },
+          "ui": {
+            "label": "Customer"
+          }
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "maxLength": 300,
+          "ui": {
+            "label": "Description"
+          }
+        },
+        {
+          "name": "totalAmount",
+          "type": "decimal",
+          "required": true,
+          "precision": 16,
+          "scale": 2,
+          "min": 0.01,
+          "ui": {
+            "label": "Total amount"
+          }
+        },
+        {
+          "name": "issueDate",
+          "type": "date",
+          "required": true,
+          "ui": {
+            "label": "Issue date"
+          }
+        },
+        {
+          "name": "dueDate",
+          "type": "date",
+          "required": true,
+          "ui": {
+            "label": "Due date"
+          }
+        },
+        {
+          "name": "ownerId",
+          "type": "string",
+          "maxLength": 255,
+          "defaultExpression": "$user.id",
+          "ui": {
+            "label": "Owner"
+          }
+        },
+        {
+          "name": "status",
+          "type": "enum",
+          "required": true,
+          "enumValues": [
+            "OPEN",
+            "OVERDUE",
+            "PAID",
+            "CANCELLED"
+          ],
+          "default": "OPEN",
+          "ui": {
+            "label": "Status"
+          }
+        }
+      ],
+      "invariants": [
+        {
+          "name": "ReceivableDueNotBeforeIssue",
+          "expr": "dueDate >= issueDate"
+        },
+        {
+          "name": "ReceivableAmountPositive",
+          "expr": "totalAmount > 0"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "idx_receivables_receivable_customer",
+          "fields": [
+            "customer"
+          ]
+        },
+        {
+          "name": "idx_receivables_receivable_ownerid",
+          "fields": [
+            "ownerId"
+          ]
+        },
+        {
+          "name": "idx_receivables_receivable_status",
+          "fields": [
+            "status"
+          ]
+        }
+      ],
+      "access": {
+        "read": "$user.roles.contains('ADMIN') || $user.roles.contains(role('receivablesManager')) || $user.roles.contains(role('billingClerk')) && ownerId == $user.id",
+        "write": "$user.roles.contains('ADMIN') || $user.roles.contains(role('receivablesManager')) || $user.roles.contains(role('billingClerk')) && ownerId == $user.id && status != 'PAID' && status != 'CANCELLED' || $user.roles.contains(role('billingClerk')) && ownerId == null && status != 'PAID' && status != 'CANCELLED'"
+      },
+      "lifecycle": {
+        "statusField": "status",
+        "states": [
+          {
+            "value": "OPEN",
+            "label": "Open",
+            "initial": true
+          },
+          {
+            "value": "OVERDUE",
+            "label": "Overdue"
+          },
+          {
+            "value": "PAID",
+            "label": "Paid",
+            "terminal": true
+          },
+          {
+            "value": "CANCELLED",
+            "label": "Cancelled",
+            "terminal": true
+          }
+        ],
+        "transitions": [
+          {
+            "from": "OPEN",
+            "to": "OVERDUE",
+            "event": "ReceivableOverdue",
+            "actionLabel": "Mark overdue",
+            "guard": "$user.roles.contains('ADMIN') || $user.roles.contains(role('receivablesManager'))"
+          },
+          {
+            "from": "OPEN",
+            "to": "PAID",
+            "event": "ReceivablePaid",
+            "actionLabel": "Mark paid",
+            "guard": "$user.roles.contains('ADMIN') || $user.roles.contains(role('receivablesManager'))"
+          },
+          {
+            "from": "OVERDUE",
+            "to": "PAID",
+            "event": "OverdueReceivablePaid",
+            "actionLabel": "Mark paid",
+            "guard": "$user.roles.contains('ADMIN') || $user.roles.contains(role('receivablesManager'))"
+          },
+          {
+            "from": "OPEN",
+            "to": "CANCELLED",
+            "event": "ReceivableCancelled",
+            "actionLabel": "Cancel",
+            "guard": "$user.roles.contains('ADMIN') || $user.roles.contains(role('receivablesManager'))"
+          },
+          {
+            "from": "OVERDUE",
+            "to": "CANCELLED",
+            "event": "OverdueReceivableCancelled",
+            "actionLabel": "Cancel",
+            "guard": "$user.roles.contains('ADMIN') || $user.roles.contains(role('receivablesManager'))"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Installment",
+      "truthLevel": "T2",
+      "ui": {
+        "label": "Installment"
+      },
+      "fields": [
+        {
+          "name": "receivable",
+          "type": "reference",
+          "required": true,
+          "reference": {
+            "target": "receivables::Receivable",
+            "displayField": "documentNumber",
+            "onDelete": "cascade"
+          },
+          "ui": {
+            "label": "Receivable"
+          }
+        },
+        {
+          "name": "number",
+          "type": "integer",
+          "required": true,
+          "min": 1,
+          "ui": {
+            "label": "Installment number"
+          }
+        },
+        {
+          "name": "amount",
+          "type": "decimal",
+          "required": true,
+          "precision": 16,
+          "scale": 2,
+          "min": 0.01,
+          "ui": {
+            "label": "Amount"
+          }
+        },
+        {
+          "name": "dueDate",
+          "type": "date",
+          "required": true,
+          "ui": {
+            "label": "Due date"
+          }
+        },
+        {
+          "name": "paid",
+          "type": "boolean",
+          "default": false,
+          "ui": {
+            "label": "Paid"
+          }
+        },
+        {
+          "name": "payment",
+          "type": "reference",
+          "reference": {
+            "target": "payments::Payment",
+            "displayField": "reference",
+            "onDelete": "restrict"
+          },
+          "ui": {
+            "label": "Payment"
+          }
+        },
+        {
+          "name": "ownerId",
+          "type": "string",
+          "maxLength": 255,
+          "defaultExpression": "$user.id",
+          "ui": {
+            "label": "Owner"
+          }
+        }
+      ],
+      "invariants": [
+        {
+          "name": "InstallmentAmountPositive",
+          "expr": "amount > 0"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "idx_receivables_installment_receivable",
+          "fields": [
+            "receivable"
+          ]
+        },
+        {
+          "name": "idx_receivables_installment_payment",
+          "fields": [
+            "payment"
+          ]
+        },
+        {
+          "name": "idx_receivables_installment_ownerid",
+          "fields": [
+            "ownerId"
+          ]
+        }
+      ],
+      "access": {
+        "read": "$user.roles.contains('ADMIN') || $user.roles.contains(role('receivablesManager')) || $user.roles.contains(role('billingClerk')) && ownerId == $user.id",
+        "write": "$user.roles.contains('ADMIN') || $user.roles.contains(role('receivablesManager')) || $user.roles.contains(role('billingClerk')) && ownerId == $user.id && parentField('receivable', 'ownerId') == $user.id || $user.roles.contains(role('billingClerk')) && ownerId == null && parentField('receivable', 'ownerId') == $user.id"
+      }
+    }
+  ],
+  "events": [
+    {
+      "name": "ReceivableOverdue",
+      "payload": [
+        "documentNumber",
+        "totalAmount"
+      ]
+    },
+    {
+      "name": "ReceivablePaid",
+      "payload": [
+        "documentNumber",
+        "totalAmount"
+      ]
+    },
+    {
+      "name": "OverdueReceivablePaid",
+      "payload": [
+        "documentNumber",
+        "totalAmount"
+      ]
+    },
+    {
+      "name": "ReceivableCancelled",
+      "payload": [
+        "documentNumber",
+        "totalAmount"
+      ]
+    },
+    {
+      "name": "OverdueReceivableCancelled",
+      "payload": [
+        "documentNumber",
+        "totalAmount"
+      ]
+    }
+  ],
+  "queries": [
+    {
+      "name": "ReceivablesOpen",
+      "concept": "Receivable",
+      "where": "status == 'OPEN'"
+    }
+  ],
+  "screens": [
+    {
+      "name": "receivables-receivable-list",
+      "kind": "list",
+      "concept": "Receivable",
+      "columns": [
+        "documentNumber",
+        "customer",
+        "totalAmount",
+        "dueDate",
+        "status"
+      ]
+    },
+    {
+      "name": "receivables-installment-list",
+      "kind": "list",
+      "concept": "Installment",
+      "columns": [
+        "receivable",
+        "number",
+        "amount",
+        "dueDate",
+        "paid"
+      ]
+    }
+  ]
+}
