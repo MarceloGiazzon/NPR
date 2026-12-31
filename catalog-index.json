@@ -1,7 +1,7 @@
 {
   "schemaVersion": "npdev-pack-catalog.v1",
   "repository": "https://github.com/MarceloGiazzon/NPR.git",
-  "generatedAt": "2026-12-31T05:53:33Z",
+  "generatedAt": "2026-12-31T05:53:44Z",
   "packs": [
     {
       "pack": "approvals",
@@ -114,6 +114,31 @@
       "roles": [
         "documentAdmin",
         "documentEditor"
+      ]
+    },
+    {
+      "pack": "ecommerce",
+      "version": "1.0.0",
+      "description": "An online store: the listings, the shoppers' carts and the orders placed. A shopManager keeps the store listings, reads every cart and cart item, marks a checked-out cart as paid and records each online order, moving it from placed to packed, shipped and delivered (or cancelled); a shopper reads every listing, fills their own carts with items and checks them out, seeing and changing only their own carts and cart items (a paid cart is locked for the shopper), and reads only the online orders that carry their login (customerUserId, copied by the shopManager). A listing's sale price is not above its price, a checked-out cart carries a recipient and an address and an order's total is not below its items total. A listing may point at the products pack's product and an order at the sales pack's order, the payments pack's payment and the shipping pack's shipment. The value of orders per status is a query, never typed in. ADMIN reaches everything.",
+      "category": "other",
+      "author": "NPDev",
+      "path": "packs/ecommerce",
+      "from": "git+https://github.com/MarceloGiazzon/NPR.git//packs/ecommerce@ecommerce-1.0.0",
+      "needs": [
+        "payments",
+        "products",
+        "sales",
+        "shipping"
+      ],
+      "concepts": [
+        "StoreListing",
+        "Cart",
+        "CartItem",
+        "OnlineOrder"
+      ],
+      "roles": [
+        "shopManager",
+        "shopper"
       ]
     },
     {
