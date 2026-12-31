@@ -1,0 +1,444 @@
+{
+  "$schema": "../../schemas/pack.schema.json",
+  "dslVersion": "3.0.0",
+  "pack": "documents",
+  "version": "1.0.2",
+  "namespace": "com.npdev.documents",
+  "description": "NPDev documents pack: central document register (Document), file revisions (DocumentVersion), and polymorphic record attachments (Attachment). Documents can be versioned and attached to any business record. Confidentiality is enforced via a boolean field on each concept.",
+  "category": "other",
+  "author": "NPDev",
+  "metadata": {
+    "summary": "Stores versioned files and attaches them to any business record, enforcing confidentiality across documents, file versions, and attachments.",
+    "reviewNotes": [
+      "Because NPDev row-level read rules inspect only the record's own fields, confidential is declared on Document, DocumentVersion, and Attachment; callers creating versions or attachments for a confidential document must also set confidential: true on the child row.",
+      "Say whether an app-level flow should propagate Document.confidential automatically to versions and attachments.",
+      "Uploading a new DocumentVersion does not automatically lock edits on earlier version rows. Say whether previous versions must become read-only once a newer version is uploaded.",
+      "Attachments link to any record by targetConcept and targetId strings rather than a strict foreign key, and file versions allow up to 50 MB with no MIME restriction. Say whether deleting a target business record should cascade-delete its attachments and which file types are permitted."
+    ]
+  },
+  "packs": [
+    {
+      "pack": "identity",
+      "version": "^1.0"
+    }
+  ],
+  "concepts": [
+    {
+      "name": "Document",
+      "truthLevel": "T2",
+      "ui": {
+        "label": "Document"
+      },
+      "fields": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "id": true,
+          "required": true
+        },
+        {
+          "name": "documentNumber",
+          "type": "string",
+          "required": true,
+          "unique": true,
+          "maxLength": 40,
+          "ui": {
+            "label": "Document number"
+          }
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": true,
+          "maxLength": 200,
+          "ui": {
+            "label": "Title"
+          }
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": false,
+          "maxLength": 2000,
+          "ui": {
+            "label": "Description"
+          }
+        },
+        {
+          "name": "category",
+          "type": "enum",
+          "required": true,
+          "default": "OTHER",
+          "enumValues": [
+            "CONTRACT",
+            "POLICY",
+            "INVOICE",
+            "CERTIFICATE",
+            "REPORT",
+            "OTHER"
+          ],
+          "ui": {
+            "label": "Category"
+          }
+        },
+        {
+          "name": "status",
+          "type": "enum",
+          "required": true,
+          "default": "DRAFT",
+          "enumValues": [
+            "DRAFT",
+            "ACTIVE",
+            "ARCHIVED"
+          ],
+          "ui": {
+            "label": "Status"
+          }
+        },
+        {
+          "name": "ownerId",
+          "type": "string",
+          "required": false,
+          "maxLength": 254,
+          "defaultExpression": "$user.id",
+          "ui": {
+            "label": "Owner login"
+          }
+        },
+        {
+          "name": "confidential",
+          "type": "boolean",
+          "required": true,
+          "default": false,
+          "ui": {
+            "label": "Confidential"
+          }
+        }
+      ],
+      "lifecycle": {
+        "statusField": "status",
+        "states": [
+          {
+            "value": "DRAFT",
+            "label": "Draft",
+            "initial": true
+          },
+          {
+            "value": "ACTIVE",
+            "label": "Active"
+          },
+          {
+            "value": "ARCHIVED",
+            "label": "Archived",
+            "terminal": true
+          }
+        ],
+        "transitions": [
+          {
+            "from": "DRAFT",
+            "to": "ACTIVE",
+            "event": "DocumentActivated",
+            "actionLabel": "Activate"
+          },
+          {
+            "from": "DRAFT",
+            "to": "ARCHIVED",
+            "event": "DocumentArchived",
+            "actionLabel": "Archive"
+          },
+          {
+            "from": "ACTIVE",
+            "to": "ARCHIVED",
+            "event": "DocumentArchived",
+            "actionLabel": "Archive"
+          }
+        ]
+      },
+      "indexes": [
+        {
+          "name": "idx_documents_document_category_status",
+          "fields": [
+            "category",
+            "status"
+          ]
+        }
+      ],
+      "access": {
+        "read": "$user.roles.contains('ADMIN') || $user.roles.contains(role('documentAdmin')) || $user.roles.contains(role('documentEditor')) || $user.roles.contains(role('documentViewer')) && confidential == false || ownerId == $user.id",
+        "write": "$user.roles.contains('ADMIN') || $user.roles.contains(role('documentAdmin')) || $user.roles.contains(role('documentEditor')) || $user.roles.contains(role('documentEditor')) && ownerId == null"
+      }
+    },
+    {
+      "name": "DocumentVersion",
+      "truthLevel": "T2",
+      "ui": {
+        "label": "Document version"
+      },
+      "fields": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "id": true,
+          "required": true
+        },
+        {
+          "name": "documentId",
+          "type": "reference",
+          "required": true,
+          "ui": {
+            "label": "Document"
+          },
+          "reference": {
+            "target": "Document",
+            "displayField": "title",
+            "onDelete": "cascade"
+          }
+        },
+        {
+          "name": "versionNumber",
+          "type": "integer",
+          "required": true,
+          "min": 1,
+          "ui": {
+            "label": "Version number"
+          }
+        },
+        {
+          "name": "file",
+          "type": "file",
+          "required": true,
+          "ui": {
+            "label": "File"
+          },
+          "file": {
+            "maxSizeBytes": 52428800,
+            "multiple": false
+          }
+        },
+        {
+          "name": "fileName",
+          "type": "string",
+          "required": true,
+          "maxLength": 255,
+          "ui": {
+            "label": "File name"
+          }
+        },
+        {
+          "name": "mimeType",
+          "type": "string",
+          "required": false,
+          "maxLength": 120,
+          "ui": {
+            "label": "MIME type"
+          }
+        },
+        {
+          "name": "checksumSha256",
+          "type": "string",
+          "required": false,
+          "maxLength": 64,
+          "ui": {
+            "label": "SHA-256 checksum"
+          }
+        },
+        {
+          "name": "confidential",
+          "type": "boolean",
+          "required": true,
+          "default": false,
+          "ui": {
+            "label": "Confidential"
+          }
+        },
+        {
+          "name": "changeNotes",
+          "type": "string",
+          "required": false,
+          "maxLength": 1000,
+          "ui": {
+            "label": "Change notes"
+          }
+        },
+        {
+          "name": "uploadedBy",
+          "type": "string",
+          "required": false,
+          "maxLength": 254,
+          "defaultExpression": "$user.id",
+          "ui": {
+            "label": "Uploaded by login"
+          }
+        },
+        {
+          "name": "uploadedAt",
+          "type": "datetime",
+          "required": false,
+          "defaultExpression": "now()",
+          "ui": {
+            "label": "Uploaded at"
+          }
+        }
+      ],
+      "invariants": [
+        {
+          "name": "VersionNumberPositive",
+          "expr": "versionNumber >= 1"
+        },
+        {
+          "name": "UniqueDocumentVersion",
+          "type": "unique",
+          "fields": [
+            "documentId",
+            "versionNumber"
+          ]
+        }
+      ],
+      "access": {
+        "read": "$user.roles.contains('ADMIN') || $user.roles.contains(role('documentAdmin')) || $user.roles.contains(role('documentEditor')) || $user.roles.contains(role('documentViewer')) && confidential == false || uploadedBy == $user.id",
+        "write": "$user.roles.contains('ADMIN') || $user.roles.contains(role('documentAdmin')) || $user.roles.contains(role('documentEditor')) || $user.roles.contains(role('documentEditor')) && uploadedBy == null"
+      }
+    },
+    {
+      "name": "Attachment",
+      "truthLevel": "T2",
+      "ui": {
+        "label": "Attachment"
+      },
+      "fields": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "id": true,
+          "required": true
+        },
+        {
+          "name": "documentId",
+          "type": "reference",
+          "required": true,
+          "ui": {
+            "label": "Document"
+          },
+          "reference": {
+            "target": "Document",
+            "displayField": "title",
+            "onDelete": "cascade"
+          }
+        },
+        {
+          "name": "targetConcept",
+          "type": "string",
+          "required": true,
+          "maxLength": 120,
+          "ui": {
+            "label": "Target concept"
+          }
+        },
+        {
+          "name": "targetId",
+          "type": "string",
+          "required": true,
+          "maxLength": 64,
+          "ui": {
+            "label": "Target record ID"
+          }
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false,
+          "maxLength": 200,
+          "ui": {
+            "label": "Attachment label"
+          }
+        },
+        {
+          "name": "confidential",
+          "type": "boolean",
+          "required": true,
+          "default": false,
+          "ui": {
+            "label": "Confidential"
+          }
+        },
+        {
+          "name": "attachedBy",
+          "type": "string",
+          "required": false,
+          "maxLength": 254,
+          "defaultExpression": "$user.id",
+          "ui": {
+            "label": "Attached by login"
+          }
+        },
+        {
+          "name": "attachedAt",
+          "type": "datetime",
+          "required": false,
+          "defaultExpression": "now()",
+          "ui": {
+            "label": "Attached at"
+          }
+        }
+      ],
+      "indexes": [
+        {
+          "name": "idx_documents_attachment_target",
+          "fields": [
+            "targetConcept",
+            "targetId"
+          ]
+        },
+        {
+          "name": "idx_documents_attachment_doc",
+          "fields": [
+            "documentId"
+          ]
+        }
+      ],
+      "access": {
+        "read": "$user.roles.contains('ADMIN') || $user.roles.contains(role('documentAdmin')) || $user.roles.contains(role('documentEditor')) || $user.roles.contains(role('documentViewer')) && confidential == false || attachedBy == $user.id",
+        "write": "$user.roles.contains('ADMIN') || $user.roles.contains(role('documentAdmin')) || $user.roles.contains(role('documentEditor')) || $user.roles.contains(role('documentEditor')) && attachedBy == null"
+      }
+    }
+  ],
+  "events": [
+    {
+      "name": "DocumentActivated",
+      "payload": [
+        "documentNumber",
+        "title"
+      ]
+    },
+    {
+      "name": "DocumentArchived",
+      "payload": [
+        "documentNumber",
+        "title"
+      ]
+    }
+  ],
+  "queries": [
+    {
+      "name": "ActiveDocuments",
+      "concept": "Document",
+      "where": "status == 'ACTIVE'",
+      "orderBy": [
+        "title"
+      ]
+    },
+    {
+      "name": "DocumentsByCategory",
+      "concept": "Document",
+      "groupBy": [
+        "category"
+      ],
+      "aggregates": [
+        {
+          "name": "documents",
+          "fn": "count"
+        }
+      ]
+    }
+  ]
+}
