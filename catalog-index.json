@@ -1,8 +1,27 @@
 {
   "schemaVersion": "npdev-pack-catalog.v1",
   "repository": "https://github.com/MarceloGiazzon/NPR.git",
-  "generatedAt": "2026-12-31T05:53:55Z",
+  "generatedAt": "2026-12-31T05:54:05Z",
   "packs": [
+    {
+      "pack": "accounting-br",
+      "version": "1.0.1",
+      "description": "NPDev accounting-br pack: a recording aid for a Brazilian small business or accounting office. An accountingManager keeps the chart of accounts (with the tax authority's referential code typed in) and posts journal entries; an accountingClerk drafts entries and sees only their own; an accountingAuditor reads everything and writes nothing. Every journal line is a balanced pair (one debit account, one credit account, one amount), so every entry is balanced by construction; a compound entry is several lines under one entry. How many lines an entry has and their total are derived by rollups, never typed in. An entry is posted once by the manager and is then locked for everyone but ADMIN. The source of an entry (sale, purchase, payroll and so on) is a typed kind and reference, not a link. The pack is NOT certified accounting software: it computes no tax, produces no SPED, ECD or ECF file, closes no period, depreciates nothing and replaces no registered accountant.",
+      "category": "finance",
+      "author": "NPDev",
+      "path": "packs/accounting-br",
+      "from": "git+https://github.com/MarceloGiazzon/NPR.git//packs/accounting-br@accounting-br-1.0.1",
+      "concepts": [
+        "LedgerAccount",
+        "JournalEntry",
+        "JournalLine"
+      ],
+      "roles": [
+        "accountingAuditor",
+        "accountingClerk",
+        "accountingManager"
+      ]
+    },
     {
       "pack": "approvals",
       "version": "3.0.0",
