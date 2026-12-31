@@ -1,0 +1,595 @@
+{
+  "$schema": "../../schemas/pack.schema.json",
+  "dslVersion": "3.0.0",
+  "pack": "production",
+  "version": "1.0.0",
+  "namespace": "com.npdev.production",
+  "description": "Work centers, production orders and the progress reports from the shop floor. A productionManager keeps the work centers and the production orders (planned, released, in progress, completed or cancelled) and accepts or rejects each progress report; a shopOperator reads every work center and production order and files their own progress reports (what was produced and scrapped on a shift), seeing and changing only their own while they are submitted (an accepted or rejected report is locked for the operator). An order is due on or after its start date, a work center offers at most 24 hours a day and a report has to show something produced or scrapped. An order may point at the bom pack's bill of materials. The quantity produced and scrapped per order is a query, never typed in. ADMIN reaches everything.",
+  "category": "other",
+  "author": "NPDev",
+  "metadata": {
+    "summary": "What the plant is asked to make and what it actually made. The manager plans orders per work center and releases them; the shop floor reports the quantity produced and scrapped each shift, and the manager accepts the report.",
+    "reviewNotes": [
+      "Say whether an order must complete by itself when the accepted reports reach the planned quantity (today the manager completes it by hand; the produced-per-order query shows the totals).",
+      "Say whether a report may be filed for an order that is not released or in progress (today nothing refuses it).",
+      "Say whether stock must be consumed or received when a report is accepted (today no stock moves; the inventory pack is not connected).",
+      "Say whether an operator should see the reports filed by other operators on the same order (today only their own; the manager sees all of them).",
+      "Say whether the bill of materials label should show for an operator (today it is blank for an operator, because the bom pack shows its records only to its own roles)."
+    ]
+  },
+  "packs": [
+    {
+      "pack": "bom",
+      "version": "^1.0"
+    }
+  ],
+  "concepts": [
+    {
+      "name": "WorkCenter",
+      "truthLevel": "T2",
+      "ui": {
+        "label": "Work center"
+      },
+      "fields": [
+        {
+          "name": "code",
+          "type": "string",
+          "required": true,
+          "unique": true,
+          "maxLength": 30,
+          "ui": {
+            "label": "Code"
+          }
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": true,
+          "maxLength": 120,
+          "ui": {
+            "label": "Name"
+          }
+        },
+        {
+          "name": "location",
+          "type": "string",
+          "maxLength": 120,
+          "ui": {
+            "label": "Location"
+          }
+        },
+        {
+          "name": "hoursPerDay",
+          "type": "decimal",
+          "required": true,
+          "precision": 16,
+          "scale": 2,
+          "min": 0.5,
+          "max": 24,
+          "ui": {
+            "label": "Hours available per day"
+          }
+        },
+        {
+          "name": "active",
+          "type": "boolean",
+          "default": true,
+          "ui": {
+            "label": "Active"
+          }
+        }
+      ],
+      "access": {
+        "read": "$user.roles.contains('ADMIN') || $user.roles.contains(role('productionManager')) || $user.roles.contains(role('shopOperator'))",
+        "write": "$user.roles.contains('ADMIN') || $user.roles.contains(role('productionManager'))"
+      }
+    },
+    {
+      "name": "ProductionOrder",
+      "truthLevel": "T2",
+      "ui": {
+        "label": "Production order"
+      },
+      "fields": [
+        {
+          "name": "orderNumber",
+          "type": "string",
+          "required": true,
+          "unique": true,
+          "maxLength": 30,
+          "ui": {
+            "label": "Order number"
+          }
+        },
+        {
+          "name": "productName",
+          "type": "string",
+          "required": true,
+          "maxLength": 160,
+          "ui": {
+            "label": "Product"
+          }
+        },
+        {
+          "name": "bom",
+          "type": "reference",
+          "reference": {
+            "target": "bom::Bom",
+            "displayField": "code",
+            "onDelete": "restrict"
+          },
+          "ui": {
+            "label": "Bill of materials"
+          }
+        },
+        {
+          "name": "workCenter",
+          "type": "reference",
+          "required": true,
+          "reference": {
+            "target": "production::WorkCenter",
+            "displayField": "code",
+            "onDelete": "restrict"
+          },
+          "ui": {
+            "label": "Work center"
+          }
+        },
+        {
+          "name": "plannedQuantity",
+          "type": "decimal",
+          "required": true,
+          "precision": 16,
+          "scale": 2,
+          "min": 0.01,
+          "ui": {
+            "label": "Planned quantity"
+          }
+        },
+        {
+          "name": "startsOn",
+          "type": "date",
+          "ui": {
+            "label": "Starts on"
+          }
+        },
+        {
+          "name": "dueOn",
+          "type": "date",
+          "required": true,
+          "ui": {
+            "label": "Due on"
+          }
+        },
+        {
+          "name": "priority",
+          "type": "enum",
+          "required": true,
+          "enumValues": [
+            "LOW",
+            "NORMAL",
+            "HIGH",
+            "URGENT"
+          ],
+          "default": "NORMAL",
+          "ui": {
+            "label": "Priority"
+          }
+        },
+        {
+          "name": "status",
+          "type": "enum",
+          "required": true,
+          "enumValues": [
+            "PLANNED",
+            "RELEASED",
+            "IN_PROGRESS",
+            "COMPLETED",
+            "CANCELLED"
+          ],
+          "default": "PLANNED",
+          "ui": {
+            "label": "Status"
+          }
+        }
+      ],
+      "invariants": [
+        {
+          "name": "OrderDueNotBeforeStart",
+          "expr": "startsOn == null || dueOn >= startsOn"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "idx_production_productionorder_bom",
+          "fields": [
+            "bom"
+          ]
+        },
+        {
+          "name": "idx_production_productionorder_workcenter",
+          "fields": [
+            "workCenter"
+          ]
+        },
+        {
+          "name": "idx_production_productionorder_status",
+          "fields": [
+            "status"
+          ]
+        }
+      ],
+      "access": {
+        "read": "$user.roles.contains('ADMIN') || $user.roles.contains(role('productionManager')) || $user.roles.contains(role('shopOperator'))",
+        "write": "$user.roles.contains('ADMIN') || $user.roles.contains(role('productionManager'))"
+      },
+      "lifecycle": {
+        "statusField": "status",
+        "states": [
+          {
+            "value": "PLANNED",
+            "label": "Planned",
+            "initial": true
+          },
+          {
+            "value": "RELEASED",
+            "label": "Released"
+          },
+          {
+            "value": "IN_PROGRESS",
+            "label": "In progress"
+          },
+          {
+            "value": "COMPLETED",
+            "label": "Completed",
+            "terminal": true
+          },
+          {
+            "value": "CANCELLED",
+            "label": "Cancelled",
+            "terminal": true
+          }
+        ],
+        "transitions": [
+          {
+            "from": "PLANNED",
+            "to": "RELEASED",
+            "event": "ProductionOrderReleased",
+            "actionLabel": "Release",
+            "guard": "$user.roles.contains('ADMIN') || $user.roles.contains(role('productionManager'))"
+          },
+          {
+            "from": "RELEASED",
+            "to": "IN_PROGRESS",
+            "event": "ProductionOrderStarted",
+            "actionLabel": "Start",
+            "guard": "$user.roles.contains('ADMIN') || $user.roles.contains(role('productionManager'))"
+          },
+          {
+            "from": "IN_PROGRESS",
+            "to": "COMPLETED",
+            "event": "ProductionOrderCompleted",
+            "actionLabel": "Complete",
+            "guard": "$user.roles.contains('ADMIN') || $user.roles.contains(role('productionManager'))"
+          },
+          {
+            "from": "PLANNED",
+            "to": "CANCELLED",
+            "event": "PlannedProductionOrderCancelled",
+            "actionLabel": "Cancel",
+            "guard": "$user.roles.contains('ADMIN') || $user.roles.contains(role('productionManager'))"
+          },
+          {
+            "from": "RELEASED",
+            "to": "CANCELLED",
+            "event": "ReleasedProductionOrderCancelled",
+            "actionLabel": "Cancel",
+            "guard": "$user.roles.contains('ADMIN') || $user.roles.contains(role('productionManager'))"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ProductionReport",
+      "truthLevel": "T2",
+      "ui": {
+        "label": "Production report"
+      },
+      "fields": [
+        {
+          "name": "productionOrder",
+          "type": "reference",
+          "required": true,
+          "reference": {
+            "target": "production::ProductionOrder",
+            "displayField": "orderNumber",
+            "onDelete": "restrict"
+          },
+          "ui": {
+            "label": "Production order"
+          }
+        },
+        {
+          "name": "reportedOn",
+          "type": "date",
+          "required": true,
+          "ui": {
+            "label": "Reported on"
+          }
+        },
+        {
+          "name": "shift",
+          "type": "enum",
+          "required": true,
+          "enumValues": [
+            "MORNING",
+            "AFTERNOON",
+            "NIGHT"
+          ],
+          "default": "MORNING",
+          "ui": {
+            "label": "Shift"
+          }
+        },
+        {
+          "name": "quantityProduced",
+          "type": "decimal",
+          "required": true,
+          "precision": 16,
+          "scale": 2,
+          "min": 0,
+          "ui": {
+            "label": "Quantity produced"
+          }
+        },
+        {
+          "name": "quantityScrapped",
+          "type": "decimal",
+          "required": true,
+          "precision": 16,
+          "scale": 2,
+          "min": 0,
+          "ui": {
+            "label": "Quantity scrapped"
+          }
+        },
+        {
+          "name": "hoursWorked",
+          "type": "decimal",
+          "precision": 16,
+          "scale": 2,
+          "min": 0,
+          "max": 24,
+          "ui": {
+            "label": "Hours worked"
+          }
+        },
+        {
+          "name": "notes",
+          "type": "string",
+          "maxLength": 500,
+          "ui": {
+            "label": "Notes"
+          }
+        },
+        {
+          "name": "ownerId",
+          "type": "string",
+          "maxLength": 255,
+          "defaultExpression": "$user.id",
+          "ui": {
+            "label": "Owner"
+          }
+        },
+        {
+          "name": "status",
+          "type": "enum",
+          "required": true,
+          "enumValues": [
+            "SUBMITTED",
+            "ACCEPTED",
+            "REJECTED"
+          ],
+          "default": "SUBMITTED",
+          "ui": {
+            "label": "Status"
+          }
+        }
+      ],
+      "invariants": [
+        {
+          "name": "ReportShowsSomething",
+          "expr": "quantityProduced > 0 || quantityScrapped > 0"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "idx_production_productionreport_productionorder",
+          "fields": [
+            "productionOrder"
+          ]
+        },
+        {
+          "name": "idx_production_productionreport_ownerid",
+          "fields": [
+            "ownerId"
+          ]
+        },
+        {
+          "name": "idx_production_productionreport_status",
+          "fields": [
+            "status"
+          ]
+        }
+      ],
+      "access": {
+        "read": "$user.roles.contains('ADMIN') || $user.roles.contains(role('productionManager')) || $user.roles.contains(role('shopOperator')) && ownerId == $user.id",
+        "write": "$user.roles.contains('ADMIN') || $user.roles.contains(role('productionManager')) || $user.roles.contains(role('shopOperator')) && ownerId == $user.id && status != 'ACCEPTED' && status != 'REJECTED' || $user.roles.contains(role('shopOperator')) && ownerId == null && status != 'ACCEPTED' && status != 'REJECTED'"
+      },
+      "lifecycle": {
+        "statusField": "status",
+        "states": [
+          {
+            "value": "SUBMITTED",
+            "label": "Submitted",
+            "initial": true
+          },
+          {
+            "value": "ACCEPTED",
+            "label": "Accepted",
+            "terminal": true
+          },
+          {
+            "value": "REJECTED",
+            "label": "Rejected",
+            "terminal": true
+          }
+        ],
+        "transitions": [
+          {
+            "from": "SUBMITTED",
+            "to": "ACCEPTED",
+            "event": "ProductionReportAccepted",
+            "actionLabel": "Accept",
+            "guard": "$user.roles.contains('ADMIN') || $user.roles.contains(role('productionManager'))"
+          },
+          {
+            "from": "SUBMITTED",
+            "to": "REJECTED",
+            "event": "ProductionReportRejected",
+            "actionLabel": "Reject",
+            "guard": "$user.roles.contains('ADMIN') || $user.roles.contains(role('productionManager'))"
+          }
+        ]
+      }
+    }
+  ],
+  "events": [
+    {
+      "name": "ProductionOrderReleased",
+      "payload": [
+        "orderNumber",
+        "productName"
+      ]
+    },
+    {
+      "name": "ProductionOrderStarted",
+      "payload": [
+        "orderNumber",
+        "productName"
+      ]
+    },
+    {
+      "name": "ProductionOrderCompleted",
+      "payload": [
+        "orderNumber",
+        "productName"
+      ]
+    },
+    {
+      "name": "PlannedProductionOrderCancelled",
+      "payload": [
+        "orderNumber",
+        "productName"
+      ]
+    },
+    {
+      "name": "ReleasedProductionOrderCancelled",
+      "payload": [
+        "orderNumber",
+        "productName"
+      ]
+    },
+    {
+      "name": "ProductionReportAccepted",
+      "payload": [
+        "reportedOn",
+        "quantityProduced"
+      ]
+    },
+    {
+      "name": "ProductionReportRejected",
+      "payload": [
+        "reportedOn",
+        "quantityProduced"
+      ]
+    }
+  ],
+  "queries": [
+    {
+      "name": "ProductionReportsSubmitted",
+      "concept": "ProductionReport",
+      "where": "status == 'SUBMITTED'"
+    },
+    {
+      "name": "ProductionOrdersPlanned",
+      "concept": "ProductionOrder",
+      "where": "status == 'PLANNED'"
+    },
+    {
+      "name": "ProducedPerOrder",
+      "concept": "ProductionReport",
+      "groupBy": [
+        "productionOrder"
+      ],
+      "aggregates": [
+        {
+          "name": "produced",
+          "fn": "sum",
+          "field": "quantityProduced"
+        },
+        {
+          "name": "scrapped",
+          "fn": "sum",
+          "field": "quantityScrapped"
+        },
+        {
+          "name": "reports",
+          "fn": "count"
+        }
+      ]
+    }
+  ],
+  "screens": [
+    {
+      "name": "production-work-center-list",
+      "kind": "list",
+      "concept": "WorkCenter",
+      "columns": [
+        "code",
+        "name",
+        "location",
+        "hoursPerDay",
+        "active"
+      ]
+    },
+    {
+      "name": "production-production-order-list",
+      "kind": "list",
+      "concept": "ProductionOrder",
+      "columns": [
+        "orderNumber",
+        "productName",
+        "workCenter",
+        "plannedQuantity",
+        "dueOn",
+        "priority",
+        "status"
+      ]
+    },
+    {
+      "name": "production-production-report-list",
+      "kind": "list",
+      "concept": "ProductionReport",
+      "columns": [
+        "productionOrder",
+        "reportedOn",
+        "shift",
+        "quantityProduced",
+        "quantityScrapped",
+        "status",
+        "ownerId"
+      ]
+    }
+  ]
+}

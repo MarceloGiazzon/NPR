@@ -1,7 +1,7 @@
 {
   "schemaVersion": "npdev-pack-catalog.v1",
   "repository": "https://github.com/MarceloGiazzon/NPR.git",
-  "generatedAt": "2026-12-31T05:52:21Z",
+  "generatedAt": "2026-12-31T05:52:31Z",
   "packs": [
     {
       "pack": "approvals",
@@ -249,6 +249,27 @@
       "author": "NPDev",
       "path": "packs/pix-key",
       "from": "git+https://github.com/MarceloGiazzon/NPR.git//packs/pix-key@pix-key-1.0.1"
+    },
+    {
+      "pack": "production",
+      "version": "1.0.0",
+      "description": "Work centers, production orders and the progress reports from the shop floor. A productionManager keeps the work centers and the production orders (planned, released, in progress, completed or cancelled) and accepts or rejects each progress report; a shopOperator reads every work center and production order and files their own progress reports (what was produced and scrapped on a shift), seeing and changing only their own while they are submitted (an accepted or rejected report is locked for the operator). An order is due on or after its start date, a work center offers at most 24 hours a day and a report has to show something produced or scrapped. An order may point at the bom pack's bill of materials. The quantity produced and scrapped per order is a query, never typed in. ADMIN reaches everything.",
+      "category": "other",
+      "author": "NPDev",
+      "path": "packs/production",
+      "from": "git+https://github.com/MarceloGiazzon/NPR.git//packs/production@production-1.0.0",
+      "needs": [
+        "bom"
+      ],
+      "concepts": [
+        "WorkCenter",
+        "ProductionOrder",
+        "ProductionReport"
+      ],
+      "roles": [
+        "productionManager",
+        "shopOperator"
+      ]
     },
     {
       "pack": "products",
