@@ -1,0 +1,293 @@
+{
+  "$schema": "../../schemas/pack.schema.json",
+  "dslVersion": "3.0.0",
+  "pack": "properties",
+  "version": "1.0.0",
+  "namespace": "com.npdev.properties",
+  "description": "Properties (houses, apartments, buildings, land, commercial spaces) and their units. A propertyManager keeps properties and units; a propertyViewer (broker, condo staff, maintenance) reads them all. The CEP is the cep pack's domain type (8 digits, stored without the hyphen); a unit's area is positive. The property owner may be an organization of the contacts pack. ADMIN reaches everything. Base for rentals, condo and property sales.",
+  "category": "other",
+  "author": "NPDev",
+  "metadata": {
+    "summary": "The real estate a company manages: each property with its address and its units (apartments, rooms, shops), with area, bedrooms and whether the unit is available.",
+    "reviewNotes": [
+      "Say whether a viewer may see the owner of a property (today every viewer sees it).",
+      "Say whether a unit's status must follow its lease (today it is set by hand; the rentals pack would set it)."
+    ]
+  },
+  "packs": [
+    {
+      "pack": "contacts",
+      "version": "^2.0"
+    },
+    {
+      "pack": "cep",
+      "version": "^1.0"
+    }
+  ],
+  "concepts": [
+    {
+      "name": "Property",
+      "truthLevel": "T2",
+      "ui": {
+        "label": "Property"
+      },
+      "fields": [
+        {
+          "name": "code",
+          "type": "string",
+          "required": true,
+          "unique": true,
+          "maxLength": 30,
+          "ui": {
+            "label": "Code"
+          }
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": true,
+          "maxLength": 160,
+          "ui": {
+            "label": "Name"
+          }
+        },
+        {
+          "name": "kind",
+          "type": "enum",
+          "required": true,
+          "enumValues": [
+            "HOUSE",
+            "APARTMENT_BUILDING",
+            "COMMERCIAL",
+            "LAND",
+            "CONDOMINIUM"
+          ],
+          "default": "HOUSE",
+          "ui": {
+            "label": "Kind"
+          }
+        },
+        {
+          "name": "street",
+          "type": "string",
+          "required": true,
+          "maxLength": 200,
+          "ui": {
+            "label": "Street"
+          }
+        },
+        {
+          "name": "number",
+          "type": "string",
+          "maxLength": 20,
+          "ui": {
+            "label": "Number"
+          }
+        },
+        {
+          "name": "city",
+          "type": "string",
+          "required": true,
+          "maxLength": 100,
+          "ui": {
+            "label": "City"
+          }
+        },
+        {
+          "name": "uf",
+          "type": "enum",
+          "required": true,
+          "enumValues": [
+            "AC",
+            "AL",
+            "AP",
+            "AM",
+            "BA",
+            "CE",
+            "DF",
+            "ES",
+            "GO",
+            "MA",
+            "MT",
+            "MS",
+            "MG",
+            "PA",
+            "PB",
+            "PR",
+            "PE",
+            "PI",
+            "RJ",
+            "RN",
+            "RS",
+            "RO",
+            "RR",
+            "SC",
+            "SP",
+            "SE",
+            "TO"
+          ],
+          "ui": {
+            "label": "State (UF)"
+          }
+        },
+        {
+          "name": "cep",
+          "type": "string",
+          "domainType": "cep::Cep",
+          "required": true,
+          "maxLength": 8,
+          "ui": {
+            "label": "CEP"
+          }
+        },
+        {
+          "name": "owner",
+          "type": "reference",
+          "reference": {
+            "target": "contacts::Organization",
+            "displayField": "name",
+            "onDelete": "restrict"
+          },
+          "ui": {
+            "label": "Owner"
+          }
+        }
+      ],
+      "indexes": [
+        {
+          "name": "idx_properties_property_owner",
+          "fields": [
+            "owner"
+          ]
+        }
+      ],
+      "access": {
+        "read": "$user.roles.contains('ADMIN') || $user.roles.contains(role('propertyManager')) || $user.roles.contains(role('propertyViewer'))",
+        "write": "$user.roles.contains('ADMIN') || $user.roles.contains(role('propertyManager'))"
+      }
+    },
+    {
+      "name": "PropertyUnit",
+      "truthLevel": "T2",
+      "ui": {
+        "label": "Unit"
+      },
+      "fields": [
+        {
+          "name": "property",
+          "type": "reference",
+          "required": true,
+          "reference": {
+            "target": "properties::Property",
+            "displayField": "name",
+            "onDelete": "cascade"
+          },
+          "ui": {
+            "label": "Property"
+          }
+        },
+        {
+          "name": "code",
+          "type": "string",
+          "required": true,
+          "maxLength": 20,
+          "ui": {
+            "label": "Code"
+          }
+        },
+        {
+          "name": "floor",
+          "type": "integer",
+          "ui": {
+            "label": "Floor"
+          }
+        },
+        {
+          "name": "areaM2",
+          "type": "decimal",
+          "required": true,
+          "precision": 16,
+          "scale": 2,
+          "min": 0.01,
+          "ui": {
+            "label": "Area (m2)"
+          }
+        },
+        {
+          "name": "bedrooms",
+          "type": "integer",
+          "default": 0,
+          "min": 0,
+          "ui": {
+            "label": "Bedrooms"
+          }
+        },
+        {
+          "name": "status",
+          "type": "enum",
+          "required": true,
+          "enumValues": [
+            "AVAILABLE",
+            "OCCUPIED",
+            "MAINTENANCE"
+          ],
+          "default": "AVAILABLE",
+          "ui": {
+            "label": "Status"
+          }
+        }
+      ],
+      "invariants": [
+        {
+          "name": "UnitAreaPositive",
+          "expr": "areaM2 > 0"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "idx_properties_propertyunit_property",
+          "fields": [
+            "property"
+          ]
+        },
+        {
+          "name": "idx_properties_propertyunit_status",
+          "fields": [
+            "status"
+          ]
+        }
+      ],
+      "access": {
+        "read": "$user.roles.contains('ADMIN') || $user.roles.contains(role('propertyManager')) || $user.roles.contains(role('propertyViewer'))",
+        "write": "$user.roles.contains('ADMIN') || $user.roles.contains(role('propertyManager'))"
+      }
+    }
+  ],
+  "screens": [
+    {
+      "name": "properties-property-list",
+      "kind": "list",
+      "concept": "Property",
+      "columns": [
+        "code",
+        "name",
+        "kind",
+        "city",
+        "uf"
+      ]
+    },
+    {
+      "name": "properties-property-unit-list",
+      "kind": "list",
+      "concept": "PropertyUnit",
+      "columns": [
+        "property",
+        "code",
+        "floor",
+        "areaM2",
+        "bedrooms",
+        "status"
+      ]
+    }
+  ]
+}

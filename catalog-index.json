@@ -1,7 +1,7 @@
 {
   "schemaVersion": "npdev-pack-catalog.v1",
   "repository": "https://github.com/MarceloGiazzon/NPR.git",
-  "generatedAt": "2026-12-31T01:17:49Z",
+  "generatedAt": "2026-12-31T05:41:02Z",
   "packs": [
     {
       "pack": "approvals",
@@ -157,6 +157,27 @@
       "from": "git+https://github.com/MarceloGiazzon/NPR.git//packs/project-tracker-demo@project-tracker-demo-1.0.1",
       "concepts": [
         "Project"
+      ]
+    },
+    {
+      "pack": "properties",
+      "version": "1.0.0",
+      "description": "Properties (houses, apartments, buildings, land, commercial spaces) and their units. A propertyManager keeps properties and units; a propertyViewer (broker, condo staff, maintenance) reads them all. The CEP is the cep pack's domain type (8 digits, stored without the hyphen); a unit's area is positive. The property owner may be an organization of the contacts pack. ADMIN reaches everything. Base for rentals, condo and property sales.",
+      "category": "other",
+      "author": "NPDev",
+      "path": "packs/properties",
+      "from": "git+https://github.com/MarceloGiazzon/NPR.git//packs/properties@properties-1.0.0",
+      "needs": [
+        "cep",
+        "contacts"
+      ],
+      "concepts": [
+        "Property",
+        "PropertyUnit"
+      ],
+      "roles": [
+        "propertyManager",
+        "propertyViewer"
       ]
     },
     {
