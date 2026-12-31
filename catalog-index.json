@@ -1,7 +1,7 @@
 {
   "schemaVersion": "npdev-pack-catalog.v1",
   "repository": "https://github.com/MarceloGiazzon/NPR.git",
-  "generatedAt": "2026-12-31T05:52:00Z",
+  "generatedAt": "2026-12-31T05:52:11Z",
   "packs": [
     {
       "pack": "approvals",
@@ -330,6 +330,32 @@
       "roles": [
         "billingClerk",
         "receivablesManager"
+      ]
+    },
+    {
+      "pack": "rentals",
+      "version": "1.2.0",
+      "description": "Renting out properties and collecting the rent. A leaseManager keeps the leases (start, end, monthly rent, due day, adjustment index), the one guarantee of each lease and the monthly rent invoices, and moves each through its states; a leaseTenant reads only the leases and the rent invoices that carry their login (tenantUserId, copied by the manager) and changes nothing. A lease ends after it starts, its rent is positive and its due day is from 1 to 28; a lease becomes active only with a signing date; an invoice is paid only with a payment date. A guarantee names the lease it backs (a unique reference on the guarantee, so a lease has at most one guarantee and a guarantee backs at most one lease), and a guarantee of kind guarantor names the guarantor, a deposit carries an amount and an insurance carries a policy number; the guarantee is read by the leaseManager only. A lease may point at the properties pack's property and unit, the contacts organization of the landlord, the documents pack's document and the e-signature request; an invoice at the receivable of the receivables pack that carries the same debt. The tenant sees the names of those records on their own rows even without reading those packs. The amount billed per lease is a query, never typed in. ADMIN reaches everything.",
+      "category": "finance",
+      "author": "NPDev",
+      "path": "packs/rentals",
+      "from": "git+https://github.com/MarceloGiazzon/NPR.git//packs/rentals@rentals-1.2.0",
+      "needs": [
+        "contacts",
+        "cpf-cnpj",
+        "documents",
+        "e-signature",
+        "properties",
+        "receivables"
+      ],
+      "concepts": [
+        "LeaseGuarantee",
+        "Lease",
+        "RentInvoice"
+      ],
+      "roles": [
+        "leaseManager",
+        "leaseTenant"
       ]
     },
     {
