@@ -1,7 +1,7 @@
 {
   "schemaVersion": "npdev-pack-catalog.v1",
   "repository": "https://github.com/MarceloGiazzon/NPR.git",
-  "generatedAt": "2026-12-31T05:41:02Z",
+  "generatedAt": "2026-12-31T05:41:14Z",
   "packs": [
     {
       "pack": "approvals",
@@ -134,6 +134,15 @@
       "concepts": [
         "OutgoingMessage"
       ]
+    },
+    {
+      "pack": "pix-key",
+      "version": "1.0.1",
+      "description": "NPDev data-type pack for Brazilian Central Bank Pix instant-payment keys: PixKey (accepts 11-digit CPF, 14-digit CNPJ, E.164 +55 phone number, email address up to 77 chars, or 36-char random UUID EVP key) and PixEvpKey (strictly 36-char lowercase UUID random key). Declares no concepts or roles.",
+      "category": "finance",
+      "author": "NPDev",
+      "path": "packs/pix-key",
+      "from": "git+https://github.com/MarceloGiazzon/NPR.git//packs/pix-key@pix-key-1.0.1"
     },
     {
       "pack": "products",

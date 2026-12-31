@@ -1,0 +1,66 @@
+{
+  "$schema": "../../schemas/pack.schema.json",
+  "dslVersion": "3.0.0",
+  "pack": "pix-key",
+  "version": "1.0.1",
+  "namespace": "com.npdev.pixkey",
+  "description": "NPDev data-type pack for Brazilian Central Bank Pix instant-payment keys: PixKey (accepts 11-digit CPF, 14-digit CNPJ, E.164 +55 phone number, email address up to 77 chars, or 36-char random UUID EVP key) and PixEvpKey (strictly 36-char lowercase UUID random key). Declares no concepts or roles.",
+  "category": "finance",
+  "author": "NPDev",
+  "metadata": {
+    "summary": "Validates Brazilian Pix instant-payment keys across all five Central Bank DICT formats: CPF, CNPJ, +55 phone, email, and random UUID (EVP).",
+    "reviewNotes": [
+      "Phone-type Pix keys require the E.164 +55 prefix (for example +5554999887766) so they are not confused with an 11-digit CPF. Say whether users may enter local phone numbers without +55 and select the key type separately.",
+      "CPF and CNPJ keys are validated by digit count (11 or 14 digits) without modulo-11 check digits. Say whether check-digit validation is required on key registration.",
+      "This pack validates key syntax only; it does not query the Central Bank DICT directory to verify key ownership or account holder name."
+    ]
+  },
+  "domainTypes": [
+    {
+      "name": "PixKey",
+      "baseType": "string",
+      "normalization": [
+        "trim"
+      ],
+      "examples": [
+        "12345678909",
+        "+5554999887766",
+        "finance@example.com",
+        "123e4567-e89b-12d3-a456-426614174000"
+      ],
+      "validation": {
+        "type": "string",
+        "minLength": 5,
+        "maxLength": 77,
+        "regex": "^([0-9]{11}|[0-9]{14}|\\+55[1-9][0-9](9[0-9]{8}|[2-5][0-9]{7})|[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}|[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
+      },
+      "ui": {
+        "label": "Pix Key",
+        "placeholder": "CPF, CNPJ, +55 phone, email, or EVP UUID",
+        "description": "Brazilian Central Bank DICT Pix key: CPF (11 digits), CNPJ (14 digits), E.164 +55 phone, email, or 36-char random UUID (EVP)."
+      }
+    },
+    {
+      "name": "PixEvpKey",
+      "baseType": "string",
+      "normalization": [
+        "trim",
+        "lowercase"
+      ],
+      "examples": [
+        "123e4567-e89b-12d3-a456-426614174000"
+      ],
+      "validation": {
+        "type": "string",
+        "minLength": 36,
+        "maxLength": 36,
+        "regex": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+      },
+      "ui": {
+        "label": "Pix Random Key (EVP)",
+        "placeholder": "00000000-0000-0000-0000-000000000000",
+        "description": "36-character UUID random Pix key (random key, EVP)."
+      }
+    }
+  ]
+}
