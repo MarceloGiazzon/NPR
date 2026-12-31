@@ -1,7 +1,7 @@
 {
   "schemaVersion": "npdev-pack-catalog.v1",
   "repository": "https://github.com/MarceloGiazzon/NPR.git",
-  "generatedAt": "2026-12-31T05:52:42Z",
+  "generatedAt": "2026-12-31T05:52:52Z",
   "packs": [
     {
       "pack": "approvals",
@@ -254,6 +254,15 @@
         "paymentsOperator",
         "paymentsViewer"
       ]
+    },
+    {
+      "pack": "phone-br",
+      "version": "1.0.1",
+      "description": "NPDev data-type pack for Brazilian telephone numbers: PhoneBr (landline or mobile), MobilePhoneBr (9-digit subscriber number with 2-digit DDD, ready for WhatsApp and SMS), and LandlinePhoneBr (8-digit subscriber number with 2-digit DDD). Accepts optional country code 55 and strips punctuation on write. Declares no concepts or roles.",
+      "category": "other",
+      "author": "NPDev",
+      "path": "packs/phone-br",
+      "from": "git+https://github.com/MarceloGiazzon/NPR.git//packs/phone-br@phone-br-1.0.1"
     },
     {
       "pack": "pix-charge",
