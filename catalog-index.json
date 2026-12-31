@@ -1,7 +1,7 @@
 {
   "schemaVersion": "npdev-pack-catalog.v1",
   "repository": "https://github.com/MarceloGiazzon/NPR.git",
-  "generatedAt": "2026-12-31T05:53:23Z",
+  "generatedAt": "2026-12-31T05:53:33Z",
   "packs": [
     {
       "pack": "approvals",
@@ -500,6 +500,30 @@
         "accountant",
         "salesManager",
         "salesRep"
+      ]
+    },
+    {
+      "pack": "shipping",
+      "version": "1.0.1",
+      "description": "NPDev shipping pack: carriers (satellites of contacts::Organization), shipments with dispatch and delivery lifecycle, cargo manifests and manifest lines. Line weight is derived from package count times unit weight and manifest totals are derived by query, never typed in. Once a manifest reaches COMPLETED or CANCELLED, its lines are locked against edits via parentField(). 'shippingManager' maintains carriers, shipments and manifests; 'dispatcher' manages shipments, manifests and lines; 'carrierAgent' reads shipping records and updates shipment status. Bind logical roles via provides.roleBindings { \"shippingManager\": ..., \"dispatcher\": ..., \"carrierAgent\": ... } and grant concept permissions in the importing app's roles[]. Depends on inventory@^3.0 and contacts@^2.0.",
+      "category": "other",
+      "author": "NPDev",
+      "path": "packs/shipping",
+      "from": "git+https://github.com/MarceloGiazzon/NPR.git//packs/shipping@shipping-1.0.1",
+      "needs": [
+        "contacts",
+        "inventory"
+      ],
+      "concepts": [
+        "Carrier",
+        "Shipment",
+        "Manifest",
+        "ManifestLine"
+      ],
+      "roles": [
+        "carrierAgent",
+        "dispatcher",
+        "shippingManager"
       ]
     },
     {
