@@ -1,0 +1,88 @@
+{
+  "$schema": "../../schemas/pack.schema.json",
+  "dslVersion": "3.0.0",
+  "pack": "cpf-cnpj",
+  "version": "1.0.1",
+  "namespace": "com.npdev.cpfcnpj",
+  "description": "NPDev data-type pack for Brazilian taxpayer identifiers: Cpf (11 digits), Cnpj (14 digits), and CpfCnpj (11 or 14 digits). Values are trimmed and stripped of punctuation before length and pattern validation. Declares no concepts or roles; importing packs and apps attach these domainTypes to string fields.",
+  "category": "other",
+  "author": "NPDev",
+  "metadata": {
+    "summary": "Standardized field types for Brazilian individual (CPF) and corporate (CNPJ) tax numbers. Strips dots, slashes, and hyphens automatically and enforces exact digit counts.",
+    "reviewNotes": [
+      "Format and length are checked by regex, not modulo-11 check digits. Say whether the app must reject mathematically invalid check digits or repeated-digit sequences (such as 00000000000).",
+      "Cnpj accepts 14 numeric digits only. Say whether you need support for the alphanumeric CNPJ format introduced by Receita Federal.",
+      "Uniqueness is not enforced here because the same person or company can appear in multiple roles; the consuming concept decides whether its tax ID field is unique."
+    ]
+  },
+  "domainTypes": [
+    {
+      "name": "Cpf",
+      "baseType": "string",
+      "normalization": [
+        "trim",
+        "digitsOnly"
+      ],
+      "format": "000.000.000-00",
+      "examples": [
+        "12345678909"
+      ],
+      "validation": {
+        "type": "string",
+        "minLength": 11,
+        "maxLength": 11,
+        "regex": "^[0-9]{11}$"
+      },
+      "ui": {
+        "label": "CPF",
+        "placeholder": "000.000.000-00",
+        "description": "11-digit Brazilian individual taxpayer registry (CPF)."
+      }
+    },
+    {
+      "name": "Cnpj",
+      "baseType": "string",
+      "normalization": [
+        "trim",
+        "digitsOnly"
+      ],
+      "format": "00.000.000/0000-00",
+      "examples": [
+        "11222333000181"
+      ],
+      "validation": {
+        "type": "string",
+        "minLength": 14,
+        "maxLength": 14,
+        "regex": "^[0-9]{14}$"
+      },
+      "ui": {
+        "label": "CNPJ",
+        "placeholder": "00.000.000/0000-00",
+        "description": "14-digit Brazilian corporate taxpayer registry (CNPJ)."
+      }
+    },
+    {
+      "name": "CpfCnpj",
+      "baseType": "string",
+      "normalization": [
+        "trim",
+        "digitsOnly"
+      ],
+      "examples": [
+        "12345678909",
+        "11222333000181"
+      ],
+      "validation": {
+        "type": "string",
+        "minLength": 11,
+        "maxLength": 14,
+        "regex": "^([0-9]{11}|[0-9]{14})$"
+      },
+      "ui": {
+        "label": "CPF or CNPJ",
+        "description": "Brazilian individual (11 digits) or corporate (14 digits) taxpayer ID."
+      }
+    }
+  ]
+}

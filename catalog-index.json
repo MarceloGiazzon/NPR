@@ -1,7 +1,7 @@
 {
   "schemaVersion": "npdev-pack-catalog.v1",
   "repository": "https://github.com/MarceloGiazzon/NPR.git",
-  "generatedAt": "2026-12-31T05:48:41Z",
+  "generatedAt": "2026-12-31T05:52:00Z",
   "packs": [
     {
       "pack": "approvals",
@@ -42,6 +42,15 @@
         "Contact",
         "Address"
       ]
+    },
+    {
+      "pack": "cpf-cnpj",
+      "version": "1.0.1",
+      "description": "NPDev data-type pack for Brazilian taxpayer identifiers: Cpf (11 digits), Cnpj (14 digits), and CpfCnpj (11 or 14 digits). Values are trimmed and stripped of punctuation before length and pattern validation. Declares no concepts or roles; importing packs and apps attach these domainTypes to string fields.",
+      "category": "other",
+      "author": "NPDev",
+      "path": "packs/cpf-cnpj",
+      "from": "git+https://github.com/MarceloGiazzon/NPR.git//packs/cpf-cnpj@cpf-cnpj-1.0.1"
     },
     {
       "pack": "documents",
