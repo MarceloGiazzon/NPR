@@ -1,7 +1,7 @@
 {
   "schemaVersion": "npdev-pack-catalog.v1",
   "repository": "https://github.com/MarceloGiazzon/NPR.git",
-  "generatedAt": "2026-12-31T05:53:13Z",
+  "generatedAt": "2026-12-31T05:53:23Z",
   "packs": [
     {
       "pack": "approvals",
@@ -253,6 +253,29 @@
         "paymentsManager",
         "paymentsOperator",
         "paymentsViewer"
+      ]
+    },
+    {
+      "pack": "payroll-br",
+      "version": "1.0.1",
+      "description": "NPDev payroll-br pack: a register of payroll results produced elsewhere (an accountant's system, a payroll engine or a spreadsheet): runs, payslips and pay items with the rubric code typed in. A payrollClerk drafts payslips and items; a payrollManager approves, marks the run paid and may keep a payslip confidential, which then only the manager reads; an employee (staffMember of the staff pack) reads only their own payslip, and only once it is approved. Earnings and deductions are rollups of the pay items and net is derived, never typed in. An approved payslip and its items are locked for everyone but ADMIN. The run keeps the eSocial status and receipt that the importing app writes back. hrManager and accounting roles read nothing of payroll. The pack is NOT a payroll engine: it calculates no tax, contribution, FGTS, overtime, vacation, 13th salary or termination pay, embeds no rate or table, builds, signs and sends no eSocial event, pays nobody and guarantees no legal payslip layout. Records only, not certified.",
+      "category": "finance",
+      "author": "NPDev",
+      "path": "packs/payroll-br",
+      "from": "git+https://github.com/MarceloGiazzon/NPR.git//packs/payroll-br@payroll-br-1.0.1",
+      "needs": [
+        "cpf-cnpj",
+        "staff"
+      ],
+      "concepts": [
+        "PayrollRun",
+        "Payslip",
+        "PayItem"
+      ],
+      "roles": [
+        "payrollClerk",
+        "payrollManager",
+        "staffMember"
       ]
     },
     {
