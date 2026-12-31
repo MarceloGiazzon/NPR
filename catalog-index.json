@@ -1,7 +1,7 @@
 {
   "schemaVersion": "npdev-pack-catalog.v1",
   "repository": "https://github.com/MarceloGiazzon/NPR.git",
-  "generatedAt": "2026-12-31T05:53:02Z",
+  "generatedAt": "2026-12-31T05:53:13Z",
   "packs": [
     {
       "pack": "approvals",
@@ -477,6 +477,27 @@
         "accountant",
         "salesManager",
         "salesRep"
+      ]
+    },
+    {
+      "pack": "staff",
+      "version": "1.0.0",
+      "description": "Employees, teams and shifts. An hrManager keeps teams, employee records and shifts; a staffMember reads every team and only their own employee record and shifts (matched by the login stored in userId on the employee and on the shift). Staff members change nothing here. A shift's end must be after its start. The employee may point at the person from the person pack. ADMIN reaches everything. Base for schedules, commissions and who serves the customer.",
+      "category": "other",
+      "author": "NPDev",
+      "path": "packs/staff",
+      "from": "git+https://github.com/MarceloGiazzon/NPR.git//packs/staff@staff-1.0.0",
+      "needs": [
+        "person"
+      ],
+      "concepts": [
+        "Team",
+        "Employee",
+        "Shift"
+      ],
+      "roles": [
+        "hrManager",
+        "staffMember"
       ]
     },
     {
