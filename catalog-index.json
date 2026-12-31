@@ -1,7 +1,7 @@
 {
   "schemaVersion": "npdev-pack-catalog.v1",
   "repository": "https://github.com/MarceloGiazzon/NPR.git",
-  "generatedAt": "2026-12-31T05:41:26Z",
+  "generatedAt": "2026-12-31T05:41:38Z",
   "packs": [
     {
       "pack": "approvals",
@@ -133,6 +133,30 @@
       "from": "git+https://github.com/MarceloGiazzon/NPR.git//packs/notification@notification-2.0.0",
       "concepts": [
         "OutgoingMessage"
+      ]
+    },
+    {
+      "pack": "payments",
+      "version": "1.0.0",
+      "description": "Payments, payment methods, Pix charges and refunds. A charge or a refund is created by an operator only on a payment that operator created. Three roles are expected: paymentsManager (confirms or fails payments, approves and processes refunds, keeps the method list), paymentsOperator (creates payments, Pix charges and refund requests and sees only their own rows) and paymentsViewer (read only). Moving a payment, a charge or a refund along its lifecycle is the manager's: an operator cannot confirm their own payment or approve their own refund. Amount, currency and method of a payment cannot change once it leaves PENDING. The Pix key uses the PixKey data type of the pix-key pack; the real gateway is the pixProvider capability of pix-charge, which the importing app binds. Importing apps must map provides.roleBindings for the three roles.",
+      "category": "finance",
+      "author": "NPDev",
+      "path": "packs/payments",
+      "from": "git+https://github.com/MarceloGiazzon/NPR.git//packs/payments@payments-1.0.0",
+      "needs": [
+        "pix-charge",
+        "pix-key"
+      ],
+      "concepts": [
+        "PaymentMethod",
+        "Payment",
+        "PixCharge",
+        "Refund"
+      ],
+      "roles": [
+        "paymentsManager",
+        "paymentsOperator",
+        "paymentsViewer"
       ]
     },
     {

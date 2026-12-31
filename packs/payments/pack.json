@@ -1,0 +1,695 @@
+{
+  "$schema": "../../schemas/pack.schema.json",
+  "dslVersion": "3.0.0",
+  "pack": "payments",
+  "version": "1.0.0",
+  "namespace": "com.npdev.payments",
+  "description": "Payments, payment methods, Pix charges and refunds. A charge or a refund is created by an operator only on a payment that operator created. Three roles are expected: paymentsManager (confirms or fails payments, approves and processes refunds, keeps the method list), paymentsOperator (creates payments, Pix charges and refund requests and sees only their own rows) and paymentsViewer (read only). Moving a payment, a charge or a refund along its lifecycle is the manager's: an operator cannot confirm their own payment or approve their own refund. Amount, currency and method of a payment cannot change once it leaves PENDING. The Pix key uses the PixKey data type of the pix-key pack; the real gateway is the pixProvider capability of pix-charge, which the importing app binds. Importing apps must map provides.roleBindings for the three roles.",
+  "category": "finance",
+  "author": "NPDev",
+  "metadata": {
+    "summary": "Payments with a confirmation lifecycle, payment methods, Pix charges and manager-approved refunds.",
+    "reviewNotes": [
+      "A refund amount is not checked against the payment amount or against earlier refunds (a row rule cannot read another concept). Say whether the app must enforce it in a flow before a refund is approved.",
+      "Marking a Pix charge paid is guarded for paymentsManager and ADMIN; the PSP webhook that confirms a charge must run as one of them (or the app widens the guard). Creating the charge at the PSP (createImmediateCharge) is the app's job through the pixProvider capability.",
+      "A manager can mark a payment REFUNDED without a Refund record; the two are not linked by a rule. Say whether the app must require an approved Refund first.",
+      "A cancelled payment or charge can still change fields other than the locked money fields (description, payer); only amount, currency, method, key and payment link are locked.",
+      "Operators see only the payments, charges and refunds they created; paymentsViewer sees all. Say whether viewers must be limited too."
+    ]
+  },
+  "packs": [
+    {
+      "pack": "pix-key",
+      "version": "^1.0"
+    },
+    {
+      "pack": "pix-charge",
+      "version": "^1.0"
+    }
+  ],
+  "concepts": [
+    {
+      "name": "PaymentMethod",
+      "ui": {
+        "label": "Payment method"
+      },
+      "truthLevel": "T2",
+      "fields": [
+        {
+          "name": "code",
+          "type": "string",
+          "required": true,
+          "unique": true,
+          "maxLength": 30,
+          "ui": {
+            "label": "Code"
+          }
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": true,
+          "maxLength": 80,
+          "ui": {
+            "label": "Name"
+          }
+        },
+        {
+          "name": "kind",
+          "type": "enum",
+          "required": true,
+          "enumValues": [
+            "PIX",
+            "CARD",
+            "BOLETO",
+            "TRANSFER",
+            "CASH"
+          ],
+          "default": "PIX",
+          "ui": {
+            "label": "Kind"
+          }
+        },
+        {
+          "name": "active",
+          "type": "boolean",
+          "required": true,
+          "default": true,
+          "ui": {
+            "label": "Active"
+          }
+        }
+      ],
+      "access": {
+        "read": "$user.roles.contains('ADMIN') || $user.roles.contains(role('paymentsManager')) || $user.roles.contains(role('paymentsViewer')) || $user.roles.contains(role('paymentsOperator'))",
+        "write": "$user.roles.contains('ADMIN') || $user.roles.contains(role('paymentsManager'))"
+      }
+    },
+    {
+      "name": "Payment",
+      "ui": {
+        "label": "Payment"
+      },
+      "truthLevel": "T2",
+      "fields": [
+        {
+          "name": "reference",
+          "type": "string",
+          "required": true,
+          "unique": true,
+          "maxLength": 40,
+          "ui": {
+            "label": "Reference"
+          }
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "maxLength": 200,
+          "ui": {
+            "label": "Description"
+          }
+        },
+        {
+          "name": "amount",
+          "type": "decimal",
+          "required": true,
+          "precision": 16,
+          "scale": 2,
+          "min": 0.01,
+          "ui": {
+            "label": "Amount"
+          },
+          "access": {
+            "write": "$user.roles.contains('ADMIN') || ($user.roles.contains(role('paymentsManager')) || $user.roles.contains(role('paymentsOperator'))) && status != 'PAID' && status != 'FAILED' && status != 'REFUNDED' && status != 'CANCELLED'"
+          }
+        },
+        {
+          "name": "currency",
+          "type": "string",
+          "required": true,
+          "default": "BRL",
+          "maxLength": 3,
+          "ui": {
+            "label": "Currency"
+          },
+          "access": {
+            "write": "$user.roles.contains('ADMIN') || ($user.roles.contains(role('paymentsManager')) || $user.roles.contains(role('paymentsOperator'))) && status != 'PAID' && status != 'FAILED' && status != 'REFUNDED' && status != 'CANCELLED'"
+          }
+        },
+        {
+          "name": "methodId",
+          "type": "reference",
+          "required": true,
+          "reference": {
+            "target": "payments::PaymentMethod",
+            "displayField": "name",
+            "onDelete": "restrict"
+          },
+          "ui": {
+            "label": "Payment method"
+          },
+          "access": {
+            "write": "$user.roles.contains('ADMIN') || ($user.roles.contains(role('paymentsManager')) || $user.roles.contains(role('paymentsOperator'))) && status != 'PAID' && status != 'FAILED' && status != 'REFUNDED' && status != 'CANCELLED'"
+          }
+        },
+        {
+          "name": "payerName",
+          "type": "string",
+          "maxLength": 120,
+          "ui": {
+            "label": "Payer name"
+          }
+        },
+        {
+          "name": "payerDocument",
+          "type": "string",
+          "maxLength": 20,
+          "ui": {
+            "label": "Payer CPF or CNPJ"
+          }
+        },
+        {
+          "name": "status",
+          "type": "enum",
+          "required": true,
+          "default": "PENDING",
+          "enumValues": [
+            "PENDING",
+            "PAID",
+            "FAILED",
+            "CANCELLED",
+            "REFUNDED"
+          ],
+          "ui": {
+            "label": "Status"
+          }
+        },
+        {
+          "name": "paidAt",
+          "type": "datetime",
+          "ui": {
+            "label": "Paid at"
+          }
+        },
+        {
+          "name": "createdBy",
+          "type": "string",
+          "maxLength": 254,
+          "defaultExpression": "$user.id",
+          "ui": {
+            "label": "Created by"
+          }
+        }
+      ],
+      "invariants": [
+        {
+          "name": "PaymentAmountPositive",
+          "expr": "amount > 0"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "idx_payments_payment_status",
+          "fields": [
+            "status"
+          ]
+        },
+        {
+          "name": "idx_payments_payment_creator",
+          "fields": [
+            "createdBy"
+          ]
+        }
+      ],
+      "access": {
+        "read": "$user.roles.contains('ADMIN') || $user.roles.contains(role('paymentsManager')) || $user.roles.contains(role('paymentsViewer')) || $user.roles.contains(role('paymentsOperator')) && createdBy == $user.id",
+        "write": "$user.roles.contains('ADMIN') || $user.roles.contains(role('paymentsManager')) || $user.roles.contains(role('paymentsOperator')) && createdBy == $user.id && status != 'PAID' && status != 'FAILED' && status != 'REFUNDED' || $user.roles.contains(role('paymentsOperator')) && createdBy == null && status != 'PAID' && status != 'FAILED' && status != 'REFUNDED'"
+      },
+      "lifecycle": {
+        "statusField": "status",
+        "states": [
+          {
+            "value": "PENDING",
+            "label": "Pending",
+            "initial": true
+          },
+          {
+            "value": "PAID",
+            "label": "Paid"
+          },
+          {
+            "value": "FAILED",
+            "label": "Failed",
+            "terminal": true
+          },
+          {
+            "value": "CANCELLED",
+            "label": "Cancelled",
+            "terminal": true
+          },
+          {
+            "value": "REFUNDED",
+            "label": "Refunded",
+            "terminal": true
+          }
+        ],
+        "transitions": [
+          {
+            "from": "PENDING",
+            "to": "PAID",
+            "event": "PaymentPaid",
+            "actionLabel": "Mark paid",
+            "guard": "$user.roles.contains('ADMIN') || $user.roles.contains(role('paymentsManager'))"
+          },
+          {
+            "from": "PENDING",
+            "to": "FAILED",
+            "event": "PaymentFailed",
+            "actionLabel": "Mark failed",
+            "guard": "$user.roles.contains('ADMIN') || $user.roles.contains(role('paymentsManager'))"
+          },
+          {
+            "from": "PENDING",
+            "to": "CANCELLED",
+            "event": "PaymentCancelled",
+            "actionLabel": "Cancel"
+          },
+          {
+            "from": "PAID",
+            "to": "REFUNDED",
+            "event": "PaymentRefunded",
+            "actionLabel": "Mark refunded",
+            "guard": "$user.roles.contains('ADMIN') || $user.roles.contains(role('paymentsManager'))"
+          }
+        ]
+      }
+    },
+    {
+      "name": "PixCharge",
+      "ui": {
+        "label": "Pix charge"
+      },
+      "truthLevel": "T2",
+      "fields": [
+        {
+          "name": "paymentId",
+          "type": "reference",
+          "required": true,
+          "reference": {
+            "target": "payments::Payment",
+            "displayField": "reference",
+            "onDelete": "restrict"
+          },
+          "ui": {
+            "label": "Payment"
+          },
+          "access": {
+            "write": "$user.roles.contains('ADMIN') || ($user.roles.contains(role('paymentsManager')) || $user.roles.contains(role('paymentsOperator'))) && status != 'PAID' && status != 'EXPIRED' && status != 'CANCELLED'"
+          }
+        },
+        {
+          "name": "pixKey",
+          "type": "string",
+          "required": true,
+          "domainType": "pix-key::PixKey",
+          "ui": {
+            "label": "Pix key"
+          },
+          "access": {
+            "write": "$user.roles.contains('ADMIN') || ($user.roles.contains(role('paymentsManager')) || $user.roles.contains(role('paymentsOperator'))) && status != 'PAID' && status != 'EXPIRED' && status != 'CANCELLED'"
+          }
+        },
+        {
+          "name": "txid",
+          "type": "string",
+          "unique": true,
+          "maxLength": 35,
+          "ui": {
+            "label": "Transaction id (txid)"
+          }
+        },
+        {
+          "name": "amount",
+          "type": "decimal",
+          "required": true,
+          "precision": 16,
+          "scale": 2,
+          "min": 0.01,
+          "ui": {
+            "label": "Amount"
+          },
+          "access": {
+            "write": "$user.roles.contains('ADMIN') || ($user.roles.contains(role('paymentsManager')) || $user.roles.contains(role('paymentsOperator'))) && status != 'PAID' && status != 'EXPIRED' && status != 'CANCELLED'"
+          }
+        },
+        {
+          "name": "status",
+          "type": "enum",
+          "required": true,
+          "default": "CREATED",
+          "enumValues": [
+            "CREATED",
+            "PAID",
+            "EXPIRED",
+            "CANCELLED"
+          ],
+          "ui": {
+            "label": "Status"
+          }
+        },
+        {
+          "name": "brCode",
+          "type": "string",
+          "maxLength": 1024,
+          "ui": {
+            "label": "Pix copy-and-paste code"
+          }
+        },
+        {
+          "name": "expiresAt",
+          "type": "datetime",
+          "ui": {
+            "label": "Expires at"
+          }
+        },
+        {
+          "name": "endToEndId",
+          "type": "string",
+          "maxLength": 40,
+          "ui": {
+            "label": "End-to-end id"
+          }
+        },
+        {
+          "name": "createdBy",
+          "type": "string",
+          "maxLength": 254,
+          "defaultExpression": "$user.id",
+          "ui": {
+            "label": "Created by"
+          }
+        }
+      ],
+      "invariants": [
+        {
+          "name": "ChargeAmountPositive",
+          "expr": "amount > 0"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "idx_payments_pix_charge_payment",
+          "fields": [
+            "paymentId"
+          ]
+        }
+      ],
+      "access": {
+        "read": "$user.roles.contains('ADMIN') || $user.roles.contains(role('paymentsManager')) || $user.roles.contains(role('paymentsViewer')) || $user.roles.contains(role('paymentsOperator')) && createdBy == $user.id",
+        "write": "$user.roles.contains('ADMIN') || $user.roles.contains(role('paymentsManager')) || $user.roles.contains(role('paymentsOperator')) && createdBy == $user.id && parentField('paymentId', 'createdBy') == $user.id && status != 'PAID' && status != 'EXPIRED' || $user.roles.contains(role('paymentsOperator')) && createdBy == null && parentField('paymentId', 'createdBy') == $user.id && status != 'PAID' && status != 'EXPIRED'"
+      },
+      "lifecycle": {
+        "statusField": "status",
+        "states": [
+          {
+            "value": "CREATED",
+            "label": "Created",
+            "initial": true
+          },
+          {
+            "value": "PAID",
+            "label": "Paid",
+            "terminal": true
+          },
+          {
+            "value": "EXPIRED",
+            "label": "Expired",
+            "terminal": true
+          },
+          {
+            "value": "CANCELLED",
+            "label": "Cancelled",
+            "terminal": true
+          }
+        ],
+        "transitions": [
+          {
+            "from": "CREATED",
+            "to": "PAID",
+            "event": "PixChargePaid",
+            "actionLabel": "Mark paid",
+            "guard": "$user.roles.contains('ADMIN') || $user.roles.contains(role('paymentsManager'))"
+          },
+          {
+            "from": "CREATED",
+            "to": "EXPIRED",
+            "event": "PixChargeExpired",
+            "actionLabel": "Mark expired",
+            "guard": "$user.roles.contains('ADMIN') || $user.roles.contains(role('paymentsManager'))"
+          },
+          {
+            "from": "CREATED",
+            "to": "CANCELLED",
+            "event": "PixChargeCancelled",
+            "actionLabel": "Cancel"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Refund",
+      "ui": {
+        "label": "Refund"
+      },
+      "truthLevel": "T2",
+      "fields": [
+        {
+          "name": "paymentId",
+          "type": "reference",
+          "required": true,
+          "reference": {
+            "target": "payments::Payment",
+            "displayField": "reference",
+            "onDelete": "restrict"
+          },
+          "ui": {
+            "label": "Payment"
+          },
+          "access": {
+            "write": "$user.roles.contains('ADMIN') || ($user.roles.contains(role('paymentsManager')) || $user.roles.contains(role('paymentsOperator'))) && status != 'APPROVED' && status != 'REJECTED' && status != 'PROCESSED'"
+          }
+        },
+        {
+          "name": "amount",
+          "type": "decimal",
+          "required": true,
+          "precision": 16,
+          "scale": 2,
+          "min": 0.01,
+          "ui": {
+            "label": "Amount"
+          },
+          "access": {
+            "write": "$user.roles.contains('ADMIN') || ($user.roles.contains(role('paymentsManager')) || $user.roles.contains(role('paymentsOperator'))) && status != 'APPROVED' && status != 'REJECTED' && status != 'PROCESSED'"
+          }
+        },
+        {
+          "name": "reason",
+          "type": "string",
+          "maxLength": 200,
+          "ui": {
+            "label": "Reason"
+          }
+        },
+        {
+          "name": "status",
+          "type": "enum",
+          "required": true,
+          "default": "REQUESTED",
+          "enumValues": [
+            "REQUESTED",
+            "APPROVED",
+            "REJECTED",
+            "PROCESSED"
+          ],
+          "ui": {
+            "label": "Status"
+          }
+        },
+        {
+          "name": "requestedBy",
+          "type": "string",
+          "maxLength": 254,
+          "defaultExpression": "$user.id",
+          "ui": {
+            "label": "Requested by"
+          }
+        }
+      ],
+      "invariants": [
+        {
+          "name": "RefundAmountPositive",
+          "expr": "amount > 0"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "idx_payments_refund_payment",
+          "fields": [
+            "paymentId"
+          ]
+        }
+      ],
+      "access": {
+        "read": "$user.roles.contains('ADMIN') || $user.roles.contains(role('paymentsManager')) || $user.roles.contains(role('paymentsViewer')) || $user.roles.contains(role('paymentsOperator')) && requestedBy == $user.id",
+        "write": "$user.roles.contains('ADMIN') || $user.roles.contains(role('paymentsManager')) || $user.roles.contains(role('paymentsOperator')) && requestedBy == $user.id && parentField('paymentId', 'createdBy') == $user.id && status == 'REQUESTED' || $user.roles.contains(role('paymentsOperator')) && requestedBy == null && parentField('paymentId', 'createdBy') == $user.id && status == 'REQUESTED'"
+      },
+      "lifecycle": {
+        "statusField": "status",
+        "states": [
+          {
+            "value": "REQUESTED",
+            "label": "Requested",
+            "initial": true
+          },
+          {
+            "value": "APPROVED",
+            "label": "Approved"
+          },
+          {
+            "value": "REJECTED",
+            "label": "Rejected",
+            "terminal": true
+          },
+          {
+            "value": "PROCESSED",
+            "label": "Processed",
+            "terminal": true
+          }
+        ],
+        "transitions": [
+          {
+            "from": "REQUESTED",
+            "to": "APPROVED",
+            "event": "RefundApproved",
+            "actionLabel": "Approve",
+            "guard": "$user.roles.contains('ADMIN') || $user.roles.contains(role('paymentsManager'))"
+          },
+          {
+            "from": "REQUESTED",
+            "to": "REJECTED",
+            "event": "RefundRejected",
+            "actionLabel": "Reject",
+            "guard": "$user.roles.contains('ADMIN') || $user.roles.contains(role('paymentsManager'))"
+          },
+          {
+            "from": "APPROVED",
+            "to": "PROCESSED",
+            "event": "RefundProcessed",
+            "actionLabel": "Mark processed",
+            "guard": "$user.roles.contains('ADMIN') || $user.roles.contains(role('paymentsManager'))"
+          }
+        ]
+      }
+    }
+  ],
+  "queries": [
+    {
+      "name": "PendingPayments",
+      "concept": "Payment",
+      "where": "status == 'PENDING'",
+      "orderBy": [
+        "createdBy"
+      ]
+    },
+    {
+      "name": "OpenPixCharges",
+      "concept": "PixCharge",
+      "where": "status == 'CREATED'",
+      "orderBy": [
+        "expiresAt"
+      ]
+    },
+    {
+      "name": "RefundsToDecide",
+      "concept": "Refund",
+      "where": "status == 'REQUESTED'",
+      "orderBy": [
+        "amount desc"
+      ]
+    }
+  ],
+  "events": [
+    {
+      "name": "PaymentPaid",
+      "payload": [
+        "reference",
+        "amount"
+      ]
+    },
+    {
+      "name": "PaymentFailed",
+      "payload": [
+        "reference",
+        "amount"
+      ]
+    },
+    {
+      "name": "PaymentCancelled",
+      "payload": [
+        "reference",
+        "amount"
+      ]
+    },
+    {
+      "name": "PaymentRefunded",
+      "payload": [
+        "reference",
+        "amount"
+      ]
+    },
+    {
+      "name": "PixChargePaid",
+      "payload": [
+        "txid",
+        "amount"
+      ]
+    },
+    {
+      "name": "PixChargeExpired",
+      "payload": [
+        "txid",
+        "amount"
+      ]
+    },
+    {
+      "name": "PixChargeCancelled",
+      "payload": [
+        "txid",
+        "amount"
+      ]
+    },
+    {
+      "name": "RefundApproved",
+      "payload": [
+        "amount",
+        "reason"
+      ]
+    },
+    {
+      "name": "RefundRejected",
+      "payload": [
+        "amount",
+        "reason"
+      ]
+    },
+    {
+      "name": "RefundProcessed",
+      "payload": [
+        "amount",
+        "reason"
+      ]
+    }
+  ]
+}
