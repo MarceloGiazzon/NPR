@@ -1,7 +1,7 @@
 {
   "schemaVersion": "npdev-pack-catalog.v1",
   "repository": "https://github.com/MarceloGiazzon/NPR.git",
-  "generatedAt": "2026-12-31T05:52:52Z",
+  "generatedAt": "2026-12-31T05:53:02Z",
   "packs": [
     {
       "pack": "approvals",
@@ -253,6 +253,28 @@
         "paymentsManager",
         "paymentsOperator",
         "paymentsViewer"
+      ]
+    },
+    {
+      "pack": "person",
+      "version": "1.0.2",
+      "description": "NPDev person pack: single register of natural persons and reusable PersonProfile records that sector packs specialize (for example fleet::Driver and delivery::Courier). A person may link optionally to a login string (userId) rather than referencing identity::User, so apps using static keys or external identity providers work without user rows. 'personManager' maintains all persons and profiles; 'personStaff' reads all records; 'selfPerson' reads and edits only their own Person and PersonProfile records (matched by userId or ownerUserId). The three roles are logical: bind them via provides.roleBindings { \"personManager\": ..., \"personStaff\": ..., \"selfPerson\": ... } and grant concept permissions in the importing app's roles[]. Depends on cpf-cnpj@1.0.1 and phone-br@1.0.1.",
+      "category": "other",
+      "author": "NPDev",
+      "path": "packs/person",
+      "from": "git+https://github.com/MarceloGiazzon/NPR.git//packs/person@person-1.0.2",
+      "needs": [
+        "cpf-cnpj",
+        "phone-br"
+      ],
+      "concepts": [
+        "Person",
+        "PersonProfile"
+      ],
+      "roles": [
+        "personManager",
+        "personStaff",
+        "selfPerson"
       ]
     },
     {
