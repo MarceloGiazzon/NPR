@@ -1,7 +1,7 @@
 {
   "schemaVersion": "npdev-pack-catalog.v1",
   "repository": "https://github.com/MarceloGiazzon/NPR.git",
-  "generatedAt": "2026-12-31T05:41:14Z",
+  "generatedAt": "2026-12-31T05:41:26Z",
   "packs": [
     {
       "pack": "approvals",
@@ -134,6 +134,15 @@
       "concepts": [
         "OutgoingMessage"
       ]
+    },
+    {
+      "pack": "pix-charge",
+      "version": "1.0.1",
+      "description": "NPDev capability contract pack for Brazilian Pix instant-payment charges: declares the pluggable `pixProvider` custom capability contract (`createImmediateCharge`, `getChargeStatus`, `refundCharge`) with no bindings, no secrets, and no concepts. Consuming apps bind `pixProvider` to a Payment Service Provider (PSP) adapter (`http-connector` or custom plugin) and wire inbound payment webhooks.",
+      "category": "finance",
+      "author": "NPDev",
+      "path": "packs/pix-charge",
+      "from": "git+https://github.com/MarceloGiazzon/NPR.git//packs/pix-charge@pix-charge-1.0.1"
     },
     {
       "pack": "pix-key",
