@@ -1,7 +1,7 @@
 {
   "schemaVersion": "npdev-pack-catalog.v1",
   "repository": "https://github.com/MarceloGiazzon/NPR.git",
-  "generatedAt": "2026-12-31T05:53:44Z",
+  "generatedAt": "2026-12-31T05:53:55Z",
   "packs": [
     {
       "pack": "approvals",
@@ -219,6 +219,29 @@
         "employee",
         "hrAdmin",
         "leaveApprover"
+      ]
+    },
+    {
+      "pack": "marketplace",
+      "version": "1.0.1",
+      "description": "NPDev marketplace pack: an online store that sells for several shopkeepers. It records who the sellers are (one organization each), which store listings of the ecommerce pack belong to which seller, the per-seller part of each online order with the commission and the net owed to the seller derived from a percent copied at the sale, and the payouts that total what a seller is owed and are marked paid by a person. The shopManager (the store and marketplace operator, a token the ecommerce pack already uses) keeps everything; a marketplaceSeller reads and works only their own seller record, listings and orders, accepts and ships their orders, and reads their payouts once approved. A shopper is never given any of it. Commission, net, order count and payout totals are derived, never typed in. A paid payout and a delivered order are locked for everyone but ADMIN. The pack records only: it never moves, holds or splits money, verifies no seller identity or bank data, settles no refund, chargeback or return, decides no fiscal document issuer, publishes no listing and checks no stock.",
+      "category": "other",
+      "author": "NPDev",
+      "path": "packs/marketplace",
+      "from": "git+https://github.com/MarceloGiazzon/NPR.git//packs/marketplace@marketplace-1.0.1",
+      "needs": [
+        "contacts",
+        "ecommerce"
+      ],
+      "concepts": [
+        "Seller",
+        "SellerListing",
+        "SellerOrder",
+        "Payout"
+      ],
+      "roles": [
+        "marketplaceSeller",
+        "shopManager"
       ]
     },
     {
