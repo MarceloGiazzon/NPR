@@ -1,7 +1,7 @@
 {
   "schemaVersion": "npdev-pack-catalog.v1",
   "repository": "https://github.com/MarceloGiazzon/NPR.git",
-  "generatedAt": "2026-12-31T05:43:06Z",
+  "generatedAt": "2026-12-31T05:48:41Z",
   "packs": [
     {
       "pack": "approvals",
@@ -63,6 +63,27 @@
         "documentAdmin",
         "documentEditor",
         "documentViewer"
+      ]
+    },
+    {
+      "pack": "e-signature",
+      "version": "1.1.0",
+      "description": "NPDev e-signature pack: records signature requests on documents of the documents pack. A request names one Document (and optionally one DocumentVersion), lists its signers, follows the provider's answer through a lifecycle and keeps one evidence record per completed request. A documentEditor drafts requests and signers and sees only their own; a documentAdmin records the provider's answers and the evidence and sees all; ADMIN reaches everything. Nothing in the pack calls `eSignProvider`: the importing app binds it to a signature service and records the answers here. Tokens are logical: map documentAdmin and documentEditor in provides.roleBindings (the documents pack already needs them). The `eSignProvider` custom capability contract (`sendForSignature`, `status`, `downloadEvidence`) carries a caller-chosen `requestId` declared as the idempotency key and lists its error codes; it has no bindings and no secrets.",
+      "category": "other",
+      "author": "NPDev",
+      "path": "packs/e-signature",
+      "from": "git+https://github.com/MarceloGiazzon/NPR.git//packs/e-signature@e-signature-1.1.0",
+      "needs": [
+        "documents"
+      ],
+      "concepts": [
+        "SignatureRequest",
+        "Signer",
+        "SignatureEvidence"
+      ],
+      "roles": [
+        "documentAdmin",
+        "documentEditor"
       ]
     },
     {
