@@ -1,7 +1,7 @@
 {
   "schemaVersion": "npdev-pack-catalog.v1",
   "repository": "https://github.com/MarceloGiazzon/NPR.git",
-  "generatedAt": "2026-12-31T05:52:11Z",
+  "generatedAt": "2026-12-31T05:52:21Z",
   "packs": [
     {
       "pack": "approvals",
@@ -18,6 +18,27 @@
       "roles": [
         "approver",
         "requester"
+      ]
+    },
+    {
+      "pack": "bom",
+      "version": "1.0.0",
+      "description": "Bills of materials: what each finished product is made of. A bomManager keeps the bills (a revision of a product and the quantity it produces) and their component lines, and moves a bill from draft to active to obsolete; a bomUser reads every bill and line and asks for changes, seeing and changing only their own change requests while they are requested (an accepted or rejected request is locked for the user). A line's quantity is positive, its scrap is between 0 and 100 percent and a bill's valid-to date is not before its valid-from date. A bill and a line may point at the products pack's products. ADMIN reaches everything.",
+      "category": "other",
+      "author": "NPDev",
+      "path": "packs/bom",
+      "from": "git+https://github.com/MarceloGiazzon/NPR.git//packs/bom@bom-1.0.0",
+      "needs": [
+        "products"
+      ],
+      "concepts": [
+        "Bom",
+        "BomLine",
+        "BomChangeRequest"
+      ],
+      "roles": [
+        "bomManager",
+        "bomUser"
       ]
     },
     {
