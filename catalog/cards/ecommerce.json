@@ -1,0 +1,27 @@
+{
+  "id": "ecommerce",
+  "version": "1.0.0",
+  "trust": "verified",
+  "need": "Sell online with a cart and checkout",
+  "provides": {
+    "concepts": [
+      "StoreListing(code, title, price)",
+      "Cart(cartLabel, shippingMethod, paymentKind, status:OPEN|CHECKED_OUT|PAID|ABANDONED)",
+      "CartItem(quantity, unitPrice)",
+      "OnlineOrder(orderNumber, customerName, itemsTotal, status:PLACED|PACKED|SHIPPED|DELIVERED|CANCELLED)"
+    ],
+    "roles": [
+      "shopManager -> writes StoreListing, Cart, CartItem; reads StoreListing, Cart, CartItem",
+      "shopper -> writes Cart, CartItem; reads StoreListing, Cart, CartItem"
+    ]
+  },
+  "use": "{\"from\": \"git+https://github.com/MarceloGiazzon/NPR.git//packs/ecommerce@ecommerce-1.0.0\", \"provides\": {\"roleBindings\": {\"accountant\": \"<YourRole>\", \"carrierAgent\": \"<YourRole>\", \"dispatcher\": \"<YourRole>\", \"inventoryManager\": \"<YourRole>\", \"paymentsManager\": \"<YourRole>\", \"paymentsOperator\": \"<YourRole>\", \"paymentsViewer\": \"<YourRole>\", \"salesManager\": \"<YourRole>\", \"salesRep\": \"<YourRole>\", \"shippingManager\": \"<YourRole>\", \"shopManager\": \"<YourRole>\", \"shopper\": \"<YourRole>\", \"stockkeeper\": \"<YourRole>\"}, \"capabilities\": [\"pixProvider\"]}}",
+  "limit": "Prices and totals are typed in: a shopper can type any unit price, and nothing compares the cart's totals with its items or with the listings.",
+  "requires": [
+    "products",
+    "sales",
+    "payments",
+    "shipping"
+  ],
+  "budgetTokens": 349
+}

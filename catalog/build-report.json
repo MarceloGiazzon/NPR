@@ -14,7 +14,31 @@
       "trust": "verified",
       "source": "builtin",
       "l0Tokens": 26,
-      "cardTokens": 87
+      "cardTokens": 100
+    },
+    {
+      "id": "phone-br",
+      "version": "1.0.1",
+      "trust": "draft",
+      "source": "workshop",
+      "l0Tokens": 23,
+      "cardTokens": 103
+    },
+    {
+      "id": "documents",
+      "version": "1.0.2",
+      "trust": "verified",
+      "source": "workshop",
+      "l0Tokens": 25,
+      "cardTokens": 246
+    },
+    {
+      "id": "e-signature",
+      "version": "1.1.0",
+      "trust": "verified",
+      "source": "workshop",
+      "l0Tokens": 26,
+      "cardTokens": 328
     },
     {
       "id": "tracing",
@@ -23,6 +47,70 @@
       "source": "builtin",
       "l0Tokens": 25,
       "cardTokens": 99
+    },
+    {
+      "id": "accounting-br",
+      "version": "1.0.1",
+      "trust": "verified",
+      "source": "workshop",
+      "l0Tokens": 26,
+      "cardTokens": 288
+    },
+    {
+      "id": "payments",
+      "version": "1.0.0",
+      "trust": "verified",
+      "source": "workshop",
+      "l0Tokens": 28,
+      "cardTokens": 312
+    },
+    {
+      "id": "payroll-br",
+      "version": "1.0.1",
+      "trust": "verified",
+      "source": "workshop",
+      "l0Tokens": 20,
+      "cardTokens": 331
+    },
+    {
+      "id": "pix-charge",
+      "version": "1.0.1",
+      "trust": "draft",
+      "source": "workshop",
+      "l0Tokens": 29,
+      "cardTokens": 133
+    },
+    {
+      "id": "pix-key",
+      "version": "1.0.1",
+      "trust": "certified",
+      "source": "workshop",
+      "l0Tokens": 21,
+      "cardTokens": 110
+    },
+    {
+      "id": "receivables",
+      "version": "1.0.0",
+      "trust": "verified",
+      "source": "workshop",
+      "l0Tokens": 23,
+      "cardTokens": 260
+    },
+    {
+      "id": "rentals",
+      "version": "1.2.0",
+      "trust": "verified",
+      "source": "workshop",
+      "l0Tokens": 36,
+      "cardTokens": 331
+    },
+    {
+      "id": "bom",
+      "version": "1.0.0",
+      "trust": "verified",
+      "source": "workshop",
+      "l0Tokens": 21,
+      "cardTokens": 219
     },
     {
       "id": "inventory",
@@ -41,6 +129,14 @@
       "cardTokens": 348
     },
     {
+      "id": "shipping",
+      "version": "1.0.1",
+      "trust": "verified",
+      "source": "workshop",
+      "l0Tokens": 26,
+      "cardTokens": 323
+    },
+    {
       "id": "approvals",
       "version": "3.0.0",
       "trust": "verified",
@@ -57,12 +153,52 @@
       "cardTokens": 300
     },
     {
+      "id": "mrp",
+      "version": "1.0.1",
+      "trust": "verified",
+      "source": "workshop",
+      "l0Tokens": 28,
+      "cardTokens": 315
+    },
+    {
+      "id": "production",
+      "version": "1.0.0",
+      "trust": "verified",
+      "source": "workshop",
+      "l0Tokens": 24,
+      "cardTokens": 304
+    },
+    {
+      "id": "properties",
+      "version": "1.0.0",
+      "trust": "verified",
+      "source": "workshop",
+      "l0Tokens": 23,
+      "cardTokens": 157
+    },
+    {
+      "id": "staff",
+      "version": "1.0.0",
+      "trust": "verified",
+      "source": "workshop",
+      "l0Tokens": 23,
+      "cardTokens": 197
+    },
+    {
       "id": "workspace",
       "version": "1.1.1",
       "trust": "verified",
       "source": "builtin",
       "l0Tokens": 21,
       "cardTokens": 92
+    },
+    {
+      "id": "cep",
+      "version": "1.0.1",
+      "trust": "draft",
+      "source": "workshop",
+      "l0Tokens": 21,
+      "cardTokens": 109
     },
     {
       "id": "contacts",
@@ -73,12 +209,44 @@
       "cardTokens": 119
     },
     {
+      "id": "cpf-cnpj",
+      "version": "1.0.1",
+      "trust": "draft",
+      "source": "workshop",
+      "l0Tokens": 31,
+      "cardTokens": 117
+    },
+    {
       "id": "identity",
       "version": "1.5.0",
       "trust": "verified",
       "source": "builtin",
       "l0Tokens": 25,
       "cardTokens": 143
+    },
+    {
+      "id": "person",
+      "version": "1.0.2",
+      "trust": "verified",
+      "source": "workshop",
+      "l0Tokens": 26,
+      "cardTokens": 243
+    },
+    {
+      "id": "ecommerce",
+      "version": "1.0.0",
+      "trust": "verified",
+      "source": "workshop",
+      "l0Tokens": 30,
+      "cardTokens": 349
+    },
+    {
+      "id": "marketplace",
+      "version": "1.0.1",
+      "trust": "verified",
+      "source": "workshop",
+      "l0Tokens": 27,
+      "cardTokens": 343
     },
     {
       "id": "products",
@@ -95,9 +263,17 @@
       "source": "builtin",
       "l0Tokens": 22,
       "cardTokens": 324
+    },
+    {
+      "id": "ratings",
+      "version": "1.0.1",
+      "trust": "verified",
+      "source": "workshop",
+      "l0Tokens": 34,
+      "cardTokens": 102
     }
   ],
-  "l0TotalTokens": 279,
+  "l0TotalTokens": 850,
   "skipped": [],
   "problems": []
 }

@@ -1,0 +1,30 @@
+{
+  "id": "receivables",
+  "version": "1.0.0",
+  "trust": "verified",
+  "need": "Know who owes you and collect",
+  "provides": {
+    "concepts": [
+      "Receivable(documentNumber, totalAmount, issueDate, status:OPEN|OVERDUE|PAID|CANCELLED)",
+      "Installment(number, amount, dueDate)"
+    ],
+    "roles": [
+      "billingClerk -> writes Receivable, Installment; reads Receivable, Installment",
+      "receivablesManager -> writes Receivable, Installment; reads Receivable, Installment"
+    ],
+    "events": [
+      "ReceivableOverdue",
+      "ReceivablePaid",
+      "OverdueReceivablePaid",
+      "ReceivableCancelled",
+      "OverdueReceivableCancelled"
+    ]
+  },
+  "use": "{\"from\": \"git+https://github.com/MarceloGiazzon/NPR.git//packs/receivables@receivables-1.0.0\", \"provides\": {\"roleBindings\": {\"billingClerk\": \"<YourRole>\", \"paymentsManager\": \"<YourRole>\", \"paymentsOperator\": \"<YourRole>\", \"paymentsViewer\": \"<YourRole>\", \"receivablesManager\": \"<YourRole>\"}, \"capabilities\": [\"pixProvider\"]}}",
+  "limit": "Overdue is set by a person, not automatically on the due date.",
+  "requires": [
+    "contacts",
+    "payments"
+  ],
+  "budgetTokens": 260
+}

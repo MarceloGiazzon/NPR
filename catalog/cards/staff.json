@@ -1,0 +1,23 @@
+{
+  "id": "staff",
+  "version": "1.0.0",
+  "trust": "verified",
+  "need": "Register staff, teams and shifts",
+  "provides": {
+    "concepts": [
+      "Team(name)",
+      "Employee(employeeCode, fullName, status)",
+      "Shift(startsAt, endsAt)"
+    ],
+    "roles": [
+      "hrManager -> writes Team, Employee, Shift; reads Team, Employee, Shift",
+      "staffMember -> reads Team, Employee, Shift"
+    ]
+  },
+  "use": "{\"from\": \"git+https://github.com/MarceloGiazzon/NPR.git//packs/staff@staff-1.0.0\", \"provides\": {\"roleBindings\": {\"hrManager\": \"<YourRole>\", \"personManager\": \"<YourRole>\", \"personStaff\": \"<YourRole>\", \"selfPerson\": \"<YourRole>\", \"staffMember\": \"<YourRole>\"}}}",
+  "limit": "Shift visibility uses a login copied onto the shift; changing the employee's login does not update existing shifts.",
+  "requires": [
+    "person"
+  ],
+  "budgetTokens": 197
+}

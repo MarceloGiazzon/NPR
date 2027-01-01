@@ -1,0 +1,29 @@
+{
+  "id": "bom",
+  "version": "1.0.0",
+  "trust": "verified",
+  "need": "Define what each product is made of",
+  "provides": {
+    "concepts": [
+      "Bom(code, name, finishedProductName, status:DRAFT|ACTIVE|OBSOLETE)",
+      "BomLine(lineNumber, componentName, quantity)",
+      "BomChangeRequest(title, requestedOn, status:REQUESTED|ACCEPTED|REJECTED)"
+    ],
+    "roles": [
+      "bomManager -> writes Bom, BomLine, BomChangeRequest; reads Bom, BomLine, BomChangeRequest",
+      "bomUser -> writes BomChangeRequest; reads Bom, BomLine, BomChangeRequest"
+    ],
+    "events": [
+      "BomActivated",
+      "BomMadeObsolete",
+      "BomChangeAccepted",
+      "BomChangeRejected"
+    ]
+  },
+  "use": "{\"from\": \"git+https://github.com/MarceloGiazzon/NPR.git//packs/bom@bom-1.0.0\", \"provides\": {\"roleBindings\": {\"bomManager\": \"<YourRole>\", \"bomUser\": \"<YourRole>\"}}}",
+  "limit": "A line can still be changed after its bill is active or obsolete.",
+  "requires": [
+    "products"
+  ],
+  "budgetTokens": 219
+}

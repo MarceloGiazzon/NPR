@@ -1,0 +1,34 @@
+{
+  "id": "person",
+  "version": "1.0.2",
+  "trust": "verified",
+  "need": "Keep a single person record with several roles",
+  "provides": {
+    "concepts": [
+      "Person(fullName, status:ACTIVE|INACTIVE|BLOCKED)",
+      "PersonProfile(profileCode, profileKind)"
+    ],
+    "roles": [
+      "personManager -> writes Person, PersonProfile; reads Person, PersonProfile",
+      "personStaff -> reads Person, PersonProfile",
+      "selfPerson -> writes Person, PersonProfile; reads Person, PersonProfile"
+    ],
+    "events": [
+      "PersonDeactivated",
+      "PersonReactivated",
+      "PersonBlocked",
+      "PersonUnblocked"
+    ],
+    "screens": [
+      "Persons /persons",
+      "PersonProfiles /person-profiles"
+    ]
+  },
+  "use": "{\"from\": \"git+https://github.com/MarceloGiazzon/NPR.git//packs/person@person-1.0.2\", \"provides\": {\"roleBindings\": {\"personManager\": \"<YourRole>\", \"personStaff\": \"<YourRole>\", \"selfPerson\": \"<YourRole>\"}}}",
+  "limit": "does not link to identity::User rows; correlates authenticated users via plain login strings",
+  "requires": [
+    "cpf-cnpj",
+    "phone-br"
+  ],
+  "budgetTokens": 243
+}

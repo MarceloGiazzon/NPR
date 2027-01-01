@@ -1,12 +1,34 @@
 helpdesk|module|communication|verified|Help desk / IT support: handle tickets from customers or staff|requires:
 notification|capability|communication|verified|Send emails and keep a record of what was sent|requires:
+phone-br|data-type|communication|draft|Store phone numbers in the Brazilian format|requires:
+documents|concept|compliance|verified|Attach files to any record, with versions|requires:identity
+e-signature|capability|compliance|verified|Collect electronic signatures on documents|requires:documents
 tracing|module|compliance|verified|See what the app did, without exposing sensitive data|requires:
+accounting-br|module|finance|verified|Do the accounting: chart of accounts and journal entries|requires:
+payments|module|finance|verified|Receive payments, including Pix, and refund them|requires:pix-key,pix-charge
+payroll-br|module|finance|verified|Calculate the payroll|requires:staff,cpf-cnpj
+pix-charge|capability|finance|draft|Generate Pix (instant payment) charges and receive the confirmation|requires:
+pix-key|data-type|finance|certified|Validate Pix (instant payment) keys|requires:
+receivables|module|finance|verified|Know who owes you and collect|requires:contacts,payments
+rentals|module|finance|verified|Rent out properties and collect the rent|requires:properties,receivables,e-signature,documents,contacts,cpf-cnpj
+bom|module|inventory|verified|Define what each product is made of|requires:products
 inventory|module|inventory|verified|Know what is in stock and where|requires:products
 purchasing|module|inventory|verified|Buy from suppliers and pay the bills|requires:contacts,products
+shipping|module|inventory|verified|Dispatch shipments with a cargo manifest|requires:inventory,contacts
 approvals|module|operations|verified|Request and decide approvals|requires:
 leave|module|operations|verified|Request and approve vacation and time off|requires:
+mrp|module|operations|verified|Work out what to produce and what to buy|requires:production,purchasing,products
+production|module|operations|verified|Schedule production and record what was made|requires:bom
+properties|module|operations|verified|Register properties and units|requires:contacts,cep
+staff|specialization|operations|verified|Register staff, teams and shifts|requires:person
 workspace|module|operations|verified|Organize the app's menus and settings|requires:
+cep|data-type|people|draft|Fill in the address from the postal code (CEP)|requires:
 contacts|concept|people|verified|Register companies, their contacts and addresses|requires:
+cpf-cnpj|data-type|people|draft|Accept only valid CPF and CNPJ numbers (Brazilian personal and company tax IDs)|requires:
 identity|module|people|verified|Control who gets into the app and what each person can do|requires:
+person|concept|people|verified|Keep a single person record with several roles|requires:cpf-cnpj,phone-br
+ecommerce|specialization|sales|verified|Sell online with a cart and checkout|requires:products,sales,payments,shipping
+marketplace|specialization|sales|verified|Sell products from several shopkeepers|requires:ecommerce,contacts
 products|concept|sales|verified|Keep a single catalog of products and services|requires:
 sales|module|sales|verified|Sell: orders, items and invoices|requires:contacts,products
+ratings|module|unsorted|verified|Reusable 1-to-5 star ratings with an optional comment, owner-scoped access, and full re...|requires:

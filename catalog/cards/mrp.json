@@ -1,0 +1,32 @@
+{
+  "id": "mrp",
+  "version": "1.0.1",
+  "trust": "verified",
+  "need": "Work out what to produce and what to buy",
+  "provides": {
+    "concepts": [
+      "MrpRun(runNumber, horizonFrom, horizonTo, status:OPEN|CLOSED|CANCELLED)",
+      "PlannedOrder(kind, quantity, needBy, status:SUGGESTED|FIRMED|RELEASED|CANCELLED)"
+    ],
+    "roles": [
+      "buyer -> writes PlannedOrder; reads PlannedOrder",
+      "mrpPlanner -> writes MrpRun, PlannedOrder; reads MrpRun, PlannedOrder; deletes MrpRun, PlannedOrder",
+      "productionManager -> writes PlannedOrder; reads PlannedOrder"
+    ],
+    "events": [
+      "RunClosed",
+      "RunCancelled",
+      "OrderFirmed",
+      "OrderReleased",
+      "OrderCancelled"
+    ]
+  },
+  "use": "{\"from\": \"git+https://github.com/MarceloGiazzon/NPR.git//packs/mrp@mrp-1.0.1\", \"provides\": {\"roleBindings\": {\"bomManager\": \"<YourRole>\", \"bomUser\": \"<YourRole>\", \"buyer\": \"<YourRole>\", \"mrpPlanner\": \"<YourRole>\", \"payables\": \"<YourRole>\", \"productionManager\": \"<YourRole>\", \"purchasingManager\": \"<YourRole>\", \"shopOperator\": \"<YourRole>\"}}}",
+  "limit": "Records planned orders made elsewhere; it calculates nothing: no net demand, no bill-of-materials explosion, no lead-time offsetting, no supplier choice, no capacity check, no creation of productio...",
+  "requires": [
+    "production",
+    "purchasing",
+    "products"
+  ],
+  "budgetTokens": 315
+}

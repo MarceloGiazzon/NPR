@@ -1,0 +1,32 @@
+{
+  "id": "production",
+  "version": "1.0.0",
+  "trust": "verified",
+  "need": "Schedule production and record what was made",
+  "provides": {
+    "concepts": [
+      "WorkCenter(code, name, hoursPerDay)",
+      "ProductionOrder(orderNumber, productName, plannedQuantity, status:PLANNED|RELEASED|IN_PROGRESS|COMPLETED|CANCELLED)",
+      "ProductionReport(reportedOn, shift, quantityProduced, status:SUBMITTED|ACCEPTED|REJECTED)"
+    ],
+    "roles": [
+      "productionManager -> writes WorkCenter, ProductionOrder, ProductionReport; reads WorkCenter, ProductionOrder, ProductionReport",
+      "shopOperator -> writes ProductionReport; reads WorkCenter, ProductionOrder, ProductionReport"
+    ],
+    "events": [
+      "ProductionOrderReleased",
+      "ProductionOrderStarted",
+      "ProductionOrderCompleted",
+      "PlannedProductionOrderCancelled",
+      "ReleasedProductionOrderCancelled",
+      "ProductionReportAccepted",
+      "ProductionReportRejected"
+    ]
+  },
+  "use": "{\"from\": \"git+https://github.com/MarceloGiazzon/NPR.git//packs/production@production-1.0.0\", \"provides\": {\"roleBindings\": {\"bomManager\": \"<YourRole>\", \"bomUser\": \"<YourRole>\", \"productionManager\": \"<YourRole>\", \"shopOperator\": \"<YourRole>\"}}}",
+  "limit": "Accepted reports do not complete the order and do not move stock.",
+  "requires": [
+    "bom"
+  ],
+  "budgetTokens": 304
+}

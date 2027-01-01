@@ -1,0 +1,26 @@
+{
+  "id": "rentals",
+  "version": "1.2.0",
+  "trust": "verified",
+  "need": "Rent out properties and collect the rent",
+  "provides": {
+    "concepts": [
+      "LeaseGuarantee(guaranteeCode, kind, status:ACTIVE|RELEASED|CLAIMED)",
+      "Lease(leaseNumber, propertyAddress, tenantName, status:DRAFT|AWAITING_SIGNATURE|ACTIVE|ENDED|TERMINATED)"
+    ],
+    "roles": [
+      "leaseManager -> writes LeaseGuarantee, Lease, RentInvoice; reads LeaseGuarantee, Lease, RentInvoice; deletes LeaseGuarantee, Lease, RentInvoice"
+    ]
+  },
+  "use": "{\"from\": \"git+https://github.com/MarceloGiazzon/NPR.git//packs/rentals@rentals-1.2.0\", \"provides\": {\"roleBindings\": {\"billingClerk\": \"<YourRole>\", \"documentAdmin\": \"<YourRole>\", \"documentEditor\": \"<YourRole>\", \"documentViewer\": \"<YourRole>\", \"leaseManager\": \"<YourRole>\", \"leaseTenant\": \"<YourRole>\", \"paymentsManager\": \"<YourRole>\", \"paymentsOperator\": \"<YourRole>\", \"paymentsViewer\": \"<YourRole>\", \"propertyManager\": \"<YourRole>\", \"propertyViewer\": \"<YourRole>\", \"receivablesManager\": \"<YourRole>\"}, \"capabilities\": [\"eSignProvider\", \"pixProvider\"]}}",
+  "limit": "Invoices are issued by hand; nothing generates them from the lease and nothing adds the invoice lines: the total is typed.",
+  "requires": [
+    "properties",
+    "receivables",
+    "e-signature",
+    "documents",
+    "contacts",
+    "cpf-cnpj"
+  ],
+  "budgetTokens": 331
+}

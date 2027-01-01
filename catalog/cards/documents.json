@@ -1,0 +1,28 @@
+{
+  "id": "documents",
+  "version": "1.0.2",
+  "trust": "verified",
+  "need": "Attach files to any record, with versions",
+  "provides": {
+    "concepts": [
+      "Document(documentNumber, title, category, status:DRAFT|ACTIVE|ARCHIVED)",
+      "DocumentVersion(versionNumber, file, fileName)",
+      "Attachment(targetConcept, targetId)"
+    ],
+    "roles": [
+      "documentAdmin -> writes Document, DocumentVersion, Attachment; reads Document, DocumentVersion, Attachment",
+      "documentEditor -> writes Document, DocumentVersion, Attachment; reads Document, DocumentVersion, Attachment",
+      "documentViewer -> reads Document, DocumentVersion, Attachment"
+    ],
+    "events": [
+      "DocumentActivated",
+      "DocumentArchived"
+    ]
+  },
+  "use": "{\"from\": \"git+https://github.com/MarceloGiazzon/NPR.git//packs/documents@documents-1.0.2\", \"provides\": {\"roleBindings\": {\"documentAdmin\": \"<YourRole>\", \"documentEditor\": \"<YourRole>\", \"documentViewer\": \"<YourRole>\"}}}",
+  "limit": "Does not de-duplicate documents across companies",
+  "requires": [
+    "identity"
+  ],
+  "budgetTokens": 246
+}

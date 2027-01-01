@@ -1,0 +1,10 @@
+{
+  "id": "phone-br",
+  "version": "1.0.1",
+  "trust": "draft",
+  "need": "Store phone numbers in the Brazilian format",
+  "provides": {},
+  "use": "{\"from\": \"git+https://github.com/MarceloGiazzon/NPR.git//packs/phone-br@phone-br-1.0.1\"}",
+  "limit": "Country code 55 is optional on input (10-11 digits without 55, or 12-13 digits with 55). Say whether all numbers must be stored normalized with the leading 55 prefix.",
+  "budgetTokens": 103
+}

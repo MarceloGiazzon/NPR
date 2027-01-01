@@ -1,0 +1,10 @@
+{
+  "id": "cpf-cnpj",
+  "version": "1.0.1",
+  "trust": "draft",
+  "need": "Accept only valid CPF and CNPJ numbers (Brazilian personal and company tax IDs)",
+  "provides": {},
+  "use": "{\"from\": \"git+https://github.com/MarceloGiazzon/NPR.git//packs/cpf-cnpj@cpf-cnpj-1.0.1\"}",
+  "limit": "Format and length are checked by regex, not modulo-11 check digits. Say whether the app must reject mathematically invalid check digits or repeated-digit sequences (such as 00000000000).",
+  "budgetTokens": 117
+}

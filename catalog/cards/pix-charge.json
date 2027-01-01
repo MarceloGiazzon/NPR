@@ -1,0 +1,10 @@
+{
+  "id": "pix-charge",
+  "version": "1.0.1",
+  "trust": "draft",
+  "need": "Generate Pix (instant payment) charges and receive the confirmation",
+  "provides": {},
+  "use": "{\"from\": \"git+https://github.com/MarceloGiazzon/NPR.git//packs/pix-charge@pix-charge-1.0.1\", \"provides\": {\"capabilities\": [\"pixProvider\"]}}",
+  "limit": "This pack defines the PSP capability contract only; QR code image rendering and inbound webhook signature verification are configured in the importing app. Say which Pix PSP or bank API you will bind.",
+  "budgetTokens": 133
+}

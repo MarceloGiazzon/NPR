@@ -1,0 +1,23 @@
+{
+  "id": "marketplace",
+  "version": "1.0.1",
+  "trust": "verified",
+  "need": "Sell products from several shopkeepers",
+  "provides": {
+    "concepts": [
+      "Seller(code, storeName, commissionPercent, status:PENDING|ACTIVE|SUSPENDED|CLOSED)",
+      "SellerListing(handlingDays, sellerUserId, status:PENDING|APPROVED|PAUSED|REJECTED)",
+      "SellerOrder(itemsTotal, commissionPercent, sellerUserId, status:NEW|ACCEPTED|SHIPPED|DELIVERED|CANCELLED)"
+    ],
+    "roles": [
+      "marketplaceSeller -> writes SellerOrder; reads Seller, SellerListing, SellerOrder"
+    ]
+  },
+  "use": "{\"from\": \"git+https://github.com/MarceloGiazzon/NPR.git//packs/marketplace@marketplace-1.0.1\", \"provides\": {\"roleBindings\": {\"accountant\": \"<YourRole>\", \"carrierAgent\": \"<YourRole>\", \"dispatcher\": \"<YourRole>\", \"inventoryManager\": \"<YourRole>\", \"marketplaceSeller\": \"<YourRole>\", \"paymentsManager\": \"<YourRole>\", \"paymentsOperator\": \"<YourRole>\", \"paymentsViewer\": \"<YourRole>\", \"salesManager\": \"<YourRole>\", \"salesRep\": \"<YourRole>\", \"shippingManager\": \"<YourRole>\", \"shopManager\": \"<YourRole>\", \"shopper\": \"<YourRole>\", \"stockkeeper\": \"<YourRole>\"}, \"capabilities\": [\"pixProvider\"]}}",
+  "limit": "Records only: the pack never moves, holds or splits money, verifies no seller identity or bank data and settles no refund, chargeback or return.",
+  "requires": [
+    "ecommerce",
+    "contacts"
+  ],
+  "budgetTokens": 343
+}

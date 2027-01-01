@@ -1,0 +1,38 @@
+{
+  "id": "payments",
+  "version": "1.0.0",
+  "trust": "verified",
+  "need": "Receive payments, including Pix, and refund them",
+  "provides": {
+    "concepts": [
+      "PaymentMethod(code, name, kind)",
+      "Payment(reference, amount, currency, status:PENDING|PAID|FAILED|CANCELLED|REFUNDED)",
+      "PixCharge(pixKey, amount, status:CREATED|PAID|EXPIRED|CANCELLED)",
+      "Refund(amount, status:REQUESTED|APPROVED|REJECTED|PROCESSED)"
+    ],
+    "roles": [
+      "paymentsManager -> writes PaymentMethod, Payment, PixCharge; reads PaymentMethod, Payment, PixCharge",
+      "paymentsOperator -> writes Payment, PixCharge, Refund; reads PaymentMethod, Payment, PixCharge",
+      "paymentsViewer -> reads PaymentMethod, Payment, PixCharge"
+    ],
+    "events": [
+      "PaymentPaid",
+      "PaymentFailed",
+      "PaymentCancelled",
+      "PaymentRefunded",
+      "PixChargePaid",
+      "PixChargeExpired",
+      "PixChargeCancelled",
+      "RefundApproved",
+      "RefundRejected",
+      "RefundProcessed"
+    ]
+  },
+  "use": "{\"from\": \"git+https://github.com/MarceloGiazzon/NPR.git//packs/payments@payments-1.0.0\", \"provides\": {\"roleBindings\": {\"paymentsManager\": \"<YourRole>\", \"paymentsOperator\": \"<YourRole>\", \"paymentsViewer\": \"<YourRole>\"}, \"capabilities\": [\"pixProvider\"]}}",
+  "limit": "Refund amount is not compared with the payment amount",
+  "requires": [
+    "pix-key",
+    "pix-charge"
+  ],
+  "budgetTokens": 312
+}

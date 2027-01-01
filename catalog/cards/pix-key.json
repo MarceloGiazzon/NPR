@@ -1,0 +1,10 @@
+{
+  "id": "pix-key",
+  "version": "1.0.1",
+  "trust": "certified",
+  "need": "Validate Pix (instant payment) keys",
+  "provides": {},
+  "use": "{\"from\": \"git+https://github.com/MarceloGiazzon/NPR.git//packs/pix-key@pix-key-1.0.1\"}",
+  "limit": "Phone-type Pix keys require the E.164 +55 prefix (for example +5554999887766) so they are not confused with an 11-digit CPF. Say whether users may enter local phone numbers without +55 and select t...",
+  "budgetTokens": 110
+}

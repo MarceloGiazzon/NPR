@@ -1,0 +1,37 @@
+{
+  "id": "shipping",
+  "version": "1.0.1",
+  "trust": "verified",
+  "need": "Dispatch shipments with a cargo manifest",
+  "provides": {
+    "concepts": [
+      "Carrier(code, serviceType)",
+      "Shipment(shipmentNumber, packageCount, totalWeightKg, status:DRAFT|READY|DISPATCHED|IN_TRANSIT|DELIVERED|RETURNED)",
+      "Manifest(manifestNumber, status:OPEN|DISPATCHED|COMPLETED|CANCELLED)",
+      "ManifestLine(packageCount, unitWeightKg)"
+    ],
+    "roles": [
+      "carrierAgent -> writes Shipment; reads Carrier, Shipment, Manifest",
+      "dispatcher -> writes Shipment, Manifest, ManifestLine; reads Carrier, Shipment, Manifest",
+      "shippingManager -> writes Carrier, Shipment, Manifest; reads Carrier, Shipment, Manifest"
+    ],
+    "events": [
+      "ShipmentPrepared",
+      "ShipmentDispatched",
+      "ShipmentInTransit",
+      "ShipmentDelivered",
+      "ShipmentReturned",
+      "ShipmentCancelled",
+      "ManifestDispatched",
+      "ManifestCompleted",
+      "ManifestCancelled"
+    ]
+  },
+  "use": "{\"from\": \"git+https://github.com/MarceloGiazzon/NPR.git//packs/shipping@shipping-1.0.1\", \"provides\": {\"roleBindings\": {\"carrierAgent\": \"<YourRole>\", \"dispatcher\": \"<YourRole>\", \"inventoryManager\": \"<YourRole>\", \"shippingManager\": \"<YourRole>\", \"stockkeeper\": \"<YourRole>\"}}}",
+  "limit": "does not deduct inventory stock automatically when a shipment is dispatched",
+  "requires": [
+    "inventory",
+    "contacts"
+  ],
+  "budgetTokens": 323
+}

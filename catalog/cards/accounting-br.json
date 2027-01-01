@@ -1,0 +1,24 @@
+{
+  "id": "accounting-br",
+  "version": "1.0.1",
+  "trust": "verified",
+  "need": "Do the accounting: chart of accounts and journal entries",
+  "provides": {
+    "concepts": [
+      "LedgerAccount(code, name, accountType)",
+      "JournalEntry(entryNumber, entryDate, description, status:DRAFT|POSTED)",
+      "JournalLine(lineNumber, amount)"
+    ],
+    "roles": [
+      "accountingAuditor -> reads LedgerAccount, JournalEntry, JournalLine",
+      "accountingClerk -> writes JournalEntry, JournalLine; reads LedgerAccount, JournalEntry, JournalLine; deletes JournalEntry",
+      "accountingManager -> writes LedgerAccount, JournalEntry, JournalLine; reads LedgerAccount, JournalEntry, JournalLine; deletes JournalEntry"
+    ],
+    "events": [
+      "EntryPosted"
+    ]
+  },
+  "use": "{\"from\": \"git+https://github.com/MarceloGiazzon/NPR.git//packs/accounting-br@accounting-br-1.0.1\", \"provides\": {\"roleBindings\": {\"accountingAuditor\": \"<YourRole>\", \"accountingClerk\": \"<YourRole>\", \"accountingManager\": \"<YourRole>\"}}}",
+  "limit": "Records only, not certified accounting software: no tax calculation, no SPED ECD or ECF, no period closing, no depreciation, no statutory statements; the registered accountant stays responsible.",
+  "budgetTokens": 288
+}

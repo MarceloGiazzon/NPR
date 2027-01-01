@@ -8,7 +8,7 @@
       "OutgoingMessage(to, subject, body)"
     ]
   },
-  "use": "{\"from\": \"git+https://github.com/MarceloGiazzon/NPR.git//packs/notification@notification-2.0.0\"}",
+  "use": "{\"from\": \"git+https://github.com/MarceloGiazzon/NPR.git//packs/notification@notification-2.0.0\", \"provides\": {\"capabilities\": [\"sendMail\"]}}",
   "limit": "no limit was recorded for this pack",
-  "budgetTokens": 87
+  "budgetTokens": 100
 }

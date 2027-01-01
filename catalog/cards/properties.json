@@ -1,0 +1,23 @@
+{
+  "id": "properties",
+  "version": "1.0.0",
+  "trust": "verified",
+  "need": "Register properties and units",
+  "provides": {
+    "concepts": [
+      "Property(code, name, kind)",
+      "PropertyUnit(code, areaM2, status)"
+    ],
+    "roles": [
+      "propertyManager -> writes Property, PropertyUnit; reads Property, PropertyUnit",
+      "propertyViewer -> reads Property, PropertyUnit"
+    ]
+  },
+  "use": "{\"from\": \"git+https://github.com/MarceloGiazzon/NPR.git//packs/properties@properties-1.0.0\", \"provides\": {\"roleBindings\": {\"propertyManager\": \"<YourRole>\", \"propertyViewer\": \"<YourRole>\"}}}",
+  "limit": "Unit status is set by hand.",
+  "requires": [
+    "contacts",
+    "cep"
+  ],
+  "budgetTokens": 157
+}

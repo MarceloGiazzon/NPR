@@ -1,0 +1,32 @@
+{
+  "id": "payroll-br",
+  "version": "1.0.1",
+  "trust": "verified",
+  "need": "Calculate the payroll",
+  "provides": {
+    "concepts": [
+      "PayrollRun(runNumber, referenceMonth, runType, status:OPEN|APPROVED|PAID|CANCELLED)",
+      "Payslip(employeeName, employeeTaxId, employeeUserId, status:DRAFT|APPROVED|CANCELLED)",
+      "PayItem(rubricCode, description, earningAmount)"
+    ],
+    "roles": [
+      "payrollClerk -> writes PayrollRun, Payslip, PayItem; reads PayrollRun, Payslip, PayItem; deletes Payslip",
+      "payrollManager -> writes PayrollRun, Payslip, PayItem; reads PayrollRun, Payslip, PayItem; deletes PayrollRun, Payslip",
+      "staffMember -> reads Payslip, PayItem"
+    ],
+    "events": [
+      "RunApproved",
+      "RunPaid",
+      "RunCancelled",
+      "PayslipApproved",
+      "PayslipCancelled"
+    ]
+  },
+  "use": "{\"from\": \"git+https://github.com/MarceloGiazzon/NPR.git//packs/payroll-br@payroll-br-1.0.1\", \"provides\": {\"roleBindings\": {\"hrManager\": \"<YourRole>\", \"payrollClerk\": \"<YourRole>\", \"payrollManager\": \"<YourRole>\", \"personManager\": \"<YourRole>\", \"personStaff\": \"<YourRole>\", \"selfPerson\": \"<YourRole>\", \"staffMember\": \"<YourRole>\"}}}",
+  "limit": "Records only, not certified: no tax, contribution, FGTS, overtime, vacation, 13th salary or termination calculation, no rate or table, no eSocial event built, signed or sent, no payment.",
+  "requires": [
+    "staff",
+    "cpf-cnpj"
+  ],
+  "budgetTokens": 331
+}
