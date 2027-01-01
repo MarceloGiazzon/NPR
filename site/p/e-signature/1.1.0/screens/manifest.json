@@ -1,0 +1,716 @@
+[
+  {
+    "user": "admin",
+    "role": "ADMIN",
+    "screen": "home",
+    "file": "00-admin-home.png"
+  },
+  {
+    "user": "admin",
+    "role": "ADMIN",
+    "screen": "Attachment",
+    "file": "01-admin-Attachment.png",
+    "section": "concept-documents--Attachment",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "admin",
+    "role": "ADMIN",
+    "screen": "Document",
+    "file": "02-admin-Document.png",
+    "section": "concept-documents--Document",
+    "panelVisible": true,
+    "rows": 6
+  },
+  {
+    "user": "admin",
+    "role": "ADMIN",
+    "screen": "Document version",
+    "file": "03-admin-Document-version.png",
+    "section": "concept-documents--DocumentVersion",
+    "panelVisible": true,
+    "rows": 1
+  },
+  {
+    "user": "admin",
+    "role": "ADMIN",
+    "screen": "Signature evidence",
+    "file": "04-admin-Signature-evidence.png",
+    "section": "concept-e-signature--SignatureEvidence",
+    "panelVisible": true,
+    "rows": 4
+  },
+  {
+    "user": "admin",
+    "role": "ADMIN",
+    "screen": "Signature request",
+    "file": "05-admin-Signature-request.png",
+    "section": "concept-e-signature--SignatureRequest",
+    "panelVisible": true,
+    "rows": 9
+  },
+  {
+    "user": "admin",
+    "role": "ADMIN",
+    "screen": "Signer",
+    "file": "06-admin-Signer.png",
+    "section": "concept-e-signature--Signer",
+    "panelVisible": true,
+    "rows": 14
+  },
+  {
+    "user": "admin",
+    "role": "ADMIN",
+    "screen": "Identity ExternalIdentities",
+    "file": "07-admin-Identity-ExternalIdentities.png",
+    "section": "concept-identity--ExternalIdentity",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "admin",
+    "role": "ADMIN",
+    "screen": "Identity Roles",
+    "file": "08-admin-Identity-Roles.png",
+    "section": "concept-identity--Role",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "admin",
+    "role": "ADMIN",
+    "screen": "Identity Users",
+    "file": "09-admin-Identity-Users.png",
+    "section": "concept-identity--User",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "admin",
+    "role": "ADMIN",
+    "screen": "Identity UserRoles",
+    "file": "10-admin-Identity-UserRoles.png",
+    "section": "concept-identity--UserRole",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "admin",
+    "role": "ADMIN",
+    "screen": "Identity UserRolePermissions",
+    "file": "11-admin-Identity-UserRolePermissions.png",
+    "section": "concept-identity--UserRolePermission",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "admin",
+    "role": "ADMIN",
+    "screen": "Store",
+    "file": "12-admin-Store.png",
+    "section": "concept-__store__",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "admin",
+    "role": "ADMIN",
+    "navLinks": 14,
+    "consoleErrors": []
+  },
+  {
+    "user": "mgr",
+    "role": "DOCUMENTADMIN",
+    "screen": "home",
+    "file": "13-mgr-home.png"
+  },
+  {
+    "user": "mgr",
+    "role": "DOCUMENTADMIN",
+    "screen": "Attachment",
+    "file": "14-mgr-Attachment.png",
+    "section": "concept-documents--Attachment",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "mgr",
+    "role": "DOCUMENTADMIN",
+    "screen": "Document",
+    "file": "15-mgr-Document.png",
+    "section": "concept-documents--Document",
+    "panelVisible": true,
+    "rows": 6
+  },
+  {
+    "user": "mgr",
+    "role": "DOCUMENTADMIN",
+    "screen": "Document version",
+    "file": "16-mgr-Document-version.png",
+    "section": "concept-documents--DocumentVersion",
+    "panelVisible": true,
+    "rows": 1
+  },
+  {
+    "user": "mgr",
+    "role": "DOCUMENTADMIN",
+    "screen": "Signature evidence",
+    "file": "17-mgr-Signature-evidence.png",
+    "section": "concept-e-signature--SignatureEvidence",
+    "panelVisible": true,
+    "rows": 4
+  },
+  {
+    "user": "mgr",
+    "role": "DOCUMENTADMIN",
+    "screen": "Signature request",
+    "file": "18-mgr-Signature-request.png",
+    "section": "concept-e-signature--SignatureRequest",
+    "panelVisible": true,
+    "rows": 9
+  },
+  {
+    "user": "mgr",
+    "role": "DOCUMENTADMIN",
+    "screen": "Signer",
+    "file": "19-mgr-Signer.png",
+    "section": "concept-e-signature--Signer",
+    "panelVisible": true,
+    "rows": 14
+  },
+  {
+    "user": "mgr",
+    "role": "DOCUMENTADMIN",
+    "navLinks": 6,
+    "consoleErrors": []
+  },
+  {
+    "user": "ed1",
+    "role": "DOCUMENTEDITOR",
+    "screen": "home",
+    "file": "20-ed1-home.png"
+  },
+  {
+    "user": "ed1",
+    "role": "DOCUMENTEDITOR",
+    "screen": "Attachment",
+    "file": "21-ed1-Attachment.png",
+    "section": "concept-documents--Attachment",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "ed1",
+    "role": "DOCUMENTEDITOR",
+    "screen": "Document",
+    "file": "22-ed1-Document.png",
+    "section": "concept-documents--Document",
+    "panelVisible": true,
+    "rows": 6
+  },
+  {
+    "user": "ed1",
+    "role": "DOCUMENTEDITOR",
+    "screen": "Document version",
+    "file": "23-ed1-Document-version.png",
+    "section": "concept-documents--DocumentVersion",
+    "panelVisible": true,
+    "rows": 1
+  },
+  {
+    "user": "ed1",
+    "role": "DOCUMENTEDITOR",
+    "screen": "Signature evidence",
+    "file": "24-ed1-Signature-evidence.png",
+    "section": "concept-e-signature--SignatureEvidence",
+    "panelVisible": true,
+    "rows": 1
+  },
+  {
+    "user": "ed1",
+    "role": "DOCUMENTEDITOR",
+    "screen": "Signature request",
+    "file": "25-ed1-Signature-request.png",
+    "section": "concept-e-signature--SignatureRequest",
+    "panelVisible": true,
+    "rows": 1
+  },
+  {
+    "user": "ed1",
+    "role": "DOCUMENTEDITOR",
+    "screen": "Signer",
+    "file": "26-ed1-Signer.png",
+    "section": "concept-e-signature--Signer",
+    "panelVisible": true,
+    "rows": 1
+  },
+  {
+    "user": "ed1",
+    "role": "DOCUMENTEDITOR",
+    "navLinks": 6,
+    "consoleErrors": []
+  },
+  {
+    "user": "ed2",
+    "role": "DOCUMENTEDITOR",
+    "screen": "home",
+    "file": "27-ed2-home.png"
+  },
+  {
+    "user": "ed2",
+    "role": "DOCUMENTEDITOR",
+    "screen": "Attachment",
+    "file": "28-ed2-Attachment.png",
+    "section": "concept-documents--Attachment",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "ed2",
+    "role": "DOCUMENTEDITOR",
+    "screen": "Document",
+    "file": "29-ed2-Document.png",
+    "section": "concept-documents--Document",
+    "panelVisible": true,
+    "rows": 6
+  },
+  {
+    "user": "ed2",
+    "role": "DOCUMENTEDITOR",
+    "screen": "Document version",
+    "file": "30-ed2-Document-version.png",
+    "section": "concept-documents--DocumentVersion",
+    "panelVisible": true,
+    "rows": 1
+  },
+  {
+    "user": "ed2",
+    "role": "DOCUMENTEDITOR",
+    "screen": "Signature evidence",
+    "file": "31-ed2-Signature-evidence.png",
+    "section": "concept-e-signature--SignatureEvidence",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "ed2",
+    "role": "DOCUMENTEDITOR",
+    "screen": "Signature request",
+    "file": "32-ed2-Signature-request.png",
+    "section": "concept-e-signature--SignatureRequest",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "ed2",
+    "role": "DOCUMENTEDITOR",
+    "screen": "Signer",
+    "file": "33-ed2-Signer.png",
+    "section": "concept-e-signature--Signer",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "ed2",
+    "role": "DOCUMENTEDITOR",
+    "navLinks": 6,
+    "consoleErrors": []
+  },
+  {
+    "user": "viewer",
+    "role": "DOCUMENTVIEWER",
+    "screen": "home",
+    "file": "34-viewer-home.png"
+  },
+  {
+    "user": "viewer",
+    "role": "DOCUMENTVIEWER",
+    "screen": "Attachment",
+    "file": "35-viewer-Attachment.png",
+    "section": "concept-documents--Attachment",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "viewer",
+    "role": "DOCUMENTVIEWER",
+    "screen": "Document",
+    "file": "36-viewer-Document.png",
+    "section": "concept-documents--Document",
+    "panelVisible": true,
+    "rows": 4
+  },
+  {
+    "user": "viewer",
+    "role": "DOCUMENTVIEWER",
+    "screen": "Document version",
+    "file": "37-viewer-Document-version.png",
+    "section": "concept-documents--DocumentVersion",
+    "panelVisible": true,
+    "rows": 1
+  },
+  {
+    "user": "viewer",
+    "role": "DOCUMENTVIEWER",
+    "screen": "Signature evidence",
+    "file": "38-viewer-Signature-evidence.png",
+    "section": "concept-e-signature--SignatureEvidence",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "viewer",
+    "role": "DOCUMENTVIEWER",
+    "screen": "Signature request",
+    "file": "39-viewer-Signature-request.png",
+    "section": "concept-e-signature--SignatureRequest",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "viewer",
+    "role": "DOCUMENTVIEWER",
+    "screen": "Signer",
+    "file": "40-viewer-Signer.png",
+    "section": "concept-e-signature--Signer",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "viewer",
+    "role": "DOCUMENTVIEWER",
+    "navLinks": 6,
+    "consoleErrors": []
+  },
+  {
+    "user": "plain",
+    "role": "",
+    "screen": "home",
+    "file": "41-plain-home.png"
+  },
+  {
+    "user": "plain",
+    "role": "",
+    "navLinks": 0,
+    "consoleErrors": []
+  },
+  {
+    "user": "demo-admin",
+    "role": "ADMIN",
+    "screen": "home",
+    "file": "42-demo-admin-home.png"
+  },
+  {
+    "user": "demo-admin",
+    "role": "ADMIN",
+    "screen": "Attachment",
+    "file": "43-demo-admin-Attachment.png",
+    "section": "concept-documents--Attachment",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "demo-admin",
+    "role": "ADMIN",
+    "screen": "Document",
+    "file": "44-demo-admin-Document.png",
+    "section": "concept-documents--Document",
+    "panelVisible": true,
+    "rows": 6
+  },
+  {
+    "user": "demo-admin",
+    "role": "ADMIN",
+    "screen": "Document version",
+    "file": "45-demo-admin-Document-version.png",
+    "section": "concept-documents--DocumentVersion",
+    "panelVisible": true,
+    "rows": 1
+  },
+  {
+    "user": "demo-admin",
+    "role": "ADMIN",
+    "screen": "Signature evidence",
+    "file": "46-demo-admin-Signature-evidence.png",
+    "section": "concept-e-signature--SignatureEvidence",
+    "panelVisible": true,
+    "rows": 4
+  },
+  {
+    "user": "demo-admin",
+    "role": "ADMIN",
+    "screen": "Signature request",
+    "file": "47-demo-admin-Signature-request.png",
+    "section": "concept-e-signature--SignatureRequest",
+    "panelVisible": true,
+    "rows": 9
+  },
+  {
+    "user": "demo-admin",
+    "role": "ADMIN",
+    "screen": "Signer",
+    "file": "48-demo-admin-Signer.png",
+    "section": "concept-e-signature--Signer",
+    "panelVisible": true,
+    "rows": 14
+  },
+  {
+    "user": "demo-admin",
+    "role": "ADMIN",
+    "screen": "Identity ExternalIdentities",
+    "file": "49-demo-admin-Identity-ExternalIdentities.png",
+    "section": "concept-identity--ExternalIdentity",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "demo-admin",
+    "role": "ADMIN",
+    "screen": "Identity Roles",
+    "file": "50-demo-admin-Identity-Roles.png",
+    "section": "concept-identity--Role",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "demo-admin",
+    "role": "ADMIN",
+    "screen": "Identity Users",
+    "file": "51-demo-admin-Identity-Users.png",
+    "section": "concept-identity--User",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "demo-admin",
+    "role": "ADMIN",
+    "screen": "Identity UserRoles",
+    "file": "52-demo-admin-Identity-UserRoles.png",
+    "section": "concept-identity--UserRole",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "demo-admin",
+    "role": "ADMIN",
+    "screen": "Identity UserRolePermissions",
+    "file": "53-demo-admin-Identity-UserRolePermissions.png",
+    "section": "concept-identity--UserRolePermission",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "demo-admin",
+    "role": "ADMIN",
+    "screen": "Store",
+    "file": "54-demo-admin-Store.png",
+    "section": "concept-__store__",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "demo-admin",
+    "role": "ADMIN",
+    "navLinks": 14,
+    "consoleErrors": []
+  },
+  {
+    "user": "demo-documentadmin",
+    "role": "DOCUMENTADMIN",
+    "screen": "home",
+    "file": "55-demo-documentadmin-home.png"
+  },
+  {
+    "user": "demo-documentadmin",
+    "role": "DOCUMENTADMIN",
+    "screen": "Attachment",
+    "file": "56-demo-documentadmin-Attachment.png",
+    "section": "concept-documents--Attachment",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "demo-documentadmin",
+    "role": "DOCUMENTADMIN",
+    "screen": "Document",
+    "file": "57-demo-documentadmin-Document.png",
+    "section": "concept-documents--Document",
+    "panelVisible": true,
+    "rows": 6
+  },
+  {
+    "user": "demo-documentadmin",
+    "role": "DOCUMENTADMIN",
+    "screen": "Document version",
+    "file": "58-demo-documentadmin-Document-version.png",
+    "section": "concept-documents--DocumentVersion",
+    "panelVisible": true,
+    "rows": 1
+  },
+  {
+    "user": "demo-documentadmin",
+    "role": "DOCUMENTADMIN",
+    "screen": "Signature evidence",
+    "file": "59-demo-documentadmin-Signature-evidence.png",
+    "section": "concept-e-signature--SignatureEvidence",
+    "panelVisible": true,
+    "rows": 4
+  },
+  {
+    "user": "demo-documentadmin",
+    "role": "DOCUMENTADMIN",
+    "screen": "Signature request",
+    "file": "60-demo-documentadmin-Signature-request.png",
+    "section": "concept-e-signature--SignatureRequest",
+    "panelVisible": true,
+    "rows": 9
+  },
+  {
+    "user": "demo-documentadmin",
+    "role": "DOCUMENTADMIN",
+    "screen": "Signer",
+    "file": "61-demo-documentadmin-Signer.png",
+    "section": "concept-e-signature--Signer",
+    "panelVisible": true,
+    "rows": 14
+  },
+  {
+    "user": "demo-documentadmin",
+    "role": "DOCUMENTADMIN",
+    "navLinks": 6,
+    "consoleErrors": []
+  },
+  {
+    "user": "demo-documenteditor",
+    "role": "DOCUMENTEDITOR",
+    "screen": "home",
+    "file": "62-demo-documenteditor-home.png"
+  },
+  {
+    "user": "demo-documenteditor",
+    "role": "DOCUMENTEDITOR",
+    "screen": "Attachment",
+    "file": "63-demo-documenteditor-Attachment.png",
+    "section": "concept-documents--Attachment",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "demo-documenteditor",
+    "role": "DOCUMENTEDITOR",
+    "screen": "Document",
+    "file": "64-demo-documenteditor-Document.png",
+    "section": "concept-documents--Document",
+    "panelVisible": true,
+    "rows": 6
+  },
+  {
+    "user": "demo-documenteditor",
+    "role": "DOCUMENTEDITOR",
+    "screen": "Document version",
+    "file": "65-demo-documenteditor-Document-version.png",
+    "section": "concept-documents--DocumentVersion",
+    "panelVisible": true,
+    "rows": 1
+  },
+  {
+    "user": "demo-documenteditor",
+    "role": "DOCUMENTEDITOR",
+    "screen": "Signature evidence",
+    "file": "66-demo-documenteditor-Signature-evidence.png",
+    "section": "concept-e-signature--SignatureEvidence",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "demo-documenteditor",
+    "role": "DOCUMENTEDITOR",
+    "screen": "Signature request",
+    "file": "67-demo-documenteditor-Signature-request.png",
+    "section": "concept-e-signature--SignatureRequest",
+    "panelVisible": true,
+    "rows": 5
+  },
+  {
+    "user": "demo-documenteditor",
+    "role": "DOCUMENTEDITOR",
+    "screen": "Signer",
+    "file": "68-demo-documenteditor-Signer.png",
+    "section": "concept-e-signature--Signer",
+    "panelVisible": true,
+    "rows": 9
+  },
+  {
+    "user": "demo-documenteditor",
+    "role": "DOCUMENTEDITOR",
+    "navLinks": 6,
+    "consoleErrors": []
+  },
+  {
+    "user": "demo-documenteditor2",
+    "role": "DOCUMENTEDITOR",
+    "screen": "home",
+    "file": "69-demo-documenteditor2-home.png"
+  },
+  {
+    "user": "demo-documenteditor2",
+    "role": "DOCUMENTEDITOR",
+    "screen": "Attachment",
+    "file": "70-demo-documenteditor2-Attachment.png",
+    "section": "concept-documents--Attachment",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "demo-documenteditor2",
+    "role": "DOCUMENTEDITOR",
+    "screen": "Document",
+    "file": "71-demo-documenteditor2-Document.png",
+    "section": "concept-documents--Document",
+    "panelVisible": true,
+    "rows": 6
+  },
+  {
+    "user": "demo-documenteditor2",
+    "role": "DOCUMENTEDITOR",
+    "screen": "Document version",
+    "file": "72-demo-documenteditor2-Document-version.png",
+    "section": "concept-documents--DocumentVersion",
+    "panelVisible": true,
+    "rows": 1
+  },
+  {
+    "user": "demo-documenteditor2",
+    "role": "DOCUMENTEDITOR",
+    "screen": "Signature evidence",
+    "file": "73-demo-documenteditor2-Signature-evidence.png",
+    "section": "concept-e-signature--SignatureEvidence",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "demo-documenteditor2",
+    "role": "DOCUMENTEDITOR",
+    "screen": "Signature request",
+    "file": "74-demo-documenteditor2-Signature-request.png",
+    "section": "concept-e-signature--SignatureRequest",
+    "panelVisible": true,
+    "rows": 3
+  },
+  {
+    "user": "demo-documenteditor2",
+    "role": "DOCUMENTEDITOR",
+    "screen": "Signer",
+    "file": "75-demo-documenteditor2-Signer.png",
+    "section": "concept-e-signature--Signer",
+    "panelVisible": true,
+    "rows": 4
+  },
+  {
+    "user": "demo-documenteditor2",
+    "role": "DOCUMENTEDITOR",
+    "navLinks": 6,
+    "consoleErrors": []
+  }
+]

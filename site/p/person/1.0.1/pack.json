@@ -1,0 +1,386 @@
+{
+  "$schema": "../../schemas/pack.schema.json",
+  "dslVersion": "3.0.0",
+  "pack": "person",
+  "version": "1.0.1",
+  "namespace": "com.npdev.person",
+  "description": "NPDev person pack: single register of natural persons and reusable PersonProfile records that sector packs specialize (for example fleet::Driver and delivery::Courier). A person may link optionally to a login string (userId) rather than referencing identity::User, so apps using static keys or external identity providers work without user rows. 'personManager' maintains all persons and profiles; 'personStaff' reads all records; 'selfPerson' reads and edits only their own Person and PersonProfile records (matched by userId or ownerUserId). The three roles are logical: bind them via provides.roleBindings { \"personManager\": ..., \"personStaff\": ..., \"selfPerson\": ... } and grant concept permissions in the importing app's roles[]. Depends on cpf-cnpj@1.0.1 and phone-br@1.0.1.",
+  "category": "other",
+  "author": "NPDev",
+  "packs": [
+    {
+      "pack": "cpf-cnpj",
+      "version": "^1.0.1"
+    },
+    {
+      "pack": "phone-br",
+      "version": "^1.0.1"
+    }
+  ],
+  "metadata": {
+    "summary": "Keeps one canonical record per person and lets the same person hold multiple sector profiles (such as driver, courier, customer or employee) without duplicating personal details. Persons can be active, inactive or blocked, and self-service users see only their own records.",
+    "reviewNotes": [
+      "The identity pack is intentionally not imported in packs[] because DSL 3.0.0 stores user logins as plain strings (userId) rather than referencing identity::User. Say whether you need explicit foreign-key links to identity::User.",
+      "taxId and phone are declared as plain strings in 1.0.0 until the exact domainType names exported by cpf-cnpj@1.0.1 and phone-br@1.0.1 are confirmed for binding. Say whether taxId should be mandatory for all persons.",
+      "PersonProfile copies the person's login into ownerUserId so selfPerson row-level security stays aligned with Person. Say whether staff should be prevented from editing ownerUserId after creation.",
+      "Duplicate detection relies only on unique taxId and userId; two persons with the same name and email are allowed. Say whether email must also be unique.",
+      "Blocking a Person does not automatically deactivate their PersonProfile records."
+    ]
+  },
+  "concepts": [
+    {
+      "name": "Person",
+      "truthLevel": "T2",
+      "ui": {
+        "label": "Person"
+      },
+      "fields": [
+        {
+          "name": "fullName",
+          "type": "string",
+          "required": true,
+          "maxLength": 200,
+          "ui": {
+            "label": "Full name"
+          }
+        },
+        {
+          "name": "preferredName",
+          "type": "string",
+          "required": false,
+          "maxLength": 120,
+          "ui": {
+            "label": "Preferred name"
+          }
+        },
+        {
+          "name": "taxId",
+          "type": "string",
+          "required": false,
+          "unique": true,
+          "maxLength": 20,
+          "ui": {
+            "label": "Tax ID"
+          }
+        },
+        {
+          "name": "email",
+          "type": "string",
+          "required": false,
+          "maxLength": 254,
+          "ui": {
+            "label": "Email"
+          }
+        },
+        {
+          "name": "phone",
+          "type": "string",
+          "required": false,
+          "maxLength": 30,
+          "ui": {
+            "label": "Phone"
+          }
+        },
+        {
+          "name": "birthDate",
+          "type": "date",
+          "required": false,
+          "ui": {
+            "label": "Birth date"
+          }
+        },
+        {
+          "name": "userId",
+          "type": "string",
+          "required": false,
+          "unique": true,
+          "maxLength": 254,
+          "defaultExpression": "$user.id",
+          "ui": {
+            "label": "Login"
+          }
+        },
+        {
+          "name": "status",
+          "type": "enum",
+          "required": true,
+          "default": "ACTIVE",
+          "enumValues": [
+            "ACTIVE",
+            "INACTIVE",
+            "BLOCKED"
+          ],
+          "ui": {
+            "label": "Status"
+          }
+        }
+      ],
+      "lifecycle": {
+        "statusField": "status",
+        "states": [
+          {
+            "value": "ACTIVE",
+            "label": "Active",
+            "initial": true
+          },
+          {
+            "value": "INACTIVE",
+            "label": "Inactive"
+          },
+          {
+            "value": "BLOCKED",
+            "label": "Blocked"
+          }
+        ],
+        "transitions": [
+          {
+            "from": "ACTIVE",
+            "to": "INACTIVE",
+            "event": "PersonDeactivated",
+            "actionLabel": "Deactivate"
+          },
+          {
+            "from": "INACTIVE",
+            "to": "ACTIVE",
+            "event": "PersonReactivated",
+            "actionLabel": "Reactivate"
+          },
+          {
+            "from": "ACTIVE",
+            "to": "BLOCKED",
+            "event": "PersonBlocked",
+            "actionLabel": "Block"
+          },
+          {
+            "from": "BLOCKED",
+            "to": "ACTIVE",
+            "event": "PersonUnblocked",
+            "actionLabel": "Unblock"
+          }
+        ]
+      },
+      "indexes": [
+        {
+          "name": "idx_person_person_name",
+          "fields": [
+            "fullName"
+          ]
+        },
+        {
+          "name": "idx_person_person_status",
+          "fields": [
+            "status"
+          ]
+        }
+      ],
+      "access": {
+        "read": "$user.roles.contains('ADMIN') || $user.roles.contains(role('personManager')) || $user.roles.contains(role('personStaff')) || $user.roles.contains(role('selfPerson')) && userId == $user.id",
+        "write": "$user.roles.contains('ADMIN') || $user.roles.contains(role('personManager')) || $user.roles.contains(role('selfPerson')) && userId == $user.id || $user.roles.contains(role('selfPerson')) && userId == null"
+      }
+    },
+    {
+      "name": "PersonProfile",
+      "truthLevel": "T2",
+      "ui": {
+        "label": "Person profile"
+      },
+      "fields": [
+        {
+          "name": "personId",
+          "type": "reference",
+          "required": true,
+          "ui": {
+            "label": "Person"
+          },
+          "reference": {
+            "target": "Person",
+            "displayField": "fullName",
+            "onDelete": "cascade"
+          }
+        },
+        {
+          "name": "profileCode",
+          "type": "string",
+          "required": true,
+          "unique": true,
+          "maxLength": 40,
+          "ui": {
+            "label": "Profile code"
+          }
+        },
+        {
+          "name": "profileKind",
+          "type": "enum",
+          "required": true,
+          "default": "GENERAL",
+          "enumValues": [
+            "GENERAL",
+            "CUSTOMER",
+            "DRIVER",
+            "COURIER",
+            "EMPLOYEE",
+            "PARTNER"
+          ],
+          "ui": {
+            "label": "Profile kind"
+          }
+        },
+        {
+          "name": "ownerUserId",
+          "type": "string",
+          "required": false,
+          "maxLength": 254,
+          "defaultExpression": "$user.id",
+          "ui": {
+            "label": "Owner login"
+          }
+        },
+        {
+          "name": "active",
+          "type": "boolean",
+          "required": true,
+          "default": true,
+          "ui": {
+            "label": "Active"
+          }
+        },
+        {
+          "name": "notes",
+          "type": "string",
+          "required": false,
+          "maxLength": 1000,
+          "ui": {
+            "label": "Notes"
+          }
+        }
+      ],
+      "indexes": [
+        {
+          "name": "idx_person_profile_person",
+          "fields": [
+            "personId"
+          ]
+        },
+        {
+          "name": "idx_person_profile_kind",
+          "fields": [
+            "profileKind",
+            "active"
+          ]
+        }
+      ],
+      "access": {
+        "read": "$user.roles.contains('ADMIN') || $user.roles.contains(role('personManager')) || $user.roles.contains(role('personStaff')) || $user.roles.contains(role('selfPerson')) && ownerUserId == $user.id",
+        "write": "$user.roles.contains('ADMIN') || $user.roles.contains(role('personManager')) || $user.roles.contains(role('selfPerson')) && ownerUserId == $user.id || $user.roles.contains(role('selfPerson')) && ownerUserId == null"
+      }
+    }
+  ],
+  "events": [
+    {
+      "name": "PersonDeactivated",
+      "payload": [
+        "fullName"
+      ]
+    },
+    {
+      "name": "PersonReactivated",
+      "payload": [
+        "fullName"
+      ]
+    },
+    {
+      "name": "PersonBlocked",
+      "payload": [
+        "fullName"
+      ]
+    },
+    {
+      "name": "PersonUnblocked",
+      "payload": [
+        "fullName"
+      ]
+    }
+  ],
+  "queries": [
+    {
+      "name": "ActivePersons",
+      "concept": "Person",
+      "where": "status == 'ACTIVE'",
+      "orderBy": [
+        "fullName"
+      ]
+    },
+    {
+      "name": "PersonsByStatus",
+      "concept": "Person",
+      "groupBy": [
+        "status"
+      ],
+      "aggregates": [
+        {
+          "name": "total",
+          "fn": "count"
+        }
+      ]
+    },
+    {
+      "name": "ActiveProfilesByKind",
+      "concept": "PersonProfile",
+      "where": "active == true",
+      "groupBy": [
+        "profileKind"
+      ],
+      "aggregates": [
+        {
+          "name": "total",
+          "fn": "count"
+        }
+      ]
+    }
+  ],
+  "screens": [
+    {
+      "name": "Persons",
+      "kind": "list",
+      "concept": "Person",
+      "admin": {
+        "route": "/persons",
+        "surfaces": [
+          "selection",
+          "detail",
+          "transaction"
+        ],
+        "selection": {
+          "columns": [
+            "fullName",
+            "taxId",
+            "email",
+            "phone",
+            "status"
+          ]
+        }
+      }
+    },
+    {
+      "name": "PersonProfiles",
+      "kind": "list",
+      "concept": "PersonProfile",
+      "admin": {
+        "route": "/person-profiles",
+        "surfaces": [
+          "selection",
+          "detail",
+          "transaction"
+        ],
+        "selection": {
+          "columns": [
+            "profileCode",
+            "personId",
+            "profileKind",
+            "active"
+          ]
+        }
+      }
+    }
+  ]
+}

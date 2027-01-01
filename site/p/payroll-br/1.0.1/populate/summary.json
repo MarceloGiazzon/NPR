@@ -1,0 +1,62 @@
+{
+  "rows": 65,
+  "tables": {
+    "payroll-br__PayrollRun": 8,
+    "person__Person": 1,
+    "staff__Team": 1,
+    "staff__Employee": 1,
+    "payroll-br__Payslip": 17,
+    "payroll-br__PayItem": 37
+  },
+  "byIdentity": {
+    "payrollclerk": 35,
+    "payrollmanager": 27,
+    "admin": 3
+  },
+  "requests": 65,
+  "refusals": 0,
+  "countsChecked": {
+    "/api/concepts/payroll_br_pay_items": {
+      "table": "payroll-br__PayItem",
+      "before": 5,
+      "after": 42,
+      "created": 37
+    },
+    "/api/concepts/payroll_br_payroll_runs": {
+      "table": "payroll-br__PayrollRun",
+      "before": 2,
+      "after": 10,
+      "created": 8
+    },
+    "/api/concepts/payroll_br_payslips": {
+      "table": "payroll-br__Payslip",
+      "before": 4,
+      "after": 21,
+      "created": 17
+    },
+    "/api/concepts/person_persons": {
+      "table": "person__Person",
+      "before": 0,
+      "after": 1,
+      "created": 1
+    },
+    "/api/concepts/staff_employees": {
+      "table": "staff__Employee",
+      "before": 2,
+      "after": 3,
+      "created": 1
+    },
+    "/api/concepts/staff_teams": {
+      "table": "staff__Team",
+      "before": 0,
+      "after": 1,
+      "created": 1
+    }
+  },
+  "countsUnchecked": [],
+  "countsConfirmed": 6,
+  "notes": [],
+  "problems": [],
+  "line": "65 row(s) in 6 table(s) by 3 identities, 0 refusals",
+  "seconds": 5.8
+}

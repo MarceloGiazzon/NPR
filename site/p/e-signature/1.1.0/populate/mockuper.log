@@ -1,0 +1,12 @@
+exit code 0
+--- stdout
+enviando para http://127.0.0.1:56104 …
+linhas: documents__Document=5, documents__DocumentVersion=1, e-signature__SignatureRequest=8, e-signature__SignatureEvidence=3, e-signature__Signer=13
+IA: 18 chamada(s), 11165 tokens, 18 do cache
+transições de estado: 19
+aviso: e-signature__SignatureEvidence: FKs ['signatureRequest'] e ['signedDocumentVersion'] sem coerência entre si por documents__DocumentVersion (nenhum pai elegível satisfaz todos os membros); aumente o volume de documents__DocumentVersion, e-signature__SignatureRequest
+aviso: e-signature__SignatureEvidence: 3 linha(s) removidas por UNIQUE ['signatureRequest'] impossível
+enviado: 49 requisição(ões); criados em .mockuper\runs\20261204-035259-7/created.jsonl
+
+--- stderr
+

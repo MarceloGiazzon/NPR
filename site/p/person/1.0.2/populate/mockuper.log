@@ -1,0 +1,10 @@
+exit code 0
+--- stdout
+enviando para http://127.0.0.1:54686 …
+linhas: person__Person=8, person__PersonProfile=20
+IA: 2 chamada(s), 985 tokens, 2 do cache
+transições de estado: 1
+enviado: 29 requisição(ões); criados em .mockuper\runs\20261204-034303-7/created.jsonl
+
+--- stderr
+

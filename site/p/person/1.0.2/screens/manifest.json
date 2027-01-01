@@ -1,0 +1,194 @@
+[
+  {
+    "user": "mgr",
+    "role": "PERSONMANAGER",
+    "screen": "home",
+    "file": "00-mgr-home.png"
+  },
+  {
+    "user": "mgr",
+    "role": "PERSONMANAGER",
+    "screen": "Person",
+    "file": "01-mgr-Person.png",
+    "section": "concept-person--Person",
+    "panelVisible": true,
+    "rows": 9
+  },
+  {
+    "user": "mgr",
+    "role": "PERSONMANAGER",
+    "screen": "Person profile",
+    "file": "02-mgr-Person-profile.png",
+    "section": "concept-person--PersonProfile",
+    "panelVisible": true,
+    "rows": 20
+  },
+  {
+    "user": "mgr",
+    "role": "PERSONMANAGER",
+    "navLinks": 2,
+    "consoleErrors": []
+  },
+  {
+    "user": "staff",
+    "role": "PERSONSTAFF",
+    "screen": "home",
+    "file": "03-staff-home.png"
+  },
+  {
+    "user": "staff",
+    "role": "PERSONSTAFF",
+    "screen": "Person",
+    "file": "04-staff-Person.png",
+    "section": "concept-person--Person",
+    "panelVisible": true,
+    "rows": 9
+  },
+  {
+    "user": "staff",
+    "role": "PERSONSTAFF",
+    "screen": "Person profile",
+    "file": "05-staff-Person-profile.png",
+    "section": "concept-person--PersonProfile",
+    "panelVisible": true,
+    "rows": 20
+  },
+  {
+    "user": "staff",
+    "role": "PERSONSTAFF",
+    "navLinks": 2,
+    "consoleErrors": []
+  },
+  {
+    "user": "alice",
+    "role": "SELFPERSON",
+    "screen": "home",
+    "file": "06-alice-home.png"
+  },
+  {
+    "user": "alice",
+    "role": "SELFPERSON",
+    "screen": "Person",
+    "file": "07-alice-Person.png",
+    "section": "concept-person--Person",
+    "panelVisible": true,
+    "rows": 1
+  },
+  {
+    "user": "alice",
+    "role": "SELFPERSON",
+    "screen": "Person profile",
+    "file": "08-alice-Person-profile.png",
+    "section": "concept-person--PersonProfile",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "alice",
+    "role": "SELFPERSON",
+    "navLinks": 2,
+    "consoleErrors": []
+  },
+  {
+    "user": "bob",
+    "role": "SELFPERSON",
+    "screen": "home",
+    "file": "09-bob-home.png"
+  },
+  {
+    "user": "bob",
+    "role": "SELFPERSON",
+    "screen": "Person",
+    "file": "10-bob-Person.png",
+    "section": "concept-person--Person",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "bob",
+    "role": "SELFPERSON",
+    "screen": "Person profile",
+    "file": "11-bob-Person-profile.png",
+    "section": "concept-person--PersonProfile",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "bob",
+    "role": "SELFPERSON",
+    "navLinks": 2,
+    "consoleErrors": []
+  },
+  {
+    "user": "plain",
+    "role": "",
+    "screen": "home",
+    "file": "12-plain-home.png"
+  },
+  {
+    "user": "plain",
+    "role": "",
+    "navLinks": 0,
+    "consoleErrors": []
+  },
+  {
+    "user": "demo-selfperson",
+    "role": "SELFPERSON",
+    "screen": "home",
+    "file": "13-demo-selfperson-home.png"
+  },
+  {
+    "user": "demo-selfperson",
+    "role": "SELFPERSON",
+    "screen": "Person",
+    "file": "14-demo-selfperson-Person.png",
+    "section": "concept-person--Person",
+    "panelVisible": true,
+    "rows": 1
+  },
+  {
+    "user": "demo-selfperson",
+    "role": "SELFPERSON",
+    "screen": "Person profile",
+    "file": "15-demo-selfperson-Person-profile.png",
+    "section": "concept-person--PersonProfile",
+    "panelVisible": true,
+    "rows": 2
+  },
+  {
+    "user": "demo-selfperson",
+    "role": "SELFPERSON",
+    "navLinks": 2,
+    "consoleErrors": []
+  },
+  {
+    "user": "demo-selfperson2",
+    "role": "SELFPERSON",
+    "screen": "home",
+    "file": "16-demo-selfperson2-home.png"
+  },
+  {
+    "user": "demo-selfperson2",
+    "role": "SELFPERSON",
+    "screen": "Person",
+    "file": "17-demo-selfperson2-Person.png",
+    "section": "concept-person--Person",
+    "panelVisible": true,
+    "rows": 7
+  },
+  {
+    "user": "demo-selfperson2",
+    "role": "SELFPERSON",
+    "screen": "Person profile",
+    "file": "18-demo-selfperson2-Person-profile.png",
+    "section": "concept-person--PersonProfile",
+    "panelVisible": true,
+    "rows": 18
+  },
+  {
+    "user": "demo-selfperson2",
+    "role": "SELFPERSON",
+    "navLinks": 2,
+    "consoleErrors": []
+  }
+]

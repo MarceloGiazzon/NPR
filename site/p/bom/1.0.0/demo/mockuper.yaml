@@ -1,0 +1,79 @@
+# Demo data for bom 1.0.0: DRAFT made by npdev_pack_demo_draft from the pack, its probes and the app's api-docs.
+# The author runs Mockuper once with the AI, adjusts what reads badly (hints, seed), and exports the answers to demo/cache.
+schema_version: 2
+schema: {openapi: api-docs.json}   # the workshop passes the app's saved /v3/api-docs with --openapi
+
+demand: "Demo data for the bom pack: the recipe of each finished product: its components and how much of each. Engineering keeps the bills and moves each one from draft to active; the shop floor reads them and asks for changes that the manager accepts or rejects. A small, believable set of records that shows each concept in use, some records at each stage of their life, texts in Brazilian Portuguese."
+seed: 7
+locale: pt_BR
+period: "2026-01-01/2026-11-15"
+cache_dir: cache
+
+openapi:
+  ref_extensions: [x-npdev-ref]
+  lifecycle_extensions: [x-npdev-lifecycle]
+  ref_description_patterns: ['^id of (\S+)$']
+  unique_extensions: [x-npdev-unique]
+
+tables:
+  products__Product:
+    rows: 1
+    unique: ["sku"]
+    columns:
+      sku: {strategy: local, faker: ean8}   # unique or very long text: made locally, never by the AI
+      description: {strategy: local, faker: sentence}   # unique or very long text: made locally, never by the AI
+  bom__Bom:
+    rows: 8
+    unique: ["code"]
+    columns:
+      validTo: {after: validFrom, gap_days: {min: 0, max: 30}}   # the pack's invariant: validTo is not before validFrom
+      product: {null_rate: 1}   # optional reference to another pack's table: left empty (see notes)
+      code: {strategy: local, faker: ean8}   # unique or very long text: made locally, never by the AI
+  bom__BomLine:
+    per_parent: {bom__Bom: {min: 1, max: 3}}
+    columns:
+      product: {null_rate: 1}   # optional reference to another pack's table: left empty (see notes)
+  bom__BomChangeRequest:
+    per_parent: {bom__Bom: {min: 1, max: 3}}
+    columns:
+      ownerId: {strategy: local, null_rate: 1}   # stamped by the server with the caller (never sent)
+      description: {strategy: local, faker: sentence}   # unique or very long text: made locally, never by the AI
+
+output:
+  api:
+    base_url_env: TARGET_API_URL
+    rps: 20
+    identities:
+      admin: {type: header, header_name: X-Api-Key, value_env: DEMO_ADMIN_KEY, roles: [ADMIN]}
+      bommanager: {type: header, header_name: X-Api-Key, value_env: DEMO_BOMMANAGER_KEY, roles: [BOMMANAGER]}
+      bomuser: {type: header, header_name: X-Api-Key, value_env: DEMO_BOMUSER_KEY, roles: [BOMUSER]}
+      bomuser2: {type: header, header_name: X-Api-Key, value_env: DEMO_BOMUSER_2_KEY, roles: [BOMUSER]}
+    tables:
+      products__Product: {path: /api/concepts/products_products, as: {admin: 1}}
+      bom__Bom:
+        path: /api/concepts/bom_boms
+        as: {bommanager: 8}
+        # `body` sends only the business fields, on the create AND on the lifecycle update: `omit` would re-send the
+        # server-owned values as the create answered them (stale rollups), which the app's invariants may refuse (REG-371).
+        body:
+          code: "{code}"
+          name: "{name}"
+          finishedProductName: "{finishedProductName}"
+          product: "{product}"
+          revision: "{revision}"
+          outputQuantity: "{outputQuantity}"
+          validFrom: "{validFrom}"
+          validTo: "{validTo}"
+          status: "{status}"
+      bom__BomLine: {path: /api/concepts/bom_bom_lines, as: {bommanager: 10}}
+      bom__BomChangeRequest:
+        path: /api/concepts/bom_bom_change_requests
+        as: {bomuser: 5, bomuser2: 5}
+        # `body` sends only the business fields, on the create AND on the lifecycle update: `omit` would re-send the
+        # server-owned values as the create answered them (stale rollups), which the app's invariants may refuse (REG-371).
+        body:
+          bom: "{bom}"
+          title: "{title}"
+          description: "{description}"
+          requestedOn: "{requestedOn}"
+          status: "{status}"

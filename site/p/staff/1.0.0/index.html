@@ -1,0 +1,141 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'>
+<title>staff@1.0.0 — promotion evidence</title><style>
+:root{color-scheme:light dark;--fg:#1d1d1f;--muted:#6e6e73;--line:#d2d2d7;--bg:#fff;--card:#f5f5f7;--ok:#1a7f37;--bad:#c62828;--refuse:#8250df}
+@media (prefers-color-scheme:dark){:root{--fg:#f5f5f7;--muted:#a1a1a6;--line:#3a3a3c;--bg:#161618;--card:#1f1f22;--ok:#3fb950;--bad:#ff7b72;--refuse:#bc8cff}}
+body{font:14px/1.5 system-ui,sans-serif;margin:0;background:var(--bg);color:var(--fg)}
+main{max-width:1200px;margin:0 auto;padding:2rem 1.5rem 4rem}
+h1{font-size:1.6rem;margin:0 0 .25rem}h2{font-size:1.15rem;margin:2.5rem 0 .75rem;border-bottom:1px solid var(--line);padding-bottom:.3rem}
+.muted{color:var(--muted)}.lead{font-size:1.05rem;background:var(--card);border-radius:10px;padding:.9rem 1.1rem;margin:1rem 0}
+table{border-collapse:collapse;width:100%;font-size:13px}th,td{text-align:left;padding:.35rem .5rem;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600}code{font:12px ui-monospace,monospace}
+.ok{color:var(--ok);font-weight:600}.bad{color:var(--bad);font-weight:600}.refuse{color:var(--refuse)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1rem}
+figure{margin:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--card)}
+img{width:100%;display:block}figcaption{padding:.4rem .7rem;font-size:12px}
+</style><main>
+<h1>staff@1.0.0</h1>
+<div class=muted>rung <b>browsed</b> · test run 20261204-013721</div>
+<p class=muted><a href='../../../index.html'>All packs</a> · versions: <b>1.0.0</b></p><p>Depends on: <a href='../../person/1.0.2/index.html'>person <span class=muted>^1.0</span></a>.</p>
+<p>Employees, teams and shifts. An hrManager keeps teams, employee records and shifts; a staffMember reads every team and only their own employee record and shifts (matched by the login stored in userId on the employee and on the shift). Staff members change nothing here. A shift&#x27;s end must be after its start. The employee may point at the person from the person pack. ADMIN reaches everything. Base for schedules, commissions and who serves the customer.</p>
+<div class=lead>24/24 probe steps passed · 12/12 expected refusals held · demo data: 33 row(s) in 4 table(s) by 2 identities, 0 refusals · 13 route(s) read as 7 identities, 0 violation(s) · 37 screenshot(s) for 7 identities</div>
+<p class=muted>Each probe step below declared, before the run, who acts and what status the app must answer; the result column is what the running app answered. A step expecting 4xx is a refusal the pack's rules must hold.</p>
+<h2>Ladder</h2><table><tr><th>step</th><th>result</th><th>seconds</th><th>detail</th></tr>
+<tr><td>static</td><td class=ok>pass</td><td>0.05</td><td></td></tr>
+<tr><td>compose</td><td class=ok>pass</td><td>4.09</td><td>with cpf-cnpj, phone-br, person</td></tr>
+<tr><td>access-lint</td><td class=ok>pass</td><td>0.0</td><td></td></tr>
+<tr><td>model-map</td><td class=ok>pass</td><td>0.28</td><td>5 concept(s) drawn</td></tr>
+<tr><td>behavior-probes</td><td class=ok>pass</td><td>118.45</td><td>1 probe file(s), 24 step(s)</td></tr>
+<tr><td>populate</td><td class=ok>pass</td><td>64.83</td><td>33 row(s) in 4 table(s) by 2 identities, 0 refusals</td></tr>
+<tr><td>exposure-matrix</td><td class=ok>pass</td><td>60.39</td><td>5 concept route(s) read as 7 identities, no role reads a system concept</td></tr>
+<tr><td>screens</td><td class=ok>pass</td><td>66.22</td><td>37 screenshot(s) for 7 identities</td></tr>
+</table>
+<h2>Probes: expected before, observed during the run</h2>
+<table><tr><th>#</th><th>step</th><th>as</th><th>request</th><th>expected</th><th>result</th></tr>
+<tr><td>1</td><td>setup: an admin registers the person the records point at</td><td>admin <span class=muted>(ADMIN)</span></td><td><code>POST /api/person_persons</code></td><td class=>201</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>2</td><td>the hrManager creates a team</td><td>mgr <span class=muted>(HRMANAGER)</span></td><td><code>POST /api/staff_teams</code></td><td class=>201</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>3</td><td>a staffMember cannot create a team</td><td>u1 <span class=muted>(STAFFMEMBER)</span></td><td><code>POST /api/staff_teams</code></td><td class=refuse>403 or 404 refusal</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>4</td><td>a staffMember reads the team</td><td>u1 <span class=muted>(STAFFMEMBER)</span></td><td><code>GET /api/staff_teams/${teamId}</code></td><td class=>200</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>5</td><td>a staffMember cannot change the team</td><td>u1 <span class=muted>(STAFFMEMBER)</span></td><td><code>PUT /api/staff_teams/${teamId}</code></td><td class=refuse>403 or 404 refusal</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>6</td><td>a user with no role cannot read the team</td><td>plain</td><td><code>GET /api/staff_teams/${teamId}</code></td><td class=refuse>403 or 404 refusal</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>7</td><td>a team without a required field is refused</td><td>mgr <span class=muted>(HRMANAGER)</span></td><td><code>POST /api/staff_teams</code></td><td class=refuse>400 or 422 refusal</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>8</td><td>the hrManager creates a employee</td><td>mgr <span class=muted>(HRMANAGER)</span></td><td><code>POST /api/staff_employees</code></td><td class=>201</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>9</td><td>u1 reads the employee that carries their login</td><td>u1 <span class=muted>(STAFFMEMBER)</span></td><td><code>GET /api/staff_employees/${employeeId}</code></td><td class=>200</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>10</td><td>u2 cannot read u1&#x27;s employee</td><td>u2 <span class=muted>(STAFFMEMBER)</span></td><td><code>GET /api/staff_employees/${employeeId}</code></td><td class=refuse>403 or 404 refusal</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>11</td><td>u1 cannot change their own employee</td><td>u1 <span class=muted>(STAFFMEMBER)</span></td><td><code>PUT /api/staff_employees/${employeeId}</code></td><td class=refuse>403 or 404 refusal</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>12</td><td>u2 lists employee rows and sees none of u1&#x27;s</td><td>u2 <span class=muted>(STAFFMEMBER)</span></td><td><code>GET /api/staff_employees</code></td><td class=>200</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>13</td><td>u1 lists employee rows and sees theirs</td><td>u1 <span class=muted>(STAFFMEMBER)</span></td><td><code>GET /api/staff_employees</code></td><td class=>200</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>14</td><td>a user with no role cannot read the employee</td><td>plain</td><td><code>GET /api/staff_employees/${employeeId}</code></td><td class=refuse>403 or 404 refusal</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>15</td><td>the hrManager links a employee to the other pack&#x27;s record</td><td>admin <span class=muted>(ADMIN)</span></td><td><code>POST /api/staff_employees</code></td><td class=>201</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>16</td><td>a employee without a required field is refused</td><td>mgr <span class=muted>(HRMANAGER)</span></td><td><code>POST /api/staff_employees</code></td><td class=refuse>400 or 422 refusal</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>17</td><td>the hrManager creates a shift</td><td>mgr <span class=muted>(HRMANAGER)</span></td><td><code>POST /api/staff_shifts</code></td><td class=>201</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>18</td><td>u1 reads the shift that carries their login</td><td>u1 <span class=muted>(STAFFMEMBER)</span></td><td><code>GET /api/staff_shifts/${shiftId}</code></td><td class=>200</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>19</td><td>u2 cannot read u1&#x27;s shift</td><td>u2 <span class=muted>(STAFFMEMBER)</span></td><td><code>GET /api/staff_shifts/${shiftId}</code></td><td class=refuse>403 or 404 refusal</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>20</td><td>u1 cannot change their own shift</td><td>u1 <span class=muted>(STAFFMEMBER)</span></td><td><code>PUT /api/staff_shifts/${shiftId}</code></td><td class=refuse>403 or 404 refusal</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>21</td><td>u2 lists shift rows and sees none of u1&#x27;s</td><td>u2 <span class=muted>(STAFFMEMBER)</span></td><td><code>GET /api/staff_shifts</code></td><td class=>200</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>22</td><td>u1 lists shift rows and sees theirs</td><td>u1 <span class=muted>(STAFFMEMBER)</span></td><td><code>GET /api/staff_shifts</code></td><td class=>200</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>23</td><td>a user with no role cannot read the shift</td><td>plain</td><td><code>GET /api/staff_shifts/${shiftId}</code></td><td class=refuse>403 or 404 refusal</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>24</td><td>a shift that breaks the rule &#x27;ShiftEndAfterStart&#x27; is refused</td><td>mgr <span class=muted>(HRMANAGER)</span></td><td><code>POST /api/staff_shifts</code></td><td class=refuse>400 or 422 refusal</td><td><span class=ok>as expected</span></td></tr>
+</table>
+<h2>Demo data: what Mockuper loaded, and what the app counted back</h2>
+<p>33 row(s) in 4 table(s) by 2 identities, 0 refusals. Files: <a href='populate/summary.json'>summary.json</a>, <a href='populate/plan.json'>plan.json</a>, <a href='populate/requests.jsonl'>requests.jsonl</a>, <a href='populate/created.jsonl'>created.jsonl</a>.</p>
+<table><tr><th>route</th><th>table</th><th>created</th><th>count before</th><th>count after</th></tr>
+<tr><td><code>/api/concepts/person_persons</code></td><td>person__Person</td><td>1</td><td>1</td><td class=ok>2</td></tr>
+<tr><td><code>/api/concepts/staff_employees</code></td><td>staff__Employee</td><td>8</td><td>2</td><td class=ok>10</td></tr>
+<tr><td><code>/api/concepts/staff_shifts</code></td><td>staff__Shift</td><td>16</td><td>1</td><td class=ok>17</td></tr>
+<tr><td><code>/api/concepts/staff_teams</code></td><td>staff__Team</td><td>8</td><td>1</td><td class=ok>9</td></tr>
+</table>
+<p class=muted>Rows created per identity: admin 1, hrmanager 32</p>
+<h2>Exposure matrix: what each identity could read</h2><table><tr><th>route</th><th>admin</th><th>demo-admin</th><th>demo-hrmanager</th><th>mgr</th><th>plain</th><th>u1</th><th>u2</th></tr>
+<tr><td><code>/api/identity_credentials</code></td><td class=refuse>404</td><td class=refuse>404</td><td class=refuse>404</td><td class=refuse>404</td><td class=refuse>404</td><td class=refuse>404</td><td class=refuse>404</td></tr>
+<tr><td><code>/api/identity_password_reset_tokens</code></td><td class=refuse>404</td><td class=refuse>404</td><td class=refuse>404</td><td class=refuse>404</td><td class=refuse>404</td><td class=refuse>404</td><td class=refuse>404</td></tr>
+<tr><td><code>/api/identity_user_mfas</code></td><td class=refuse>404</td><td class=refuse>404</td><td class=refuse>404</td><td class=refuse>404</td><td class=refuse>404</td><td class=refuse>404</td><td class=refuse>404</td></tr>
+<tr><td><code>/api/identity_user_sessions</code></td><td class=refuse>404</td><td class=refuse>404</td><td class=refuse>404</td><td class=refuse>404</td><td class=refuse>404</td><td class=refuse>404</td><td class=refuse>404</td></tr>
+<tr><td><code>credentials</code></td><td class=refuse>400</td><td class=refuse>400</td><td class=refuse>400</td><td class=refuse>400</td><td class=refuse>400</td><td class=refuse>400</td><td class=refuse>400</td></tr>
+<tr><td><code>password_reset_tokens</code></td><td class=refuse>400</td><td class=refuse>400</td><td class=refuse>400</td><td class=refuse>400</td><td class=refuse>400</td><td class=refuse>400</td><td class=refuse>400</td></tr>
+<tr><td><code>person_person_profiles</code></td><td class=ok>200 · 0 row(s)</td><td class=ok>200 · 0 row(s)</td><td class=ok>200 · 0 row(s)</td><td class=ok>200 · 0 row(s)</td><td class=refuse>403</td><td class=ok>200 · 0 row(s)</td><td class=ok>200 · 0 row(s)</td></tr>
+<tr><td><code>person_persons</code></td><td class=ok>200 · 2 row(s)</td><td class=ok>200 · 2 row(s)</td><td class=ok>200 · 0 row(s)</td><td class=ok>200 · 0 row(s)</td><td class=refuse>403</td><td class=ok>200 · 0 row(s)</td><td class=ok>200 · 0 row(s)</td></tr>
+<tr><td><code>staff_employees</code></td><td class=ok>200 · 10 row(s)</td><td class=ok>200 · 10 row(s)</td><td class=ok>200 · 10 row(s)</td><td class=ok>200 · 10 row(s)</td><td class=refuse>403</td><td class=ok>200 · 2 row(s)</td><td class=ok>200 · 0 row(s)</td></tr>
+<tr><td><code>staff_shifts</code></td><td class=ok>200 · 17 row(s)</td><td class=ok>200 · 17 row(s)</td><td class=ok>200 · 17 row(s)</td><td class=ok>200 · 17 row(s)</td><td class=refuse>403</td><td class=ok>200 · 1 row(s)</td><td class=ok>200 · 0 row(s)</td></tr>
+<tr><td><code>staff_teams</code></td><td class=ok>200 · 9 row(s)</td><td class=ok>200 · 9 row(s)</td><td class=ok>200 · 9 row(s)</td><td class=ok>200 · 9 row(s)</td><td class=refuse>403</td><td class=ok>200 · 9 row(s)</td><td class=ok>200 · 9 row(s)</td></tr>
+<tr><td><code>user_mfas</code></td><td class=refuse>400</td><td class=refuse>400</td><td class=refuse>400</td><td class=refuse>400</td><td class=refuse>400</td><td class=refuse>400</td><td class=refuse>400</td></tr>
+<tr><td><code>user_sessions</code></td><td class=refuse>400</td><td class=refuse>400</td><td class=refuse>400</td><td class=refuse>400</td><td class=refuse>400</td><td class=refuse>400</td><td class=refuse>400</td></tr>
+</table>
+<h2>Model map</h2>
+<p><a href="../../../viewer.html?graph=p%2Fstaff%2F1.0.0%2Fmodel-graph.json&amp;pack=staff">Open the model map</a>: this pack's concepts, references, lifecycles and processes, drawn from its own definition (the pack under test is in focus, its dependencies are grey). The comparison lists what a consumer of the older version would break on, and suggests the version increment.</p>
+<h2>Screens per identity</h2>
+<h3>admin <small class=muted>role ADMIN</small></h3><div class=grid>
+<figure><a href='screens/00-admin-home.png'><img loading=lazy src='screens/00-admin-home.png' alt='home'></a><figcaption>home</figcaption></figure>
+<figure><a href='screens/01-admin-Person.png'><img loading=lazy src='screens/01-admin-Person.png' alt='Person'></a><figcaption>Person · 2 row(s)</figcaption></figure>
+<figure><a href='screens/02-admin-Person-profile.png'><img loading=lazy src='screens/02-admin-Person-profile.png' alt='Person profile'></a><figcaption>Person profile · 0 row(s)</figcaption></figure>
+<figure><a href='screens/03-admin-Employee.png'><img loading=lazy src='screens/03-admin-Employee.png' alt='Employee'></a><figcaption>Employee · 10 row(s)</figcaption></figure>
+<figure><a href='screens/04-admin-Shift.png'><img loading=lazy src='screens/04-admin-Shift.png' alt='Shift'></a><figcaption>Shift · 17 row(s)</figcaption></figure>
+<figure><a href='screens/05-admin-Team.png'><img loading=lazy src='screens/05-admin-Team.png' alt='Team'></a><figcaption>Team · 9 row(s)</figcaption></figure>
+</div>
+<h3>mgr <small class=muted>role HRMANAGER</small></h3><div class=grid>
+<figure><a href='screens/06-mgr-home.png'><img loading=lazy src='screens/06-mgr-home.png' alt='home'></a><figcaption>home</figcaption></figure>
+<figure><a href='screens/07-mgr-Person.png'><img loading=lazy src='screens/07-mgr-Person.png' alt='Person'></a><figcaption>Person · 0 row(s)</figcaption></figure>
+<figure><a href='screens/08-mgr-Person-profile.png'><img loading=lazy src='screens/08-mgr-Person-profile.png' alt='Person profile'></a><figcaption>Person profile · 0 row(s)</figcaption></figure>
+<figure><a href='screens/09-mgr-Employee.png'><img loading=lazy src='screens/09-mgr-Employee.png' alt='Employee'></a><figcaption>Employee · 10 row(s)</figcaption></figure>
+<figure><a href='screens/10-mgr-Shift.png'><img loading=lazy src='screens/10-mgr-Shift.png' alt='Shift'></a><figcaption>Shift · 17 row(s)</figcaption></figure>
+<figure><a href='screens/11-mgr-Team.png'><img loading=lazy src='screens/11-mgr-Team.png' alt='Team'></a><figcaption>Team · 9 row(s)</figcaption></figure>
+</div>
+<h3>u1 <small class=muted>role STAFFMEMBER</small></h3><div class=grid>
+<figure><a href='screens/12-u1-home.png'><img loading=lazy src='screens/12-u1-home.png' alt='home'></a><figcaption>home</figcaption></figure>
+<figure><a href='screens/13-u1-Person.png'><img loading=lazy src='screens/13-u1-Person.png' alt='Person'></a><figcaption>Person · 0 row(s)</figcaption></figure>
+<figure><a href='screens/14-u1-Person-profile.png'><img loading=lazy src='screens/14-u1-Person-profile.png' alt='Person profile'></a><figcaption>Person profile · 0 row(s)</figcaption></figure>
+<figure><a href='screens/15-u1-Employee.png'><img loading=lazy src='screens/15-u1-Employee.png' alt='Employee'></a><figcaption>Employee · 2 row(s)</figcaption></figure>
+<figure><a href='screens/16-u1-Shift.png'><img loading=lazy src='screens/16-u1-Shift.png' alt='Shift'></a><figcaption>Shift · 1 row(s)</figcaption></figure>
+<figure><a href='screens/17-u1-Team.png'><img loading=lazy src='screens/17-u1-Team.png' alt='Team'></a><figcaption>Team · 9 row(s)</figcaption></figure>
+</div>
+<h3>u2 <small class=muted>role STAFFMEMBER</small></h3><div class=grid>
+<figure><a href='screens/18-u2-home.png'><img loading=lazy src='screens/18-u2-home.png' alt='home'></a><figcaption>home</figcaption></figure>
+<figure><a href='screens/19-u2-Person.png'><img loading=lazy src='screens/19-u2-Person.png' alt='Person'></a><figcaption>Person · 0 row(s)</figcaption></figure>
+<figure><a href='screens/20-u2-Person-profile.png'><img loading=lazy src='screens/20-u2-Person-profile.png' alt='Person profile'></a><figcaption>Person profile · 0 row(s)</figcaption></figure>
+<figure><a href='screens/21-u2-Employee.png'><img loading=lazy src='screens/21-u2-Employee.png' alt='Employee'></a><figcaption>Employee · 0 row(s)</figcaption></figure>
+<figure><a href='screens/22-u2-Shift.png'><img loading=lazy src='screens/22-u2-Shift.png' alt='Shift'></a><figcaption>Shift · 0 row(s)</figcaption></figure>
+<figure><a href='screens/23-u2-Team.png'><img loading=lazy src='screens/23-u2-Team.png' alt='Team'></a><figcaption>Team · 9 row(s)</figcaption></figure>
+</div>
+<h3>plain <small class=muted>role </small></h3><div class=grid>
+<figure><a href='screens/24-plain-home.png'><img loading=lazy src='screens/24-plain-home.png' alt='home'></a><figcaption>home</figcaption></figure>
+</div>
+<h3>demo-admin <small class=muted>role ADMIN</small></h3><div class=grid>
+<figure><a href='screens/25-demo-admin-home.png'><img loading=lazy src='screens/25-demo-admin-home.png' alt='home'></a><figcaption>home</figcaption></figure>
+<figure><a href='screens/26-demo-admin-Person.png'><img loading=lazy src='screens/26-demo-admin-Person.png' alt='Person'></a><figcaption>Person · 2 row(s)</figcaption></figure>
+<figure><a href='screens/27-demo-admin-Person-profile.png'><img loading=lazy src='screens/27-demo-admin-Person-profile.png' alt='Person profile'></a><figcaption>Person profile · 0 row(s)</figcaption></figure>
+<figure><a href='screens/28-demo-admin-Employee.png'><img loading=lazy src='screens/28-demo-admin-Employee.png' alt='Employee'></a><figcaption>Employee · 10 row(s)</figcaption></figure>
+<figure><a href='screens/29-demo-admin-Shift.png'><img loading=lazy src='screens/29-demo-admin-Shift.png' alt='Shift'></a><figcaption>Shift · 17 row(s)</figcaption></figure>
+<figure><a href='screens/30-demo-admin-Team.png'><img loading=lazy src='screens/30-demo-admin-Team.png' alt='Team'></a><figcaption>Team · 9 row(s)</figcaption></figure>
+</div>
+<h3>demo-hrmanager <small class=muted>role HRMANAGER</small></h3><div class=grid>
+<figure><a href='screens/31-demo-hrmanager-home.png'><img loading=lazy src='screens/31-demo-hrmanager-home.png' alt='home'></a><figcaption>home</figcaption></figure>
+<figure><a href='screens/32-demo-hrmanager-Person.png'><img loading=lazy src='screens/32-demo-hrmanager-Person.png' alt='Person'></a><figcaption>Person · 0 row(s)</figcaption></figure>
+<figure><a href='screens/33-demo-hrmanager-Person-profile.png'><img loading=lazy src='screens/33-demo-hrmanager-Person-profile.png' alt='Person profile'></a><figcaption>Person profile · 0 row(s)</figcaption></figure>
+<figure><a href='screens/34-demo-hrmanager-Employee.png'><img loading=lazy src='screens/34-demo-hrmanager-Employee.png' alt='Employee'></a><figcaption>Employee · 10 row(s)</figcaption></figure>
+<figure><a href='screens/35-demo-hrmanager-Shift.png'><img loading=lazy src='screens/35-demo-hrmanager-Shift.png' alt='Shift'></a><figcaption>Shift · 17 row(s)</figcaption></figure>
+<figure><a href='screens/36-demo-hrmanager-Team.png'><img loading=lazy src='screens/36-demo-hrmanager-Team.png' alt='Team'></a><figcaption>Team · 9 row(s)</figcaption></figure>
+</div>
+<h2>Raw files</h2><ul><li><a href='pack.json'>pack.json</a></li><li><a href='evidence.json'>evidence.json</a></li><li><a href='probe-plan.json'>probe-plan.json</a></li><li><a href='exposure-matrix.json'>exposure-matrix.json</a></li><li><a href='test-verdict.json'>test-verdict.json</a></li><li><a href='model-graph.json'>model-graph.json</a></li><li><a href='seeds.json'>seeds.json</a></li></ul>
+<h2>Seeds</h2>
+<p>Demo data the pack ships for Mockuper: <a href='demo/identities.json'>identities.json</a>, <a href='demo/mockuper.yaml'>mockuper.yaml</a> (and 13 cached answer file(s), not published).</p>
+<p class=muted>The list of demo files is in <a href='seeds.json'>seeds.json</a>.</p>
+</main></html>

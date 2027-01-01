@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "npdev-pack-verdict.v1",
+  "pack": "e-signature",
+  "version": "1.0.0",
+  "status": "secure",
+  "steps": [
+    {
+      "step": "static",
+      "result": "pass",
+      "seconds": 0.02
+    },
+    {
+      "step": "compose",
+      "result": "pass",
+      "seconds": 0.78,
+      "detail": "with no dependencies"
+    },
+    {
+      "step": "access-lint",
+      "result": "pass",
+      "seconds": 0.0
+    },
+    {
+      "step": "behavior-probes",
+      "result": "skipped",
+      "seconds": 0.02,
+      "detail": "the pack delivered no probes/*.json and none could be derived from its declarations"
+    }
+  ]
+}

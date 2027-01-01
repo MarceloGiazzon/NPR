@@ -1,0 +1,21 @@
+{
+  "schemaVersion": "npdev-pack-demo.v1",
+  "targetUrlEnv": "TARGET_API_URL",
+  "identities": [
+    {
+      "name": "paymentsmanager",
+      "role": "PAYMENTSMANAGER",
+      "keyEnv": "DEMO_PAYMENTSMANAGER_KEY"
+    },
+    {
+      "name": "paymentsoperator",
+      "role": "PAYMENTSOPERATOR",
+      "keyEnv": "DEMO_PAYMENTSOPERATOR_KEY"
+    },
+    {
+      "name": "paymentsoperator2",
+      "role": "PAYMENTSOPERATOR",
+      "keyEnv": "DEMO_PAYMENTSOPERATOR_2_KEY"
+    }
+  ]
+}

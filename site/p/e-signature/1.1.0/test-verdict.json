@@ -1,0 +1,63 @@
+{
+  "schemaVersion": "npdev-pack-verdict.v1",
+  "pack": "e-signature",
+  "version": "1.1.0",
+  "status": "browsed",
+  "steps": [
+    {
+      "step": "static",
+      "result": "pass",
+      "seconds": 0.02
+    },
+    {
+      "step": "compose",
+      "result": "pass",
+      "seconds": 3.52,
+      "detail": "with identity, documents"
+    },
+    {
+      "step": "access-lint",
+      "result": "pass",
+      "seconds": 0.02,
+      "detail": "1 warning(s)"
+    },
+    {
+      "step": "model-map",
+      "result": "pass",
+      "seconds": 0.27,
+      "detail": "15 concept(s) drawn",
+      "evidence": "model-map/model-map.html"
+    },
+    {
+      "step": "behavior-probes",
+      "result": "pass",
+      "seconds": 173.83,
+      "detail": "1 probe file(s), 30 step(s)",
+      "evidence": "probes.json"
+    },
+    {
+      "step": "populate",
+      "result": "pass",
+      "seconds": 122.83,
+      "detail": "30 row(s) in 5 table(s) by 4 identities, 0 refusals",
+      "evidence": "populate/summary.json"
+    },
+    {
+      "step": "exposure-matrix",
+      "result": "pass",
+      "seconds": 116.69,
+      "detail": "11 concept route(s) read as 10 identities, no role reads a system concept",
+      "evidence": "exposure-matrix.json"
+    },
+    {
+      "step": "screens",
+      "result": "pass",
+      "seconds": 124.58,
+      "detail": "76 screenshot(s) for 10 identities",
+      "evidence": "screens/gallery.html"
+    }
+  ],
+  "feedbackForAi": [
+    "(warning) Signer.access.delete - the parentField rule in access.write is not consulted when e-signature::SignatureRequest is deleted (onDelete cascade: the database deletes the Signer rows) - guard e-signature::SignatureRequest with access.delete, or use onDelete restrict"
+  ]
+}

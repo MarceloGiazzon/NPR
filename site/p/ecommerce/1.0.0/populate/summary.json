@@ -1,0 +1,119 @@
+{
+  "rows": 54,
+  "tables": {
+    "contacts__Organization": 1,
+    "contacts__Address": 1,
+    "ecommerce__Cart": 8,
+    "inventory__Warehouse": 1,
+    "payments__PaymentMethod": 1,
+    "payments__Payment": 1,
+    "products__Product": 1,
+    "ecommerce__StoreListing": 8,
+    "ecommerce__CartItem": 18,
+    "sales__Customer": 1,
+    "sales__SalesOrder": 1,
+    "shipping__Carrier": 1,
+    "shipping__Shipment": 1,
+    "ecommerce__OnlineOrder": 10
+  },
+  "byIdentity": {
+    "admin": 10,
+    "shopper": 23,
+    "shopper2": 3,
+    "shopmanager": 18
+  },
+  "requests": 83,
+  "refusals": 0,
+  "countsChecked": {
+    "/api/concepts/contacts_address": {
+      "table": "contacts__Address",
+      "before": 0,
+      "after": 1,
+      "created": 1
+    },
+    "/api/concepts/contacts_organizations": {
+      "table": "contacts__Organization",
+      "before": 1,
+      "after": 2,
+      "created": 1
+    },
+    "/api/concepts/ecommerce_cart_items": {
+      "table": "ecommerce__CartItem",
+      "before": 1,
+      "after": 19,
+      "created": 18
+    },
+    "/api/concepts/ecommerce_carts": {
+      "table": "ecommerce__Cart",
+      "before": 1,
+      "after": 9,
+      "created": 8
+    },
+    "/api/concepts/ecommerce_online_orders": {
+      "table": "ecommerce__OnlineOrder",
+      "before": 2,
+      "after": 12,
+      "created": 10
+    },
+    "/api/concepts/ecommerce_store_listings": {
+      "table": "ecommerce__StoreListing",
+      "before": 2,
+      "after": 10,
+      "created": 8
+    },
+    "/api/concepts/inventory_warehouses": {
+      "table": "inventory__Warehouse",
+      "before": 0,
+      "after": 1,
+      "created": 1
+    },
+    "/api/concepts/payments_payment_methods": {
+      "table": "payments__PaymentMethod",
+      "before": 1,
+      "after": 2,
+      "created": 1
+    },
+    "/api/concepts/payments_payments": {
+      "table": "payments__Payment",
+      "before": 1,
+      "after": 2,
+      "created": 1
+    },
+    "/api/concepts/products_products": {
+      "table": "products__Product",
+      "before": 1,
+      "after": 2,
+      "created": 1
+    },
+    "/api/concepts/sales_customers": {
+      "table": "sales__Customer",
+      "before": 1,
+      "after": 2,
+      "created": 1
+    },
+    "/api/concepts/sales_sales_orders": {
+      "table": "sales__SalesOrder",
+      "before": 1,
+      "after": 2,
+      "created": 1
+    },
+    "/api/concepts/shipping_carriers": {
+      "table": "shipping__Carrier",
+      "before": 0,
+      "after": 1,
+      "created": 1
+    },
+    "/api/concepts/shipping_shipments": {
+      "table": "shipping__Shipment",
+      "before": 1,
+      "after": 2,
+      "created": 1
+    }
+  },
+  "countsUnchecked": [],
+  "countsConfirmed": 14,
+  "notes": [],
+  "problems": [],
+  "line": "54 row(s) in 14 table(s) by 4 identities, 0 refusals",
+  "seconds": 7.3
+}

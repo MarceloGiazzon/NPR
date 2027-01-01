@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "npdev-pack-evidence.v1",
+  "pack": "staff",
+  "version": "1.0.0",
+  "run": "20261204-013721",
+  "builtAt": "2026-12-04T03:51:27Z",
+  "summary": {
+    "probeSteps": 24,
+    "probeStepsPassed": 24,
+    "refusalsExpected": 12,
+    "refusalsHeld": 12,
+    "exposureRoutes": 13,
+    "exposureIdentities": 7,
+    "exposureViolations": 0,
+    "screenshots": 37,
+    "screenshotIdentities": 7,
+    "demoRows": 33,
+    "demoIdentities": 2,
+    "demoRefusals": 0,
+    "line": "24/24 probe steps passed · 12/12 expected refusals held · demo data: 33 row(s) in 4 table(s) by 2 identities, 0 refusals · 13 route(s) read as 7 identities, 0 violation(s) · 37 screenshot(s) for 7 identities",
+    "rung": "browsed"
+  },
+  "logs": [
+    "build.log",
+    "generate.log",
+    "start.log"
+  ],
+  "modelMap": true,
+  "modelGraph": true
+}

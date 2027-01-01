@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "npdev-pack-evidence.v1",
+  "pack": "payroll-br",
+  "version": "1.0.1",
+  "run": "20261204-032912",
+  "builtAt": "2026-12-04T03:51:12Z",
+  "summary": {
+    "probeSteps": 103,
+    "probeStepsPassed": 103,
+    "refusalsExpected": 46,
+    "refusalsHeld": 46,
+    "exposureRoutes": 16,
+    "exposureIdentities": 10,
+    "exposureViolations": 0,
+    "screenshots": 82,
+    "screenshotIdentities": 10,
+    "demoRows": 65,
+    "demoIdentities": 3,
+    "demoRefusals": 0,
+    "line": "103/103 probe steps passed · 46/46 expected refusals held · demo data: 65 row(s) in 6 table(s) by 3 identities, 0 refusals · 16 route(s) read as 10 identities, 0 violation(s) · 82 screenshot(s) for 10 identities",
+    "rung": "browsed"
+  },
+  "logs": [
+    "build.log",
+    "generate.log",
+    "start.log"
+  ],
+  "modelMap": true,
+  "modelGraph": true
+}

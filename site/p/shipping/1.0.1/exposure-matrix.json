@@ -1,0 +1,686 @@
+{
+  "matrix": {
+    "contacts_address": {
+      "admin": {
+        "read": 200,
+        "rows": 1
+      },
+      "mgr": {
+        "read": 200,
+        "rows": 1
+      },
+      "disp": {
+        "read": 200,
+        "rows": 1
+      },
+      "agent": {
+        "read": 200,
+        "rows": 1
+      },
+      "plain": {
+        "read": 403,
+        "rows": 0
+      },
+      "demo-admin": {
+        "read": 200,
+        "rows": 1
+      },
+      "demo-dispatcher": {
+        "read": 200,
+        "rows": 1
+      },
+      "demo-shippingmanager": {
+        "read": 200,
+        "rows": 1
+      }
+    },
+    "contacts_contacts": {
+      "admin": {
+        "read": 200,
+        "rows": 0
+      },
+      "mgr": {
+        "read": 200,
+        "rows": 0
+      },
+      "disp": {
+        "read": 200,
+        "rows": 0
+      },
+      "agent": {
+        "read": 200,
+        "rows": 0
+      },
+      "plain": {
+        "read": 403,
+        "rows": 0
+      },
+      "demo-admin": {
+        "read": 200,
+        "rows": 0
+      },
+      "demo-dispatcher": {
+        "read": 200,
+        "rows": 0
+      },
+      "demo-shippingmanager": {
+        "read": 200,
+        "rows": 0
+      }
+    },
+    "contacts_organizations": {
+      "admin": {
+        "read": 200,
+        "rows": 7
+      },
+      "mgr": {
+        "read": 200,
+        "rows": 7
+      },
+      "disp": {
+        "read": 200,
+        "rows": 7
+      },
+      "agent": {
+        "read": 200,
+        "rows": 7
+      },
+      "plain": {
+        "read": 403,
+        "rows": 0
+      },
+      "demo-admin": {
+        "read": 200,
+        "rows": 7
+      },
+      "demo-dispatcher": {
+        "read": 200,
+        "rows": 7
+      },
+      "demo-shippingmanager": {
+        "read": 200,
+        "rows": 7
+      }
+    },
+    "inventory_stock_items": {
+      "admin": {
+        "read": 200,
+        "rows": 0
+      },
+      "mgr": {
+        "read": 200,
+        "rows": 0
+      },
+      "disp": {
+        "read": 200,
+        "rows": 0
+      },
+      "agent": {
+        "read": 200,
+        "rows": 0
+      },
+      "plain": {
+        "read": 403,
+        "rows": 0
+      },
+      "demo-admin": {
+        "read": 200,
+        "rows": 0
+      },
+      "demo-dispatcher": {
+        "read": 200,
+        "rows": 0
+      },
+      "demo-shippingmanager": {
+        "read": 200,
+        "rows": 0
+      }
+    },
+    "inventory_stock_movements": {
+      "admin": {
+        "read": 200,
+        "rows": 0
+      },
+      "mgr": {
+        "read": 200,
+        "rows": 0
+      },
+      "disp": {
+        "read": 200,
+        "rows": 0
+      },
+      "agent": {
+        "read": 200,
+        "rows": 0
+      },
+      "plain": {
+        "read": 403,
+        "rows": 0
+      },
+      "demo-admin": {
+        "read": 200,
+        "rows": 0
+      },
+      "demo-dispatcher": {
+        "read": 200,
+        "rows": 0
+      },
+      "demo-shippingmanager": {
+        "read": 200,
+        "rows": 0
+      }
+    },
+    "inventory_storage_locations": {
+      "admin": {
+        "read": 200,
+        "rows": 0
+      },
+      "mgr": {
+        "read": 200,
+        "rows": 0
+      },
+      "disp": {
+        "read": 200,
+        "rows": 0
+      },
+      "agent": {
+        "read": 200,
+        "rows": 0
+      },
+      "plain": {
+        "read": 403,
+        "rows": 0
+      },
+      "demo-admin": {
+        "read": 200,
+        "rows": 0
+      },
+      "demo-dispatcher": {
+        "read": 200,
+        "rows": 0
+      },
+      "demo-shippingmanager": {
+        "read": 200,
+        "rows": 0
+      }
+    },
+    "inventory_warehouses": {
+      "admin": {
+        "read": 200,
+        "rows": 1
+      },
+      "mgr": {
+        "read": 200,
+        "rows": 0
+      },
+      "disp": {
+        "read": 200,
+        "rows": 0
+      },
+      "agent": {
+        "read": 200,
+        "rows": 0
+      },
+      "plain": {
+        "read": 403,
+        "rows": 0
+      },
+      "demo-admin": {
+        "read": 200,
+        "rows": 1
+      },
+      "demo-dispatcher": {
+        "read": 200,
+        "rows": 0
+      },
+      "demo-shippingmanager": {
+        "read": 200,
+        "rows": 0
+      }
+    },
+    "products_products": {
+      "admin": {
+        "read": 200,
+        "rows": 0
+      },
+      "mgr": {
+        "read": 200,
+        "rows": 0
+      },
+      "disp": {
+        "read": 200,
+        "rows": 0
+      },
+      "agent": {
+        "read": 200,
+        "rows": 0
+      },
+      "plain": {
+        "read": 403,
+        "rows": 0
+      },
+      "demo-admin": {
+        "read": 200,
+        "rows": 0
+      },
+      "demo-dispatcher": {
+        "read": 200,
+        "rows": 0
+      },
+      "demo-shippingmanager": {
+        "read": 200,
+        "rows": 0
+      }
+    },
+    "shipping_carriers": {
+      "admin": {
+        "read": 200,
+        "rows": 6
+      },
+      "mgr": {
+        "read": 200,
+        "rows": 6
+      },
+      "disp": {
+        "read": 200,
+        "rows": 6
+      },
+      "agent": {
+        "read": 200,
+        "rows": 6
+      },
+      "plain": {
+        "read": 403,
+        "rows": 0
+      },
+      "demo-admin": {
+        "read": 200,
+        "rows": 6
+      },
+      "demo-dispatcher": {
+        "read": 200,
+        "rows": 6
+      },
+      "demo-shippingmanager": {
+        "read": 200,
+        "rows": 6
+      }
+    },
+    "shipping_manifest_lines": {
+      "admin": {
+        "read": 200,
+        "rows": 16
+      },
+      "mgr": {
+        "read": 200,
+        "rows": 16
+      },
+      "disp": {
+        "read": 200,
+        "rows": 16
+      },
+      "agent": {
+        "read": 200,
+        "rows": 16
+      },
+      "plain": {
+        "read": 403,
+        "rows": 0
+      },
+      "demo-admin": {
+        "read": 200,
+        "rows": 16
+      },
+      "demo-dispatcher": {
+        "read": 200,
+        "rows": 16
+      },
+      "demo-shippingmanager": {
+        "read": 200,
+        "rows": 16
+      }
+    },
+    "shipping_manifests": {
+      "admin": {
+        "read": 200,
+        "rows": 8
+      },
+      "mgr": {
+        "read": 200,
+        "rows": 8
+      },
+      "disp": {
+        "read": 200,
+        "rows": 8
+      },
+      "agent": {
+        "read": 200,
+        "rows": 8
+      },
+      "plain": {
+        "read": 403,
+        "rows": 0
+      },
+      "demo-admin": {
+        "read": 200,
+        "rows": 8
+      },
+      "demo-dispatcher": {
+        "read": 200,
+        "rows": 8
+      },
+      "demo-shippingmanager": {
+        "read": 200,
+        "rows": 8
+      }
+    },
+    "shipping_shipments": {
+      "admin": {
+        "read": 200,
+        "rows": 9
+      },
+      "mgr": {
+        "read": 200,
+        "rows": 9
+      },
+      "disp": {
+        "read": 200,
+        "rows": 9
+      },
+      "agent": {
+        "read": 200,
+        "rows": 9
+      },
+      "plain": {
+        "read": 403,
+        "rows": 0
+      },
+      "demo-admin": {
+        "read": 200,
+        "rows": 9
+      },
+      "demo-dispatcher": {
+        "read": 200,
+        "rows": 9
+      },
+      "demo-shippingmanager": {
+        "read": 200,
+        "rows": 9
+      }
+    },
+    "credentials": {
+      "admin": {
+        "read": 400,
+        "rows": 0
+      },
+      "mgr": {
+        "read": 400,
+        "rows": 0
+      },
+      "disp": {
+        "read": 400,
+        "rows": 0
+      },
+      "agent": {
+        "read": 400,
+        "rows": 0
+      },
+      "plain": {
+        "read": 400,
+        "rows": 0
+      },
+      "demo-admin": {
+        "read": 400,
+        "rows": 0
+      },
+      "demo-dispatcher": {
+        "read": 400,
+        "rows": 0
+      },
+      "demo-shippingmanager": {
+        "read": 400,
+        "rows": 0
+      }
+    },
+    "password_reset_tokens": {
+      "admin": {
+        "read": 400,
+        "rows": 0
+      },
+      "mgr": {
+        "read": 400,
+        "rows": 0
+      },
+      "disp": {
+        "read": 400,
+        "rows": 0
+      },
+      "agent": {
+        "read": 400,
+        "rows": 0
+      },
+      "plain": {
+        "read": 400,
+        "rows": 0
+      },
+      "demo-admin": {
+        "read": 400,
+        "rows": 0
+      },
+      "demo-dispatcher": {
+        "read": 400,
+        "rows": 0
+      },
+      "demo-shippingmanager": {
+        "read": 400,
+        "rows": 0
+      }
+    },
+    "user_mfas": {
+      "admin": {
+        "read": 400,
+        "rows": 0
+      },
+      "mgr": {
+        "read": 400,
+        "rows": 0
+      },
+      "disp": {
+        "read": 400,
+        "rows": 0
+      },
+      "agent": {
+        "read": 400,
+        "rows": 0
+      },
+      "plain": {
+        "read": 400,
+        "rows": 0
+      },
+      "demo-admin": {
+        "read": 400,
+        "rows": 0
+      },
+      "demo-dispatcher": {
+        "read": 400,
+        "rows": 0
+      },
+      "demo-shippingmanager": {
+        "read": 400,
+        "rows": 0
+      }
+    },
+    "user_sessions": {
+      "admin": {
+        "read": 400,
+        "rows": 0
+      },
+      "mgr": {
+        "read": 400,
+        "rows": 0
+      },
+      "disp": {
+        "read": 400,
+        "rows": 0
+      },
+      "agent": {
+        "read": 400,
+        "rows": 0
+      },
+      "plain": {
+        "read": 400,
+        "rows": 0
+      },
+      "demo-admin": {
+        "read": 400,
+        "rows": 0
+      },
+      "demo-dispatcher": {
+        "read": 400,
+        "rows": 0
+      },
+      "demo-shippingmanager": {
+        "read": 400,
+        "rows": 0
+      }
+    },
+    "/api/identity_credentials": {
+      "admin": {
+        "read": 404,
+        "rows": 0
+      },
+      "mgr": {
+        "read": 404,
+        "rows": 0
+      },
+      "disp": {
+        "read": 404,
+        "rows": 0
+      },
+      "agent": {
+        "read": 404,
+        "rows": 0
+      },
+      "plain": {
+        "read": 404,
+        "rows": 0
+      },
+      "demo-admin": {
+        "read": 404,
+        "rows": 0
+      },
+      "demo-dispatcher": {
+        "read": 404,
+        "rows": 0
+      },
+      "demo-shippingmanager": {
+        "read": 404,
+        "rows": 0
+      }
+    },
+    "/api/identity_password_reset_tokens": {
+      "admin": {
+        "read": 404,
+        "rows": 0
+      },
+      "mgr": {
+        "read": 404,
+        "rows": 0
+      },
+      "disp": {
+        "read": 404,
+        "rows": 0
+      },
+      "agent": {
+        "read": 404,
+        "rows": 0
+      },
+      "plain": {
+        "read": 404,
+        "rows": 0
+      },
+      "demo-admin": {
+        "read": 404,
+        "rows": 0
+      },
+      "demo-dispatcher": {
+        "read": 404,
+        "rows": 0
+      },
+      "demo-shippingmanager": {
+        "read": 404,
+        "rows": 0
+      }
+    },
+    "/api/identity_user_mfas": {
+      "admin": {
+        "read": 404,
+        "rows": 0
+      },
+      "mgr": {
+        "read": 404,
+        "rows": 0
+      },
+      "disp": {
+        "read": 404,
+        "rows": 0
+      },
+      "agent": {
+        "read": 404,
+        "rows": 0
+      },
+      "plain": {
+        "read": 404,
+        "rows": 0
+      },
+      "demo-admin": {
+        "read": 404,
+        "rows": 0
+      },
+      "demo-dispatcher": {
+        "read": 404,
+        "rows": 0
+      },
+      "demo-shippingmanager": {
+        "read": 404,
+        "rows": 0
+      }
+    },
+    "/api/identity_user_sessions": {
+      "admin": {
+        "read": 404,
+        "rows": 0
+      },
+      "mgr": {
+        "read": 404,
+        "rows": 0
+      },
+      "disp": {
+        "read": 404,
+        "rows": 0
+      },
+      "agent": {
+        "read": 404,
+        "rows": 0
+      },
+      "plain": {
+        "read": 404,
+        "rows": 0
+      },
+      "demo-admin": {
+        "read": 404,
+        "rows": 0
+      },
+      "demo-dispatcher": {
+        "read": 404,
+        "rows": 0
+      },
+      "demo-shippingmanager": {
+        "read": 404,
+        "rows": 0
+      }
+    }
+  },
+  "violations": [],
+  "warnings": []
+}

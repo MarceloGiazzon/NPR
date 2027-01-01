@@ -1,0 +1,11 @@
+exit code 0
+--- stdout
+enviando para http://127.0.0.1:59206 …
+linhas: contacts__Organization=1, mrp__MrpRun=8, production__WorkCenter=1, products__Product=5, bom__Bom=1, production__ProductionOrder=1, purchasing__Supplier=1, purchasing__PurchaseOrder=1, mrp__PlannedOrder=17
+IA: 9 chamada(s), 6350 tokens, 9 do cache
+transições de estado: 12
+aviso: E2: distribuição inválida mrp__PlannedOrder.status=FIRMÉD: ignorada
+enviado: 48 requisição(ões); criados em .mockuper\runs\20261204-031813-7/created.jsonl
+
+--- stderr
+

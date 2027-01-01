@@ -1,0 +1,94 @@
+# Demo data for accounting-br 1.0.1, made by Mockuper and loaded through the app's own API (as the declared identities).
+# The AI answers in demo/cache were generated once; the workshop runs this file offline (--cache-only).
+# Changing the demand, a hint or the schema changes the cache keys: regenerate the cache then.
+schema_version: 2
+schema: {openapi: api-docs.json}   # the workshop passes the app's saved /v3/api-docs with --openapi
+
+demand: >-
+  Demo of a small Brazilian accounting office: a chart of accounts of 12 postable accounts (assets, liabilities,
+  equity, revenue and expenses) and 12 journal entries dated across 2026, each with 2 to 4 lines (one debit account,
+  one credit account and one amount in reais per line), some entries still drafts and some already posted.
+  Texts in Brazilian Portuguese.
+# lineCount and totalAmount are rollups the api-docs marks readOnly: Mockuper treats them as server columns and takes no null rule.
+# The structure (which account each line debits and credits, who creates what) comes from the seed. Mockuper has no rule
+# "debit differs from credit", and the pack refuses a line with the same account on both sides, so this seed was CHOSEN by
+# dry-running seeds until every line had two different accounts (seed 29: 0 of 37 lines). The AI answers in demo/cache
+# belong to this seed too (the AI sees each row's other columns): a new seed needs a new cache.
+seed: 29
+locale: pt_BR
+period: "2026-01-01/2026-11-15"
+cache_dir: cache
+
+# The app's /v3/api-docs carries the references (x-npdev-ref) and the lifecycle of JournalEntry (x-npdev-lifecycle).
+openapi:
+  ref_extensions: [x-npdev-ref]
+  lifecycle_extensions: [x-npdev-lifecycle]
+  ref_description_patterns: ['^id of (\S+)$']
+
+tables:
+  accounting-br__LedgerAccount:
+    rows: 12
+    unique: [code]
+    columns:
+      code: {strategy: llm_rows, hint: "dotted numeric account code such as 1.1.01.001, one per row and all different; assets start with 1, liabilities and equity with 2, revenue with 3, expenses with 4"}
+      name: {strategy: llm_rows, hint: "name of a postable account of the chart of accounts of a small Brazilian service company; the 12 rows are, once each: cash, bank account, accounts receivable, equipment, suppliers payable, taxes payable, share capital, service revenue, product sales revenue, rent expense, salaries expense, office supplies expense; write each name starting with a capital letter, like 'Caixa' or 'Contas a receber'"}
+      accountType: {strategy: llm_rows, hint: "the account type that matches the account name (cash, bank, receivable and equipment are assets; suppliers and taxes payable are liabilities; share capital is equity; sales and service revenue are revenue; rent, salaries and office supplies are expenses)"}
+      referentialCode: {strategy: llm_rows, hint: "referential chart code of the Brazilian tax authority in the format 1.01.01.01.00 that fits the account"}
+      postable: {values: [true]}
+      active: {values: [true]}
+      parent: {null_rate: 1}      # a flat chart: no parent account
+
+  accounting-br__JournalEntry:
+    rows: 12
+    unique: [entryNumber]
+    columns:
+      entryNumber: {strategy: llm_rows, hint: "entry number in the form LC-2026-0001, LC-2026-0002 and so on, all different and sequential"}
+      entryDate: {}
+      description: {strategy: llm_rows, hint: "short generic description of a bookkeeping entry that fits any pair of accounts, starting with a capital letter; never name accounts, months, amounts or documents (for example: accrual adjustment, balance check, reclassification, partial closing)"}
+      sourceKind: {values: [MANUAL, ADJUSTMENT], weights: {MANUAL: 0.6, ADJUSTMENT: 0.4}}
+      sourceReference: {strategy: local, null_rate: 1}   # left empty (the body template below does not send it)
+      reversesEntry: {null_rate: 1}   # no reversal in the demo
+      postedOn: {after: entryDate, gap_days: {min: 0, max: 7}, only_when: {column: status, in: [POSTED]}}
+      ownerId: {strategy: local, null_rate: 1}   # stamped by the server with the caller (never sent)
+      status:                         # the FINAL state; every entry is created as DRAFT and the manager posts the others
+        weights: {DRAFT: 0.4, POSTED: 0.6}
+
+  accounting-br__JournalLine:
+    per_parent: {accounting-br__JournalEntry: {min: 2, max: 4}}
+    unique: [[entry, lineNumber]]
+    columns:
+      lineNumber: {values: [1, 2, 3, 4]}
+      amount: {values: [120.0, 250.0, 380.5, 640.0, 890.0, 1250.0, 1800.0, 2450.0, 3200.0, 4750.0]}
+      costCenterCode: {values: [ADM, COM, OPS, FIN], null_rate: 0.3}
+      memo: {}                        # left empty (omitted below)
+      ownerId: {}                     # stamped by the server with the caller (omitted below)
+
+output:
+  api:
+    base_url_env: TARGET_API_URL
+    rps: 20
+    identities:
+      manager: {type: header, header_name: X-Api-Key, value_env: DEMO_ACCOUNTING_MANAGER_KEY, roles: [ACCOUNTINGMANAGER]}
+      clerk1: {type: header, header_name: X-Api-Key, value_env: DEMO_ACCOUNTING_CLERK1_KEY, roles: [ACCOUNTINGCLERK]}
+      clerk2: {type: header, header_name: X-Api-Key, value_env: DEMO_ACCOUNTING_CLERK2_KEY, roles: [ACCOUNTINGCLERK]}
+      auditor: {type: header, header_name: X-Api-Key, value_env: DEMO_ACCOUNTING_AUDITOR_KEY, roles: [ACCOUNTINGAUDITOR]}
+    tables:
+      # only the manager keeps the chart of accounts
+      accounting-br__LedgerAccount: {path: /api/concepts/accounting_br_ledger_accounts, as: [manager]}
+      # a clerk drafts entries as their owner; only the manager posts (the DRAFT -> POSTED step is made by the manager)
+      # `body` sends only the business fields, on the create AND on the DRAFT -> POSTED update. Mockuper never reads the entry back, so
+      # `omit` would re-send the entry's lineCount/totalAmount as the server answered them at create time (0 and 0), and the app
+      # judges PostedHasLines on that stale lineCount (422) although the lines are stored. The status is the initial state on the
+      # create and the target state on the update.
+      accounting-br__JournalEntry:
+        path: /api/concepts/accounting_br_journal_entries
+        as: {clerk1: 4, clerk2: 3, manager: 2}
+        body:
+          entryNumber: "{entryNumber}"
+          entryDate: "{entryDate}"
+          description: "{description}"
+          sourceKind: "{sourceKind}"
+          postedOn: "{postedOn}"
+          status: "{status}"
+      # a clerk may only add lines to their own draft entry: each line is created by the identity that created its entry
+      accounting-br__JournalLine: {path: /api/concepts/accounting_br_journal_lines, as_parent: accounting-br__JournalEntry, omit: [ownerId, memo]}

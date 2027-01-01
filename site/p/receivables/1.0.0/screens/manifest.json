@@ -1,0 +1,665 @@
+[
+  {
+    "user": "admin",
+    "role": "ADMIN",
+    "screen": "home",
+    "file": "00-admin-home.png"
+  },
+  {
+    "user": "admin",
+    "role": "ADMIN",
+    "screen": "Address",
+    "file": "01-admin-Address.png",
+    "section": "concept-contacts--Address",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "admin",
+    "role": "ADMIN",
+    "screen": "Contact",
+    "file": "02-admin-Contact.png",
+    "section": "concept-contacts--Contact",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "admin",
+    "role": "ADMIN",
+    "screen": "Organization",
+    "file": "03-admin-Organization.png",
+    "section": "concept-contacts--Organization",
+    "panelVisible": true,
+    "rows": 2
+  },
+  {
+    "user": "admin",
+    "role": "ADMIN",
+    "screen": "Payment",
+    "file": "04-admin-Payment.png",
+    "section": "concept-payments--Payment",
+    "panelVisible": true,
+    "rows": 2
+  },
+  {
+    "user": "admin",
+    "role": "ADMIN",
+    "screen": "Payment method",
+    "file": "05-admin-Payment-method.png",
+    "section": "concept-payments--PaymentMethod",
+    "panelVisible": true,
+    "rows": 2
+  },
+  {
+    "user": "admin",
+    "role": "ADMIN",
+    "screen": "Pix charge",
+    "file": "06-admin-Pix-charge.png",
+    "section": "concept-payments--PixCharge",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "admin",
+    "role": "ADMIN",
+    "screen": "Refund",
+    "file": "07-admin-Refund.png",
+    "section": "concept-payments--Refund",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "admin",
+    "role": "ADMIN",
+    "screen": "Installment",
+    "file": "08-admin-Installment.png",
+    "section": "concept-receivables--Installment",
+    "panelVisible": true,
+    "rows": 18
+  },
+  {
+    "user": "admin",
+    "role": "ADMIN",
+    "screen": "Receivable",
+    "file": "09-admin-Receivable.png",
+    "section": "concept-receivables--Receivable",
+    "panelVisible": true,
+    "rows": 10
+  },
+  {
+    "user": "admin",
+    "role": "ADMIN",
+    "navLinks": 9,
+    "consoleErrors": []
+  },
+  {
+    "user": "mgr",
+    "role": "RECEIVABLESMANAGER",
+    "screen": "home",
+    "file": "10-mgr-home.png"
+  },
+  {
+    "user": "mgr",
+    "role": "RECEIVABLESMANAGER",
+    "screen": "Address",
+    "file": "11-mgr-Address.png",
+    "section": "concept-contacts--Address",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "mgr",
+    "role": "RECEIVABLESMANAGER",
+    "screen": "Contact",
+    "file": "12-mgr-Contact.png",
+    "section": "concept-contacts--Contact",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "mgr",
+    "role": "RECEIVABLESMANAGER",
+    "screen": "Organization",
+    "file": "13-mgr-Organization.png",
+    "section": "concept-contacts--Organization",
+    "panelVisible": true,
+    "rows": 2
+  },
+  {
+    "user": "mgr",
+    "role": "RECEIVABLESMANAGER",
+    "screen": "Payment",
+    "file": "14-mgr-Payment.png",
+    "section": "concept-payments--Payment",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "mgr",
+    "role": "RECEIVABLESMANAGER",
+    "screen": "Payment method",
+    "file": "15-mgr-Payment-method.png",
+    "section": "concept-payments--PaymentMethod",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "mgr",
+    "role": "RECEIVABLESMANAGER",
+    "screen": "Pix charge",
+    "file": "16-mgr-Pix-charge.png",
+    "section": "concept-payments--PixCharge",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "mgr",
+    "role": "RECEIVABLESMANAGER",
+    "screen": "Refund",
+    "file": "17-mgr-Refund.png",
+    "section": "concept-payments--Refund",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "mgr",
+    "role": "RECEIVABLESMANAGER",
+    "screen": "Installment",
+    "file": "18-mgr-Installment.png",
+    "section": "concept-receivables--Installment",
+    "panelVisible": true,
+    "rows": 18
+  },
+  {
+    "user": "mgr",
+    "role": "RECEIVABLESMANAGER",
+    "screen": "Receivable",
+    "file": "19-mgr-Receivable.png",
+    "section": "concept-receivables--Receivable",
+    "panelVisible": true,
+    "rows": 10
+  },
+  {
+    "user": "mgr",
+    "role": "RECEIVABLESMANAGER",
+    "navLinks": 9,
+    "consoleErrors": []
+  },
+  {
+    "user": "u1",
+    "role": "BILLINGCLERK",
+    "screen": "home",
+    "file": "20-u1-home.png"
+  },
+  {
+    "user": "u1",
+    "role": "BILLINGCLERK",
+    "screen": "Address",
+    "file": "21-u1-Address.png",
+    "section": "concept-contacts--Address",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "u1",
+    "role": "BILLINGCLERK",
+    "screen": "Contact",
+    "file": "22-u1-Contact.png",
+    "section": "concept-contacts--Contact",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "u1",
+    "role": "BILLINGCLERK",
+    "screen": "Organization",
+    "file": "23-u1-Organization.png",
+    "section": "concept-contacts--Organization",
+    "panelVisible": true,
+    "rows": 2
+  },
+  {
+    "user": "u1",
+    "role": "BILLINGCLERK",
+    "screen": "Payment",
+    "file": "24-u1-Payment.png",
+    "section": "concept-payments--Payment",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "u1",
+    "role": "BILLINGCLERK",
+    "screen": "Payment method",
+    "file": "25-u1-Payment-method.png",
+    "section": "concept-payments--PaymentMethod",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "u1",
+    "role": "BILLINGCLERK",
+    "screen": "Pix charge",
+    "file": "26-u1-Pix-charge.png",
+    "section": "concept-payments--PixCharge",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "u1",
+    "role": "BILLINGCLERK",
+    "screen": "Refund",
+    "file": "27-u1-Refund.png",
+    "section": "concept-payments--Refund",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "u1",
+    "role": "BILLINGCLERK",
+    "screen": "Installment",
+    "file": "28-u1-Installment.png",
+    "section": "concept-receivables--Installment",
+    "panelVisible": true,
+    "rows": 1
+  },
+  {
+    "user": "u1",
+    "role": "BILLINGCLERK",
+    "screen": "Receivable",
+    "file": "29-u1-Receivable.png",
+    "section": "concept-receivables--Receivable",
+    "panelVisible": true,
+    "rows": 1
+  },
+  {
+    "user": "u1",
+    "role": "BILLINGCLERK",
+    "navLinks": 9,
+    "consoleErrors": []
+  },
+  {
+    "user": "u2",
+    "role": "BILLINGCLERK",
+    "screen": "home",
+    "file": "30-u2-home.png"
+  },
+  {
+    "user": "u2",
+    "role": "BILLINGCLERK",
+    "screen": "Address",
+    "file": "31-u2-Address.png",
+    "section": "concept-contacts--Address",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "u2",
+    "role": "BILLINGCLERK",
+    "screen": "Contact",
+    "file": "32-u2-Contact.png",
+    "section": "concept-contacts--Contact",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "u2",
+    "role": "BILLINGCLERK",
+    "screen": "Organization",
+    "file": "33-u2-Organization.png",
+    "section": "concept-contacts--Organization",
+    "panelVisible": true,
+    "rows": 2
+  },
+  {
+    "user": "u2",
+    "role": "BILLINGCLERK",
+    "screen": "Payment",
+    "file": "34-u2-Payment.png",
+    "section": "concept-payments--Payment",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "u2",
+    "role": "BILLINGCLERK",
+    "screen": "Payment method",
+    "file": "35-u2-Payment-method.png",
+    "section": "concept-payments--PaymentMethod",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "u2",
+    "role": "BILLINGCLERK",
+    "screen": "Pix charge",
+    "file": "36-u2-Pix-charge.png",
+    "section": "concept-payments--PixCharge",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "u2",
+    "role": "BILLINGCLERK",
+    "screen": "Refund",
+    "file": "37-u2-Refund.png",
+    "section": "concept-payments--Refund",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "u2",
+    "role": "BILLINGCLERK",
+    "screen": "Installment",
+    "file": "38-u2-Installment.png",
+    "section": "concept-receivables--Installment",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "u2",
+    "role": "BILLINGCLERK",
+    "screen": "Receivable",
+    "file": "39-u2-Receivable.png",
+    "section": "concept-receivables--Receivable",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "u2",
+    "role": "BILLINGCLERK",
+    "navLinks": 9,
+    "consoleErrors": []
+  },
+  {
+    "user": "plain",
+    "role": "",
+    "screen": "home",
+    "file": "40-plain-home.png"
+  },
+  {
+    "user": "plain",
+    "role": "",
+    "navLinks": 0,
+    "consoleErrors": []
+  },
+  {
+    "user": "demo-admin",
+    "role": "ADMIN",
+    "screen": "home",
+    "file": "41-demo-admin-home.png"
+  },
+  {
+    "user": "demo-admin",
+    "role": "ADMIN",
+    "screen": "Address",
+    "file": "42-demo-admin-Address.png",
+    "section": "concept-contacts--Address",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "demo-admin",
+    "role": "ADMIN",
+    "screen": "Contact",
+    "file": "43-demo-admin-Contact.png",
+    "section": "concept-contacts--Contact",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "demo-admin",
+    "role": "ADMIN",
+    "screen": "Organization",
+    "file": "44-demo-admin-Organization.png",
+    "section": "concept-contacts--Organization",
+    "panelVisible": true,
+    "rows": 2
+  },
+  {
+    "user": "demo-admin",
+    "role": "ADMIN",
+    "screen": "Payment",
+    "file": "45-demo-admin-Payment.png",
+    "section": "concept-payments--Payment",
+    "panelVisible": true,
+    "rows": 2
+  },
+  {
+    "user": "demo-admin",
+    "role": "ADMIN",
+    "screen": "Payment method",
+    "file": "46-demo-admin-Payment-method.png",
+    "section": "concept-payments--PaymentMethod",
+    "panelVisible": true,
+    "rows": 2
+  },
+  {
+    "user": "demo-admin",
+    "role": "ADMIN",
+    "screen": "Pix charge",
+    "file": "47-demo-admin-Pix-charge.png",
+    "section": "concept-payments--PixCharge",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "demo-admin",
+    "role": "ADMIN",
+    "screen": "Refund",
+    "file": "48-demo-admin-Refund.png",
+    "section": "concept-payments--Refund",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "demo-admin",
+    "role": "ADMIN",
+    "screen": "Installment",
+    "file": "49-demo-admin-Installment.png",
+    "section": "concept-receivables--Installment",
+    "panelVisible": true,
+    "rows": 18
+  },
+  {
+    "user": "demo-admin",
+    "role": "ADMIN",
+    "screen": "Receivable",
+    "file": "50-demo-admin-Receivable.png",
+    "section": "concept-receivables--Receivable",
+    "panelVisible": true,
+    "rows": 10
+  },
+  {
+    "user": "demo-admin",
+    "role": "ADMIN",
+    "navLinks": 9,
+    "consoleErrors": []
+  },
+  {
+    "user": "demo-billingclerk",
+    "role": "BILLINGCLERK",
+    "screen": "home",
+    "file": "51-demo-billingclerk-home.png"
+  },
+  {
+    "user": "demo-billingclerk",
+    "role": "BILLINGCLERK",
+    "screen": "Address",
+    "file": "52-demo-billingclerk-Address.png",
+    "section": "concept-contacts--Address",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "demo-billingclerk",
+    "role": "BILLINGCLERK",
+    "screen": "Contact",
+    "file": "53-demo-billingclerk-Contact.png",
+    "section": "concept-contacts--Contact",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "demo-billingclerk",
+    "role": "BILLINGCLERK",
+    "screen": "Organization",
+    "file": "54-demo-billingclerk-Organization.png",
+    "section": "concept-contacts--Organization",
+    "panelVisible": true,
+    "rows": 2
+  },
+  {
+    "user": "demo-billingclerk",
+    "role": "BILLINGCLERK",
+    "screen": "Payment",
+    "file": "55-demo-billingclerk-Payment.png",
+    "section": "concept-payments--Payment",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "demo-billingclerk",
+    "role": "BILLINGCLERK",
+    "screen": "Payment method",
+    "file": "56-demo-billingclerk-Payment-method.png",
+    "section": "concept-payments--PaymentMethod",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "demo-billingclerk",
+    "role": "BILLINGCLERK",
+    "screen": "Pix charge",
+    "file": "57-demo-billingclerk-Pix-charge.png",
+    "section": "concept-payments--PixCharge",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "demo-billingclerk",
+    "role": "BILLINGCLERK",
+    "screen": "Refund",
+    "file": "58-demo-billingclerk-Refund.png",
+    "section": "concept-payments--Refund",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "demo-billingclerk",
+    "role": "BILLINGCLERK",
+    "screen": "Installment",
+    "file": "59-demo-billingclerk-Installment.png",
+    "section": "concept-receivables--Installment",
+    "panelVisible": true,
+    "rows": 11
+  },
+  {
+    "user": "demo-billingclerk",
+    "role": "BILLINGCLERK",
+    "screen": "Receivable",
+    "file": "60-demo-billingclerk-Receivable.png",
+    "section": "concept-receivables--Receivable",
+    "panelVisible": true,
+    "rows": 5
+  },
+  {
+    "user": "demo-billingclerk",
+    "role": "BILLINGCLERK",
+    "navLinks": 9,
+    "consoleErrors": []
+  },
+  {
+    "user": "demo-billingclerk2",
+    "role": "BILLINGCLERK",
+    "screen": "home",
+    "file": "61-demo-billingclerk2-home.png"
+  },
+  {
+    "user": "demo-billingclerk2",
+    "role": "BILLINGCLERK",
+    "screen": "Address",
+    "file": "62-demo-billingclerk2-Address.png",
+    "section": "concept-contacts--Address",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "demo-billingclerk2",
+    "role": "BILLINGCLERK",
+    "screen": "Contact",
+    "file": "63-demo-billingclerk2-Contact.png",
+    "section": "concept-contacts--Contact",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "demo-billingclerk2",
+    "role": "BILLINGCLERK",
+    "screen": "Organization",
+    "file": "64-demo-billingclerk2-Organization.png",
+    "section": "concept-contacts--Organization",
+    "panelVisible": true,
+    "rows": 2
+  },
+  {
+    "user": "demo-billingclerk2",
+    "role": "BILLINGCLERK",
+    "screen": "Payment",
+    "file": "65-demo-billingclerk2-Payment.png",
+    "section": "concept-payments--Payment",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "demo-billingclerk2",
+    "role": "BILLINGCLERK",
+    "screen": "Payment method",
+    "file": "66-demo-billingclerk2-Payment-method.png",
+    "section": "concept-payments--PaymentMethod",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "demo-billingclerk2",
+    "role": "BILLINGCLERK",
+    "screen": "Pix charge",
+    "file": "67-demo-billingclerk2-Pix-charge.png",
+    "section": "concept-payments--PixCharge",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "demo-billingclerk2",
+    "role": "BILLINGCLERK",
+    "screen": "Refund",
+    "file": "68-demo-billingclerk2-Refund.png",
+    "section": "concept-payments--Refund",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "demo-billingclerk2",
+    "role": "BILLINGCLERK",
+    "screen": "Installment",
+    "file": "69-demo-billingclerk2-Installment.png",
+    "section": "concept-receivables--Installment",
+    "panelVisible": true,
+    "rows": 5
+  },
+  {
+    "user": "demo-billingclerk2",
+    "role": "BILLINGCLERK",
+    "screen": "Receivable",
+    "file": "70-demo-billingclerk2-Receivable.png",
+    "section": "concept-receivables--Receivable",
+    "panelVisible": true,
+    "rows": 3
+  },
+  {
+    "user": "demo-billingclerk2",
+    "role": "BILLINGCLERK",
+    "navLinks": 9,
+    "consoleErrors": []
+  }
+]

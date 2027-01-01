@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "npdev-pack-evidence.v1",
+  "pack": "properties",
+  "version": "1.0.0",
+  "run": "20261204-033430",
+  "builtAt": "2026-12-04T03:51:18Z",
+  "summary": {
+    "probeSteps": 15,
+    "probeStepsPassed": 15,
+    "refusalsExpected": 9,
+    "refusalsHeld": 9,
+    "exposureRoutes": 13,
+    "exposureIdentities": 6,
+    "exposureViolations": 0,
+    "screenshots": 31,
+    "screenshotIdentities": 6,
+    "demoRows": 40,
+    "demoIdentities": 1,
+    "demoRefusals": 0,
+    "line": "15/15 probe steps passed · 9/9 expected refusals held · demo data: 40 row(s) in 5 table(s) by 1 identity, 0 refusals · 13 route(s) read as 6 identities, 0 violation(s) · 31 screenshot(s) for 6 identities",
+    "rung": "browsed"
+  },
+  "logs": [
+    "build.log",
+    "generate.log",
+    "start.log"
+  ],
+  "modelMap": true,
+  "modelGraph": true
+}

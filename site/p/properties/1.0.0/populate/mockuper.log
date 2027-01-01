@@ -1,0 +1,9 @@
+exit code 0
+--- stdout
+enviando para http://127.0.0.1:57567 …
+linhas: contacts__Organization=5, contacts__Address=7, contacts__Contact=10, properties__Property=8, properties__PropertyUnit=10
+IA: 32 chamada(s), 16402 tokens, 32 do cache
+enviado: 40 requisição(ões); criados em .mockuper\runs\20261204-033524-7/created.jsonl
+
+--- stderr
+

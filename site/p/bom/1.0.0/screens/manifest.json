@@ -1,0 +1,398 @@
+[
+  {
+    "user": "admin",
+    "role": "ADMIN",
+    "screen": "home",
+    "file": "00-admin-home.png"
+  },
+  {
+    "user": "admin",
+    "role": "ADMIN",
+    "screen": "Bill of materials",
+    "file": "01-admin-Bill-of-materials.png",
+    "section": "concept-bom--Bom",
+    "panelVisible": true,
+    "rows": 10
+  },
+  {
+    "user": "admin",
+    "role": "ADMIN",
+    "screen": "Change request",
+    "file": "02-admin-Change-request.png",
+    "section": "concept-bom--BomChangeRequest",
+    "panelVisible": true,
+    "rows": 20
+  },
+  {
+    "user": "admin",
+    "role": "ADMIN",
+    "screen": "Bill line",
+    "file": "03-admin-Bill-line.png",
+    "section": "concept-bom--BomLine",
+    "panelVisible": true,
+    "rows": 17
+  },
+  {
+    "user": "admin",
+    "role": "ADMIN",
+    "screen": "Product",
+    "file": "04-admin-Product.png",
+    "section": "concept-products--Product",
+    "panelVisible": true,
+    "rows": 2
+  },
+  {
+    "user": "admin",
+    "role": "ADMIN",
+    "navLinks": 4,
+    "consoleErrors": []
+  },
+  {
+    "user": "mgr",
+    "role": "BOMMANAGER",
+    "screen": "home",
+    "file": "05-mgr-home.png"
+  },
+  {
+    "user": "mgr",
+    "role": "BOMMANAGER",
+    "screen": "Bill of materials",
+    "file": "06-mgr-Bill-of-materials.png",
+    "section": "concept-bom--Bom",
+    "panelVisible": true,
+    "rows": 10
+  },
+  {
+    "user": "mgr",
+    "role": "BOMMANAGER",
+    "screen": "Change request",
+    "file": "07-mgr-Change-request.png",
+    "section": "concept-bom--BomChangeRequest",
+    "panelVisible": true,
+    "rows": 20
+  },
+  {
+    "user": "mgr",
+    "role": "BOMMANAGER",
+    "screen": "Bill line",
+    "file": "08-mgr-Bill-line.png",
+    "section": "concept-bom--BomLine",
+    "panelVisible": true,
+    "rows": 17
+  },
+  {
+    "user": "mgr",
+    "role": "BOMMANAGER",
+    "screen": "Product",
+    "file": "09-mgr-Product.png",
+    "section": "concept-products--Product",
+    "panelVisible": true,
+    "rows": 2
+  },
+  {
+    "user": "mgr",
+    "role": "BOMMANAGER",
+    "navLinks": 4,
+    "consoleErrors": []
+  },
+  {
+    "user": "u1",
+    "role": "BOMUSER",
+    "screen": "home",
+    "file": "10-u1-home.png"
+  },
+  {
+    "user": "u1",
+    "role": "BOMUSER",
+    "screen": "Bill of materials",
+    "file": "11-u1-Bill-of-materials.png",
+    "section": "concept-bom--Bom",
+    "panelVisible": true,
+    "rows": 10
+  },
+  {
+    "user": "u1",
+    "role": "BOMUSER",
+    "screen": "Change request",
+    "file": "12-u1-Change-request.png",
+    "section": "concept-bom--BomChangeRequest",
+    "panelVisible": true,
+    "rows": 1
+  },
+  {
+    "user": "u1",
+    "role": "BOMUSER",
+    "screen": "Bill line",
+    "file": "13-u1-Bill-line.png",
+    "section": "concept-bom--BomLine",
+    "panelVisible": true,
+    "rows": 17
+  },
+  {
+    "user": "u1",
+    "role": "BOMUSER",
+    "screen": "Product",
+    "file": "14-u1-Product.png",
+    "section": "concept-products--Product",
+    "panelVisible": true,
+    "rows": 2
+  },
+  {
+    "user": "u1",
+    "role": "BOMUSER",
+    "navLinks": 4,
+    "consoleErrors": []
+  },
+  {
+    "user": "u2",
+    "role": "BOMUSER",
+    "screen": "home",
+    "file": "15-u2-home.png"
+  },
+  {
+    "user": "u2",
+    "role": "BOMUSER",
+    "screen": "Bill of materials",
+    "file": "16-u2-Bill-of-materials.png",
+    "section": "concept-bom--Bom",
+    "panelVisible": true,
+    "rows": 10
+  },
+  {
+    "user": "u2",
+    "role": "BOMUSER",
+    "screen": "Change request",
+    "file": "17-u2-Change-request.png",
+    "section": "concept-bom--BomChangeRequest",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "u2",
+    "role": "BOMUSER",
+    "screen": "Bill line",
+    "file": "18-u2-Bill-line.png",
+    "section": "concept-bom--BomLine",
+    "panelVisible": true,
+    "rows": 17
+  },
+  {
+    "user": "u2",
+    "role": "BOMUSER",
+    "screen": "Product",
+    "file": "19-u2-Product.png",
+    "section": "concept-products--Product",
+    "panelVisible": true,
+    "rows": 2
+  },
+  {
+    "user": "u2",
+    "role": "BOMUSER",
+    "navLinks": 4,
+    "consoleErrors": []
+  },
+  {
+    "user": "plain",
+    "role": "",
+    "screen": "home",
+    "file": "20-plain-home.png"
+  },
+  {
+    "user": "plain",
+    "role": "",
+    "navLinks": 0,
+    "consoleErrors": []
+  },
+  {
+    "user": "demo-admin",
+    "role": "ADMIN",
+    "screen": "home",
+    "file": "21-demo-admin-home.png"
+  },
+  {
+    "user": "demo-admin",
+    "role": "ADMIN",
+    "screen": "Bill of materials",
+    "file": "22-demo-admin-Bill-of-materials.png",
+    "section": "concept-bom--Bom",
+    "panelVisible": true,
+    "rows": 10
+  },
+  {
+    "user": "demo-admin",
+    "role": "ADMIN",
+    "screen": "Change request",
+    "file": "23-demo-admin-Change-request.png",
+    "section": "concept-bom--BomChangeRequest",
+    "panelVisible": true,
+    "rows": 20
+  },
+  {
+    "user": "demo-admin",
+    "role": "ADMIN",
+    "screen": "Bill line",
+    "file": "24-demo-admin-Bill-line.png",
+    "section": "concept-bom--BomLine",
+    "panelVisible": true,
+    "rows": 17
+  },
+  {
+    "user": "demo-admin",
+    "role": "ADMIN",
+    "screen": "Product",
+    "file": "25-demo-admin-Product.png",
+    "section": "concept-products--Product",
+    "panelVisible": true,
+    "rows": 2
+  },
+  {
+    "user": "demo-admin",
+    "role": "ADMIN",
+    "navLinks": 4,
+    "consoleErrors": []
+  },
+  {
+    "user": "demo-bommanager",
+    "role": "BOMMANAGER",
+    "screen": "home",
+    "file": "26-demo-bommanager-home.png"
+  },
+  {
+    "user": "demo-bommanager",
+    "role": "BOMMANAGER",
+    "screen": "Bill of materials",
+    "file": "27-demo-bommanager-Bill-of-materials.png",
+    "section": "concept-bom--Bom",
+    "panelVisible": true,
+    "rows": 10
+  },
+  {
+    "user": "demo-bommanager",
+    "role": "BOMMANAGER",
+    "screen": "Change request",
+    "file": "28-demo-bommanager-Change-request.png",
+    "section": "concept-bom--BomChangeRequest",
+    "panelVisible": true,
+    "rows": 20
+  },
+  {
+    "user": "demo-bommanager",
+    "role": "BOMMANAGER",
+    "screen": "Bill line",
+    "file": "29-demo-bommanager-Bill-line.png",
+    "section": "concept-bom--BomLine",
+    "panelVisible": true,
+    "rows": 17
+  },
+  {
+    "user": "demo-bommanager",
+    "role": "BOMMANAGER",
+    "screen": "Product",
+    "file": "30-demo-bommanager-Product.png",
+    "section": "concept-products--Product",
+    "panelVisible": true,
+    "rows": 2
+  },
+  {
+    "user": "demo-bommanager",
+    "role": "BOMMANAGER",
+    "navLinks": 4,
+    "consoleErrors": []
+  },
+  {
+    "user": "demo-bomuser",
+    "role": "BOMUSER",
+    "screen": "home",
+    "file": "31-demo-bomuser-home.png"
+  },
+  {
+    "user": "demo-bomuser",
+    "role": "BOMUSER",
+    "screen": "Bill of materials",
+    "file": "32-demo-bomuser-Bill-of-materials.png",
+    "section": "concept-bom--Bom",
+    "panelVisible": true,
+    "rows": 10
+  },
+  {
+    "user": "demo-bomuser",
+    "role": "BOMUSER",
+    "screen": "Change request",
+    "file": "33-demo-bomuser-Change-request.png",
+    "section": "concept-bom--BomChangeRequest",
+    "panelVisible": true,
+    "rows": 11
+  },
+  {
+    "user": "demo-bomuser",
+    "role": "BOMUSER",
+    "screen": "Bill line",
+    "file": "34-demo-bomuser-Bill-line.png",
+    "section": "concept-bom--BomLine",
+    "panelVisible": true,
+    "rows": 17
+  },
+  {
+    "user": "demo-bomuser",
+    "role": "BOMUSER",
+    "screen": "Product",
+    "file": "35-demo-bomuser-Product.png",
+    "section": "concept-products--Product",
+    "panelVisible": true,
+    "rows": 2
+  },
+  {
+    "user": "demo-bomuser",
+    "role": "BOMUSER",
+    "navLinks": 4,
+    "consoleErrors": []
+  },
+  {
+    "user": "demo-bomuser2",
+    "role": "BOMUSER",
+    "screen": "home",
+    "file": "36-demo-bomuser2-home.png"
+  },
+  {
+    "user": "demo-bomuser2",
+    "role": "BOMUSER",
+    "screen": "Bill of materials",
+    "file": "37-demo-bomuser2-Bill-of-materials.png",
+    "section": "concept-bom--Bom",
+    "panelVisible": true,
+    "rows": 10
+  },
+  {
+    "user": "demo-bomuser2",
+    "role": "BOMUSER",
+    "screen": "Change request",
+    "file": "38-demo-bomuser2-Change-request.png",
+    "section": "concept-bom--BomChangeRequest",
+    "panelVisible": true,
+    "rows": 8
+  },
+  {
+    "user": "demo-bomuser2",
+    "role": "BOMUSER",
+    "screen": "Bill line",
+    "file": "39-demo-bomuser2-Bill-line.png",
+    "section": "concept-bom--BomLine",
+    "panelVisible": true,
+    "rows": 17
+  },
+  {
+    "user": "demo-bomuser2",
+    "role": "BOMUSER",
+    "screen": "Product",
+    "file": "40-demo-bomuser2-Product.png",
+    "section": "concept-products--Product",
+    "panelVisible": true,
+    "rows": 2
+  },
+  {
+    "user": "demo-bomuser2",
+    "role": "BOMUSER",
+    "navLinks": 4,
+    "consoleErrors": []
+  }
+]

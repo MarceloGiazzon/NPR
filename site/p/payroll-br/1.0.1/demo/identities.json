@@ -1,0 +1,21 @@
+{
+  "schemaVersion": "npdev-pack-demo.v1",
+  "targetUrlEnv": "TARGET_API_URL",
+  "identities": [
+    {
+      "name": "admin",
+      "role": "ADMIN",
+      "keyEnv": "DEMO_ADMIN_KEY"
+    },
+    {
+      "name": "payrollclerk",
+      "role": "PAYROLLCLERK",
+      "keyEnv": "DEMO_PAYROLLCLERK_KEY"
+    },
+    {
+      "name": "payrollmanager",
+      "role": "PAYROLLMANAGER",
+      "keyEnv": "DEMO_PAYROLLMANAGER_KEY"
+    }
+  ]
+}

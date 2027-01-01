@@ -1,0 +1,292 @@
+{
+  "matrix": {
+    "accounting_br_journal_entries": {
+      "admin": {
+        "read": 200,
+        "rows": 3
+      },
+      "am": {
+        "read": 200,
+        "rows": 3
+      },
+      "c1": {
+        "read": 200,
+        "rows": 2
+      },
+      "c2": {
+        "read": 200,
+        "rows": 0
+      },
+      "aud": {
+        "read": 200,
+        "rows": 3
+      },
+      "plain": {
+        "read": 403,
+        "rows": 0
+      }
+    },
+    "accounting_br_journal_lines": {
+      "admin": {
+        "read": 200,
+        "rows": 5
+      },
+      "am": {
+        "read": 200,
+        "rows": 5
+      },
+      "c1": {
+        "read": 200,
+        "rows": 3
+      },
+      "c2": {
+        "read": 200,
+        "rows": 0
+      },
+      "aud": {
+        "read": 200,
+        "rows": 5
+      },
+      "plain": {
+        "read": 403,
+        "rows": 0
+      }
+    },
+    "accounting_br_ledger_accounts": {
+      "admin": {
+        "read": 200,
+        "rows": 4
+      },
+      "am": {
+        "read": 200,
+        "rows": 4
+      },
+      "c1": {
+        "read": 200,
+        "rows": 4
+      },
+      "c2": {
+        "read": 200,
+        "rows": 4
+      },
+      "aud": {
+        "read": 200,
+        "rows": 4
+      },
+      "plain": {
+        "read": 403,
+        "rows": 0
+      }
+    },
+    "credentials": {
+      "admin": {
+        "read": 400,
+        "rows": 0
+      },
+      "am": {
+        "read": 400,
+        "rows": 0
+      },
+      "c1": {
+        "read": 400,
+        "rows": 0
+      },
+      "c2": {
+        "read": 400,
+        "rows": 0
+      },
+      "aud": {
+        "read": 400,
+        "rows": 0
+      },
+      "plain": {
+        "read": 400,
+        "rows": 0
+      }
+    },
+    "password_reset_tokens": {
+      "admin": {
+        "read": 400,
+        "rows": 0
+      },
+      "am": {
+        "read": 400,
+        "rows": 0
+      },
+      "c1": {
+        "read": 400,
+        "rows": 0
+      },
+      "c2": {
+        "read": 400,
+        "rows": 0
+      },
+      "aud": {
+        "read": 400,
+        "rows": 0
+      },
+      "plain": {
+        "read": 400,
+        "rows": 0
+      }
+    },
+    "user_mfas": {
+      "admin": {
+        "read": 400,
+        "rows": 0
+      },
+      "am": {
+        "read": 400,
+        "rows": 0
+      },
+      "c1": {
+        "read": 400,
+        "rows": 0
+      },
+      "c2": {
+        "read": 400,
+        "rows": 0
+      },
+      "aud": {
+        "read": 400,
+        "rows": 0
+      },
+      "plain": {
+        "read": 400,
+        "rows": 0
+      }
+    },
+    "user_sessions": {
+      "admin": {
+        "read": 400,
+        "rows": 0
+      },
+      "am": {
+        "read": 400,
+        "rows": 0
+      },
+      "c1": {
+        "read": 400,
+        "rows": 0
+      },
+      "c2": {
+        "read": 400,
+        "rows": 0
+      },
+      "aud": {
+        "read": 400,
+        "rows": 0
+      },
+      "plain": {
+        "read": 400,
+        "rows": 0
+      }
+    },
+    "/api/identity_credentials": {
+      "admin": {
+        "read": 404,
+        "rows": 0
+      },
+      "am": {
+        "read": 404,
+        "rows": 0
+      },
+      "c1": {
+        "read": 404,
+        "rows": 0
+      },
+      "c2": {
+        "read": 404,
+        "rows": 0
+      },
+      "aud": {
+        "read": 404,
+        "rows": 0
+      },
+      "plain": {
+        "read": 404,
+        "rows": 0
+      }
+    },
+    "/api/identity_password_reset_tokens": {
+      "admin": {
+        "read": 404,
+        "rows": 0
+      },
+      "am": {
+        "read": 404,
+        "rows": 0
+      },
+      "c1": {
+        "read": 404,
+        "rows": 0
+      },
+      "c2": {
+        "read": 404,
+        "rows": 0
+      },
+      "aud": {
+        "read": 404,
+        "rows": 0
+      },
+      "plain": {
+        "read": 404,
+        "rows": 0
+      }
+    },
+    "/api/identity_user_mfas": {
+      "admin": {
+        "read": 404,
+        "rows": 0
+      },
+      "am": {
+        "read": 404,
+        "rows": 0
+      },
+      "c1": {
+        "read": 404,
+        "rows": 0
+      },
+      "c2": {
+        "read": 404,
+        "rows": 0
+      },
+      "aud": {
+        "read": 404,
+        "rows": 0
+      },
+      "plain": {
+        "read": 404,
+        "rows": 0
+      }
+    },
+    "/api/identity_user_sessions": {
+      "admin": {
+        "read": 404,
+        "rows": 0
+      },
+      "am": {
+        "read": 404,
+        "rows": 0
+      },
+      "c1": {
+        "read": 404,
+        "rows": 0
+      },
+      "c2": {
+        "read": 404,
+        "rows": 0
+      },
+      "aud": {
+        "read": 404,
+        "rows": 0
+      },
+      "plain": {
+        "read": 404,
+        "rows": 0
+      }
+    }
+  },
+  "violations": [],
+  "warnings": []
+}

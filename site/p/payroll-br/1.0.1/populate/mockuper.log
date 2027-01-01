@@ -1,0 +1,9 @@
+exit code 0
+--- stdout
+enviando para http://127.0.0.1:53383 …
+linhas: payroll-br__PayrollRun=8, person__Person=1, staff__Team=1, staff__Employee=1, payroll-br__Payslip=17, payroll-br__PayItem=37
+IA: 12 chamada(s), 5098 tokens, 12 do cache
+enviado: 65 requisição(ões); criados em .mockuper\runs\20261204-033007-7/created.jsonl
+
+--- stderr
+

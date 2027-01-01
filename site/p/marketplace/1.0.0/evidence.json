@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "npdev-pack-evidence.v1",
+  "pack": "marketplace",
+  "version": "1.0.0",
+  "run": "20261201-182218",
+  "builtAt": "2026-12-01T18:36:33Z",
+  "summary": {
+    "probeSteps": 68,
+    "probeStepsPassed": 68,
+    "refusalsExpected": 31,
+    "refusalsHeld": 31,
+    "exposureRoutes": 37,
+    "exposureIdentities": 6,
+    "exposureViolations": 0,
+    "screenshots": 66,
+    "screenshotIdentities": 6,
+    "demoRows": 0,
+    "demoIdentities": 0,
+    "demoRefusals": 0,
+    "line": "68/68 probe steps passed · 31/31 expected refusals held · 37 route(s) read as 6 identities, 0 violation(s) · 66 screenshot(s) for 6 identities",
+    "rung": "browsed"
+  },
+  "logs": [
+    "build.log",
+    "generate.log",
+    "start.log"
+  ],
+  "modelGraph": true
+}

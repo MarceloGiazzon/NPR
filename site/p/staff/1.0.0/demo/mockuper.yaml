@@ -1,0 +1,51 @@
+# Demo data for staff 1.0.0: DRAFT made by npdev_pack_demo_draft from the pack, its probes and the app's api-docs.
+# The author runs Mockuper once with the AI, adjusts what reads badly (hints, seed), and exports the answers to demo/cache.
+schema_version: 2
+schema: {openapi: api-docs.json}   # the workshop passes the app's saved /v3/api-docs with --openapi
+
+demand: "Demo data for the staff pack: the company's employees, grouped in teams, and their work shifts. HR maintains everything; each employee sees their own record and their own shifts, nobody else's. A small, believable set of records that shows each concept in use, some records at each stage of their life, texts in Brazilian Portuguese."
+seed: 7
+locale: pt_BR
+period: "2026-01-01/2026-11-15"
+cache_dir: cache
+
+openapi:
+  ref_extensions: [x-npdev-ref]
+  lifecycle_extensions: [x-npdev-lifecycle]
+  ref_description_patterns: ['^id of (\S+)$']
+  unique_extensions: [x-npdev-unique]
+  # the other packs' tables nothing here must point at: no entity, no rows
+  exclude_paths: ["/api/concepts/person_person_profiles"]
+
+tables:
+  person__Person:
+    rows: 1
+    unique: ["taxId"]
+    columns:
+      taxId: {strategy: local, faker: ean8}   # unique or very long text: made locally, never by the AI
+  staff__Team:
+    rows: 8
+    unique: ["name"]
+    columns:
+      name: {strategy: local, faker: word}   # unique or very long text: made locally, never by the AI
+  staff__Employee:
+    rows: 8
+    unique: ["employeeCode"]
+    columns:
+      person: {null_rate: 1}   # optional reference to another pack's table: left empty (see notes)
+      employeeCode: {strategy: local, faker: ean8}   # unique or very long text: made locally, never by the AI
+  staff__Shift:
+    per_parent: {staff__Employee: {min: 1, max: 3}}
+
+output:
+  api:
+    base_url_env: TARGET_API_URL
+    rps: 20
+    identities:
+      admin: {type: header, header_name: X-Api-Key, value_env: DEMO_ADMIN_KEY, roles: [ADMIN]}
+      hrmanager: {type: header, header_name: X-Api-Key, value_env: DEMO_HRMANAGER_KEY, roles: [HRMANAGER]}
+    tables:
+      person__Person: {path: /api/concepts/person_persons, as: {admin: 1}}
+      staff__Team: {path: /api/concepts/staff_teams, as: {hrmanager: 8}}
+      staff__Employee: {path: /api/concepts/staff_employees, as: {hrmanager: 8}}
+      staff__Shift: {path: /api/concepts/staff_shifts, as: {hrmanager: 10}}

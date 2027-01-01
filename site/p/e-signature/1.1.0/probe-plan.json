@@ -1,0 +1,437 @@
+[
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "ed1 creates a document to sign",
+    "as": "ed1",
+    "role": "DOCUMENTEDITOR",
+    "method": "POST",
+    "path": "/api/documents_documents",
+    "expected": 201,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "ed1 drafts a signature request and the requester is stamped with their login",
+    "as": "ed1",
+    "role": "DOCUMENTEDITOR",
+    "method": "POST",
+    "path": "/api/e_signature_signature_requests",
+    "expected": 201,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "ed1 reads their request",
+    "as": "ed1",
+    "role": "DOCUMENTEDITOR",
+    "method": "GET",
+    "path": "/api/e_signature_signature_requests/${reqId}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "ed2 cannot read ed1's request",
+    "as": "ed2",
+    "role": "DOCUMENTEDITOR",
+    "method": "GET",
+    "path": "/api/e_signature_signature_requests/${reqId}",
+    "expected": [
+      403,
+      404
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the documentViewer cannot read the request",
+    "as": "viewer",
+    "role": "DOCUMENTVIEWER",
+    "method": "GET",
+    "path": "/api/e_signature_signature_requests/${reqId}",
+    "expected": [
+      403,
+      404
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "a user with no role cannot read the request",
+    "as": "plain",
+    "role": "",
+    "method": "GET",
+    "path": "/api/e_signature_signature_requests/${reqId}",
+    "expected": [
+      403,
+      404
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the documentAdmin reads the request",
+    "as": "mgr",
+    "role": "DOCUMENTADMIN",
+    "method": "GET",
+    "path": "/api/e_signature_signature_requests/${reqId}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "ed1 adds a signer and the requester is copied onto it",
+    "as": "ed1",
+    "role": "DOCUMENTEDITOR",
+    "method": "POST",
+    "path": "/api/e_signature_signers",
+    "expected": 201,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "ed2 cannot add a signer to ed1's request",
+    "as": "ed2",
+    "role": "DOCUMENTEDITOR",
+    "method": "POST",
+    "path": "/api/e_signature_signers",
+    "expected": [
+      400,
+      403,
+      404,
+      409,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the documentViewer cannot draft a signature request",
+    "as": "viewer",
+    "role": "DOCUMENTVIEWER",
+    "method": "POST",
+    "path": "/api/e_signature_signature_requests",
+    "expected": [
+      403,
+      404
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "a second signer with the same e-mail on the same request is refused",
+    "as": "ed1",
+    "role": "DOCUMENTEDITOR",
+    "method": "POST",
+    "path": "/api/e_signature_signers",
+    "expected": [
+      409,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "ed1 cannot mark the request SENT without an envelope id",
+    "as": "ed1",
+    "role": "DOCUMENTEDITOR",
+    "method": "PUT",
+    "path": "/api/e_signature_signature_requests/${reqId}",
+    "expected": [
+      400,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "ed1 marks the request SENT with the envelope id",
+    "as": "ed1",
+    "role": "DOCUMENTEDITOR",
+    "method": "PUT",
+    "path": "/api/e_signature_signature_requests/${reqId}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "ed1 cannot add a signer once the request is SENT",
+    "as": "ed1",
+    "role": "DOCUMENTEDITOR",
+    "method": "POST",
+    "path": "/api/e_signature_signers",
+    "expected": [
+      400,
+      403,
+      404,
+      409,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "ed1 can still change the title of a SENT request (control: the title is not locked)",
+    "as": "ed1",
+    "role": "DOCUMENTEDITOR",
+    "method": "PUT",
+    "path": "/api/e_signature_signature_requests/${reqId}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "ed1 cannot change the legal level once the request is SENT",
+    "as": "ed1",
+    "role": "DOCUMENTEDITOR",
+    "method": "PUT",
+    "path": "/api/e_signature_signature_requests/${reqId}",
+    "expected": [
+      400,
+      403,
+      404,
+      409,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "ed1 cannot move the request to PARTIALLY_SIGNED (only the documentAdmin records the provider's answers)",
+    "as": "ed1",
+    "role": "DOCUMENTEDITOR",
+    "method": "PUT",
+    "path": "/api/e_signature_signature_requests/${reqId}",
+    "expected": [
+      400,
+      403,
+      404,
+      409,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the documentAdmin cannot mark the signer SIGNED without a signing time",
+    "as": "mgr",
+    "role": "DOCUMENTADMIN",
+    "method": "PUT",
+    "path": "/api/e_signature_signers/${signerId}",
+    "expected": [
+      400,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the documentAdmin marks the signer SIGNED with a signing time",
+    "as": "mgr",
+    "role": "DOCUMENTADMIN",
+    "method": "PUT",
+    "path": "/api/e_signature_signers/${signerId}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the documentAdmin moves the request to COMPLETED",
+    "as": "mgr",
+    "role": "DOCUMENTADMIN",
+    "method": "PUT",
+    "path": "/api/e_signature_signature_requests/${reqId}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the request is now COMPLETED",
+    "as": "admin",
+    "role": "ADMIN",
+    "method": "GET",
+    "path": "/api/e_signature_signature_requests/${reqId}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "ed1 can no longer change the COMPLETED request",
+    "as": "ed1",
+    "role": "DOCUMENTEDITOR",
+    "method": "PUT",
+    "path": "/api/e_signature_signature_requests/${reqId}",
+    "expected": [
+      400,
+      403,
+      404,
+      409,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the documentAdmin cannot move a COMPLETED request to CANCELLED (no transition)",
+    "as": "mgr",
+    "role": "DOCUMENTADMIN",
+    "method": "PUT",
+    "path": "/api/e_signature_signature_requests/${reqId}",
+    "expected": [
+      400,
+      403,
+      404,
+      409,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the documentAdmin records the evidence for the requester",
+    "as": "mgr",
+    "role": "DOCUMENTADMIN",
+    "method": "POST",
+    "path": "/api/e_signature_signature_evidences",
+    "expected": 201,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "ed1 reads the evidence of their request",
+    "as": "ed1",
+    "role": "DOCUMENTEDITOR",
+    "method": "GET",
+    "path": "/api/e_signature_signature_evidences/${evidenceId}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "ed2 cannot read ed1's evidence",
+    "as": "ed2",
+    "role": "DOCUMENTEDITOR",
+    "method": "GET",
+    "path": "/api/e_signature_signature_evidences/${evidenceId}",
+    "expected": [
+      403,
+      404
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the documentViewer cannot read the evidence",
+    "as": "viewer",
+    "role": "DOCUMENTVIEWER",
+    "method": "GET",
+    "path": "/api/e_signature_signature_evidences/${evidenceId}",
+    "expected": [
+      403,
+      404
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "a user with no role cannot read the evidence",
+    "as": "plain",
+    "role": "",
+    "method": "GET",
+    "path": "/api/e_signature_signature_evidences/${evidenceId}",
+    "expected": [
+      403,
+      404
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "ed1 cannot create an evidence row",
+    "as": "ed1",
+    "role": "DOCUMENTEDITOR",
+    "method": "POST",
+    "path": "/api/e_signature_signature_evidences",
+    "expected": [
+      400,
+      403,
+      404,
+      409,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "a second evidence row for the same request is refused",
+    "as": "mgr",
+    "role": "DOCUMENTADMIN",
+    "method": "POST",
+    "path": "/api/e_signature_signature_evidences",
+    "expected": [
+      409,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  }
+]

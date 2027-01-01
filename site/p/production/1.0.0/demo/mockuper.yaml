@@ -1,0 +1,91 @@
+# Demo data for production 1.0.0: DRAFT made by npdev_pack_demo_draft from the pack, its probes and the app's api-docs.
+# The author runs Mockuper once with the AI, adjusts what reads badly (hints, seed), and exports the answers to demo/cache.
+schema_version: 2
+schema: {openapi: api-docs.json}   # the workshop passes the app's saved /v3/api-docs with --openapi
+
+demand: "Demo data for the production pack: what the plant is asked to make and what it actually made. The manager plans orders per work center and releases them; the shop floor reports the quantity produced and scrapped each shift, and the manager accepts the report. A small, believable set of records that shows each concept in use, some records at each stage of their life, texts in Brazilian Portuguese."
+seed: 7
+locale: pt_BR
+period: "2026-01-01/2026-11-15"
+cache_dir: cache
+
+openapi:
+  ref_extensions: [x-npdev-ref]
+  lifecycle_extensions: [x-npdev-lifecycle]
+  ref_description_patterns: ['^id of (\S+)$']
+  unique_extensions: [x-npdev-unique]
+  # the other packs' tables nothing here must point at: no entity, no rows
+  exclude_paths: ["/api/concepts/bom_bom_change_requests", "/api/concepts/bom_bom_lines"]
+
+tables:
+  bom__Bom:
+    rows: 1
+    unique: ["code"]
+    columns:
+      product: {null_rate: 1}   # optional reference to another pack's table: left empty (see notes)
+      code: {strategy: local, faker: ean8}   # unique or very long text: made locally, never by the AI
+  products__Product:
+    rows: 1
+    unique: ["sku"]
+    columns:
+      sku: {strategy: local, faker: ean8}   # unique or very long text: made locally, never by the AI
+      description: {strategy: local, faker: sentence}   # unique or very long text: made locally, never by the AI
+  production__WorkCenter:
+    rows: 8
+    unique: ["code"]
+    columns:
+      code: {strategy: local, faker: ean8}   # unique or very long text: made locally, never by the AI
+  production__ProductionOrder:
+    per_parent: {production__WorkCenter: {min: 1, max: 3}}
+    unique: ["orderNumber"]
+    columns:
+      dueOn: {after: startsOn, gap_days: {min: 0, max: 30}}   # the pack's invariant: dueOn is not before startsOn
+      bom: {null_rate: 1}   # optional reference to another pack's table: left empty (see notes)
+      orderNumber: {strategy: local, faker: ean8}   # unique or very long text: made locally, never by the AI
+  production__ProductionReport:
+    per_parent: {production__ProductionOrder: {min: 1, max: 3}}
+    columns:
+      ownerId: {strategy: local, null_rate: 1}   # stamped by the server with the caller (never sent)
+
+output:
+  api:
+    base_url_env: TARGET_API_URL
+    rps: 20
+    identities:
+      admin: {type: header, header_name: X-Api-Key, value_env: DEMO_ADMIN_KEY, roles: [ADMIN]}
+      productionmanager: {type: header, header_name: X-Api-Key, value_env: DEMO_PRODUCTIONMANAGER_KEY, roles: [PRODUCTIONMANAGER]}
+      shopoperator: {type: header, header_name: X-Api-Key, value_env: DEMO_SHOPOPERATOR_KEY, roles: [SHOPOPERATOR]}
+      shopoperator2: {type: header, header_name: X-Api-Key, value_env: DEMO_SHOPOPERATOR_2_KEY, roles: [SHOPOPERATOR]}
+    tables:
+      bom__Bom: {path: /api/concepts/bom_boms, as: {admin: 1}}
+      products__Product: {path: /api/concepts/products_products, as: {admin: 1}}
+      production__WorkCenter: {path: /api/concepts/production_work_centers, as: {productionmanager: 8}}
+      production__ProductionOrder:
+        path: /api/concepts/production_production_orders
+        as: {productionmanager: 10}
+        # `body` sends only the business fields, on the create AND on the lifecycle update: `omit` would re-send the
+        # server-owned values as the create answered them (stale rollups), which the app's invariants may refuse (REG-371).
+        body:
+          orderNumber: "{orderNumber}"
+          productName: "{productName}"
+          bom: "{bom}"
+          workCenter: "{workCenter}"
+          plannedQuantity: "{plannedQuantity}"
+          startsOn: "{startsOn}"
+          dueOn: "{dueOn}"
+          priority: "{priority}"
+          status: "{status}"
+      production__ProductionReport:
+        path: /api/concepts/production_production_reports
+        as: {shopoperator: 5, shopoperator2: 5}
+        # `body` sends only the business fields, on the create AND on the lifecycle update: `omit` would re-send the
+        # server-owned values as the create answered them (stale rollups), which the app's invariants may refuse (REG-371).
+        body:
+          productionOrder: "{productionOrder}"
+          reportedOn: "{reportedOn}"
+          shift: "{shift}"
+          quantityProduced: "{quantityProduced}"
+          quantityScrapped: "{quantityScrapped}"
+          hoursWorked: "{hoursWorked}"
+          notes: "{notes}"
+          status: "{status}"

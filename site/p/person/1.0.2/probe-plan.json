@@ -1,0 +1,154 @@
+[
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "alice creates her own person record omitting userId",
+    "as": "alice",
+    "role": "SELFPERSON",
+    "method": "POST",
+    "path": "/api/person_persons",
+    "expected": 201,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "bob cannot read alice person record",
+    "as": "bob",
+    "role": "SELFPERSON",
+    "method": "GET",
+    "path": "/api/person_persons/${alicePersonId}",
+    "expected": [
+      403,
+      404
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "bob cannot forge a person under alice login",
+    "as": "bob",
+    "role": "SELFPERSON",
+    "method": "POST",
+    "path": "/api/person_persons",
+    "expected": [
+      403,
+      409,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "alice creates her own profile omitting ownerUserId",
+    "as": "alice",
+    "role": "SELFPERSON",
+    "method": "POST",
+    "path": "/api/person_person_profiles",
+    "expected": 201,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "bob cannot read alice profile",
+    "as": "bob",
+    "role": "SELFPERSON",
+    "method": "GET",
+    "path": "/api/person_person_profiles/${aliceProfileId}",
+    "expected": [
+      403,
+      404
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "staff can read alice person but cannot update it",
+    "as": "staff",
+    "role": "PERSONSTAFF",
+    "method": "GET",
+    "path": "/api/person_persons/${alicePersonId}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "staff write on person is refused",
+    "as": "staff",
+    "role": "PERSONSTAFF",
+    "method": "PUT",
+    "path": "/api/person_persons/${alicePersonId}",
+    "expected": [
+      403,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "manager blocks alice person",
+    "as": "mgr",
+    "role": "PERSONMANAGER",
+    "method": "PUT",
+    "path": "/api/person_persons/${alicePersonId}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "refused invalid transition BLOCKED to INACTIVE",
+    "as": "mgr",
+    "role": "PERSONMANAGER",
+    "method": "PUT",
+    "path": "/api/person_persons/${alicePersonId}",
+    "expected": [
+      400,
+      409,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "manager unblocks then deactivates alice person",
+    "as": "mgr",
+    "role": "PERSONMANAGER",
+    "method": "PUT",
+    "path": "/api/person_persons/${alicePersonId}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "plain user without role cannot list persons",
+    "as": "plain",
+    "role": "",
+    "method": "GET",
+    "path": "/api/person_persons",
+    "expected": [
+      403,
+      404
+    ],
+    "ok": true,
+    "detail": ""
+  }
+]

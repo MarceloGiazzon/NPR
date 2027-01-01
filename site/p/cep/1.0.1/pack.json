@@ -1,0 +1,43 @@
+{
+  "$schema": "../../schemas/pack.schema.json",
+  "dslVersion": "3.0.0",
+  "pack": "cep",
+  "version": "1.0.1",
+  "namespace": "com.npdev.cep",
+  "description": "NPDev data-type pack for Brazilian postal codes (CEP): defines the Cep domainType (8 digits, normalized by trimming whitespace and stripping the hyphen). Declares no concepts, capabilities, or roles; external postal-code address lookup (such as ViaCEP or Correios) is wired by the consuming app when needed.",
+  "category": "other",
+  "author": "NPDev",
+  "metadata": {
+    "summary": "Standardized 8-digit Brazilian postal code (CEP) field type that strips hyphens automatically and validates format.",
+    "reviewNotes": [
+      "This pack validates and normalizes the 8-digit CEP format only; it does not call an external postal API to auto-fill street, neighborhood, city, and state. Say whether your app needs an external ViaCEP or Correios lookup connector.",
+      "Any 8-digit numeric string (including 00000000) passes format validation. Say whether reserved or unassigned CEP ranges must be blocked."
+    ]
+  },
+  "domainTypes": [
+    {
+      "name": "Cep",
+      "baseType": "string",
+      "normalization": [
+        "trim",
+        "digitsOnly"
+      ],
+      "format": "00000-000",
+      "examples": [
+        "95010000",
+        "01310100"
+      ],
+      "validation": {
+        "type": "string",
+        "minLength": 8,
+        "maxLength": 8,
+        "regex": "^[0-9]{8}$"
+      },
+      "ui": {
+        "label": "CEP",
+        "placeholder": "00000-000",
+        "description": "8-digit Brazilian postal code (CEP), stored normalized without hyphen."
+      }
+    }
+  ]
+}

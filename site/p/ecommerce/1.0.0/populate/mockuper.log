@@ -1,0 +1,10 @@
+exit code 0
+--- stdout
+enviando para http://127.0.0.1:52592 …
+linhas: contacts__Organization=1, contacts__Address=1, ecommerce__Cart=8, inventory__Warehouse=1, payments__PaymentMethod=1, payments__Payment=1, products__Product=1, ecommerce__StoreListing=8, ecommerce__CartItem=18, sales__Customer=1, sales__SalesOrder=1, shipping__Carrier=1, shipping__Shipment=1, ecommerce__OnlineOrder=10
+IA: 43 chamada(s), 17235 tokens, 43 do cache
+transições de estado: 29
+enviado: 83 requisição(ões); criados em .mockuper\runs\20261204-031214-7/created.jsonl
+
+--- stderr
+

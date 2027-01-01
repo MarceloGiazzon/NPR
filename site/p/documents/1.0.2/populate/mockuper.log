@@ -1,0 +1,10 @@
+exit code 0
+--- stdout
+enviando para http://127.0.0.1:49805 …
+linhas: documents__Document=8, documents__Attachment=17, documents__DocumentVersion=18
+IA: 5 chamada(s), 5027 tokens, 5 do cache
+transições de estado: 5
+enviado: 48 requisição(ões); criados em .mockuper\runs\20261204-034603-7/created.jsonl
+
+--- stderr
+

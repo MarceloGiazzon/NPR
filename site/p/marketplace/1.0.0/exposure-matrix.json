@@ -1,0 +1,968 @@
+{
+  "matrix": {
+    "contacts_address": {
+      "admin": {
+        "read": 200,
+        "rows": 0
+      },
+      "sh": {
+        "read": 200,
+        "rows": 0
+      },
+      "s1": {
+        "read": 200,
+        "rows": 0
+      },
+      "s2": {
+        "read": 200,
+        "rows": 0
+      },
+      "buyer": {
+        "read": 200,
+        "rows": 0
+      },
+      "plain": {
+        "read": 403,
+        "rows": 0
+      }
+    },
+    "contacts_contacts": {
+      "admin": {
+        "read": 200,
+        "rows": 0
+      },
+      "sh": {
+        "read": 200,
+        "rows": 0
+      },
+      "s1": {
+        "read": 200,
+        "rows": 0
+      },
+      "s2": {
+        "read": 200,
+        "rows": 0
+      },
+      "buyer": {
+        "read": 200,
+        "rows": 0
+      },
+      "plain": {
+        "read": 403,
+        "rows": 0
+      }
+    },
+    "contacts_organizations": {
+      "admin": {
+        "read": 200,
+        "rows": 2
+      },
+      "sh": {
+        "read": 200,
+        "rows": 2
+      },
+      "s1": {
+        "read": 200,
+        "rows": 2
+      },
+      "s2": {
+        "read": 200,
+        "rows": 2
+      },
+      "buyer": {
+        "read": 200,
+        "rows": 2
+      },
+      "plain": {
+        "read": 403,
+        "rows": 0
+      }
+    },
+    "ecommerce_cart_items": {
+      "admin": {
+        "read": 200,
+        "rows": 0
+      },
+      "sh": {
+        "read": 200,
+        "rows": 0
+      },
+      "s1": {
+        "read": 200,
+        "rows": 0
+      },
+      "s2": {
+        "read": 200,
+        "rows": 0
+      },
+      "buyer": {
+        "read": 200,
+        "rows": 0
+      },
+      "plain": {
+        "read": 403,
+        "rows": 0
+      }
+    },
+    "ecommerce_carts": {
+      "admin": {
+        "read": 200,
+        "rows": 0
+      },
+      "sh": {
+        "read": 200,
+        "rows": 0
+      },
+      "s1": {
+        "read": 200,
+        "rows": 0
+      },
+      "s2": {
+        "read": 200,
+        "rows": 0
+      },
+      "buyer": {
+        "read": 200,
+        "rows": 0
+      },
+      "plain": {
+        "read": 403,
+        "rows": 0
+      }
+    },
+    "ecommerce_online_orders": {
+      "admin": {
+        "read": 200,
+        "rows": 1
+      },
+      "sh": {
+        "read": 200,
+        "rows": 1
+      },
+      "s1": {
+        "read": 200,
+        "rows": 0
+      },
+      "s2": {
+        "read": 200,
+        "rows": 0
+      },
+      "buyer": {
+        "read": 200,
+        "rows": 0
+      },
+      "plain": {
+        "read": 403,
+        "rows": 0
+      }
+    },
+    "ecommerce_store_listings": {
+      "admin": {
+        "read": 200,
+        "rows": 2
+      },
+      "sh": {
+        "read": 200,
+        "rows": 2
+      },
+      "s1": {
+        "read": 200,
+        "rows": 0
+      },
+      "s2": {
+        "read": 200,
+        "rows": 0
+      },
+      "buyer": {
+        "read": 200,
+        "rows": 2
+      },
+      "plain": {
+        "read": 403,
+        "rows": 0
+      }
+    },
+    "inventory_stock_items": {
+      "admin": {
+        "read": 200,
+        "rows": 0
+      },
+      "sh": {
+        "read": 200,
+        "rows": 0
+      },
+      "s1": {
+        "read": 200,
+        "rows": 0
+      },
+      "s2": {
+        "read": 200,
+        "rows": 0
+      },
+      "buyer": {
+        "read": 200,
+        "rows": 0
+      },
+      "plain": {
+        "read": 403,
+        "rows": 0
+      }
+    },
+    "inventory_stock_movements": {
+      "admin": {
+        "read": 200,
+        "rows": 0
+      },
+      "sh": {
+        "read": 200,
+        "rows": 0
+      },
+      "s1": {
+        "read": 200,
+        "rows": 0
+      },
+      "s2": {
+        "read": 200,
+        "rows": 0
+      },
+      "buyer": {
+        "read": 200,
+        "rows": 0
+      },
+      "plain": {
+        "read": 403,
+        "rows": 0
+      }
+    },
+    "inventory_storage_locations": {
+      "admin": {
+        "read": 200,
+        "rows": 0
+      },
+      "sh": {
+        "read": 200,
+        "rows": 0
+      },
+      "s1": {
+        "read": 200,
+        "rows": 0
+      },
+      "s2": {
+        "read": 200,
+        "rows": 0
+      },
+      "buyer": {
+        "read": 200,
+        "rows": 0
+      },
+      "plain": {
+        "read": 403,
+        "rows": 0
+      }
+    },
+    "inventory_warehouses": {
+      "admin": {
+        "read": 200,
+        "rows": 0
+      },
+      "sh": {
+        "read": 200,
+        "rows": 0
+      },
+      "s1": {
+        "read": 200,
+        "rows": 0
+      },
+      "s2": {
+        "read": 200,
+        "rows": 0
+      },
+      "buyer": {
+        "read": 200,
+        "rows": 0
+      },
+      "plain": {
+        "read": 403,
+        "rows": 0
+      }
+    },
+    "marketplace_payouts": {
+      "admin": {
+        "read": 200,
+        "rows": 1
+      },
+      "sh": {
+        "read": 200,
+        "rows": 1
+      },
+      "s1": {
+        "read": 200,
+        "rows": 1
+      },
+      "s2": {
+        "read": 200,
+        "rows": 0
+      },
+      "buyer": {
+        "read": 200,
+        "rows": 0
+      },
+      "plain": {
+        "read": 403,
+        "rows": 0
+      }
+    },
+    "marketplace_seller_listings": {
+      "admin": {
+        "read": 200,
+        "rows": 2
+      },
+      "sh": {
+        "read": 200,
+        "rows": 2
+      },
+      "s1": {
+        "read": 200,
+        "rows": 1
+      },
+      "s2": {
+        "read": 200,
+        "rows": 1
+      },
+      "buyer": {
+        "read": 200,
+        "rows": 0
+      },
+      "plain": {
+        "read": 403,
+        "rows": 0
+      }
+    },
+    "marketplace_seller_orders": {
+      "admin": {
+        "read": 200,
+        "rows": 2
+      },
+      "sh": {
+        "read": 200,
+        "rows": 2
+      },
+      "s1": {
+        "read": 200,
+        "rows": 1
+      },
+      "s2": {
+        "read": 200,
+        "rows": 1
+      },
+      "buyer": {
+        "read": 200,
+        "rows": 0
+      },
+      "plain": {
+        "read": 403,
+        "rows": 0
+      }
+    },
+    "marketplace_sellers": {
+      "admin": {
+        "read": 200,
+        "rows": 2
+      },
+      "sh": {
+        "read": 200,
+        "rows": 2
+      },
+      "s1": {
+        "read": 200,
+        "rows": 1
+      },
+      "s2": {
+        "read": 200,
+        "rows": 1
+      },
+      "buyer": {
+        "read": 200,
+        "rows": 0
+      },
+      "plain": {
+        "read": 403,
+        "rows": 0
+      }
+    },
+    "payments_payment_methods": {
+      "admin": {
+        "read": 200,
+        "rows": 0
+      },
+      "sh": {
+        "read": 200,
+        "rows": 0
+      },
+      "s1": {
+        "read": 200,
+        "rows": 0
+      },
+      "s2": {
+        "read": 200,
+        "rows": 0
+      },
+      "buyer": {
+        "read": 200,
+        "rows": 0
+      },
+      "plain": {
+        "read": 403,
+        "rows": 0
+      }
+    },
+    "payments_payments": {
+      "admin": {
+        "read": 200,
+        "rows": 0
+      },
+      "sh": {
+        "read": 200,
+        "rows": 0
+      },
+      "s1": {
+        "read": 200,
+        "rows": 0
+      },
+      "s2": {
+        "read": 200,
+        "rows": 0
+      },
+      "buyer": {
+        "read": 200,
+        "rows": 0
+      },
+      "plain": {
+        "read": 403,
+        "rows": 0
+      }
+    },
+    "payments_pix_charges": {
+      "admin": {
+        "read": 200,
+        "rows": 0
+      },
+      "sh": {
+        "read": 200,
+        "rows": 0
+      },
+      "s1": {
+        "read": 200,
+        "rows": 0
+      },
+      "s2": {
+        "read": 200,
+        "rows": 0
+      },
+      "buyer": {
+        "read": 200,
+        "rows": 0
+      },
+      "plain": {
+        "read": 403,
+        "rows": 0
+      }
+    },
+    "payments_refunds": {
+      "admin": {
+        "read": 200,
+        "rows": 0
+      },
+      "sh": {
+        "read": 200,
+        "rows": 0
+      },
+      "s1": {
+        "read": 200,
+        "rows": 0
+      },
+      "s2": {
+        "read": 200,
+        "rows": 0
+      },
+      "buyer": {
+        "read": 200,
+        "rows": 0
+      },
+      "plain": {
+        "read": 403,
+        "rows": 0
+      }
+    },
+    "products_products": {
+      "admin": {
+        "read": 200,
+        "rows": 0
+      },
+      "sh": {
+        "read": 200,
+        "rows": 0
+      },
+      "s1": {
+        "read": 200,
+        "rows": 0
+      },
+      "s2": {
+        "read": 200,
+        "rows": 0
+      },
+      "buyer": {
+        "read": 200,
+        "rows": 0
+      },
+      "plain": {
+        "read": 403,
+        "rows": 0
+      }
+    },
+    "sales_customers": {
+      "admin": {
+        "read": 200,
+        "rows": 0
+      },
+      "sh": {
+        "read": 200,
+        "rows": 0
+      },
+      "s1": {
+        "read": 200,
+        "rows": 0
+      },
+      "s2": {
+        "read": 200,
+        "rows": 0
+      },
+      "buyer": {
+        "read": 200,
+        "rows": 0
+      },
+      "plain": {
+        "read": 403,
+        "rows": 0
+      }
+    },
+    "sales_invoices": {
+      "admin": {
+        "read": 200,
+        "rows": 0
+      },
+      "sh": {
+        "read": 200,
+        "rows": 0
+      },
+      "s1": {
+        "read": 200,
+        "rows": 0
+      },
+      "s2": {
+        "read": 200,
+        "rows": 0
+      },
+      "buyer": {
+        "read": 200,
+        "rows": 0
+      },
+      "plain": {
+        "read": 403,
+        "rows": 0
+      }
+    },
+    "sales_sales_items": {
+      "admin": {
+        "read": 200,
+        "rows": 0
+      },
+      "sh": {
+        "read": 200,
+        "rows": 0
+      },
+      "s1": {
+        "read": 200,
+        "rows": 0
+      },
+      "s2": {
+        "read": 200,
+        "rows": 0
+      },
+      "buyer": {
+        "read": 200,
+        "rows": 0
+      },
+      "plain": {
+        "read": 403,
+        "rows": 0
+      }
+    },
+    "sales_sales_order_lines": {
+      "admin": {
+        "read": 200,
+        "rows": 0
+      },
+      "sh": {
+        "read": 200,
+        "rows": 0
+      },
+      "s1": {
+        "read": 200,
+        "rows": 0
+      },
+      "s2": {
+        "read": 200,
+        "rows": 0
+      },
+      "buyer": {
+        "read": 200,
+        "rows": 0
+      },
+      "plain": {
+        "read": 403,
+        "rows": 0
+      }
+    },
+    "sales_sales_orders": {
+      "admin": {
+        "read": 200,
+        "rows": 0
+      },
+      "sh": {
+        "read": 200,
+        "rows": 0
+      },
+      "s1": {
+        "read": 200,
+        "rows": 0
+      },
+      "s2": {
+        "read": 200,
+        "rows": 0
+      },
+      "buyer": {
+        "read": 200,
+        "rows": 0
+      },
+      "plain": {
+        "read": 403,
+        "rows": 0
+      }
+    },
+    "shipping_carriers": {
+      "admin": {
+        "read": 200,
+        "rows": 0
+      },
+      "sh": {
+        "read": 200,
+        "rows": 0
+      },
+      "s1": {
+        "read": 200,
+        "rows": 0
+      },
+      "s2": {
+        "read": 200,
+        "rows": 0
+      },
+      "buyer": {
+        "read": 200,
+        "rows": 0
+      },
+      "plain": {
+        "read": 403,
+        "rows": 0
+      }
+    },
+    "shipping_manifest_lines": {
+      "admin": {
+        "read": 200,
+        "rows": 0
+      },
+      "sh": {
+        "read": 200,
+        "rows": 0
+      },
+      "s1": {
+        "read": 200,
+        "rows": 0
+      },
+      "s2": {
+        "read": 200,
+        "rows": 0
+      },
+      "buyer": {
+        "read": 200,
+        "rows": 0
+      },
+      "plain": {
+        "read": 403,
+        "rows": 0
+      }
+    },
+    "shipping_manifests": {
+      "admin": {
+        "read": 200,
+        "rows": 0
+      },
+      "sh": {
+        "read": 200,
+        "rows": 0
+      },
+      "s1": {
+        "read": 200,
+        "rows": 0
+      },
+      "s2": {
+        "read": 200,
+        "rows": 0
+      },
+      "buyer": {
+        "read": 200,
+        "rows": 0
+      },
+      "plain": {
+        "read": 403,
+        "rows": 0
+      }
+    },
+    "shipping_shipments": {
+      "admin": {
+        "read": 200,
+        "rows": 0
+      },
+      "sh": {
+        "read": 200,
+        "rows": 0
+      },
+      "s1": {
+        "read": 200,
+        "rows": 0
+      },
+      "s2": {
+        "read": 200,
+        "rows": 0
+      },
+      "buyer": {
+        "read": 200,
+        "rows": 0
+      },
+      "plain": {
+        "read": 403,
+        "rows": 0
+      }
+    },
+    "credentials": {
+      "admin": {
+        "read": 400,
+        "rows": 0
+      },
+      "sh": {
+        "read": 400,
+        "rows": 0
+      },
+      "s1": {
+        "read": 400,
+        "rows": 0
+      },
+      "s2": {
+        "read": 400,
+        "rows": 0
+      },
+      "buyer": {
+        "read": 400,
+        "rows": 0
+      },
+      "plain": {
+        "read": 400,
+        "rows": 0
+      }
+    },
+    "password_reset_tokens": {
+      "admin": {
+        "read": 400,
+        "rows": 0
+      },
+      "sh": {
+        "read": 400,
+        "rows": 0
+      },
+      "s1": {
+        "read": 400,
+        "rows": 0
+      },
+      "s2": {
+        "read": 400,
+        "rows": 0
+      },
+      "buyer": {
+        "read": 400,
+        "rows": 0
+      },
+      "plain": {
+        "read": 400,
+        "rows": 0
+      }
+    },
+    "user_mfas": {
+      "admin": {
+        "read": 400,
+        "rows": 0
+      },
+      "sh": {
+        "read": 400,
+        "rows": 0
+      },
+      "s1": {
+        "read": 400,
+        "rows": 0
+      },
+      "s2": {
+        "read": 400,
+        "rows": 0
+      },
+      "buyer": {
+        "read": 400,
+        "rows": 0
+      },
+      "plain": {
+        "read": 400,
+        "rows": 0
+      }
+    },
+    "user_sessions": {
+      "admin": {
+        "read": 400,
+        "rows": 0
+      },
+      "sh": {
+        "read": 400,
+        "rows": 0
+      },
+      "s1": {
+        "read": 400,
+        "rows": 0
+      },
+      "s2": {
+        "read": 400,
+        "rows": 0
+      },
+      "buyer": {
+        "read": 400,
+        "rows": 0
+      },
+      "plain": {
+        "read": 400,
+        "rows": 0
+      }
+    },
+    "/api/identity_credentials": {
+      "admin": {
+        "read": 404,
+        "rows": 0
+      },
+      "sh": {
+        "read": 404,
+        "rows": 0
+      },
+      "s1": {
+        "read": 404,
+        "rows": 0
+      },
+      "s2": {
+        "read": 404,
+        "rows": 0
+      },
+      "buyer": {
+        "read": 404,
+        "rows": 0
+      },
+      "plain": {
+        "read": 404,
+        "rows": 0
+      }
+    },
+    "/api/identity_password_reset_tokens": {
+      "admin": {
+        "read": 404,
+        "rows": 0
+      },
+      "sh": {
+        "read": 404,
+        "rows": 0
+      },
+      "s1": {
+        "read": 404,
+        "rows": 0
+      },
+      "s2": {
+        "read": 404,
+        "rows": 0
+      },
+      "buyer": {
+        "read": 404,
+        "rows": 0
+      },
+      "plain": {
+        "read": 404,
+        "rows": 0
+      }
+    },
+    "/api/identity_user_mfas": {
+      "admin": {
+        "read": 404,
+        "rows": 0
+      },
+      "sh": {
+        "read": 404,
+        "rows": 0
+      },
+      "s1": {
+        "read": 404,
+        "rows": 0
+      },
+      "s2": {
+        "read": 404,
+        "rows": 0
+      },
+      "buyer": {
+        "read": 404,
+        "rows": 0
+      },
+      "plain": {
+        "read": 404,
+        "rows": 0
+      }
+    },
+    "/api/identity_user_sessions": {
+      "admin": {
+        "read": 404,
+        "rows": 0
+      },
+      "sh": {
+        "read": 404,
+        "rows": 0
+      },
+      "s1": {
+        "read": 404,
+        "rows": 0
+      },
+      "s2": {
+        "read": 404,
+        "rows": 0
+      },
+      "buyer": {
+        "read": 404,
+        "rows": 0
+      },
+      "plain": {
+        "read": 404,
+        "rows": 0
+      }
+    }
+  },
+  "violations": [],
+  "warnings": []
+}

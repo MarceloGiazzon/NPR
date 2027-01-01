@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "npdev-pack-evidence.v1",
+  "pack": "payments",
+  "version": "1.0.0",
+  "run": "20261204-033852",
+  "builtAt": "2026-12-04T03:51:10Z",
+  "summary": {
+    "probeSteps": 39,
+    "probeStepsPassed": 39,
+    "refusalsExpected": 18,
+    "refusalsHeld": 18,
+    "exposureRoutes": 12,
+    "exposureIdentities": 9,
+    "exposureViolations": 0,
+    "screenshots": 41,
+    "screenshotIdentities": 9,
+    "demoRows": 89,
+    "demoIdentities": 3,
+    "demoRefusals": 0,
+    "line": "39/39 probe steps passed · 18/18 expected refusals held · demo data: 89 row(s) in 4 table(s) by 3 identities, 0 refusals · 12 route(s) read as 9 identities, 0 violation(s) · 41 screenshot(s) for 9 identities",
+    "rung": "browsed"
+  },
+  "logs": [
+    "build.log",
+    "generate.log",
+    "start.log"
+  ],
+  "modelMap": true,
+  "modelGraph": true
+}

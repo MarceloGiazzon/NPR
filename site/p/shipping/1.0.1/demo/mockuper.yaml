@@ -1,0 +1,103 @@
+# Demo data for shipping 1.0.1: DRAFT made by npdev_pack_demo_draft from the pack, its probes and the app's api-docs.
+# The author runs Mockuper once with the AI, adjusts what reads badly (hints, seed), and exports the answers to demo/cache.
+schema_version: 2
+schema: {openapi: api-docs.json}   # the workshop passes the app's saved /v3/api-docs with --openapi
+
+demand: "Demo data for the shipping pack: manages outbound shipping. A shipment moves from draft to ready, dispatched, in transit and delivered (or returned/cancelled) using a registered carrier, and shipments are grouped onto cargo manifests with line weights calculated automatically. Manifest totals and shipment counts by status are always derived by queries. A small, believable set of records that shows each concept in use, some records at each stage of their life, texts in Brazilian Portuguese."
+seed: 7
+locale: pt_BR
+period: "2026-01-01/2026-11-15"
+cache_dir: cache
+
+openapi:
+  ref_extensions: [x-npdev-ref]
+  lifecycle_extensions: [x-npdev-lifecycle]
+  ref_description_patterns: ['^id of (\S+)$']
+  unique_extensions: [x-npdev-unique]
+  # the other packs' tables nothing here must point at: no entity, no rows
+  exclude_paths: ["/api/concepts/contacts_contacts", "/api/concepts/inventory_stock_items", "/api/concepts/inventory_stock_movements", "/api/concepts/inventory_storage_locations", "/api/concepts/products_products"]
+
+tables:
+  contacts__Organization:
+    rows: 5
+    columns:
+      notes: {strategy: local, faker: sentence}   # unique or very long text: made locally, never by the AI
+  inventory__Warehouse:
+    rows: 1
+    unique: ["code"]
+    columns:
+      code: {strategy: local, faker: ean8}   # unique or very long text: made locally, never by the AI
+  contacts__Address:
+    rows: 1
+    columns:
+      country: {strategy: llm_rows, hint: "a value of exactly 2 characters"}   # the server refuses a shorter value; Mockuper only knows maxLength
+  shipping__Carrier:
+    rows: 5
+    unique: ["organizationId", "code"]
+    columns:
+      code: {strategy: local, faker: ean8}   # unique or very long text: made locally, never by the AI
+  shipping__Shipment:
+    rows: 8
+    unique: ["shipmentNumber", "trackingCode"]
+    columns:
+      originWarehouseId: {null_rate: 1}   # optional reference to another pack's table: left empty (see notes)
+      destinationAddressId: {null_rate: 1}   # optional reference to another pack's table: left empty (see notes)
+      dispatcherId: {strategy: local, null_rate: 1}   # stamped by the server with the caller (never sent)
+      shipmentNumber: {strategy: local, faker: ean8}   # unique or very long text: made locally, never by the AI
+      trackingCode: {strategy: local, faker: ean8}   # unique or very long text: made locally, never by the AI
+      notes: {strategy: local, faker: sentence}   # unique or very long text: made locally, never by the AI
+  shipping__Manifest:
+    per_parent: {shipping__Carrier: {min: 1, max: 3}}
+    unique: ["manifestNumber"]
+    columns:
+      originWarehouseId: {null_rate: 1}   # optional reference to another pack's table: left empty (see notes)
+      manifestNumber: {strategy: local, faker: ean8}   # unique or very long text: made locally, never by the AI
+      notes: {strategy: local, faker: sentence}   # unique or very long text: made locally, never by the AI
+  shipping__ManifestLine:
+    per_parent: {shipping__Manifest: {min: 1, max: 3}}
+
+output:
+  api:
+    base_url_env: TARGET_API_URL
+    rps: 20
+    identities:
+      admin: {type: header, header_name: X-Api-Key, value_env: DEMO_ADMIN_KEY, roles: [ADMIN]}
+      dispatcher: {type: header, header_name: X-Api-Key, value_env: DEMO_DISPATCHER_KEY, roles: [DISPATCHER]}
+      shippingmanager: {type: header, header_name: X-Api-Key, value_env: DEMO_SHIPPINGMANAGER_KEY, roles: [SHIPPINGMANAGER]}
+    tables:
+      contacts__Organization: {path: /api/concepts/contacts_organizations, as: {admin: 5}}
+      inventory__Warehouse: {path: /api/concepts/inventory_warehouses, as: {admin: 1}}
+      contacts__Address: {path: /api/concepts/contacts_address, as: {admin: 1}}
+      shipping__Carrier: {path: /api/concepts/shipping_carriers, as: {shippingmanager: 5}}
+      shipping__Shipment:
+        path: /api/concepts/shipping_shipments
+        as: {dispatcher: 8}
+        # `body` sends only the business fields, on the create AND on the lifecycle update: `omit` would re-send the
+        # server-owned values as the create answered them (stale rollups), which the app's invariants may refuse (REG-371).
+        body:
+          shipmentNumber: "{shipmentNumber}"
+          trackingCode: "{trackingCode}"
+          carrierId: "{carrierId}"
+          originWarehouseId: "{originWarehouseId}"
+          recipientOrgId: "{recipientOrgId}"
+          destinationAddressId: "{destinationAddressId}"
+          packageCount: "{packageCount}"
+          totalWeightKg: "{totalWeightKg}"
+          declaredValue: "{declaredValue}"
+          status: "{status}"
+          dispatchedAt: "{dispatchedAt}"
+          deliveredAt: "{deliveredAt}"
+          notes: "{notes}"
+      shipping__Manifest:
+        path: /api/concepts/shipping_manifests
+        as: {dispatcher: 10}
+        # `body` sends only the business fields, on the create AND on the lifecycle update: `omit` would re-send the
+        # server-owned values as the create answered them (stale rollups), which the app's invariants may refuse (REG-371).
+        body:
+          manifestNumber: "{manifestNumber}"
+          carrierId: "{carrierId}"
+          originWarehouseId: "{originWarehouseId}"
+          scheduledDepartureAt: "{scheduledDepartureAt}"
+          status: "{status}"
+          notes: "{notes}"
+      shipping__ManifestLine: {path: /api/concepts/shipping_manifest_lines, as: {dispatcher: 10}}

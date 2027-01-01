@@ -1,0 +1,226 @@
+{
+  "matrix": {
+    "person_person_profiles": {
+      "mgr": {
+        "read": 200,
+        "rows": 1
+      },
+      "staff": {
+        "read": 200,
+        "rows": 1
+      },
+      "alice": {
+        "read": 200,
+        "rows": 1
+      },
+      "bob": {
+        "read": 200,
+        "rows": 0
+      },
+      "plain": {
+        "read": 403,
+        "rows": 0
+      }
+    },
+    "person_persons": {
+      "mgr": {
+        "read": 200,
+        "rows": 1
+      },
+      "staff": {
+        "read": 200,
+        "rows": 1
+      },
+      "alice": {
+        "read": 200,
+        "rows": 1
+      },
+      "bob": {
+        "read": 200,
+        "rows": 0
+      },
+      "plain": {
+        "read": 403,
+        "rows": 0
+      }
+    },
+    "credentials": {
+      "mgr": {
+        "read": 400,
+        "rows": 0
+      },
+      "staff": {
+        "read": 400,
+        "rows": 0
+      },
+      "alice": {
+        "read": 400,
+        "rows": 0
+      },
+      "bob": {
+        "read": 400,
+        "rows": 0
+      },
+      "plain": {
+        "read": 400,
+        "rows": 0
+      }
+    },
+    "password_reset_tokens": {
+      "mgr": {
+        "read": 400,
+        "rows": 0
+      },
+      "staff": {
+        "read": 400,
+        "rows": 0
+      },
+      "alice": {
+        "read": 400,
+        "rows": 0
+      },
+      "bob": {
+        "read": 400,
+        "rows": 0
+      },
+      "plain": {
+        "read": 400,
+        "rows": 0
+      }
+    },
+    "user_mfas": {
+      "mgr": {
+        "read": 400,
+        "rows": 0
+      },
+      "staff": {
+        "read": 400,
+        "rows": 0
+      },
+      "alice": {
+        "read": 400,
+        "rows": 0
+      },
+      "bob": {
+        "read": 400,
+        "rows": 0
+      },
+      "plain": {
+        "read": 400,
+        "rows": 0
+      }
+    },
+    "user_sessions": {
+      "mgr": {
+        "read": 400,
+        "rows": 0
+      },
+      "staff": {
+        "read": 400,
+        "rows": 0
+      },
+      "alice": {
+        "read": 400,
+        "rows": 0
+      },
+      "bob": {
+        "read": 400,
+        "rows": 0
+      },
+      "plain": {
+        "read": 400,
+        "rows": 0
+      }
+    },
+    "/api/identity_credentials": {
+      "mgr": {
+        "read": 404,
+        "rows": 0
+      },
+      "staff": {
+        "read": 404,
+        "rows": 0
+      },
+      "alice": {
+        "read": 404,
+        "rows": 0
+      },
+      "bob": {
+        "read": 404,
+        "rows": 0
+      },
+      "plain": {
+        "read": 404,
+        "rows": 0
+      }
+    },
+    "/api/identity_password_reset_tokens": {
+      "mgr": {
+        "read": 404,
+        "rows": 0
+      },
+      "staff": {
+        "read": 404,
+        "rows": 0
+      },
+      "alice": {
+        "read": 404,
+        "rows": 0
+      },
+      "bob": {
+        "read": 404,
+        "rows": 0
+      },
+      "plain": {
+        "read": 404,
+        "rows": 0
+      }
+    },
+    "/api/identity_user_mfas": {
+      "mgr": {
+        "read": 404,
+        "rows": 0
+      },
+      "staff": {
+        "read": 404,
+        "rows": 0
+      },
+      "alice": {
+        "read": 404,
+        "rows": 0
+      },
+      "bob": {
+        "read": 404,
+        "rows": 0
+      },
+      "plain": {
+        "read": 404,
+        "rows": 0
+      }
+    },
+    "/api/identity_user_sessions": {
+      "mgr": {
+        "read": 404,
+        "rows": 0
+      },
+      "staff": {
+        "read": 404,
+        "rows": 0
+      },
+      "alice": {
+        "read": 404,
+        "rows": 0
+      },
+      "bob": {
+        "read": 404,
+        "rows": 0
+      },
+      "plain": {
+        "read": 404,
+        "rows": 0
+      }
+    }
+  },
+  "violations": [],
+  "warnings": []
+}

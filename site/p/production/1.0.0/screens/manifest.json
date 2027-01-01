@@ -1,0 +1,614 @@
+[
+  {
+    "user": "admin",
+    "role": "ADMIN",
+    "screen": "home",
+    "file": "00-admin-home.png"
+  },
+  {
+    "user": "admin",
+    "role": "ADMIN",
+    "screen": "Bill of materials",
+    "file": "01-admin-Bill-of-materials.png",
+    "section": "concept-bom--Bom",
+    "panelVisible": true,
+    "rows": 2
+  },
+  {
+    "user": "admin",
+    "role": "ADMIN",
+    "screen": "Change request",
+    "file": "02-admin-Change-request.png",
+    "section": "concept-bom--BomChangeRequest",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "admin",
+    "role": "ADMIN",
+    "screen": "Bill line",
+    "file": "03-admin-Bill-line.png",
+    "section": "concept-bom--BomLine",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "admin",
+    "role": "ADMIN",
+    "screen": "Production order",
+    "file": "04-admin-Production-order.png",
+    "section": "concept-production--ProductionOrder",
+    "panelVisible": true,
+    "rows": 16
+  },
+  {
+    "user": "admin",
+    "role": "ADMIN",
+    "screen": "Production report",
+    "file": "05-admin-Production-report.png",
+    "section": "concept-production--ProductionReport",
+    "panelVisible": true,
+    "rows": 20
+  },
+  {
+    "user": "admin",
+    "role": "ADMIN",
+    "screen": "Work center",
+    "file": "06-admin-Work-center.png",
+    "section": "concept-production--WorkCenter",
+    "panelVisible": true,
+    "rows": 9
+  },
+  {
+    "user": "admin",
+    "role": "ADMIN",
+    "screen": "Product",
+    "file": "07-admin-Product.png",
+    "section": "concept-products--Product",
+    "panelVisible": true,
+    "rows": 1
+  },
+  {
+    "user": "admin",
+    "role": "ADMIN",
+    "navLinks": 7,
+    "consoleErrors": []
+  },
+  {
+    "user": "mgr",
+    "role": "PRODUCTIONMANAGER",
+    "screen": "home",
+    "file": "08-mgr-home.png"
+  },
+  {
+    "user": "mgr",
+    "role": "PRODUCTIONMANAGER",
+    "screen": "Bill of materials",
+    "file": "09-mgr-Bill-of-materials.png",
+    "section": "concept-bom--Bom",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "mgr",
+    "role": "PRODUCTIONMANAGER",
+    "screen": "Change request",
+    "file": "10-mgr-Change-request.png",
+    "section": "concept-bom--BomChangeRequest",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "mgr",
+    "role": "PRODUCTIONMANAGER",
+    "screen": "Bill line",
+    "file": "11-mgr-Bill-line.png",
+    "section": "concept-bom--BomLine",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "mgr",
+    "role": "PRODUCTIONMANAGER",
+    "screen": "Production order",
+    "file": "12-mgr-Production-order.png",
+    "section": "concept-production--ProductionOrder",
+    "panelVisible": true,
+    "rows": 16
+  },
+  {
+    "user": "mgr",
+    "role": "PRODUCTIONMANAGER",
+    "screen": "Production report",
+    "file": "13-mgr-Production-report.png",
+    "section": "concept-production--ProductionReport",
+    "panelVisible": true,
+    "rows": 20
+  },
+  {
+    "user": "mgr",
+    "role": "PRODUCTIONMANAGER",
+    "screen": "Work center",
+    "file": "14-mgr-Work-center.png",
+    "section": "concept-production--WorkCenter",
+    "panelVisible": true,
+    "rows": 9
+  },
+  {
+    "user": "mgr",
+    "role": "PRODUCTIONMANAGER",
+    "screen": "Product",
+    "file": "15-mgr-Product.png",
+    "section": "concept-products--Product",
+    "panelVisible": true,
+    "rows": 1
+  },
+  {
+    "user": "mgr",
+    "role": "PRODUCTIONMANAGER",
+    "navLinks": 7,
+    "consoleErrors": []
+  },
+  {
+    "user": "u1",
+    "role": "SHOPOPERATOR",
+    "screen": "home",
+    "file": "16-u1-home.png"
+  },
+  {
+    "user": "u1",
+    "role": "SHOPOPERATOR",
+    "screen": "Bill of materials",
+    "file": "17-u1-Bill-of-materials.png",
+    "section": "concept-bom--Bom",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "u1",
+    "role": "SHOPOPERATOR",
+    "screen": "Change request",
+    "file": "18-u1-Change-request.png",
+    "section": "concept-bom--BomChangeRequest",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "u1",
+    "role": "SHOPOPERATOR",
+    "screen": "Bill line",
+    "file": "19-u1-Bill-line.png",
+    "section": "concept-bom--BomLine",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "u1",
+    "role": "SHOPOPERATOR",
+    "screen": "Production order",
+    "file": "20-u1-Production-order.png",
+    "section": "concept-production--ProductionOrder",
+    "panelVisible": true,
+    "rows": 16
+  },
+  {
+    "user": "u1",
+    "role": "SHOPOPERATOR",
+    "screen": "Production report",
+    "file": "21-u1-Production-report.png",
+    "section": "concept-production--ProductionReport",
+    "panelVisible": true,
+    "rows": 1
+  },
+  {
+    "user": "u1",
+    "role": "SHOPOPERATOR",
+    "screen": "Work center",
+    "file": "22-u1-Work-center.png",
+    "section": "concept-production--WorkCenter",
+    "panelVisible": true,
+    "rows": 9
+  },
+  {
+    "user": "u1",
+    "role": "SHOPOPERATOR",
+    "screen": "Product",
+    "file": "23-u1-Product.png",
+    "section": "concept-products--Product",
+    "panelVisible": true,
+    "rows": 1
+  },
+  {
+    "user": "u1",
+    "role": "SHOPOPERATOR",
+    "navLinks": 7,
+    "consoleErrors": []
+  },
+  {
+    "user": "u2",
+    "role": "SHOPOPERATOR",
+    "screen": "home",
+    "file": "24-u2-home.png"
+  },
+  {
+    "user": "u2",
+    "role": "SHOPOPERATOR",
+    "screen": "Bill of materials",
+    "file": "25-u2-Bill-of-materials.png",
+    "section": "concept-bom--Bom",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "u2",
+    "role": "SHOPOPERATOR",
+    "screen": "Change request",
+    "file": "26-u2-Change-request.png",
+    "section": "concept-bom--BomChangeRequest",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "u2",
+    "role": "SHOPOPERATOR",
+    "screen": "Bill line",
+    "file": "27-u2-Bill-line.png",
+    "section": "concept-bom--BomLine",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "u2",
+    "role": "SHOPOPERATOR",
+    "screen": "Production order",
+    "file": "28-u2-Production-order.png",
+    "section": "concept-production--ProductionOrder",
+    "panelVisible": true,
+    "rows": 16
+  },
+  {
+    "user": "u2",
+    "role": "SHOPOPERATOR",
+    "screen": "Production report",
+    "file": "29-u2-Production-report.png",
+    "section": "concept-production--ProductionReport",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "u2",
+    "role": "SHOPOPERATOR",
+    "screen": "Work center",
+    "file": "30-u2-Work-center.png",
+    "section": "concept-production--WorkCenter",
+    "panelVisible": true,
+    "rows": 9
+  },
+  {
+    "user": "u2",
+    "role": "SHOPOPERATOR",
+    "screen": "Product",
+    "file": "31-u2-Product.png",
+    "section": "concept-products--Product",
+    "panelVisible": true,
+    "rows": 1
+  },
+  {
+    "user": "u2",
+    "role": "SHOPOPERATOR",
+    "navLinks": 7,
+    "consoleErrors": []
+  },
+  {
+    "user": "plain",
+    "role": "",
+    "screen": "home",
+    "file": "32-plain-home.png"
+  },
+  {
+    "user": "plain",
+    "role": "",
+    "navLinks": 0,
+    "consoleErrors": []
+  },
+  {
+    "user": "demo-admin",
+    "role": "ADMIN",
+    "screen": "home",
+    "file": "33-demo-admin-home.png"
+  },
+  {
+    "user": "demo-admin",
+    "role": "ADMIN",
+    "screen": "Bill of materials",
+    "file": "34-demo-admin-Bill-of-materials.png",
+    "section": "concept-bom--Bom",
+    "panelVisible": true,
+    "rows": 2
+  },
+  {
+    "user": "demo-admin",
+    "role": "ADMIN",
+    "screen": "Change request",
+    "file": "35-demo-admin-Change-request.png",
+    "section": "concept-bom--BomChangeRequest",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "demo-admin",
+    "role": "ADMIN",
+    "screen": "Bill line",
+    "file": "36-demo-admin-Bill-line.png",
+    "section": "concept-bom--BomLine",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "demo-admin",
+    "role": "ADMIN",
+    "screen": "Production order",
+    "file": "37-demo-admin-Production-order.png",
+    "section": "concept-production--ProductionOrder",
+    "panelVisible": true,
+    "rows": 16
+  },
+  {
+    "user": "demo-admin",
+    "role": "ADMIN",
+    "screen": "Production report",
+    "file": "38-demo-admin-Production-report.png",
+    "section": "concept-production--ProductionReport",
+    "panelVisible": true,
+    "rows": 20
+  },
+  {
+    "user": "demo-admin",
+    "role": "ADMIN",
+    "screen": "Work center",
+    "file": "39-demo-admin-Work-center.png",
+    "section": "concept-production--WorkCenter",
+    "panelVisible": true,
+    "rows": 9
+  },
+  {
+    "user": "demo-admin",
+    "role": "ADMIN",
+    "screen": "Product",
+    "file": "40-demo-admin-Product.png",
+    "section": "concept-products--Product",
+    "panelVisible": true,
+    "rows": 1
+  },
+  {
+    "user": "demo-admin",
+    "role": "ADMIN",
+    "navLinks": 7,
+    "consoleErrors": []
+  },
+  {
+    "user": "demo-productionmanager",
+    "role": "PRODUCTIONMANAGER",
+    "screen": "home",
+    "file": "41-demo-productionmanager-home.png"
+  },
+  {
+    "user": "demo-productionmanager",
+    "role": "PRODUCTIONMANAGER",
+    "screen": "Bill of materials",
+    "file": "42-demo-productionmanager-Bill-of-materials.png",
+    "section": "concept-bom--Bom",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "demo-productionmanager",
+    "role": "PRODUCTIONMANAGER",
+    "screen": "Change request",
+    "file": "43-demo-productionmanager-Change-request.png",
+    "section": "concept-bom--BomChangeRequest",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "demo-productionmanager",
+    "role": "PRODUCTIONMANAGER",
+    "screen": "Bill line",
+    "file": "44-demo-productionmanager-Bill-line.png",
+    "section": "concept-bom--BomLine",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "demo-productionmanager",
+    "role": "PRODUCTIONMANAGER",
+    "screen": "Production order",
+    "file": "45-demo-productionmanager-Production-order.png",
+    "section": "concept-production--ProductionOrder",
+    "panelVisible": true,
+    "rows": 16
+  },
+  {
+    "user": "demo-productionmanager",
+    "role": "PRODUCTIONMANAGER",
+    "screen": "Production report",
+    "file": "46-demo-productionmanager-Production-report.png",
+    "section": "concept-production--ProductionReport",
+    "panelVisible": true,
+    "rows": 20
+  },
+  {
+    "user": "demo-productionmanager",
+    "role": "PRODUCTIONMANAGER",
+    "screen": "Work center",
+    "file": "47-demo-productionmanager-Work-center.png",
+    "section": "concept-production--WorkCenter",
+    "panelVisible": true,
+    "rows": 9
+  },
+  {
+    "user": "demo-productionmanager",
+    "role": "PRODUCTIONMANAGER",
+    "screen": "Product",
+    "file": "48-demo-productionmanager-Product.png",
+    "section": "concept-products--Product",
+    "panelVisible": true,
+    "rows": 1
+  },
+  {
+    "user": "demo-productionmanager",
+    "role": "PRODUCTIONMANAGER",
+    "navLinks": 7,
+    "consoleErrors": []
+  },
+  {
+    "user": "demo-shopoperator",
+    "role": "SHOPOPERATOR",
+    "screen": "home",
+    "file": "49-demo-shopoperator-home.png"
+  },
+  {
+    "user": "demo-shopoperator",
+    "role": "SHOPOPERATOR",
+    "screen": "Bill of materials",
+    "file": "50-demo-shopoperator-Bill-of-materials.png",
+    "section": "concept-bom--Bom",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "demo-shopoperator",
+    "role": "SHOPOPERATOR",
+    "screen": "Change request",
+    "file": "51-demo-shopoperator-Change-request.png",
+    "section": "concept-bom--BomChangeRequest",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "demo-shopoperator",
+    "role": "SHOPOPERATOR",
+    "screen": "Bill line",
+    "file": "52-demo-shopoperator-Bill-line.png",
+    "section": "concept-bom--BomLine",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "demo-shopoperator",
+    "role": "SHOPOPERATOR",
+    "screen": "Production order",
+    "file": "53-demo-shopoperator-Production-order.png",
+    "section": "concept-production--ProductionOrder",
+    "panelVisible": true,
+    "rows": 16
+  },
+  {
+    "user": "demo-shopoperator",
+    "role": "SHOPOPERATOR",
+    "screen": "Production report",
+    "file": "54-demo-shopoperator-Production-report.png",
+    "section": "concept-production--ProductionReport",
+    "panelVisible": true,
+    "rows": 13
+  },
+  {
+    "user": "demo-shopoperator",
+    "role": "SHOPOPERATOR",
+    "screen": "Work center",
+    "file": "55-demo-shopoperator-Work-center.png",
+    "section": "concept-production--WorkCenter",
+    "panelVisible": true,
+    "rows": 9
+  },
+  {
+    "user": "demo-shopoperator",
+    "role": "SHOPOPERATOR",
+    "screen": "Product",
+    "file": "56-demo-shopoperator-Product.png",
+    "section": "concept-products--Product",
+    "panelVisible": true,
+    "rows": 1
+  },
+  {
+    "user": "demo-shopoperator",
+    "role": "SHOPOPERATOR",
+    "navLinks": 7,
+    "consoleErrors": []
+  },
+  {
+    "user": "demo-shopoperator2",
+    "role": "SHOPOPERATOR",
+    "screen": "home",
+    "file": "57-demo-shopoperator2-home.png"
+  },
+  {
+    "user": "demo-shopoperator2",
+    "role": "SHOPOPERATOR",
+    "screen": "Bill of materials",
+    "file": "58-demo-shopoperator2-Bill-of-materials.png",
+    "section": "concept-bom--Bom",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "demo-shopoperator2",
+    "role": "SHOPOPERATOR",
+    "screen": "Change request",
+    "file": "59-demo-shopoperator2-Change-request.png",
+    "section": "concept-bom--BomChangeRequest",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "demo-shopoperator2",
+    "role": "SHOPOPERATOR",
+    "screen": "Bill line",
+    "file": "60-demo-shopoperator2-Bill-line.png",
+    "section": "concept-bom--BomLine",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "demo-shopoperator2",
+    "role": "SHOPOPERATOR",
+    "screen": "Production order",
+    "file": "61-demo-shopoperator2-Production-order.png",
+    "section": "concept-production--ProductionOrder",
+    "panelVisible": true,
+    "rows": 16
+  },
+  {
+    "user": "demo-shopoperator2",
+    "role": "SHOPOPERATOR",
+    "screen": "Production report",
+    "file": "62-demo-shopoperator2-Production-report.png",
+    "section": "concept-production--ProductionReport",
+    "panelVisible": true,
+    "rows": 6
+  },
+  {
+    "user": "demo-shopoperator2",
+    "role": "SHOPOPERATOR",
+    "screen": "Work center",
+    "file": "63-demo-shopoperator2-Work-center.png",
+    "section": "concept-production--WorkCenter",
+    "panelVisible": true,
+    "rows": 9
+  },
+  {
+    "user": "demo-shopoperator2",
+    "role": "SHOPOPERATOR",
+    "screen": "Product",
+    "file": "64-demo-shopoperator2-Product.png",
+    "section": "concept-products--Product",
+    "panelVisible": true,
+    "rows": 1
+  },
+  {
+    "user": "demo-shopoperator2",
+    "role": "SHOPOPERATOR",
+    "navLinks": 7,
+    "consoleErrors": []
+  }
+]

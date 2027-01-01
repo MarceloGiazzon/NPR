@@ -1,0 +1,396 @@
+{
+  "matrix": {
+    "person_person_profiles": {
+      "admin": {
+        "read": 200,
+        "rows": 0
+      },
+      "mgr": {
+        "read": 200,
+        "rows": 0
+      },
+      "u1": {
+        "read": 200,
+        "rows": 0
+      },
+      "u2": {
+        "read": 200,
+        "rows": 0
+      },
+      "plain": {
+        "read": 403,
+        "rows": 0
+      },
+      "demo-admin": {
+        "read": 200,
+        "rows": 0
+      },
+      "demo-hrmanager": {
+        "read": 200,
+        "rows": 0
+      }
+    },
+    "person_persons": {
+      "admin": {
+        "read": 200,
+        "rows": 2
+      },
+      "mgr": {
+        "read": 200,
+        "rows": 0
+      },
+      "u1": {
+        "read": 200,
+        "rows": 0
+      },
+      "u2": {
+        "read": 200,
+        "rows": 0
+      },
+      "plain": {
+        "read": 403,
+        "rows": 0
+      },
+      "demo-admin": {
+        "read": 200,
+        "rows": 2
+      },
+      "demo-hrmanager": {
+        "read": 200,
+        "rows": 0
+      }
+    },
+    "staff_employees": {
+      "admin": {
+        "read": 200,
+        "rows": 10
+      },
+      "mgr": {
+        "read": 200,
+        "rows": 10
+      },
+      "u1": {
+        "read": 200,
+        "rows": 2
+      },
+      "u2": {
+        "read": 200,
+        "rows": 0
+      },
+      "plain": {
+        "read": 403,
+        "rows": 0
+      },
+      "demo-admin": {
+        "read": 200,
+        "rows": 10
+      },
+      "demo-hrmanager": {
+        "read": 200,
+        "rows": 10
+      }
+    },
+    "staff_shifts": {
+      "admin": {
+        "read": 200,
+        "rows": 17
+      },
+      "mgr": {
+        "read": 200,
+        "rows": 17
+      },
+      "u1": {
+        "read": 200,
+        "rows": 1
+      },
+      "u2": {
+        "read": 200,
+        "rows": 0
+      },
+      "plain": {
+        "read": 403,
+        "rows": 0
+      },
+      "demo-admin": {
+        "read": 200,
+        "rows": 17
+      },
+      "demo-hrmanager": {
+        "read": 200,
+        "rows": 17
+      }
+    },
+    "staff_teams": {
+      "admin": {
+        "read": 200,
+        "rows": 9
+      },
+      "mgr": {
+        "read": 200,
+        "rows": 9
+      },
+      "u1": {
+        "read": 200,
+        "rows": 9
+      },
+      "u2": {
+        "read": 200,
+        "rows": 9
+      },
+      "plain": {
+        "read": 403,
+        "rows": 0
+      },
+      "demo-admin": {
+        "read": 200,
+        "rows": 9
+      },
+      "demo-hrmanager": {
+        "read": 200,
+        "rows": 9
+      }
+    },
+    "credentials": {
+      "admin": {
+        "read": 400,
+        "rows": 0
+      },
+      "mgr": {
+        "read": 400,
+        "rows": 0
+      },
+      "u1": {
+        "read": 400,
+        "rows": 0
+      },
+      "u2": {
+        "read": 400,
+        "rows": 0
+      },
+      "plain": {
+        "read": 400,
+        "rows": 0
+      },
+      "demo-admin": {
+        "read": 400,
+        "rows": 0
+      },
+      "demo-hrmanager": {
+        "read": 400,
+        "rows": 0
+      }
+    },
+    "password_reset_tokens": {
+      "admin": {
+        "read": 400,
+        "rows": 0
+      },
+      "mgr": {
+        "read": 400,
+        "rows": 0
+      },
+      "u1": {
+        "read": 400,
+        "rows": 0
+      },
+      "u2": {
+        "read": 400,
+        "rows": 0
+      },
+      "plain": {
+        "read": 400,
+        "rows": 0
+      },
+      "demo-admin": {
+        "read": 400,
+        "rows": 0
+      },
+      "demo-hrmanager": {
+        "read": 400,
+        "rows": 0
+      }
+    },
+    "user_mfas": {
+      "admin": {
+        "read": 400,
+        "rows": 0
+      },
+      "mgr": {
+        "read": 400,
+        "rows": 0
+      },
+      "u1": {
+        "read": 400,
+        "rows": 0
+      },
+      "u2": {
+        "read": 400,
+        "rows": 0
+      },
+      "plain": {
+        "read": 400,
+        "rows": 0
+      },
+      "demo-admin": {
+        "read": 400,
+        "rows": 0
+      },
+      "demo-hrmanager": {
+        "read": 400,
+        "rows": 0
+      }
+    },
+    "user_sessions": {
+      "admin": {
+        "read": 400,
+        "rows": 0
+      },
+      "mgr": {
+        "read": 400,
+        "rows": 0
+      },
+      "u1": {
+        "read": 400,
+        "rows": 0
+      },
+      "u2": {
+        "read": 400,
+        "rows": 0
+      },
+      "plain": {
+        "read": 400,
+        "rows": 0
+      },
+      "demo-admin": {
+        "read": 400,
+        "rows": 0
+      },
+      "demo-hrmanager": {
+        "read": 400,
+        "rows": 0
+      }
+    },
+    "/api/identity_credentials": {
+      "admin": {
+        "read": 404,
+        "rows": 0
+      },
+      "mgr": {
+        "read": 404,
+        "rows": 0
+      },
+      "u1": {
+        "read": 404,
+        "rows": 0
+      },
+      "u2": {
+        "read": 404,
+        "rows": 0
+      },
+      "plain": {
+        "read": 404,
+        "rows": 0
+      },
+      "demo-admin": {
+        "read": 404,
+        "rows": 0
+      },
+      "demo-hrmanager": {
+        "read": 404,
+        "rows": 0
+      }
+    },
+    "/api/identity_password_reset_tokens": {
+      "admin": {
+        "read": 404,
+        "rows": 0
+      },
+      "mgr": {
+        "read": 404,
+        "rows": 0
+      },
+      "u1": {
+        "read": 404,
+        "rows": 0
+      },
+      "u2": {
+        "read": 404,
+        "rows": 0
+      },
+      "plain": {
+        "read": 404,
+        "rows": 0
+      },
+      "demo-admin": {
+        "read": 404,
+        "rows": 0
+      },
+      "demo-hrmanager": {
+        "read": 404,
+        "rows": 0
+      }
+    },
+    "/api/identity_user_mfas": {
+      "admin": {
+        "read": 404,
+        "rows": 0
+      },
+      "mgr": {
+        "read": 404,
+        "rows": 0
+      },
+      "u1": {
+        "read": 404,
+        "rows": 0
+      },
+      "u2": {
+        "read": 404,
+        "rows": 0
+      },
+      "plain": {
+        "read": 404,
+        "rows": 0
+      },
+      "demo-admin": {
+        "read": 404,
+        "rows": 0
+      },
+      "demo-hrmanager": {
+        "read": 404,
+        "rows": 0
+      }
+    },
+    "/api/identity_user_sessions": {
+      "admin": {
+        "read": 404,
+        "rows": 0
+      },
+      "mgr": {
+        "read": 404,
+        "rows": 0
+      },
+      "u1": {
+        "read": 404,
+        "rows": 0
+      },
+      "u2": {
+        "read": 404,
+        "rows": 0
+      },
+      "plain": {
+        "read": 404,
+        "rows": 0
+      },
+      "demo-admin": {
+        "read": 404,
+        "rows": 0
+      },
+      "demo-hrmanager": {
+        "read": 404,
+        "rows": 0
+      }
+    }
+  },
+  "violations": [],
+  "warnings": []
+}

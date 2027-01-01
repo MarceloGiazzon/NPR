@@ -1,0 +1,37 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'>
+<title>pix-charge@1.0.1 — promotion evidence</title><style>
+:root{color-scheme:light dark;--fg:#1d1d1f;--muted:#6e6e73;--line:#d2d2d7;--bg:#fff;--card:#f5f5f7;--ok:#1a7f37;--bad:#c62828;--refuse:#8250df}
+@media (prefers-color-scheme:dark){:root{--fg:#f5f5f7;--muted:#a1a1a6;--line:#3a3a3c;--bg:#161618;--card:#1f1f22;--ok:#3fb950;--bad:#ff7b72;--refuse:#bc8cff}}
+body{font:14px/1.5 system-ui,sans-serif;margin:0;background:var(--bg);color:var(--fg)}
+main{max-width:1200px;margin:0 auto;padding:2rem 1.5rem 4rem}
+h1{font-size:1.6rem;margin:0 0 .25rem}h2{font-size:1.15rem;margin:2.5rem 0 .75rem;border-bottom:1px solid var(--line);padding-bottom:.3rem}
+.muted{color:var(--muted)}.lead{font-size:1.05rem;background:var(--card);border-radius:10px;padding:.9rem 1.1rem;margin:1rem 0}
+table{border-collapse:collapse;width:100%;font-size:13px}th,td{text-align:left;padding:.35rem .5rem;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600}code{font:12px ui-monospace,monospace}
+.ok{color:var(--ok);font-weight:600}.bad{color:var(--bad);font-weight:600}.refuse{color:var(--refuse)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1rem}
+figure{margin:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--card)}
+img{width:100%;display:block}figcaption{padding:.4rem .7rem;font-size:12px}
+</style><main>
+<h1>pix-charge@1.0.1</h1>
+<div class=muted>rung <b>secure</b> · test run 20261125-213723</div>
+<p class=muted><a href='../../../index.html'>All packs</a> · versions: <b>1.0.1</b></p>
+<p>NPDev capability contract pack for Brazilian Pix instant-payment charges: declares the pluggable `pixProvider` custom capability contract (`createImmediateCharge`, `getChargeStatus`, `refundCharge`) with no bindings, no secrets, and no concepts. Consuming apps bind `pixProvider` to a Payment Service Provider (PSP) adapter (`http-connector` or custom plugin) and wire inbound payment webhooks.</p>
+<div class=lead>0/0 probe steps passed · no step expects a refusal · no screenshots</div>
+<p class=muted>Each probe step below declared, before the run, who acts and what status the app must answer; the result column is what the running app answered. A step expecting 4xx is a refusal the pack's rules must hold.</p>
+<h2>Ladder</h2><table><tr><th>step</th><th>result</th><th>seconds</th><th>detail</th></tr>
+<tr><td>static</td><td class=ok>pass</td><td>0.01</td><td></td></tr>
+<tr><td>compose</td><td class=ok>pass</td><td>1.91</td><td>with no dependencies</td></tr>
+<tr><td>access-lint</td><td class=ok>pass</td><td>0.0</td><td></td></tr>
+<tr><td>behavior-probes</td><td class=muted>skipped</td><td>0.01</td><td>the pack delivered no probes/*.json and none could be derived from its declarations</td></tr>
+</table>
+<h2>Probes: expected before, observed during the run</h2>
+<p class=muted>No probe results in this run.</p>
+<h2>Model map</h2>
+<p class=muted>This version has no model map: it declares no concepts, or its map was never drawn.</p>
+<h2>Screens per identity</h2>
+<p class=muted>This run took no screenshots. Run <code>npdev pack workshop test pix-charge@1.0.1 --screens</code> and promote again to see every role's screens here.</p>
+<h2>Raw files</h2><ul><li><a href='pack.json'>pack.json</a></li><li><a href='evidence.json'>evidence.json</a></li><li><a href='probe-plan.json'>probe-plan.json</a></li><li><a href='test-verdict.json'>test-verdict.json</a></li></ul>
+<h2>Seeds</h2>
+<p class=muted>This pack declares no seeds and ships no demo data.</p>
+</main></html>

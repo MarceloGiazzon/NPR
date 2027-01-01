@@ -1,0 +1,1473 @@
+[
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "setup: an admin registers the organization that is the landlord and the customer of the receivable",
+    "as": "admin",
+    "role": "ADMIN",
+    "method": "POST",
+    "path": "/api/contacts_organizations",
+    "expected": 201,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "setup: an admin registers the building as a property",
+    "as": "admin",
+    "role": "ADMIN",
+    "method": "POST",
+    "path": "/api/properties_properties",
+    "expected": 201,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "setup: an admin registers an apartment of the building",
+    "as": "admin",
+    "role": "ADMIN",
+    "method": "POST",
+    "path": "/api/properties_property_units",
+    "expected": 201,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "setup: an admin registers the lease document",
+    "as": "admin",
+    "role": "ADMIN",
+    "method": "POST",
+    "path": "/api/documents_documents",
+    "expected": 201,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "setup: an admin registers the signature request of the lease document",
+    "as": "admin",
+    "role": "ADMIN",
+    "method": "POST",
+    "path": "/api/e_signature_signature_requests",
+    "expected": 201,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "setup: an admin registers the receivable of the March rent",
+    "as": "admin",
+    "role": "ADMIN",
+    "method": "POST",
+    "path": "/api/receivables_receivables",
+    "expected": 201,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "(a) an admin files the lease of the tenant u1, linked to the property, unit, landlord, document and signature request",
+    "as": "admin",
+    "role": "ADMIN",
+    "method": "POST",
+    "path": "/api/rentals_leases",
+    "expected": 201,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "(a) the tenant u1 reads their lease (the positive control for the refusals below)",
+    "as": "u1",
+    "role": "LEASETENANT",
+    "method": "GET",
+    "path": "/api/rentals_leases/${leaseLinkedId}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "(a) u1 cannot read the property record itself",
+    "as": "u1",
+    "role": "LEASETENANT",
+    "method": "GET",
+    "path": "/api/properties_properties/${propertyRefId}",
+    "expected": [
+      403,
+      404
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "(a) u1 cannot read the lease document itself",
+    "as": "u1",
+    "role": "LEASETENANT",
+    "method": "GET",
+    "path": "/api/documents_documents/${documentRefId}",
+    "expected": [
+      403,
+      404
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "(a) u1 still sees the property NAME through the label lookup",
+    "as": "u1",
+    "role": "LEASETENANT",
+    "method": "GET",
+    "path": "/api/concepts/_labels?from=rentals::Lease.property&ids=${propertyRefId}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "(a) u1 still sees the document TITLE through the label lookup",
+    "as": "u1",
+    "role": "LEASETENANT",
+    "method": "GET",
+    "path": "/api/concepts/_labels?from=rentals::Lease.document&ids=${documentRefId}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "(a) u2 gets no property name (u2 cannot read the lease)",
+    "as": "u2",
+    "role": "LEASETENANT",
+    "method": "GET",
+    "path": "/api/concepts/_labels?from=rentals::Lease.property&ids=${propertyRefId}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "(a) u2 cannot read u1's lease",
+    "as": "u2",
+    "role": "LEASETENANT",
+    "method": "GET",
+    "path": "/api/rentals_leases/${leaseLinkedId}",
+    "expected": [
+      403,
+      404
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "(a) the leaseManager cannot read the document either (the manager role binds to documentEditor in the app)",
+    "as": "mgr",
+    "role": "LEASEMANAGER",
+    "method": "GET",
+    "path": "/api/documents_documents/${documentRefId}",
+    "expected": [
+      403,
+      404
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "(a) an admin files the March invoice of that lease for u1, linked to the receivable",
+    "as": "admin",
+    "role": "ADMIN",
+    "method": "POST",
+    "path": "/api/rentals_rent_invoices",
+    "expected": 201,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "(a) the tenant u1 reads their invoice",
+    "as": "u1",
+    "role": "LEASETENANT",
+    "method": "GET",
+    "path": "/api/rentals_rent_invoices/${invoiceLinkedId}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "(a) u1 cannot read the receivable itself",
+    "as": "u1",
+    "role": "LEASETENANT",
+    "method": "GET",
+    "path": "/api/receivables_receivables/${receivableRefId}",
+    "expected": [
+      403,
+      404
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "(a) u1 still sees the receivable document number through the label lookup",
+    "as": "u1",
+    "role": "LEASETENANT",
+    "method": "GET",
+    "path": "/api/concepts/_labels?from=rentals::RentInvoice.receivable&ids=${receivableRefId}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "(a) u2 gets no receivable label (u2 cannot read the invoice)",
+    "as": "u2",
+    "role": "LEASETENANT",
+    "method": "GET",
+    "path": "/api/concepts/_labels?from=rentals::RentInvoice.receivable&ids=${receivableRefId}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "(b) the leaseManager drafts a lease",
+    "as": "mgr",
+    "role": "LEASEMANAGER",
+    "method": "POST",
+    "path": "/api/rentals_leases",
+    "expected": 201,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "(b) the leaseManager sends the lease for signature",
+    "as": "mgr",
+    "role": "LEASEMANAGER",
+    "method": "PUT",
+    "path": "/api/rentals_leases/${signLeaseId}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "(b) the leaseManager cannot activate the lease without a signing date",
+    "as": "mgr",
+    "role": "LEASEMANAGER",
+    "method": "PUT",
+    "path": "/api/rentals_leases/${signLeaseId}",
+    "expected": [
+      400,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "(b) the leaseManager activates the lease with a signing date (the allowed twin)",
+    "as": "mgr",
+    "role": "LEASEMANAGER",
+    "method": "PUT",
+    "path": "/api/rentals_leases/${signLeaseId}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "(b) the tenant u1 reads the active lease",
+    "as": "u1",
+    "role": "LEASETENANT",
+    "method": "GET",
+    "path": "/api/rentals_leases/${signLeaseId}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "(b) the tenant u1 cannot end the lease (only the leaseManager can)",
+    "as": "u1",
+    "role": "LEASETENANT",
+    "method": "PUT",
+    "path": "/api/rentals_leases/${signLeaseId}",
+    "expected": [
+      400,
+      403,
+      404,
+      409,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "setup: the leaseManager drafts a spare lease (it takes the second guarantee below)",
+    "as": "mgr",
+    "role": "LEASEMANAGER",
+    "method": "POST",
+    "path": "/api/rentals_leases",
+    "expected": 201,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "(c) the leaseManager files two guarantees: the first",
+    "as": "mgr",
+    "role": "LEASEMANAGER",
+    "method": "POST",
+    "path": "/api/rentals_lease_guarantees",
+    "expected": 201,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "(c) the leaseManager files the second guarantee",
+    "as": "mgr",
+    "role": "LEASEMANAGER",
+    "method": "POST",
+    "path": "/api/rentals_lease_guarantees",
+    "expected": 201,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "(c) the leaseManager attaches the first guarantee to the active lease (accepted)",
+    "as": "mgr",
+    "role": "LEASEMANAGER",
+    "method": "PUT",
+    "path": "/api/rentals_lease_guarantees/${guaranteeAId}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "(c) a SECOND guarantee cannot take the same lease (a lease has one guarantee)",
+    "as": "mgr",
+    "role": "LEASEMANAGER",
+    "method": "PUT",
+    "path": "/api/rentals_lease_guarantees/${guaranteeBId}",
+    "expected": [
+      400,
+      409,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "(c) the second guarantee takes the spare lease (the allowed twin)",
+    "as": "mgr",
+    "role": "LEASEMANAGER",
+    "method": "PUT",
+    "path": "/api/rentals_lease_guarantees/${guaranteeBId}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "(c) the tenant u1 reads their lease (the positive control)",
+    "as": "u1",
+    "role": "LEASETENANT",
+    "method": "GET",
+    "path": "/api/rentals_leases/${signLeaseId}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "(c) the tenant cannot read the guarantee itself (the guarantor's data stays with the manager)",
+    "as": "u1",
+    "role": "LEASETENANT",
+    "method": "GET",
+    "path": "/api/rentals_lease_guarantees/${guaranteeAId}",
+    "expected": [
+      403,
+      404
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "(c) the leaseManager reads the first guarantee with the lease it backs (the positive control)",
+    "as": "mgr",
+    "role": "LEASEMANAGER",
+    "method": "GET",
+    "path": "/api/rentals_lease_guarantees/${guaranteeAId}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "(c) u2 cannot read the first guarantee either",
+    "as": "u2",
+    "role": "LEASETENANT",
+    "method": "GET",
+    "path": "/api/rentals_lease_guarantees/${guaranteeAId}",
+    "expected": [
+      403,
+      404
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "setup: the leaseManager drafts a third lease (for the guarantor guarantee)",
+    "as": "mgr",
+    "role": "LEASEMANAGER",
+    "method": "POST",
+    "path": "/api/rentals_leases",
+    "expected": 201,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "(c) a guarantee of kind guarantor without the guarantor's name is refused",
+    "as": "mgr",
+    "role": "LEASEMANAGER",
+    "method": "POST",
+    "path": "/api/rentals_lease_guarantees",
+    "expected": [
+      400,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "(c) the same guarantee with the guarantor's name is accepted (the allowed twin)",
+    "as": "mgr",
+    "role": "LEASEMANAGER",
+    "method": "POST",
+    "path": "/api/rentals_lease_guarantees",
+    "expected": 201,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "(d) the leaseManager issues an invoice",
+    "as": "mgr",
+    "role": "LEASEMANAGER",
+    "method": "POST",
+    "path": "/api/rentals_rent_invoices",
+    "expected": 201,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "(d) the tenant u1 cannot mark it paid",
+    "as": "u1",
+    "role": "LEASETENANT",
+    "method": "PUT",
+    "path": "/api/rentals_rent_invoices/${payInvoiceId}",
+    "expected": [
+      400,
+      403,
+      404,
+      409,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "(d) the leaseManager cannot mark it paid without a payment date",
+    "as": "mgr",
+    "role": "LEASEMANAGER",
+    "method": "PUT",
+    "path": "/api/rentals_rent_invoices/${payInvoiceId}",
+    "expected": [
+      400,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "(d) the leaseManager marks it paid with a payment date (the allowed twin)",
+    "as": "mgr",
+    "role": "LEASEMANAGER",
+    "method": "PUT",
+    "path": "/api/rentals_rent_invoices/${payInvoiceId}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the leaseManager creates a lease guarantee",
+    "as": "mgr",
+    "role": "LEASEMANAGER",
+    "method": "POST",
+    "path": "/api/rentals_lease_guarantees",
+    "expected": 201,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "a leaseTenant cannot read the lease guarantee",
+    "as": "u1",
+    "role": "LEASETENANT",
+    "method": "GET",
+    "path": "/api/rentals_lease_guarantees/${leaseguaranteeId}",
+    "expected": [
+      403,
+      404
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "a leaseTenant cannot create a lease guarantee",
+    "as": "u1",
+    "role": "LEASETENANT",
+    "method": "POST",
+    "path": "/api/rentals_lease_guarantees",
+    "expected": [
+      403,
+      404
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "a user with no role cannot read the lease guarantee",
+    "as": "plain",
+    "role": "",
+    "method": "GET",
+    "path": "/api/rentals_lease_guarantees/${leaseguaranteeId}",
+    "expected": [
+      403,
+      404
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "a lease guarantee without a required field is refused",
+    "as": "mgr",
+    "role": "LEASEMANAGER",
+    "method": "POST",
+    "path": "/api/rentals_lease_guarantees",
+    "expected": [
+      400,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "a lease guarantee that breaks the rule 'GuaranteeDepositNeedsAmount' is refused",
+    "as": "mgr",
+    "role": "LEASEMANAGER",
+    "method": "POST",
+    "path": "/api/rentals_lease_guarantees",
+    "expected": [
+      400,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "a lease guarantee with a negative deposit amount is refused",
+    "as": "mgr",
+    "role": "LEASEMANAGER",
+    "method": "POST",
+    "path": "/api/rentals_lease_guarantees",
+    "expected": [
+      400,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the leaseManager creates a lease",
+    "as": "mgr",
+    "role": "LEASEMANAGER",
+    "method": "POST",
+    "path": "/api/rentals_leases",
+    "expected": 201,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "u1 reads the lease that carries their login",
+    "as": "u1",
+    "role": "LEASETENANT",
+    "method": "GET",
+    "path": "/api/rentals_leases/${leaseId}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "u2 cannot read u1's lease",
+    "as": "u2",
+    "role": "LEASETENANT",
+    "method": "GET",
+    "path": "/api/rentals_leases/${leaseId}",
+    "expected": [
+      403,
+      404
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "u1 cannot change their own lease",
+    "as": "u1",
+    "role": "LEASETENANT",
+    "method": "PUT",
+    "path": "/api/rentals_leases/${leaseId}",
+    "expected": [
+      403,
+      404
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "u2 lists lease rows and sees none of u1's",
+    "as": "u2",
+    "role": "LEASETENANT",
+    "method": "GET",
+    "path": "/api/rentals_leases",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "u1 lists lease rows and sees theirs",
+    "as": "u1",
+    "role": "LEASETENANT",
+    "method": "GET",
+    "path": "/api/rentals_leases",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "a user with no role cannot read the lease",
+    "as": "plain",
+    "role": "",
+    "method": "GET",
+    "path": "/api/rentals_leases/${leaseId}",
+    "expected": [
+      403,
+      404
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the leaseManager links a lease to the other pack's record",
+    "as": "admin",
+    "role": "ADMIN",
+    "method": "POST",
+    "path": "/api/rentals_leases",
+    "expected": 201,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "a lease without a required field is refused",
+    "as": "mgr",
+    "role": "LEASEMANAGER",
+    "method": "POST",
+    "path": "/api/rentals_leases",
+    "expected": [
+      400,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "a lease that breaks the rule 'LeaseEndsAfterStart' is refused",
+    "as": "mgr",
+    "role": "LEASEMANAGER",
+    "method": "POST",
+    "path": "/api/rentals_leases",
+    "expected": [
+      400,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "a lease with a due day of 31 is refused",
+    "as": "mgr",
+    "role": "LEASEMANAGER",
+    "method": "POST",
+    "path": "/api/rentals_leases",
+    "expected": [
+      400,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "a lease with a rent of zero is refused",
+    "as": "mgr",
+    "role": "LEASEMANAGER",
+    "method": "POST",
+    "path": "/api/rentals_leases",
+    "expected": [
+      400,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "a lease with a malformed tenant tax id is refused",
+    "as": "mgr",
+    "role": "LEASEMANAGER",
+    "method": "POST",
+    "path": "/api/rentals_leases",
+    "expected": [
+      400,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the leaseManager creates a rent invoice",
+    "as": "mgr",
+    "role": "LEASEMANAGER",
+    "method": "POST",
+    "path": "/api/rentals_rent_invoices",
+    "expected": 201,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "u1 reads the rent invoice that carries their login",
+    "as": "u1",
+    "role": "LEASETENANT",
+    "method": "GET",
+    "path": "/api/rentals_rent_invoices/${rentinvoiceId}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "u2 cannot read u1's rent invoice",
+    "as": "u2",
+    "role": "LEASETENANT",
+    "method": "GET",
+    "path": "/api/rentals_rent_invoices/${rentinvoiceId}",
+    "expected": [
+      403,
+      404
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "u1 cannot change their own rent invoice",
+    "as": "u1",
+    "role": "LEASETENANT",
+    "method": "PUT",
+    "path": "/api/rentals_rent_invoices/${rentinvoiceId}",
+    "expected": [
+      403,
+      404
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "u2 lists rent invoice rows and sees none of u1's",
+    "as": "u2",
+    "role": "LEASETENANT",
+    "method": "GET",
+    "path": "/api/rentals_rent_invoices",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "u1 lists rent invoice rows and sees theirs",
+    "as": "u1",
+    "role": "LEASETENANT",
+    "method": "GET",
+    "path": "/api/rentals_rent_invoices",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "a user with no role cannot read the rent invoice",
+    "as": "plain",
+    "role": "",
+    "method": "GET",
+    "path": "/api/rentals_rent_invoices/${rentinvoiceId}",
+    "expected": [
+      403,
+      404
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the leaseManager links a rent invoice to the other pack's record",
+    "as": "admin",
+    "role": "ADMIN",
+    "method": "POST",
+    "path": "/api/rentals_rent_invoices",
+    "expected": 201,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "a rent invoice without a required field is refused",
+    "as": "mgr",
+    "role": "LEASEMANAGER",
+    "method": "POST",
+    "path": "/api/rentals_rent_invoices",
+    "expected": [
+      400,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "a rent invoice that breaks the rule 'InvoiceDiscountWithinRent' is refused",
+    "as": "mgr",
+    "role": "LEASEMANAGER",
+    "method": "POST",
+    "path": "/api/rentals_rent_invoices",
+    "expected": [
+      400,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "a rent invoice with a total of zero is refused",
+    "as": "mgr",
+    "role": "LEASEMANAGER",
+    "method": "POST",
+    "path": "/api/rentals_rent_invoices",
+    "expected": [
+      400,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "u1 cannot move the lease guarantee to RELEASED (only the leaseManager can)",
+    "as": "u1",
+    "role": "LEASETENANT",
+    "method": "PUT",
+    "path": "/api/rentals_lease_guarantees/${leaseguaranteeId}",
+    "expected": [
+      400,
+      403,
+      404,
+      409,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the leaseManager moves the lease guarantee to RELEASED",
+    "as": "mgr",
+    "role": "LEASEMANAGER",
+    "method": "PUT",
+    "path": "/api/rentals_lease_guarantees/${leaseguaranteeId}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the lease guarantee is now RELEASED",
+    "as": "admin",
+    "role": "ADMIN",
+    "method": "GET",
+    "path": "/api/rentals_lease_guarantees/${leaseguaranteeId}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "u1 cannot move the lease to AWAITING_SIGNATURE (only the leaseManager can)",
+    "as": "u1",
+    "role": "LEASETENANT",
+    "method": "PUT",
+    "path": "/api/rentals_leases/${leaseId}",
+    "expected": [
+      400,
+      403,
+      404,
+      409,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the leaseManager moves the lease to AWAITING_SIGNATURE",
+    "as": "mgr",
+    "role": "LEASEMANAGER",
+    "method": "PUT",
+    "path": "/api/rentals_leases/${leaseId}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the lease is now AWAITING_SIGNATURE",
+    "as": "admin",
+    "role": "ADMIN",
+    "method": "GET",
+    "path": "/api/rentals_leases/${leaseId}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the leaseManager moves the lease to ACTIVE",
+    "as": "mgr",
+    "role": "LEASEMANAGER",
+    "method": "PUT",
+    "path": "/api/rentals_leases/${leaseId}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the lease is now ACTIVE",
+    "as": "admin",
+    "role": "ADMIN",
+    "method": "GET",
+    "path": "/api/rentals_leases/${leaseId}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the leaseManager moves the lease to ENDED",
+    "as": "mgr",
+    "role": "LEASEMANAGER",
+    "method": "PUT",
+    "path": "/api/rentals_leases/${leaseId}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the lease is now ENDED",
+    "as": "admin",
+    "role": "ADMIN",
+    "method": "GET",
+    "path": "/api/rentals_leases/${leaseId}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "u1 cannot move the rent invoice to PAID (only the leaseManager can)",
+    "as": "u1",
+    "role": "LEASETENANT",
+    "method": "PUT",
+    "path": "/api/rentals_rent_invoices/${rentinvoiceId}",
+    "expected": [
+      400,
+      403,
+      404,
+      409,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the leaseManager moves the rent invoice to OVERDUE",
+    "as": "mgr",
+    "role": "LEASEMANAGER",
+    "method": "PUT",
+    "path": "/api/rentals_rent_invoices/${rentinvoiceId}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the rent invoice is now OVERDUE",
+    "as": "admin",
+    "role": "ADMIN",
+    "method": "GET",
+    "path": "/api/rentals_rent_invoices/${rentinvoiceId}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the leaseManager moves the rent invoice to PAID",
+    "as": "mgr",
+    "role": "LEASEMANAGER",
+    "method": "PUT",
+    "path": "/api/rentals_rent_invoices/${rentinvoiceId}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the rent invoice is now PAID",
+    "as": "admin",
+    "role": "ADMIN",
+    "method": "GET",
+    "path": "/api/rentals_rent_invoices/${rentinvoiceId}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "(e) the leaseManager drafts a scratch lease",
+    "as": "mgr",
+    "role": "LEASEMANAGER",
+    "method": "POST",
+    "path": "/api/rentals_leases",
+    "expected": 201,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "(e) the leaseManager issues a scratch invoice",
+    "as": "mgr",
+    "role": "LEASEMANAGER",
+    "method": "POST",
+    "path": "/api/rentals_rent_invoices",
+    "expected": 201,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "(e) the leaseManager files a scratch guarantee that backs no lease",
+    "as": "mgr",
+    "role": "LEASEMANAGER",
+    "method": "POST",
+    "path": "/api/rentals_lease_guarantees",
+    "expected": 201,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "(e) the leaseManager cannot delete an ACTIVE lease (access.delete)",
+    "as": "mgr",
+    "role": "LEASEMANAGER",
+    "method": "DELETE",
+    "path": "/api/rentals_leases/${signLeaseId}",
+    "expected": 403,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "(e) the leaseManager cannot delete an ENDED lease (access.delete)",
+    "as": "mgr",
+    "role": "LEASEMANAGER",
+    "method": "DELETE",
+    "path": "/api/rentals_leases/${leaseId}",
+    "expected": 403,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "(e) the leaseManager cannot delete a DRAFT lease that still has a guarantee (the restrict answers, not the rule)",
+    "as": "mgr",
+    "role": "LEASEMANAGER",
+    "method": "DELETE",
+    "path": "/api/rentals_leases/${spareLeaseId}",
+    "expected": [
+      409,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "(e) the tenant u1 cannot delete their own lease",
+    "as": "u1",
+    "role": "LEASETENANT",
+    "method": "DELETE",
+    "path": "/api/rentals_leases/${leaseLinkedId}",
+    "expected": [
+      403,
+      404
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "(e) the leaseManager deletes the DRAFT scratch lease (the positive control of the refusals above)",
+    "as": "mgr",
+    "role": "LEASEMANAGER",
+    "method": "DELETE",
+    "path": "/api/rentals_leases/${delLeaseId}",
+    "expected": [
+      200,
+      204
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "(e) the scratch lease is gone",
+    "as": "mgr",
+    "role": "LEASEMANAGER",
+    "method": "GET",
+    "path": "/api/rentals_leases/${delLeaseId}",
+    "expected": [
+      404
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "(e) the refused deletes left the active lease in place",
+    "as": "admin",
+    "role": "ADMIN",
+    "method": "GET",
+    "path": "/api/rentals_leases/${signLeaseId}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "(e) the leaseManager cannot delete a PAID invoice (access.delete)",
+    "as": "mgr",
+    "role": "LEASEMANAGER",
+    "method": "DELETE",
+    "path": "/api/rentals_rent_invoices/${payInvoiceId}",
+    "expected": 403,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "(e) the tenant u1 cannot delete their own invoice",
+    "as": "u1",
+    "role": "LEASETENANT",
+    "method": "DELETE",
+    "path": "/api/rentals_rent_invoices/${invoiceLinkedId}",
+    "expected": [
+      403,
+      404
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "(e) the leaseManager deletes the ISSUED scratch invoice (the positive control of the refusals above)",
+    "as": "mgr",
+    "role": "LEASEMANAGER",
+    "method": "DELETE",
+    "path": "/api/rentals_rent_invoices/${delInvoiceId}",
+    "expected": [
+      200,
+      204
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "(e) the scratch invoice is gone",
+    "as": "mgr",
+    "role": "LEASEMANAGER",
+    "method": "GET",
+    "path": "/api/rentals_rent_invoices/${delInvoiceId}",
+    "expected": [
+      404
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "(e) the refused deletes left the paid invoice in place",
+    "as": "admin",
+    "role": "ADMIN",
+    "method": "GET",
+    "path": "/api/rentals_rent_invoices/${payInvoiceId}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "(e) the leaseManager cannot delete the ACTIVE guarantee of an active lease (access.delete)",
+    "as": "mgr",
+    "role": "LEASEMANAGER",
+    "method": "DELETE",
+    "path": "/api/rentals_lease_guarantees/${guaranteeAId}",
+    "expected": 403,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "(e) the leaseManager cannot delete a RELEASED guarantee (access.delete)",
+    "as": "mgr",
+    "role": "LEASEMANAGER",
+    "method": "DELETE",
+    "path": "/api/rentals_lease_guarantees/${leaseguaranteeId}",
+    "expected": 403,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "(e) the tenant u1 cannot delete a guarantee (they cannot read it)",
+    "as": "u1",
+    "role": "LEASETENANT",
+    "method": "DELETE",
+    "path": "/api/rentals_lease_guarantees/${guaranteeAId}",
+    "expected": [
+      403,
+      404
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "(e) the leaseManager deletes the ACTIVE guarantee that backs no lease (the positive control of the refusals above)",
+    "as": "mgr",
+    "role": "LEASEMANAGER",
+    "method": "DELETE",
+    "path": "/api/rentals_lease_guarantees/${delGuaranteeId}",
+    "expected": [
+      200,
+      204
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "(e) the scratch guarantee is gone",
+    "as": "mgr",
+    "role": "LEASEMANAGER",
+    "method": "GET",
+    "path": "/api/rentals_lease_guarantees/${delGuaranteeId}",
+    "expected": [
+      404
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "(e) the refused deletes left the guarantee of the active lease in place",
+    "as": "admin",
+    "role": "ADMIN",
+    "method": "GET",
+    "path": "/api/rentals_lease_guarantees/${guaranteeAId}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  }
+]

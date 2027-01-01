@@ -1,0 +1,10 @@
+exit code 0
+--- stdout
+enviando para http://127.0.0.1:57813 …
+linhas: person__Person=1, staff__Team=8, staff__Employee=8, staff__Shift=16
+IA: 11 chamada(s), 7753 tokens, 11 do cache
+aviso: cota diária desconhecida em algum modelo (tpd: null): conferência parcial
+enviado: 33 requisição(ões); criados em .mockuper\runs\20261204-013821-7/created.jsonl
+
+--- stderr
+

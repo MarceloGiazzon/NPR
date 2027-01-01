@@ -1,0 +1,197 @@
+[
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "admin creates carrier organization fixture",
+    "as": "admin",
+    "role": "ADMIN",
+    "method": "POST",
+    "path": "/api/contacts_organizations",
+    "expected": 201,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "admin creates recipient organization fixture",
+    "as": "admin",
+    "role": "ADMIN",
+    "method": "POST",
+    "path": "/api/contacts_organizations",
+    "expected": 201,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "dispatcher cannot create carrier",
+    "as": "disp",
+    "role": "DISPATCHER",
+    "method": "POST",
+    "path": "/api/shipping_carriers",
+    "expected": [
+      403,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "manager creates carrier",
+    "as": "mgr",
+    "role": "SHIPPINGMANAGER",
+    "method": "POST",
+    "path": "/api/shipping_carriers",
+    "expected": 201,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "dispatcher creates draft shipment",
+    "as": "disp",
+    "role": "DISPATCHER",
+    "method": "POST",
+    "path": "/api/shipping_shipments",
+    "expected": 201,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "refused negative weight shipment",
+    "as": "disp",
+    "role": "DISPATCHER",
+    "method": "POST",
+    "path": "/api/shipping_shipments",
+    "expected": [
+      400,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "dispatcher moves shipment to READY then dispatches with carrier",
+    "as": "disp",
+    "role": "DISPATCHER",
+    "method": "PUT",
+    "path": "/api/shipping_shipments/${shipmentId}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "agent dispatches and delivers shipment",
+    "as": "agent",
+    "role": "CARRIERAGENT",
+    "method": "PUT",
+    "path": "/api/shipping_shipments/${shipmentId}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "dispatcher creates manifest and line checking derived weight",
+    "as": "disp",
+    "role": "DISPATCHER",
+    "method": "POST",
+    "path": "/api/shipping_manifests",
+    "expected": 201,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "dispatcher adds manifest line with derived lineWeightKg",
+    "as": "disp",
+    "role": "DISPATCHER",
+    "method": "POST",
+    "path": "/api/shipping_manifest_lines",
+    "expected": 201,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "agent cannot write manifest",
+    "as": "agent",
+    "role": "CARRIERAGENT",
+    "method": "PUT",
+    "path": "/api/shipping_manifests/${manifestId}",
+    "expected": [
+      403,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "dispatcher dispatches and completes manifest locking its lines",
+    "as": "disp",
+    "role": "DISPATCHER",
+    "method": "PUT",
+    "path": "/api/shipping_manifests/${manifestId}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "dispatcher completes manifest",
+    "as": "disp",
+    "role": "DISPATCHER",
+    "method": "PUT",
+    "path": "/api/shipping_manifests/${manifestId}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "editing line on COMPLETED manifest is refused",
+    "as": "disp",
+    "role": "DISPATCHER",
+    "method": "PUT",
+    "path": "/api/shipping_manifest_lines/${lineId}",
+    "expected": [
+      403,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "plain user cannot list shipments",
+    "as": "plain",
+    "role": "",
+    "method": "GET",
+    "path": "/api/shipping_shipments",
+    "expected": [
+      403,
+      404
+    ],
+    "ok": true,
+    "detail": ""
+  }
+]

@@ -1,0 +1,963 @@
+[
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the manager creates the cash account",
+    "as": "am",
+    "role": "ACCOUNTINGMANAGER",
+    "method": "POST",
+    "path": "/api/accounting_br_ledger_accounts",
+    "expected": 201,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the manager creates the sales revenue account",
+    "as": "am",
+    "role": "ACCOUNTINGMANAGER",
+    "method": "POST",
+    "path": "/api/accounting_br_ledger_accounts",
+    "expected": 201,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the manager creates the suppliers account",
+    "as": "am",
+    "role": "ACCOUNTINGMANAGER",
+    "method": "POST",
+    "path": "/api/accounting_br_ledger_accounts",
+    "expected": 201,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the manager creates a petty cash account under cash",
+    "as": "am",
+    "role": "ACCOUNTINGMANAGER",
+    "method": "POST",
+    "path": "/api/accounting_br_ledger_accounts",
+    "expected": 201,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "a clerk cannot create an account",
+    "as": "c1",
+    "role": "ACCOUNTINGCLERK",
+    "method": "POST",
+    "path": "/api/accounting_br_ledger_accounts",
+    "expected": [
+      403,
+      404
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "an auditor cannot create an account",
+    "as": "aud",
+    "role": "ACCOUNTINGAUDITOR",
+    "method": "POST",
+    "path": "/api/accounting_br_ledger_accounts",
+    "expected": [
+      403,
+      404
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "a second account with the same code is refused",
+    "as": "am",
+    "role": "ACCOUNTINGMANAGER",
+    "method": "POST",
+    "path": "/api/accounting_br_ledger_accounts",
+    "expected": [
+      409,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "an auditor reads the account",
+    "as": "aud",
+    "role": "ACCOUNTINGAUDITOR",
+    "method": "GET",
+    "path": "/api/accounting_br_ledger_accounts/${acc1}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "a clerk reads the account",
+    "as": "c1",
+    "role": "ACCOUNTINGCLERK",
+    "method": "GET",
+    "path": "/api/accounting_br_ledger_accounts/${acc1}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "a user with no role cannot read the account",
+    "as": "plain",
+    "role": "",
+    "method": "GET",
+    "path": "/api/accounting_br_ledger_accounts/${acc1}",
+    "expected": [
+      403,
+      404
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the manager renames the account",
+    "as": "am",
+    "role": "ACCOUNTINGMANAGER",
+    "method": "PUT",
+    "path": "/api/accounting_br_ledger_accounts/${acc1}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "a clerk cannot rename the account",
+    "as": "c1",
+    "role": "ACCOUNTINGCLERK",
+    "method": "PUT",
+    "path": "/api/accounting_br_ledger_accounts/${acc1}",
+    "expected": [
+      403,
+      404
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "clerk 1 drafts an entry and the owner is their login",
+    "as": "c1",
+    "role": "ACCOUNTINGCLERK",
+    "method": "POST",
+    "path": "/api/accounting_br_journal_entries",
+    "expected": 201,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "clerk 1 adds line 1 and the owner is their login",
+    "as": "c1",
+    "role": "ACCOUNTINGCLERK",
+    "method": "POST",
+    "path": "/api/accounting_br_journal_lines",
+    "expected": 201,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "clerk 1 adds line 2",
+    "as": "c1",
+    "role": "ACCOUNTINGCLERK",
+    "method": "POST",
+    "path": "/api/accounting_br_journal_lines",
+    "expected": 201,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "clerk 1 reads their entry",
+    "as": "c1",
+    "role": "ACCOUNTINGCLERK",
+    "method": "GET",
+    "path": "/api/accounting_br_journal_entries/${e1}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "clerk 1 reads their line",
+    "as": "c1",
+    "role": "ACCOUNTINGCLERK",
+    "method": "GET",
+    "path": "/api/accounting_br_journal_lines/${l1}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "clerk 2 cannot read clerk 1's entry",
+    "as": "c2",
+    "role": "ACCOUNTINGCLERK",
+    "method": "GET",
+    "path": "/api/accounting_br_journal_entries/${e1}",
+    "expected": [
+      403,
+      404
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "clerk 2 cannot read clerk 1's line",
+    "as": "c2",
+    "role": "ACCOUNTINGCLERK",
+    "method": "GET",
+    "path": "/api/accounting_br_journal_lines/${l1}",
+    "expected": [
+      403,
+      404
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "a user with no role cannot read the entry",
+    "as": "plain",
+    "role": "",
+    "method": "GET",
+    "path": "/api/accounting_br_journal_entries/${e1}",
+    "expected": [
+      403,
+      404
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "clerk 2 cannot add a line to clerk 1's entry",
+    "as": "c2",
+    "role": "ACCOUNTINGCLERK",
+    "method": "POST",
+    "path": "/api/accounting_br_journal_lines",
+    "expected": [
+      403,
+      404
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "clerk 2 lists entries and sees none of clerk 1's",
+    "as": "c2",
+    "role": "ACCOUNTINGCLERK",
+    "method": "GET",
+    "path": "/api/accounting_br_journal_entries",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "a line with the same debit and credit account is refused",
+    "as": "c1",
+    "role": "ACCOUNTINGCLERK",
+    "method": "POST",
+    "path": "/api/accounting_br_journal_lines",
+    "expected": [
+      400,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "a line with amount 0 is refused",
+    "as": "c1",
+    "role": "ACCOUNTINGCLERK",
+    "method": "POST",
+    "path": "/api/accounting_br_journal_lines",
+    "expected": [
+      400,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "clerk 1 adds the corrected line 3 (different accounts, amount 25)",
+    "as": "c1",
+    "role": "ACCOUNTINGCLERK",
+    "method": "POST",
+    "path": "/api/accounting_br_journal_lines",
+    "expected": 201,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "a second line number 1 on the same entry is refused",
+    "as": "c1",
+    "role": "ACCOUNTINGCLERK",
+    "method": "POST",
+    "path": "/api/accounting_br_journal_lines",
+    "expected": [
+      409,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the entry counts its three lines and totals 175 (rollup)",
+    "as": "c1",
+    "role": "ACCOUNTINGCLERK",
+    "method": "GET",
+    "path": "/api/accounting_br_journal_entries/${e1}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "F8 trial: clerk 1 types a total of 999 (ignored or refused)",
+    "as": "c1",
+    "role": "ACCOUNTINGCLERK",
+    "method": "PUT",
+    "path": "/api/accounting_br_journal_entries/${e1}",
+    "expected": [
+      200,
+      400,
+      403,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "F8 trial: the entry still totals 175",
+    "as": "c1",
+    "role": "ACCOUNTINGCLERK",
+    "method": "GET",
+    "path": "/api/accounting_br_journal_entries/${e1}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "clerk 1 changes the description of the draft entry",
+    "as": "c1",
+    "role": "ACCOUNTINGCLERK",
+    "method": "PUT",
+    "path": "/api/accounting_br_journal_entries/${e1}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "clerk 1 changes the memo of their draft line",
+    "as": "c1",
+    "role": "ACCOUNTINGCLERK",
+    "method": "PUT",
+    "path": "/api/accounting_br_journal_lines/${l2}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the manager changes the description of the draft entry",
+    "as": "am",
+    "role": "ACCOUNTINGMANAGER",
+    "method": "PUT",
+    "path": "/api/accounting_br_journal_entries/${e1}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the manager adds line 4 to the draft entry",
+    "as": "am",
+    "role": "ACCOUNTINGMANAGER",
+    "method": "POST",
+    "path": "/api/accounting_br_journal_lines",
+    "expected": 201,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the manager changes the amount of line 1 of the draft entry",
+    "as": "am",
+    "role": "ACCOUNTINGMANAGER",
+    "method": "PUT",
+    "path": "/api/accounting_br_journal_lines/${l1}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the entry counts four lines and totals 190 (rollup follows the lines)",
+    "as": "c1",
+    "role": "ACCOUNTINGCLERK",
+    "method": "GET",
+    "path": "/api/accounting_br_journal_entries/${e1}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the auditor reads the entry",
+    "as": "aud",
+    "role": "ACCOUNTINGAUDITOR",
+    "method": "GET",
+    "path": "/api/accounting_br_journal_entries/${e1}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the auditor lists the lines and sees them all",
+    "as": "aud",
+    "role": "ACCOUNTINGAUDITOR",
+    "method": "GET",
+    "path": "/api/accounting_br_journal_lines",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the auditor cannot create an entry",
+    "as": "aud",
+    "role": "ACCOUNTINGAUDITOR",
+    "method": "POST",
+    "path": "/api/accounting_br_journal_entries",
+    "expected": [
+      403,
+      404
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the auditor cannot change a line",
+    "as": "aud",
+    "role": "ACCOUNTINGAUDITOR",
+    "method": "PUT",
+    "path": "/api/accounting_br_journal_lines/${l1}",
+    "expected": [
+      403,
+      404
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the auditor cannot change the entry",
+    "as": "aud",
+    "role": "ACCOUNTINGAUDITOR",
+    "method": "PUT",
+    "path": "/api/accounting_br_journal_entries/${e1}",
+    "expected": [
+      403,
+      404
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "clerk 1 drafts an entry that has no lines",
+    "as": "c1",
+    "role": "ACCOUNTINGCLERK",
+    "method": "POST",
+    "path": "/api/accounting_br_journal_entries",
+    "expected": 201,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "clerk 1 drafts a scratch entry",
+    "as": "c1",
+    "role": "ACCOUNTINGCLERK",
+    "method": "POST",
+    "path": "/api/accounting_br_journal_entries",
+    "expected": 201,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "clerk 2 cannot delete clerk 1's DRAFT entry",
+    "as": "c2",
+    "role": "ACCOUNTINGCLERK",
+    "method": "DELETE",
+    "path": "/api/accounting_br_journal_entries/${e4}",
+    "expected": [
+      403,
+      404
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the DRAFT entry is still there after the refused delete",
+    "as": "c1",
+    "role": "ACCOUNTINGCLERK",
+    "method": "GET",
+    "path": "/api/accounting_br_journal_entries/${e4}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "clerk 1 deletes their own DRAFT entry",
+    "as": "c1",
+    "role": "ACCOUNTINGCLERK",
+    "method": "DELETE",
+    "path": "/api/accounting_br_journal_entries/${e4}",
+    "expected": [
+      200,
+      204
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the manager drafts a scratch entry with no lines",
+    "as": "am",
+    "role": "ACCOUNTINGMANAGER",
+    "method": "POST",
+    "path": "/api/accounting_br_journal_entries",
+    "expected": 201,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "clerk 1 cannot post their own entry",
+    "as": "c1",
+    "role": "ACCOUNTINGCLERK",
+    "method": "PUT",
+    "path": "/api/accounting_br_journal_entries/${e1}",
+    "expected": [
+      403,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the manager cannot post without a posting date",
+    "as": "am",
+    "role": "ACCOUNTINGMANAGER",
+    "method": "PUT",
+    "path": "/api/accounting_br_journal_entries/${e1}",
+    "expected": [
+      400,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "F8 trial: the manager cannot post an entry that has no lines",
+    "as": "am",
+    "role": "ACCOUNTINGMANAGER",
+    "method": "PUT",
+    "path": "/api/accounting_br_journal_entries/${e2}",
+    "expected": [
+      400,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the manager posts the entry with a posting date",
+    "as": "am",
+    "role": "ACCOUNTINGMANAGER",
+    "method": "PUT",
+    "path": "/api/accounting_br_journal_entries/${e1}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the entry is POSTED",
+    "as": "aud",
+    "role": "ACCOUNTINGAUDITOR",
+    "method": "GET",
+    "path": "/api/accounting_br_journal_entries/${e1}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "after posting the manager cannot add a line",
+    "as": "am",
+    "role": "ACCOUNTINGMANAGER",
+    "method": "POST",
+    "path": "/api/accounting_br_journal_lines",
+    "expected": [
+      403,
+      404,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "after posting the manager cannot change a line amount",
+    "as": "am",
+    "role": "ACCOUNTINGMANAGER",
+    "method": "PUT",
+    "path": "/api/accounting_br_journal_lines/${l1}",
+    "expected": [
+      403,
+      404,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "after posting the manager cannot delete a line",
+    "as": "am",
+    "role": "ACCOUNTINGMANAGER",
+    "method": "DELETE",
+    "path": "/api/accounting_br_journal_lines/${l4}",
+    "expected": [
+      403,
+      404,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "after posting the manager cannot change the description",
+    "as": "am",
+    "role": "ACCOUNTINGMANAGER",
+    "method": "PUT",
+    "path": "/api/accounting_br_journal_entries/${e1}",
+    "expected": [
+      403,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "a posted entry cannot go back to DRAFT",
+    "as": "am",
+    "role": "ACCOUNTINGMANAGER",
+    "method": "PUT",
+    "path": "/api/accounting_br_journal_entries/${e1}",
+    "expected": [
+      403,
+      409,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "after posting clerk 1 cannot change their entry",
+    "as": "c1",
+    "role": "ACCOUNTINGCLERK",
+    "method": "PUT",
+    "path": "/api/accounting_br_journal_entries/${e1}",
+    "expected": [
+      403,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "after posting clerk 1 cannot change their line",
+    "as": "c1",
+    "role": "ACCOUNTINGCLERK",
+    "method": "PUT",
+    "path": "/api/accounting_br_journal_lines/${l2}",
+    "expected": [
+      403,
+      404,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "clerk 1 cannot delete their POSTED entry (access.delete)",
+    "as": "c1",
+    "role": "ACCOUNTINGCLERK",
+    "method": "DELETE",
+    "path": "/api/accounting_br_journal_entries/${e1}",
+    "expected": 403,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the auditor cannot delete the manager's DRAFT entry",
+    "as": "aud",
+    "role": "ACCOUNTINGAUDITOR",
+    "method": "DELETE",
+    "path": "/api/accounting_br_journal_entries/${e5}",
+    "expected": 403,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the DRAFT entry is still there after the auditor's refused delete",
+    "as": "am",
+    "role": "ACCOUNTINGMANAGER",
+    "method": "GET",
+    "path": "/api/accounting_br_journal_entries/${e5}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the manager deletes a DRAFT entry that has no lines",
+    "as": "am",
+    "role": "ACCOUNTINGMANAGER",
+    "method": "DELETE",
+    "path": "/api/accounting_br_journal_entries/${e5}",
+    "expected": [
+      200,
+      204
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the manager cannot delete a POSTED entry (access.delete)",
+    "as": "am",
+    "role": "ACCOUNTINGMANAGER",
+    "method": "DELETE",
+    "path": "/api/accounting_br_journal_entries/${e1}",
+    "expected": 403,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the posted entry and its lines are still there after the refused delete",
+    "as": "aud",
+    "role": "ACCOUNTINGAUDITOR",
+    "method": "GET",
+    "path": "/api/accounting_br_journal_entries/${e1}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the manager drafts an entry and gives it a line",
+    "as": "am",
+    "role": "ACCOUNTINGMANAGER",
+    "method": "POST",
+    "path": "/api/accounting_br_journal_entries",
+    "expected": 201,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the manager adds a line to that draft entry",
+    "as": "am",
+    "role": "ACCOUNTINGMANAGER",
+    "method": "POST",
+    "path": "/api/accounting_br_journal_lines",
+    "expected": 201,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the manager cannot delete a DRAFT entry that still has a line (restrict)",
+    "as": "am",
+    "role": "ACCOUNTINGMANAGER",
+    "method": "DELETE",
+    "path": "/api/accounting_br_journal_entries/${e6}",
+    "expected": [
+      409,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "that draft entry and its line are still there",
+    "as": "am",
+    "role": "ACCOUNTINGMANAGER",
+    "method": "GET",
+    "path": "/api/accounting_br_journal_entries/${e6}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the manager creates a reversing entry that points at the posted one",
+    "as": "am",
+    "role": "ACCOUNTINGMANAGER",
+    "method": "POST",
+    "path": "/api/accounting_br_journal_entries",
+    "expected": 201,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the manager adds the swapped line to the reversing entry",
+    "as": "am",
+    "role": "ACCOUNTINGMANAGER",
+    "method": "POST",
+    "path": "/api/accounting_br_journal_lines",
+    "expected": 201,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the manager posts the reversing entry",
+    "as": "am",
+    "role": "ACCOUNTINGMANAGER",
+    "method": "PUT",
+    "path": "/api/accounting_br_journal_entries/${e3}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the auditor reads the entry number of the reversed entry through the label lookup",
+    "as": "aud",
+    "role": "ACCOUNTINGAUDITOR",
+    "method": "GET",
+    "path": "/api/concepts/_labels?from=accounting-br::JournalEntry.reversesEntry&ids=a3c00000-0000-4000-8000-00000000e001",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  }
+]

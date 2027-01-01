@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "npdev-pack-evidence.v1",
+  "pack": "receivables",
+  "version": "1.0.0",
+  "run": "20261204-014037",
+  "builtAt": "2026-12-04T03:51:20Z",
+  "summary": {
+    "probeSteps": 36,
+    "probeStepsPassed": 36,
+    "refusalsExpected": 15,
+    "refusalsHeld": 15,
+    "exposureRoutes": 17,
+    "exposureIdentities": 8,
+    "exposureViolations": 0,
+    "screenshots": 71,
+    "screenshotIdentities": 8,
+    "demoRows": 27,
+    "demoIdentities": 3,
+    "demoRefusals": 0,
+    "line": "36/36 probe steps passed · 15/15 expected refusals held · demo data: 27 row(s) in 5 table(s) by 3 identities, 0 refusals · 17 route(s) read as 8 identities, 0 violation(s) · 71 screenshot(s) for 8 identities",
+    "rung": "browsed"
+  },
+  "logs": [
+    "build.log",
+    "generate.log",
+    "start.log"
+  ],
+  "modelMap": true,
+  "modelGraph": true
+}

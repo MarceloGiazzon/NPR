@@ -1,0 +1,90 @@
+# Demo data for payments 1.0.0: DRAFT made by npdev_pack_demo_draft from the pack, its probes and the app's api-docs.
+# The author runs Mockuper once with the AI, adjusts what reads badly (hints, seed), and exports the answers to demo/cache.
+schema_version: 2
+schema: {openapi: api-docs.json}   # the workshop passes the app's saved /v3/api-docs with --openapi
+
+demand: "Demo data for the payments pack: payments with a confirmation lifecycle, payment methods, Pix charges and manager-approved refunds. A small, believable set of records that shows each concept in use, some records at each stage of their life."
+seed: 7
+locale: en_US
+period: "2026-01-01/2026-11-15"
+cache_dir: cache
+
+openapi:
+  ref_extensions: [x-npdev-ref]
+  lifecycle_extensions: [x-npdev-lifecycle]
+  ref_description_patterns: ['^id of (\S+)$']
+
+tables:
+  payments__PaymentMethod:
+    rows: 8
+    unique: ["code"]
+    columns:
+      code: {strategy: local, faker: ean8}   # unique or very long text: made locally, never by the AI
+  payments__Payment:
+    per_parent: {payments__PaymentMethod: {min: 1, max: 3}}
+    unique: ["reference"]
+    columns:
+      createdBy: {strategy: local, null_rate: 1}   # stamped by the server with the caller (never sent)
+      reference: {strategy: local, faker: ean8}   # unique or very long text: made locally, never by the AI
+  payments__PixCharge:
+    per_parent: {payments__Payment: {min: 1, max: 3}}
+    unique: ["txid"]
+    columns:
+      createdBy: {strategy: local, null_rate: 1}   # stamped by the server with the caller (never sent)
+      pixKey: {values: ["12345678909", "+5554999887766", "finance@example.com", "123e4567-e89b-12d3-a456-426614174000"]}   # the examples of the field's domain type
+      txid: {strategy: local, faker: ean8}   # unique or very long text: made locally, never by the AI
+      brCode: {strategy: local, faker: sentence}   # unique or very long text: made locally, never by the AI
+  payments__Refund:
+    per_parent: {payments__Payment: {min: 1, max: 3}}
+    columns:
+      requestedBy: {strategy: local, null_rate: 1}   # stamped by the server with the caller (never sent)
+
+output:
+  api:
+    base_url_env: TARGET_API_URL
+    rps: 20
+    identities:
+      paymentsmanager: {type: header, header_name: X-Api-Key, value_env: DEMO_PAYMENTSMANAGER_KEY, roles: [PAYMENTSMANAGER]}
+      paymentsoperator: {type: header, header_name: X-Api-Key, value_env: DEMO_PAYMENTSOPERATOR_KEY, roles: [PAYMENTSOPERATOR]}
+      paymentsoperator2: {type: header, header_name: X-Api-Key, value_env: DEMO_PAYMENTSOPERATOR_2_KEY, roles: [PAYMENTSOPERATOR]}
+    tables:
+      payments__PaymentMethod: {path: /api/concepts/payments_payment_methods, as: {paymentsmanager: 8}}
+      payments__Payment:
+        path: /api/concepts/payments_payments
+        as: {paymentsoperator: 5, paymentsoperator2: 5}
+        # `body` sends only the business fields, on the create AND on the lifecycle update: `omit` would re-send the
+        # server-owned values as the create answered them (stale rollups), which the app's invariants may refuse (REG-371).
+        body:
+          reference: "{reference}"
+          description: "{description}"
+          amount: "{amount}"
+          currency: "{currency}"
+          methodId: "{methodId}"
+          payerName: "{payerName}"
+          payerDocument: "{payerDocument}"
+          status: "{status}"
+          paidAt: "{paidAt}"
+      payments__PixCharge:
+        path: /api/concepts/payments_pix_charges
+        as_parent: payments__Payment
+        # `body` sends only the business fields, on the create AND on the lifecycle update: `omit` would re-send the
+        # server-owned values as the create answered them (stale rollups), which the app's invariants may refuse (REG-371).
+        body:
+          paymentId: "{paymentId}"
+          pixKey: "{pixKey}"
+          txid: "{txid}"
+          amount: "{amount}"
+          status: "{status}"
+          brCode: "{brCode}"
+          expiresAt: "{expiresAt}"
+          endToEndId: "{endToEndId}"
+      payments__Refund:
+        path: /api/concepts/payments_refunds
+        as_parent: payments__Payment
+        # `body` sends only the business fields, on the create AND on the lifecycle update: `omit` would re-send the
+        # server-owned values as the create answered them (stale rollups), which the app's invariants may refuse (REG-371).
+        body:
+          paymentId: "{paymentId}"
+          amount: "{amount}"
+          reason: "{reason}"
+          status: "{status}"

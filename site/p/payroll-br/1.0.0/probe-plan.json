@@ -1,0 +1,1146 @@
+[
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "setup: admin creates the employee record of e1 with a client id",
+    "as": "admin",
+    "role": "ADMIN",
+    "method": "POST",
+    "path": "/api/staff_employees",
+    "expected": 201,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "setup: admin creates the employee record of e2 with a client id",
+    "as": "admin",
+    "role": "ADMIN",
+    "method": "POST",
+    "path": "/api/staff_employees",
+    "expected": 201,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the clerk opens run 1",
+    "as": "pc",
+    "role": "PAYROLLCLERK",
+    "method": "POST",
+    "path": "/api/payroll_br_payroll_runs",
+    "expected": 201,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the manager opens run 2",
+    "as": "pm",
+    "role": "PAYROLLMANAGER",
+    "method": "POST",
+    "path": "/api/payroll_br_payroll_runs",
+    "expected": 201,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the clerk cannot create a run that claims an eSocial status",
+    "as": "pc",
+    "role": "PAYROLLCLERK",
+    "method": "POST",
+    "path": "/api/payroll_br_payroll_runs",
+    "expected": [
+      403,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the clerk reads run 1",
+    "as": "pc",
+    "role": "PAYROLLCLERK",
+    "method": "GET",
+    "path": "/api/payroll_br_payroll_runs/${run1}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "an employee cannot read the run",
+    "as": "e1",
+    "role": "STAFFMEMBER",
+    "method": "GET",
+    "path": "/api/payroll_br_payroll_runs/${run1}",
+    "expected": [
+      403,
+      404
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the HR manager cannot read the run",
+    "as": "hr",
+    "role": "HRMANAGER",
+    "method": "GET",
+    "path": "/api/payroll_br_payroll_runs/${run1}",
+    "expected": [
+      403,
+      404
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the clerk drafts the payslip of e1 without the employee link",
+    "as": "pc",
+    "role": "PAYROLLCLERK",
+    "method": "POST",
+    "path": "/api/payroll_br_payslips",
+    "expected": 201,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the clerk drafts the payslip of e2 in the same run",
+    "as": "pc",
+    "role": "PAYROLLCLERK",
+    "method": "POST",
+    "path": "/api/payroll_br_payslips",
+    "expected": 201,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "a second payslip for e1 in the same run is refused",
+    "as": "pc",
+    "role": "PAYROLLCLERK",
+    "method": "POST",
+    "path": "/api/payroll_br_payslips",
+    "expected": [
+      409,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the clerk cannot create a confidential payslip",
+    "as": "pc",
+    "role": "PAYROLLCLERK",
+    "method": "POST",
+    "path": "/api/payroll_br_payslips",
+    "expected": [
+      403,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the clerk cannot link the employee record (cannot read it)",
+    "as": "pc",
+    "role": "PAYROLLCLERK",
+    "method": "PUT",
+    "path": "/api/payroll_br_payslips/${ps1}",
+    "expected": [
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "admin links the employee record to the payslip",
+    "as": "admin",
+    "role": "ADMIN",
+    "method": "PUT",
+    "path": "/api/payroll_br_payslips/${ps1}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the manager reads the employee name through the label lookup",
+    "as": "pm",
+    "role": "PAYROLLMANAGER",
+    "method": "GET",
+    "path": "/api/concepts/_labels?from=payroll-br::Payslip.employee&ids=b2c00000-0000-4000-8000-00000000e001",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the HR manager reads the employee record directly",
+    "as": "hr",
+    "role": "HRMANAGER",
+    "method": "GET",
+    "path": "/api/staff_employees/b2c00000-0000-4000-8000-00000000e001",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the payroll manager cannot read the employee record directly",
+    "as": "pm",
+    "role": "PAYROLLMANAGER",
+    "method": "GET",
+    "path": "/api/staff_employees/b2c00000-0000-4000-8000-00000000e001",
+    "expected": [
+      403,
+      404
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the clerk adds the earning item",
+    "as": "pc",
+    "role": "PAYROLLCLERK",
+    "method": "POST",
+    "path": "/api/payroll_br_pay_items",
+    "expected": 201,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the clerk adds the deduction item",
+    "as": "pc",
+    "role": "PAYROLLCLERK",
+    "method": "POST",
+    "path": "/api/payroll_br_pay_items",
+    "expected": 201,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the payslip totals 5000 earnings, 550 deductions and 4450 net (rollups, derived net)",
+    "as": "pc",
+    "role": "PAYROLLCLERK",
+    "method": "GET",
+    "path": "/api/payroll_br_payslips/${ps1}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "an item with earning and deduction at once is refused",
+    "as": "pc",
+    "role": "PAYROLLCLERK",
+    "method": "POST",
+    "path": "/api/payroll_br_pay_items",
+    "expected": [
+      400,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "an item with zero on both sides is refused",
+    "as": "pc",
+    "role": "PAYROLLCLERK",
+    "method": "POST",
+    "path": "/api/payroll_br_pay_items",
+    "expected": [
+      400,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the clerk adds a split item (one side only, positive)",
+    "as": "pc",
+    "role": "PAYROLLCLERK",
+    "method": "POST",
+    "path": "/api/payroll_br_pay_items",
+    "expected": 201,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "F8 trial: the clerk types earnings, deductions and net (ignored or refused)",
+    "as": "pc",
+    "role": "PAYROLLCLERK",
+    "method": "PUT",
+    "path": "/api/payroll_br_payslips/${ps1}",
+    "expected": [
+      200,
+      400,
+      403,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "F8 trial: the payslip still totals the items",
+    "as": "pc",
+    "role": "PAYROLLCLERK",
+    "method": "GET",
+    "path": "/api/payroll_br_payslips/${ps1}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the manager changes the amount of the overtime item while the payslip is DRAFT",
+    "as": "pm",
+    "role": "PAYROLLMANAGER",
+    "method": "PUT",
+    "path": "/api/payroll_br_pay_items/${it3}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the totals follow the changed item",
+    "as": "pc",
+    "role": "PAYROLLCLERK",
+    "method": "GET",
+    "path": "/api/payroll_br_payslips/${ps1}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the manager corrects the employee name while the payslip is DRAFT",
+    "as": "pm",
+    "role": "PAYROLLMANAGER",
+    "method": "PUT",
+    "path": "/api/payroll_br_payslips/${ps1}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the manager drafts a confidential payslip",
+    "as": "pm",
+    "role": "PAYROLLMANAGER",
+    "method": "POST",
+    "path": "/api/payroll_br_payslips",
+    "expected": 201,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the manager adds an item to the confidential payslip",
+    "as": "pm",
+    "role": "PAYROLLMANAGER",
+    "method": "POST",
+    "path": "/api/payroll_br_pay_items",
+    "expected": 201,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the clerk reads a non-confidential payslip",
+    "as": "pc",
+    "role": "PAYROLLCLERK",
+    "method": "GET",
+    "path": "/api/payroll_br_payslips/${ps1}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the clerk cannot read the confidential payslip",
+    "as": "pc",
+    "role": "PAYROLLCLERK",
+    "method": "GET",
+    "path": "/api/payroll_br_payslips/${psc}",
+    "expected": [
+      403,
+      404
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the clerk reads an item of a non-confidential payslip",
+    "as": "pc",
+    "role": "PAYROLLCLERK",
+    "method": "GET",
+    "path": "/api/payroll_br_pay_items/${it1}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the clerk cannot read the items of the confidential payslip",
+    "as": "pc",
+    "role": "PAYROLLCLERK",
+    "method": "GET",
+    "path": "/api/payroll_br_pay_items/${itc}",
+    "expected": [
+      403,
+      404
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the clerk changes the employee name on a draft payslip",
+    "as": "pc",
+    "role": "PAYROLLCLERK",
+    "method": "PUT",
+    "path": "/api/payroll_br_payslips/${ps2}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the clerk cannot mark a draft payslip confidential",
+    "as": "pc",
+    "role": "PAYROLLCLERK",
+    "method": "PUT",
+    "path": "/api/payroll_br_payslips/${ps2}",
+    "expected": [
+      403,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the clerk cannot add an item to the confidential payslip",
+    "as": "pc",
+    "role": "PAYROLLCLERK",
+    "method": "POST",
+    "path": "/api/payroll_br_pay_items",
+    "expected": [
+      403,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the manager changes the amount of the confidential item (flag stays true)",
+    "as": "pm",
+    "role": "PAYROLLMANAGER",
+    "method": "PUT",
+    "path": "/api/payroll_br_pay_items/${itc}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "an item of a confidential payslip created without the flag is refused",
+    "as": "pm",
+    "role": "PAYROLLMANAGER",
+    "method": "POST",
+    "path": "/api/payroll_br_pay_items",
+    "expected": [
+      403,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "an item of a confidential payslip created with the flag false is refused",
+    "as": "pm",
+    "role": "PAYROLLMANAGER",
+    "method": "POST",
+    "path": "/api/payroll_br_pay_items",
+    "expected": [
+      403,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the flag of an item of a confidential payslip cannot be cleared",
+    "as": "pm",
+    "role": "PAYROLLMANAGER",
+    "method": "PUT",
+    "path": "/api/payroll_br_pay_items/${itc}",
+    "expected": [
+      403,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the manager adds a second item with the flag true to the confidential payslip",
+    "as": "pm",
+    "role": "PAYROLLMANAGER",
+    "method": "POST",
+    "path": "/api/payroll_br_pay_items",
+    "expected": 201,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the clerk cannot read the second confidential item",
+    "as": "pc",
+    "role": "PAYROLLCLERK",
+    "method": "GET",
+    "path": "/api/payroll_br_pay_items/${itc2}",
+    "expected": [
+      403,
+      404
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the manager marks the item-less draft payslip confidential",
+    "as": "pm",
+    "role": "PAYROLLMANAGER",
+    "method": "PUT",
+    "path": "/api/payroll_br_payslips/${ps2}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the manager clears the flag again while the payslip has no items",
+    "as": "pm",
+    "role": "PAYROLLMANAGER",
+    "method": "PUT",
+    "path": "/api/payroll_br_payslips/${ps2}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the manager cannot mark a payslip that has items confidential",
+    "as": "pm",
+    "role": "PAYROLLMANAGER",
+    "method": "PUT",
+    "path": "/api/payroll_br_payslips/${ps1}",
+    "expected": [
+      403,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the manager cannot clear the flag of a payslip that has items",
+    "as": "pm",
+    "role": "PAYROLLMANAGER",
+    "method": "PUT",
+    "path": "/api/payroll_br_payslips/${psc}",
+    "expected": [
+      403,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the manager drafts a scratch payslip with no items",
+    "as": "pm",
+    "role": "PAYROLLMANAGER",
+    "method": "POST",
+    "path": "/api/payroll_br_payslips",
+    "expected": 201,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the manager deletes a DRAFT payslip that has no items",
+    "as": "pm",
+    "role": "PAYROLLMANAGER",
+    "method": "DELETE",
+    "path": "/api/payroll_br_payslips/${psd}",
+    "expected": [
+      200,
+      204
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "before the manager flags them e1 lists no items",
+    "as": "e1",
+    "role": "STAFFMEMBER",
+    "method": "GET",
+    "path": "/api/payroll_br_pay_items",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the clerk cannot flag an item as shown to the employee",
+    "as": "pc",
+    "role": "PAYROLLCLERK",
+    "method": "PUT",
+    "path": "/api/payroll_br_pay_items/${it1}",
+    "expected": [
+      403,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the manager flags item 1 as shown to the employee",
+    "as": "pm",
+    "role": "PAYROLLMANAGER",
+    "method": "PUT",
+    "path": "/api/payroll_br_pay_items/${it1}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the manager flags item 2 as shown to the employee",
+    "as": "pm",
+    "role": "PAYROLLMANAGER",
+    "method": "PUT",
+    "path": "/api/payroll_br_pay_items/${it2}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the manager flags item 3 as shown to the employee",
+    "as": "pm",
+    "role": "PAYROLLMANAGER",
+    "method": "PUT",
+    "path": "/api/payroll_br_pay_items/${it3}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "while DRAFT e1 cannot read the payslip",
+    "as": "e1",
+    "role": "STAFFMEMBER",
+    "method": "GET",
+    "path": "/api/payroll_br_payslips/${ps1}",
+    "expected": [
+      403,
+      404
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the clerk cannot approve the payslip",
+    "as": "pc",
+    "role": "PAYROLLCLERK",
+    "method": "PUT",
+    "path": "/api/payroll_br_payslips/${ps1}",
+    "expected": [
+      403,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the manager approves the payslip",
+    "as": "pm",
+    "role": "PAYROLLMANAGER",
+    "method": "PUT",
+    "path": "/api/payroll_br_payslips/${ps1}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "after approval e1 reads the SAME payslip",
+    "as": "e1",
+    "role": "STAFFMEMBER",
+    "method": "GET",
+    "path": "/api/payroll_br_payslips/${ps1}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "e1 lists exactly their own approved payslip",
+    "as": "e1",
+    "role": "STAFFMEMBER",
+    "method": "GET",
+    "path": "/api/payroll_br_payslips",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "e1 lists the three items of their payslip (parentField read rule)",
+    "as": "e1",
+    "role": "STAFFMEMBER",
+    "method": "GET",
+    "path": "/api/payroll_br_pay_items",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "e1 reads one item of their approved payslip",
+    "as": "e1",
+    "role": "STAFFMEMBER",
+    "method": "GET",
+    "path": "/api/payroll_br_pay_items/${it1}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "e2 cannot read e1's payslip",
+    "as": "e2",
+    "role": "STAFFMEMBER",
+    "method": "GET",
+    "path": "/api/payroll_br_payslips/${ps1}",
+    "expected": [
+      403,
+      404
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the HR manager cannot read the payslip",
+    "as": "hr",
+    "role": "HRMANAGER",
+    "method": "GET",
+    "path": "/api/payroll_br_payslips/${ps1}",
+    "expected": [
+      403,
+      404
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "a user with no role cannot read the payslip",
+    "as": "plain",
+    "role": "",
+    "method": "GET",
+    "path": "/api/payroll_br_payslips/${ps1}",
+    "expected": [
+      403,
+      404
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "e2 cannot read e1's item",
+    "as": "e2",
+    "role": "STAFFMEMBER",
+    "method": "GET",
+    "path": "/api/payroll_br_pay_items/${it1}",
+    "expected": [
+      403,
+      404
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the HR manager cannot read the item",
+    "as": "hr",
+    "role": "HRMANAGER",
+    "method": "GET",
+    "path": "/api/payroll_br_pay_items/${it1}",
+    "expected": [
+      403,
+      404
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "e2 lists no items",
+    "as": "e2",
+    "role": "STAFFMEMBER",
+    "method": "GET",
+    "path": "/api/payroll_br_pay_items",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the HR manager lists no items",
+    "as": "hr",
+    "role": "HRMANAGER",
+    "method": "GET",
+    "path": "/api/payroll_br_pay_items",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the HR manager lists no payslips",
+    "as": "hr",
+    "role": "HRMANAGER",
+    "method": "GET",
+    "path": "/api/payroll_br_payslips",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "e1 cannot change their own payslip",
+    "as": "e1",
+    "role": "STAFFMEMBER",
+    "method": "PUT",
+    "path": "/api/payroll_br_payslips/${ps1}",
+    "expected": [
+      403,
+      404
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "after approval the clerk cannot add an item",
+    "as": "pc",
+    "role": "PAYROLLCLERK",
+    "method": "POST",
+    "path": "/api/payroll_br_pay_items",
+    "expected": [
+      403,
+      404,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "after approval the clerk cannot change an item",
+    "as": "pc",
+    "role": "PAYROLLCLERK",
+    "method": "PUT",
+    "path": "/api/payroll_br_pay_items/${it1}",
+    "expected": [
+      403,
+      404,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "after approval the manager cannot change an item amount",
+    "as": "pm",
+    "role": "PAYROLLMANAGER",
+    "method": "PUT",
+    "path": "/api/payroll_br_pay_items/${it3}",
+    "expected": [
+      403,
+      404,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the manager cannot delete an APPROVED payslip that has items (restrict)",
+    "as": "pm",
+    "role": "PAYROLLMANAGER",
+    "method": "DELETE",
+    "path": "/api/payroll_br_payslips/${ps1}",
+    "expected": [
+      409,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "after approval the manager cannot change the employee tax id",
+    "as": "pm",
+    "role": "PAYROLLMANAGER",
+    "method": "PUT",
+    "path": "/api/payroll_br_payslips/${ps1}",
+    "expected": [
+      403,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the clerk cannot approve the run",
+    "as": "pc",
+    "role": "PAYROLLCLERK",
+    "method": "PUT",
+    "path": "/api/payroll_br_payroll_runs/${run1}",
+    "expected": [
+      403,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the manager approves the run",
+    "as": "pm",
+    "role": "PAYROLLMANAGER",
+    "method": "PUT",
+    "path": "/api/payroll_br_payroll_runs/${run1}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the clerk cannot add a payslip to the approved run",
+    "as": "pc",
+    "role": "PAYROLLCLERK",
+    "method": "POST",
+    "path": "/api/payroll_br_payslips",
+    "expected": [
+      403,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the manager cannot mark the run paid without a pay date",
+    "as": "pm",
+    "role": "PAYROLLMANAGER",
+    "method": "PUT",
+    "path": "/api/payroll_br_payroll_runs/${run1}",
+    "expected": [
+      400,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the manager marks the run paid with a pay date",
+    "as": "pm",
+    "role": "PAYROLLMANAGER",
+    "method": "PUT",
+    "path": "/api/payroll_br_payroll_runs/${run1}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the manager cannot record ACCEPTED without a receipt",
+    "as": "pm",
+    "role": "PAYROLLMANAGER",
+    "method": "PUT",
+    "path": "/api/payroll_br_payroll_runs/${run1}",
+    "expected": [
+      400,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the manager records the ACCEPTED answer with its receipt",
+    "as": "pm",
+    "role": "PAYROLLMANAGER",
+    "method": "PUT",
+    "path": "/api/payroll_br_payroll_runs/${run1}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the clerk changes the run type of the open run",
+    "as": "pc",
+    "role": "PAYROLLCLERK",
+    "method": "PUT",
+    "path": "/api/payroll_br_payroll_runs/${run2}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the clerk cannot write the eSocial status",
+    "as": "pc",
+    "role": "PAYROLLCLERK",
+    "method": "PUT",
+    "path": "/api/payroll_br_payroll_runs/${run2}",
+    "expected": [
+      403,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the manager records that run 2 was sent",
+    "as": "pm",
+    "role": "PAYROLLMANAGER",
+    "method": "PUT",
+    "path": "/api/payroll_br_payroll_runs/${run2}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  }
+]

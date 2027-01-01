@@ -1,0 +1,56 @@
+{
+  "rows": 56,
+  "tables": {
+    "production__WorkCenter": 8,
+    "products__Product": 1,
+    "bom__Bom": 1,
+    "production__ProductionOrder": 14,
+    "production__ProductionReport": 32
+  },
+  "byIdentity": {
+    "productionmanager": 22,
+    "admin": 2,
+    "shopoperator2": 12,
+    "shopoperator": 20
+  },
+  "requests": 106,
+  "refusals": 0,
+  "countsChecked": {
+    "/api/concepts/bom_boms": {
+      "table": "bom__Bom",
+      "before": 1,
+      "after": 2,
+      "created": 1
+    },
+    "/api/concepts/production_production_orders": {
+      "table": "production__ProductionOrder",
+      "before": 2,
+      "after": 16,
+      "created": 14
+    },
+    "/api/concepts/production_production_reports": {
+      "table": "production__ProductionReport",
+      "before": 1,
+      "after": 33,
+      "created": 32
+    },
+    "/api/concepts/production_work_centers": {
+      "table": "production__WorkCenter",
+      "before": 1,
+      "after": 9,
+      "created": 8
+    },
+    "/api/concepts/products_products": {
+      "table": "products__Product",
+      "before": 0,
+      "after": 1,
+      "created": 1
+    }
+  },
+  "countsUnchecked": [],
+  "countsConfirmed": 5,
+  "notes": [],
+  "problems": [],
+  "line": "56 row(s) in 5 table(s) by 4 identities, 0 refusals",
+  "seconds": 7.9
+}

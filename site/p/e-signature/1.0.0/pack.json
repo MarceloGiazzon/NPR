@@ -1,0 +1,257 @@
+{
+  "$schema": "../../schemas/pack.schema.json",
+  "dslVersion": "3.0.0",
+  "pack": "e-signature",
+  "version": "1.0.0",
+  "namespace": "com.npdev.esignature",
+  "description": "NPDev capability contract pack for collecting electronic signatures on documents: declares the pluggable `eSignProvider` custom capability contract (`sendForSignature`, `status`, `downloadEvidence`) with no bindings, no secrets, and no concepts. The document to sign is named by a `documentId` string of the importing app. Every write operation carries a caller-chosen `requestId` declared as the idempotency key, and every operation lists its error codes. Consuming apps must bind `eSignProvider` to a concrete adapter (such as an `http-connector` to a signature service or a custom Java plugin).",
+  "category": "other",
+  "author": "NPDev",
+  "requires": {
+    "capabilities": [
+      "eSignProvider"
+    ]
+  },
+  "metadata": {
+    "summary": "Pluggable capability contract to send a stored document to one or more signers, follow the signing status, and download the signing evidence.",
+    "reviewNotes": [
+      "This pack defines the signature provider contract only; the real signature service, its credentials and the legal level of the signature (simple, advanced or qualified) are decided in the importing app. Say which signature service and which legal level you need.",
+      "This pack does not depend on the documents pack: the document is named by a plain id. Saving the signed file and the evidence file back as a new document version is done by the importing app (for example with the documents pack); this contract only returns where to download them. Say whether the signed copy must replace or sit beside the original.",
+      "Signing order and reminder messages are not modelled; every signer receives the request at once. Say whether signers must sign one after another."
+    ]
+  },
+  "capabilities": [
+    {
+      "name": "eSignProvider",
+      "operations": [
+        {
+          "name": "sendForSignature",
+          "policy": {
+            "idempotencyKeyField": "requestId"
+          },
+          "errors": [
+            {
+              "name": "DOCUMENT_NOT_FOUND",
+              "classification": "PERMANENT",
+              "description": "The document id does not exist or has no readable file."
+            },
+            {
+              "name": "INVALID_SIGNER",
+              "classification": "CONTRACT",
+              "description": "A signer has no usable e-mail address or name."
+            },
+            {
+              "name": "PROVIDER_UNAVAILABLE",
+              "classification": "TRANSIENT",
+              "description": "The signature service did not answer; the same requestId can be sent again."
+            }
+          ],
+          "input": {
+            "type": "object",
+            "required": [
+              "requestId",
+              "documentId",
+              "signers"
+            ],
+            "properties": {
+              "requestId": {
+                "type": "string",
+                "maxLength": 80
+              },
+              "documentId": {
+                "type": "string",
+                "description": "Id of the document to sign, as known to the importing app."
+              },
+              "title": {
+                "type": "string",
+                "maxLength": 200
+              },
+              "signers": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 20,
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "name",
+                    "email"
+                  ],
+                  "properties": {
+                    "name": {
+                      "type": "string",
+                      "maxLength": 120
+                    },
+                    "email": {
+                      "type": "string",
+                      "maxLength": 254
+                    }
+                  }
+                }
+              },
+              "expiresInDays": {
+                "type": "integer",
+                "min": 1,
+                "max": 120
+              }
+            }
+          },
+          "output": {
+            "type": "object",
+            "required": [
+              "status"
+            ],
+            "properties": {
+              "status": {
+                "type": "enum",
+                "enumValues": [
+                  "SENT",
+                  "REJECTED"
+                ]
+              },
+              "envelopeId": {
+                "type": "string"
+              },
+              "expiresAt": {
+                "type": "string",
+                "description": "ISO-8601 UTC timestamp."
+              },
+              "errorCode": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        {
+          "name": "status",
+          "errors": [
+            {
+              "name": "ENVELOPE_NOT_FOUND",
+              "classification": "PERMANENT",
+              "description": "No signature request has this id."
+            },
+            {
+              "name": "PROVIDER_UNAVAILABLE",
+              "classification": "TRANSIENT",
+              "description": "The signature service did not answer; the question can be asked again."
+            }
+          ],
+          "input": {
+            "type": "object",
+            "required": [
+              "envelopeId"
+            ],
+            "properties": {
+              "envelopeId": {
+                "type": "string"
+              }
+            }
+          },
+          "output": {
+            "type": "object",
+            "required": [
+              "status"
+            ],
+            "properties": {
+              "status": {
+                "type": "enum",
+                "enumValues": [
+                  "SENT",
+                  "PARTIALLY_SIGNED",
+                  "COMPLETED",
+                  "DECLINED",
+                  "EXPIRED",
+                  "CANCELLED",
+                  "NOT_FOUND"
+                ]
+              },
+              "completedAt": {
+                "type": "string",
+                "description": "ISO-8601 UTC timestamp; present only when the status is COMPLETED."
+              },
+              "signers": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "email": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "enum",
+                      "enumValues": [
+                        "PENDING",
+                        "VIEWED",
+                        "SIGNED",
+                        "DECLINED"
+                      ]
+                    },
+                    "signedAt": {
+                      "type": "string",
+                      "description": "ISO-8601 UTC timestamp."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "downloadEvidence",
+          "errors": [
+            {
+              "name": "ENVELOPE_NOT_FOUND",
+              "classification": "PERMANENT",
+              "description": "No signature request has this id."
+            },
+            {
+              "name": "EVIDENCE_NOT_READY",
+              "classification": "TRANSIENT",
+              "description": "The signature request is not completed yet."
+            }
+          ],
+          "input": {
+            "type": "object",
+            "required": [
+              "envelopeId"
+            ],
+            "properties": {
+              "envelopeId": {
+                "type": "string"
+              }
+            }
+          },
+          "output": {
+            "type": "object",
+            "required": [
+              "status"
+            ],
+            "properties": {
+              "status": {
+                "type": "enum",
+                "enumValues": [
+                  "READY",
+                  "NOT_READY",
+                  "NOT_FOUND"
+                ]
+              },
+              "signedDocumentUrl": {
+                "type": "string"
+              },
+              "evidenceUrl": {
+                "type": "string"
+              },
+              "signedDocumentSha256": {
+                "type": "string",
+                "maxLength": 64
+              },
+              "generatedAt": {
+                "type": "string",
+                "description": "ISO-8601 UTC timestamp."
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

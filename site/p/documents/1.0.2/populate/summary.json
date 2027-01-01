@@ -1,0 +1,40 @@
+{
+  "rows": 43,
+  "tables": {
+    "documents__Document": 8,
+    "documents__Attachment": 17,
+    "documents__DocumentVersion": 18
+  },
+  "byIdentity": {
+    "documentadmin": 8,
+    "admin": 35
+  },
+  "requests": 48,
+  "refusals": 0,
+  "countsChecked": {
+    "/api/concepts/documents_attachments": {
+      "table": "documents__Attachment",
+      "before": 0,
+      "after": 17,
+      "created": 17
+    },
+    "/api/concepts/documents_document_versions": {
+      "table": "documents__DocumentVersion",
+      "before": 0,
+      "after": 18,
+      "created": 18
+    },
+    "/api/concepts/documents_documents": {
+      "table": "documents__Document",
+      "before": 2,
+      "after": 10,
+      "created": 8
+    }
+  },
+  "countsUnchecked": [],
+  "countsConfirmed": 3,
+  "notes": [],
+  "problems": [],
+  "line": "43 row(s) in 3 table(s) by 2 identities, 0 refusals",
+  "seconds": 5.2
+}

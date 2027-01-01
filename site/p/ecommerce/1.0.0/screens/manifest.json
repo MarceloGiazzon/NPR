@@ -1,0 +1,974 @@
+[
+  {
+    "user": "admin",
+    "role": "ADMIN",
+    "screen": "home",
+    "file": "00-admin-home.png"
+  },
+  {
+    "user": "admin",
+    "role": "ADMIN",
+    "screen": "Address",
+    "file": "01-admin-Address.png",
+    "section": "concept-contacts--Address",
+    "panelVisible": true,
+    "rows": 1
+  },
+  {
+    "user": "admin",
+    "role": "ADMIN",
+    "screen": "Contact",
+    "file": "02-admin-Contact.png",
+    "section": "concept-contacts--Contact",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "admin",
+    "role": "ADMIN",
+    "screen": "Organization",
+    "file": "03-admin-Organization.png",
+    "section": "concept-contacts--Organization",
+    "panelVisible": true,
+    "rows": 2
+  },
+  {
+    "user": "admin",
+    "role": "ADMIN",
+    "screen": "Cart",
+    "file": "04-admin-Cart.png",
+    "section": "concept-ecommerce--Cart",
+    "panelVisible": true,
+    "rows": 9
+  },
+  {
+    "user": "admin",
+    "role": "ADMIN",
+    "screen": "Cart item",
+    "file": "05-admin-Cart-item.png",
+    "section": "concept-ecommerce--CartItem",
+    "panelVisible": true,
+    "rows": 19
+  },
+  {
+    "user": "admin",
+    "role": "ADMIN",
+    "screen": "Online order",
+    "file": "06-admin-Online-order.png",
+    "section": "concept-ecommerce--OnlineOrder",
+    "panelVisible": true,
+    "rows": 12
+  },
+  {
+    "user": "admin",
+    "role": "ADMIN",
+    "screen": "Store listing",
+    "file": "07-admin-Store-listing.png",
+    "section": "concept-ecommerce--StoreListing",
+    "panelVisible": true,
+    "rows": 10
+  },
+  {
+    "user": "admin",
+    "role": "ADMIN",
+    "screen": "Stock item",
+    "file": "08-admin-Stock-item.png",
+    "section": "concept-inventory--StockItem",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "admin",
+    "role": "ADMIN",
+    "screen": "Stock movement",
+    "file": "09-admin-Stock-movement.png",
+    "section": "concept-inventory--StockMovement",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "admin",
+    "role": "ADMIN",
+    "screen": "Storage location",
+    "file": "10-admin-Storage-location.png",
+    "section": "concept-inventory--StorageLocation",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "admin",
+    "role": "ADMIN",
+    "screen": "Warehouse",
+    "file": "11-admin-Warehouse.png",
+    "section": "concept-inventory--Warehouse",
+    "panelVisible": true,
+    "rows": 1
+  },
+  {
+    "user": "admin",
+    "role": "ADMIN",
+    "screen": "Payment",
+    "file": "12-admin-Payment.png",
+    "section": "concept-payments--Payment",
+    "panelVisible": true,
+    "rows": 2
+  },
+  {
+    "user": "admin",
+    "role": "ADMIN",
+    "navLinks": 25,
+    "consoleErrors": []
+  },
+  {
+    "user": "mgr",
+    "role": "SHOPMANAGER",
+    "screen": "home",
+    "file": "13-mgr-home.png"
+  },
+  {
+    "user": "mgr",
+    "role": "SHOPMANAGER",
+    "screen": "Address",
+    "file": "14-mgr-Address.png",
+    "section": "concept-contacts--Address",
+    "panelVisible": true,
+    "rows": 1
+  },
+  {
+    "user": "mgr",
+    "role": "SHOPMANAGER",
+    "screen": "Contact",
+    "file": "15-mgr-Contact.png",
+    "section": "concept-contacts--Contact",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "mgr",
+    "role": "SHOPMANAGER",
+    "screen": "Organization",
+    "file": "16-mgr-Organization.png",
+    "section": "concept-contacts--Organization",
+    "panelVisible": true,
+    "rows": 2
+  },
+  {
+    "user": "mgr",
+    "role": "SHOPMANAGER",
+    "screen": "Cart",
+    "file": "17-mgr-Cart.png",
+    "section": "concept-ecommerce--Cart",
+    "panelVisible": true,
+    "rows": 9
+  },
+  {
+    "user": "mgr",
+    "role": "SHOPMANAGER",
+    "screen": "Cart item",
+    "file": "18-mgr-Cart-item.png",
+    "section": "concept-ecommerce--CartItem",
+    "panelVisible": true,
+    "rows": 19
+  },
+  {
+    "user": "mgr",
+    "role": "SHOPMANAGER",
+    "screen": "Online order",
+    "file": "19-mgr-Online-order.png",
+    "section": "concept-ecommerce--OnlineOrder",
+    "panelVisible": true,
+    "rows": 12
+  },
+  {
+    "user": "mgr",
+    "role": "SHOPMANAGER",
+    "screen": "Store listing",
+    "file": "20-mgr-Store-listing.png",
+    "section": "concept-ecommerce--StoreListing",
+    "panelVisible": true,
+    "rows": 10
+  },
+  {
+    "user": "mgr",
+    "role": "SHOPMANAGER",
+    "screen": "Stock item",
+    "file": "21-mgr-Stock-item.png",
+    "section": "concept-inventory--StockItem",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "mgr",
+    "role": "SHOPMANAGER",
+    "screen": "Stock movement",
+    "file": "22-mgr-Stock-movement.png",
+    "section": "concept-inventory--StockMovement",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "mgr",
+    "role": "SHOPMANAGER",
+    "screen": "Storage location",
+    "file": "23-mgr-Storage-location.png",
+    "section": "concept-inventory--StorageLocation",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "mgr",
+    "role": "SHOPMANAGER",
+    "screen": "Warehouse",
+    "file": "24-mgr-Warehouse.png",
+    "section": "concept-inventory--Warehouse",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "mgr",
+    "role": "SHOPMANAGER",
+    "screen": "Payment",
+    "file": "25-mgr-Payment.png",
+    "section": "concept-payments--Payment",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "mgr",
+    "role": "SHOPMANAGER",
+    "navLinks": 25,
+    "consoleErrors": []
+  },
+  {
+    "user": "u1",
+    "role": "SHOPPER",
+    "screen": "home",
+    "file": "26-u1-home.png"
+  },
+  {
+    "user": "u1",
+    "role": "SHOPPER",
+    "screen": "Address",
+    "file": "27-u1-Address.png",
+    "section": "concept-contacts--Address",
+    "panelVisible": true,
+    "rows": 1
+  },
+  {
+    "user": "u1",
+    "role": "SHOPPER",
+    "screen": "Contact",
+    "file": "28-u1-Contact.png",
+    "section": "concept-contacts--Contact",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "u1",
+    "role": "SHOPPER",
+    "screen": "Organization",
+    "file": "29-u1-Organization.png",
+    "section": "concept-contacts--Organization",
+    "panelVisible": true,
+    "rows": 2
+  },
+  {
+    "user": "u1",
+    "role": "SHOPPER",
+    "screen": "Cart",
+    "file": "30-u1-Cart.png",
+    "section": "concept-ecommerce--Cart",
+    "panelVisible": true,
+    "rows": 1
+  },
+  {
+    "user": "u1",
+    "role": "SHOPPER",
+    "screen": "Cart item",
+    "file": "31-u1-Cart-item.png",
+    "section": "concept-ecommerce--CartItem",
+    "panelVisible": true,
+    "rows": 1
+  },
+  {
+    "user": "u1",
+    "role": "SHOPPER",
+    "screen": "Online order",
+    "file": "32-u1-Online-order.png",
+    "section": "concept-ecommerce--OnlineOrder",
+    "panelVisible": true,
+    "rows": 2
+  },
+  {
+    "user": "u1",
+    "role": "SHOPPER",
+    "screen": "Store listing",
+    "file": "33-u1-Store-listing.png",
+    "section": "concept-ecommerce--StoreListing",
+    "panelVisible": true,
+    "rows": 10
+  },
+  {
+    "user": "u1",
+    "role": "SHOPPER",
+    "screen": "Stock item",
+    "file": "34-u1-Stock-item.png",
+    "section": "concept-inventory--StockItem",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "u1",
+    "role": "SHOPPER",
+    "screen": "Stock movement",
+    "file": "35-u1-Stock-movement.png",
+    "section": "concept-inventory--StockMovement",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "u1",
+    "role": "SHOPPER",
+    "screen": "Storage location",
+    "file": "36-u1-Storage-location.png",
+    "section": "concept-inventory--StorageLocation",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "u1",
+    "role": "SHOPPER",
+    "screen": "Warehouse",
+    "file": "37-u1-Warehouse.png",
+    "section": "concept-inventory--Warehouse",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "u1",
+    "role": "SHOPPER",
+    "screen": "Payment",
+    "file": "38-u1-Payment.png",
+    "section": "concept-payments--Payment",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "u1",
+    "role": "SHOPPER",
+    "navLinks": 25,
+    "consoleErrors": []
+  },
+  {
+    "user": "u2",
+    "role": "SHOPPER",
+    "screen": "home",
+    "file": "39-u2-home.png"
+  },
+  {
+    "user": "u2",
+    "role": "SHOPPER",
+    "screen": "Address",
+    "file": "40-u2-Address.png",
+    "section": "concept-contacts--Address",
+    "panelVisible": true,
+    "rows": 1
+  },
+  {
+    "user": "u2",
+    "role": "SHOPPER",
+    "screen": "Contact",
+    "file": "41-u2-Contact.png",
+    "section": "concept-contacts--Contact",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "u2",
+    "role": "SHOPPER",
+    "screen": "Organization",
+    "file": "42-u2-Organization.png",
+    "section": "concept-contacts--Organization",
+    "panelVisible": true,
+    "rows": 2
+  },
+  {
+    "user": "u2",
+    "role": "SHOPPER",
+    "screen": "Cart",
+    "file": "43-u2-Cart.png",
+    "section": "concept-ecommerce--Cart",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "u2",
+    "role": "SHOPPER",
+    "screen": "Cart item",
+    "file": "44-u2-Cart-item.png",
+    "section": "concept-ecommerce--CartItem",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "u2",
+    "role": "SHOPPER",
+    "screen": "Online order",
+    "file": "45-u2-Online-order.png",
+    "section": "concept-ecommerce--OnlineOrder",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "u2",
+    "role": "SHOPPER",
+    "screen": "Store listing",
+    "file": "46-u2-Store-listing.png",
+    "section": "concept-ecommerce--StoreListing",
+    "panelVisible": true,
+    "rows": 10
+  },
+  {
+    "user": "u2",
+    "role": "SHOPPER",
+    "screen": "Stock item",
+    "file": "47-u2-Stock-item.png",
+    "section": "concept-inventory--StockItem",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "u2",
+    "role": "SHOPPER",
+    "screen": "Stock movement",
+    "file": "48-u2-Stock-movement.png",
+    "section": "concept-inventory--StockMovement",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "u2",
+    "role": "SHOPPER",
+    "screen": "Storage location",
+    "file": "49-u2-Storage-location.png",
+    "section": "concept-inventory--StorageLocation",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "u2",
+    "role": "SHOPPER",
+    "screen": "Warehouse",
+    "file": "50-u2-Warehouse.png",
+    "section": "concept-inventory--Warehouse",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "u2",
+    "role": "SHOPPER",
+    "screen": "Payment",
+    "file": "51-u2-Payment.png",
+    "section": "concept-payments--Payment",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "u2",
+    "role": "SHOPPER",
+    "navLinks": 25,
+    "consoleErrors": []
+  },
+  {
+    "user": "plain",
+    "role": "",
+    "screen": "home",
+    "file": "52-plain-home.png"
+  },
+  {
+    "user": "plain",
+    "role": "",
+    "navLinks": 0,
+    "consoleErrors": []
+  },
+  {
+    "user": "demo-admin",
+    "role": "ADMIN",
+    "screen": "home",
+    "file": "53-demo-admin-home.png"
+  },
+  {
+    "user": "demo-admin",
+    "role": "ADMIN",
+    "screen": "Address",
+    "file": "54-demo-admin-Address.png",
+    "section": "concept-contacts--Address",
+    "panelVisible": true,
+    "rows": 1
+  },
+  {
+    "user": "demo-admin",
+    "role": "ADMIN",
+    "screen": "Contact",
+    "file": "55-demo-admin-Contact.png",
+    "section": "concept-contacts--Contact",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "demo-admin",
+    "role": "ADMIN",
+    "screen": "Organization",
+    "file": "56-demo-admin-Organization.png",
+    "section": "concept-contacts--Organization",
+    "panelVisible": true,
+    "rows": 2
+  },
+  {
+    "user": "demo-admin",
+    "role": "ADMIN",
+    "screen": "Cart",
+    "file": "57-demo-admin-Cart.png",
+    "section": "concept-ecommerce--Cart",
+    "panelVisible": true,
+    "rows": 9
+  },
+  {
+    "user": "demo-admin",
+    "role": "ADMIN",
+    "screen": "Cart item",
+    "file": "58-demo-admin-Cart-item.png",
+    "section": "concept-ecommerce--CartItem",
+    "panelVisible": true,
+    "rows": 19
+  },
+  {
+    "user": "demo-admin",
+    "role": "ADMIN",
+    "screen": "Online order",
+    "file": "59-demo-admin-Online-order.png",
+    "section": "concept-ecommerce--OnlineOrder",
+    "panelVisible": true,
+    "rows": 12
+  },
+  {
+    "user": "demo-admin",
+    "role": "ADMIN",
+    "screen": "Store listing",
+    "file": "60-demo-admin-Store-listing.png",
+    "section": "concept-ecommerce--StoreListing",
+    "panelVisible": true,
+    "rows": 10
+  },
+  {
+    "user": "demo-admin",
+    "role": "ADMIN",
+    "screen": "Stock item",
+    "file": "61-demo-admin-Stock-item.png",
+    "section": "concept-inventory--StockItem",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "demo-admin",
+    "role": "ADMIN",
+    "screen": "Stock movement",
+    "file": "62-demo-admin-Stock-movement.png",
+    "section": "concept-inventory--StockMovement",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "demo-admin",
+    "role": "ADMIN",
+    "screen": "Storage location",
+    "file": "63-demo-admin-Storage-location.png",
+    "section": "concept-inventory--StorageLocation",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "demo-admin",
+    "role": "ADMIN",
+    "screen": "Warehouse",
+    "file": "64-demo-admin-Warehouse.png",
+    "section": "concept-inventory--Warehouse",
+    "panelVisible": true,
+    "rows": 1
+  },
+  {
+    "user": "demo-admin",
+    "role": "ADMIN",
+    "screen": "Payment",
+    "file": "65-demo-admin-Payment.png",
+    "section": "concept-payments--Payment",
+    "panelVisible": true,
+    "rows": 2
+  },
+  {
+    "user": "demo-admin",
+    "role": "ADMIN",
+    "navLinks": 25,
+    "consoleErrors": []
+  },
+  {
+    "user": "demo-shopmanager",
+    "role": "SHOPMANAGER",
+    "screen": "home",
+    "file": "66-demo-shopmanager-home.png"
+  },
+  {
+    "user": "demo-shopmanager",
+    "role": "SHOPMANAGER",
+    "screen": "Address",
+    "file": "67-demo-shopmanager-Address.png",
+    "section": "concept-contacts--Address",
+    "panelVisible": true,
+    "rows": 1
+  },
+  {
+    "user": "demo-shopmanager",
+    "role": "SHOPMANAGER",
+    "screen": "Contact",
+    "file": "68-demo-shopmanager-Contact.png",
+    "section": "concept-contacts--Contact",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "demo-shopmanager",
+    "role": "SHOPMANAGER",
+    "screen": "Organization",
+    "file": "69-demo-shopmanager-Organization.png",
+    "section": "concept-contacts--Organization",
+    "panelVisible": true,
+    "rows": 2
+  },
+  {
+    "user": "demo-shopmanager",
+    "role": "SHOPMANAGER",
+    "screen": "Cart",
+    "file": "70-demo-shopmanager-Cart.png",
+    "section": "concept-ecommerce--Cart",
+    "panelVisible": true,
+    "rows": 9
+  },
+  {
+    "user": "demo-shopmanager",
+    "role": "SHOPMANAGER",
+    "screen": "Cart item",
+    "file": "71-demo-shopmanager-Cart-item.png",
+    "section": "concept-ecommerce--CartItem",
+    "panelVisible": true,
+    "rows": 19
+  },
+  {
+    "user": "demo-shopmanager",
+    "role": "SHOPMANAGER",
+    "screen": "Online order",
+    "file": "72-demo-shopmanager-Online-order.png",
+    "section": "concept-ecommerce--OnlineOrder",
+    "panelVisible": true,
+    "rows": 12
+  },
+  {
+    "user": "demo-shopmanager",
+    "role": "SHOPMANAGER",
+    "screen": "Store listing",
+    "file": "73-demo-shopmanager-Store-listing.png",
+    "section": "concept-ecommerce--StoreListing",
+    "panelVisible": true,
+    "rows": 10
+  },
+  {
+    "user": "demo-shopmanager",
+    "role": "SHOPMANAGER",
+    "screen": "Stock item",
+    "file": "74-demo-shopmanager-Stock-item.png",
+    "section": "concept-inventory--StockItem",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "demo-shopmanager",
+    "role": "SHOPMANAGER",
+    "screen": "Stock movement",
+    "file": "75-demo-shopmanager-Stock-movement.png",
+    "section": "concept-inventory--StockMovement",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "demo-shopmanager",
+    "role": "SHOPMANAGER",
+    "screen": "Storage location",
+    "file": "76-demo-shopmanager-Storage-location.png",
+    "section": "concept-inventory--StorageLocation",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "demo-shopmanager",
+    "role": "SHOPMANAGER",
+    "screen": "Warehouse",
+    "file": "77-demo-shopmanager-Warehouse.png",
+    "section": "concept-inventory--Warehouse",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "demo-shopmanager",
+    "role": "SHOPMANAGER",
+    "screen": "Payment",
+    "file": "78-demo-shopmanager-Payment.png",
+    "section": "concept-payments--Payment",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "demo-shopmanager",
+    "role": "SHOPMANAGER",
+    "navLinks": 25,
+    "consoleErrors": []
+  },
+  {
+    "user": "demo-shopper",
+    "role": "SHOPPER",
+    "screen": "home",
+    "file": "79-demo-shopper-home.png"
+  },
+  {
+    "user": "demo-shopper",
+    "role": "SHOPPER",
+    "screen": "Address",
+    "file": "80-demo-shopper-Address.png",
+    "section": "concept-contacts--Address",
+    "panelVisible": true,
+    "rows": 1
+  },
+  {
+    "user": "demo-shopper",
+    "role": "SHOPPER",
+    "screen": "Contact",
+    "file": "81-demo-shopper-Contact.png",
+    "section": "concept-contacts--Contact",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "demo-shopper",
+    "role": "SHOPPER",
+    "screen": "Organization",
+    "file": "82-demo-shopper-Organization.png",
+    "section": "concept-contacts--Organization",
+    "panelVisible": true,
+    "rows": 2
+  },
+  {
+    "user": "demo-shopper",
+    "role": "SHOPPER",
+    "screen": "Cart",
+    "file": "83-demo-shopper-Cart.png",
+    "section": "concept-ecommerce--Cart",
+    "panelVisible": true,
+    "rows": 7
+  },
+  {
+    "user": "demo-shopper",
+    "role": "SHOPPER",
+    "screen": "Cart item",
+    "file": "84-demo-shopper-Cart-item.png",
+    "section": "concept-ecommerce--CartItem",
+    "panelVisible": true,
+    "rows": 16
+  },
+  {
+    "user": "demo-shopper",
+    "role": "SHOPPER",
+    "screen": "Online order",
+    "file": "85-demo-shopper-Online-order.png",
+    "section": "concept-ecommerce--OnlineOrder",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "demo-shopper",
+    "role": "SHOPPER",
+    "screen": "Store listing",
+    "file": "86-demo-shopper-Store-listing.png",
+    "section": "concept-ecommerce--StoreListing",
+    "panelVisible": true,
+    "rows": 10
+  },
+  {
+    "user": "demo-shopper",
+    "role": "SHOPPER",
+    "screen": "Stock item",
+    "file": "87-demo-shopper-Stock-item.png",
+    "section": "concept-inventory--StockItem",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "demo-shopper",
+    "role": "SHOPPER",
+    "screen": "Stock movement",
+    "file": "88-demo-shopper-Stock-movement.png",
+    "section": "concept-inventory--StockMovement",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "demo-shopper",
+    "role": "SHOPPER",
+    "screen": "Storage location",
+    "file": "89-demo-shopper-Storage-location.png",
+    "section": "concept-inventory--StorageLocation",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "demo-shopper",
+    "role": "SHOPPER",
+    "screen": "Warehouse",
+    "file": "90-demo-shopper-Warehouse.png",
+    "section": "concept-inventory--Warehouse",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "demo-shopper",
+    "role": "SHOPPER",
+    "screen": "Payment",
+    "file": "91-demo-shopper-Payment.png",
+    "section": "concept-payments--Payment",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "demo-shopper",
+    "role": "SHOPPER",
+    "navLinks": 25,
+    "consoleErrors": []
+  },
+  {
+    "user": "demo-shopper2",
+    "role": "SHOPPER",
+    "screen": "home",
+    "file": "92-demo-shopper2-home.png"
+  },
+  {
+    "user": "demo-shopper2",
+    "role": "SHOPPER",
+    "screen": "Address",
+    "file": "93-demo-shopper2-Address.png",
+    "section": "concept-contacts--Address",
+    "panelVisible": true,
+    "rows": 1
+  },
+  {
+    "user": "demo-shopper2",
+    "role": "SHOPPER",
+    "screen": "Contact",
+    "file": "94-demo-shopper2-Contact.png",
+    "section": "concept-contacts--Contact",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "demo-shopper2",
+    "role": "SHOPPER",
+    "screen": "Organization",
+    "file": "95-demo-shopper2-Organization.png",
+    "section": "concept-contacts--Organization",
+    "panelVisible": true,
+    "rows": 2
+  },
+  {
+    "user": "demo-shopper2",
+    "role": "SHOPPER",
+    "screen": "Cart",
+    "file": "96-demo-shopper2-Cart.png",
+    "section": "concept-ecommerce--Cart",
+    "panelVisible": true,
+    "rows": 1
+  },
+  {
+    "user": "demo-shopper2",
+    "role": "SHOPPER",
+    "screen": "Cart item",
+    "file": "97-demo-shopper2-Cart-item.png",
+    "section": "concept-ecommerce--CartItem",
+    "panelVisible": true,
+    "rows": 2
+  },
+  {
+    "user": "demo-shopper2",
+    "role": "SHOPPER",
+    "screen": "Online order",
+    "file": "98-demo-shopper2-Online-order.png",
+    "section": "concept-ecommerce--OnlineOrder",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "demo-shopper2",
+    "role": "SHOPPER",
+    "screen": "Store listing",
+    "file": "99-demo-shopper2-Store-listing.png",
+    "section": "concept-ecommerce--StoreListing",
+    "panelVisible": true,
+    "rows": 10
+  },
+  {
+    "user": "demo-shopper2",
+    "role": "SHOPPER",
+    "screen": "Stock item",
+    "file": "100-demo-shopper2-Stock-item.png",
+    "section": "concept-inventory--StockItem",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "demo-shopper2",
+    "role": "SHOPPER",
+    "screen": "Stock movement",
+    "file": "101-demo-shopper2-Stock-movement.png",
+    "section": "concept-inventory--StockMovement",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "demo-shopper2",
+    "role": "SHOPPER",
+    "screen": "Storage location",
+    "file": "102-demo-shopper2-Storage-location.png",
+    "section": "concept-inventory--StorageLocation",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "demo-shopper2",
+    "role": "SHOPPER",
+    "screen": "Warehouse",
+    "file": "103-demo-shopper2-Warehouse.png",
+    "section": "concept-inventory--Warehouse",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "demo-shopper2",
+    "role": "SHOPPER",
+    "screen": "Payment",
+    "file": "104-demo-shopper2-Payment.png",
+    "section": "concept-payments--Payment",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "demo-shopper2",
+    "role": "SHOPPER",
+    "navLinks": 25,
+    "consoleErrors": []
+  }
+]

@@ -1,0 +1,45 @@
+{
+  "schemaVersion": "npdev-pack-verdict.v1",
+  "pack": "rentals",
+  "version": "1.0.0",
+  "status": "browsed",
+  "steps": [
+    {
+      "step": "static",
+      "result": "pass",
+      "seconds": 0.12
+    },
+    {
+      "step": "compose",
+      "result": "pass",
+      "seconds": 18.64,
+      "detail": "with contacts, cep, properties, pix-key, pix-charge, payments, receivables, identity, documents, e-signature, cpf-cnpj"
+    },
+    {
+      "step": "access-lint",
+      "result": "pass",
+      "seconds": 0.05
+    },
+    {
+      "step": "behavior-probes",
+      "result": "pass",
+      "seconds": 296.36,
+      "detail": "1 probe file(s), 88 step(s)",
+      "evidence": "probes.json"
+    },
+    {
+      "step": "exposure-matrix",
+      "result": "pass",
+      "seconds": 121.89,
+      "detail": "25 concept route(s) read as 5 identities, no role reads a system concept",
+      "evidence": "exposure-matrix.json"
+    },
+    {
+      "step": "screens",
+      "result": "pass",
+      "seconds": 130.19,
+      "detail": "53 screenshot(s) for 5 identities",
+      "evidence": "screens/gallery.html"
+    }
+  ]
+}

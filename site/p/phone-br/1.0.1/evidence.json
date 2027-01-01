@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "npdev-pack-evidence.v1",
+  "pack": "phone-br",
+  "version": "1.0.1",
+  "run": "20261125-213711",
+  "builtAt": "2026-11-30T00:21:59Z",
+  "summary": {
+    "probeSteps": 0,
+    "probeStepsPassed": 0,
+    "refusalsExpected": 0,
+    "refusalsHeld": 0,
+    "exposureRoutes": 0,
+    "exposureIdentities": 0,
+    "exposureViolations": 0,
+    "screenshots": 0,
+    "screenshotIdentities": 0,
+    "demoRows": 0,
+    "demoIdentities": 0,
+    "demoRefusals": 0,
+    "line": "0/0 probe steps passed · no step expects a refusal · no screenshots",
+    "rung": "secure"
+  },
+  "logs": []
+}

@@ -1,0 +1,981 @@
+{
+  "$schema": "../../schemas/pack.schema.json",
+  "dslVersion": "3.0.0",
+  "pack": "rentals",
+  "version": "1.1.0",
+  "namespace": "com.npdev.rentals",
+  "description": "Renting out properties and collecting the rent. A leaseManager keeps the leases (start, end, monthly rent, due day, adjustment index), the one guarantee of each lease and the monthly rent invoices, and moves each through its states; a leaseTenant reads only the leases and the rent invoices that carry their login (tenantUserId, copied by the manager) and changes nothing. A lease ends after it starts, its rent is positive and its due day is from 1 to 28; a lease becomes active only with a signing date; an invoice is paid only with a payment date. A guarantee names the lease it backs (a unique reference on the guarantee, so a lease has at most one guarantee and a guarantee backs at most one lease), and a guarantee of kind guarantor names the guarantor, a deposit carries an amount and an insurance carries a policy number; the guarantee is read by the leaseManager only. A lease may point at the properties pack's property and unit, the contacts organization of the landlord, the documents pack's document and the e-signature request; an invoice at the receivable of the receivables pack that carries the same debt. The tenant sees the names of those records on their own rows even without reading those packs. The amount billed per lease is a query, never typed in. ADMIN reaches everything.",
+  "category": "finance",
+  "author": "NPDev",
+  "metadata": {
+    "summary": "The lease book of a rental agency: each lease with its rent and dates, its single guarantee and the monthly rent invoices. The manager keeps everything; each tenant sees only their own lease and invoices.",
+    "reviewNotes": [
+      "The rent invoice is the pack's OWN concept linked to a receivable, not a specialization of receivables::Receivable (the roadmap lists RentInvoice specializes Receivable): a specialization is a separate flat table that loses the receivables pack's installments, late fees and cash flow. Say whether the roadmap entry should be rewritten to this pattern.",
+      "Roles: the design lists three (leaseManager, leaseAgent, tenant). The pack builder gives two, so the pack has the leaseManager (agency staff, every row) and the leaseTenant (own rows). A per-agent view of own leases is not in this pack; an app that wants it binds a second role itself.",
+      "A lease becomes ACTIVE only with a signing date. The design also wanted a document attached, but the leaseManager role cannot read the documents pack, so the document and the e-signature request are optional links set by an admin or by an app that also grants the manager the documentEditor role. Say whether an ACTIVE lease without a document is acceptable.",
+      "Signature validity is not claimed: the e-signature records, the signing provider and the law decide whether a lease is validly signed; the pack stores only a date a person types and an optional link to the request.",
+      "Tenancy law (guarantee exclusivity, deposit cap, yearly adjustment, notice) is not computed. The one-guarantee-per-lease rule is the only legal rule enforced; the usual cap of three months of rent on a deposit compares two rows and is NOT enforced.",
+      "The tenant's login is copied onto each lease and invoice by the leaseManager: say whether that is acceptable (nothing compares it with the tenant's tax id).",
+      "Say whether invoices must be generated every month from the lease (today the manager issues each one) and whether marking one paid must also mark its receivable paid (today a person does it in the receivables pack).",
+      "The guarantee holds a guarantor's tax id: it is read only by the leaseManager and ADMIN, never by the tenant (who sees only its code through the label lookup).",
+      "1.1.0 moves the one-guarantee-per-lease rule to where it reads naturally: LeaseGuarantee.lease is a unique reference to the lease (1.0.0 had Lease.guarantee, a workaround for a platform ordering defect that is fixed). The lease no longer points at its guarantee, so a tenant no longer sees the guarantee code on their own lease. Say whether the tenant should."
+    ]
+  },
+  "packs": [
+    {
+      "pack": "properties",
+      "version": "^1.0"
+    },
+    {
+      "pack": "receivables",
+      "version": "^1.0"
+    },
+    {
+      "pack": "e-signature",
+      "version": "^1.1"
+    },
+    {
+      "pack": "documents",
+      "version": "^1.0"
+    },
+    {
+      "pack": "contacts",
+      "version": "^2.0"
+    },
+    {
+      "pack": "cpf-cnpj",
+      "version": "^1.0"
+    }
+  ],
+  "concepts": [
+    {
+      "name": "LeaseGuarantee",
+      "truthLevel": "T2",
+      "ui": {
+        "label": "Lease guarantee"
+      },
+      "fields": [
+        {
+          "name": "guaranteeCode",
+          "type": "string",
+          "required": true,
+          "unique": true,
+          "maxLength": 40,
+          "ui": {
+            "label": "Guarantee code"
+          }
+        },
+        {
+          "name": "lease",
+          "type": "reference",
+          "unique": true,
+          "reference": {
+            "target": "rentals::Lease",
+            "displayField": "leaseNumber",
+            "onDelete": "restrict"
+          },
+          "ui": {
+            "label": "Lease"
+          }
+        },
+        {
+          "name": "kind",
+          "type": "enum",
+          "required": true,
+          "enumValues": [
+            "DEPOSIT",
+            "GUARANTOR",
+            "SURETY_INSURANCE",
+            "CAPITALIZATION_BOND"
+          ],
+          "default": "DEPOSIT",
+          "ui": {
+            "label": "Kind of guarantee"
+          }
+        },
+        {
+          "name": "amount",
+          "type": "decimal",
+          "precision": 16,
+          "scale": 2,
+          "min": 0,
+          "ui": {
+            "label": "Amount"
+          }
+        },
+        {
+          "name": "guarantorName",
+          "type": "string",
+          "maxLength": 160,
+          "ui": {
+            "label": "Guarantor name"
+          }
+        },
+        {
+          "name": "guarantorTaxId",
+          "type": "string",
+          "domainType": "cpf-cnpj::CpfCnpj",
+          "maxLength": 14,
+          "ui": {
+            "label": "Guarantor CPF or CNPJ"
+          }
+        },
+        {
+          "name": "policyNumber",
+          "type": "string",
+          "maxLength": 60,
+          "ui": {
+            "label": "Policy number"
+          }
+        },
+        {
+          "name": "validUntil",
+          "type": "date",
+          "ui": {
+            "label": "Valid until"
+          }
+        },
+        {
+          "name": "status",
+          "type": "enum",
+          "required": true,
+          "enumValues": [
+            "ACTIVE",
+            "RELEASED",
+            "CLAIMED"
+          ],
+          "default": "ACTIVE",
+          "ui": {
+            "label": "Status"
+          }
+        }
+      ],
+      "invariants": [
+        {
+          "name": "GuaranteeDepositNeedsAmount",
+          "expr": "kind != 'DEPOSIT' || amount != null"
+        },
+        {
+          "name": "GuaranteeGuarantorNeedsName",
+          "expr": "kind != 'GUARANTOR' || guarantorName != null"
+        },
+        {
+          "name": "GuaranteeInsuranceNeedsPolicy",
+          "expr": "kind != 'SURETY_INSURANCE' || policyNumber != null"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "idx_rentals_leaseguarantee_status",
+          "fields": [
+            "status"
+          ]
+        }
+      ],
+      "access": {
+        "read": "$user.roles.contains('ADMIN') || $user.roles.contains(role('leaseManager'))",
+        "write": "$user.roles.contains('ADMIN') || $user.roles.contains(role('leaseManager'))"
+      },
+      "lifecycle": {
+        "statusField": "status",
+        "states": [
+          {
+            "value": "ACTIVE",
+            "label": "Active",
+            "initial": true
+          },
+          {
+            "value": "RELEASED",
+            "label": "Released",
+            "terminal": true
+          },
+          {
+            "value": "CLAIMED",
+            "label": "Claimed",
+            "terminal": true
+          }
+        ],
+        "transitions": [
+          {
+            "from": "ACTIVE",
+            "to": "RELEASED",
+            "event": "LeaseGuaranteeReleased",
+            "actionLabel": "Release",
+            "guard": "$user.roles.contains('ADMIN') || $user.roles.contains(role('leaseManager'))"
+          },
+          {
+            "from": "ACTIVE",
+            "to": "CLAIMED",
+            "event": "LeaseGuaranteeClaimed",
+            "actionLabel": "Claim",
+            "guard": "$user.roles.contains('ADMIN') || $user.roles.contains(role('leaseManager'))"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Lease",
+      "truthLevel": "T2",
+      "ui": {
+        "label": "Lease"
+      },
+      "fields": [
+        {
+          "name": "leaseNumber",
+          "type": "string",
+          "required": true,
+          "unique": true,
+          "maxLength": 40,
+          "ui": {
+            "label": "Lease number"
+          }
+        },
+        {
+          "name": "property",
+          "type": "reference",
+          "reference": {
+            "target": "properties::Property",
+            "displayField": "name",
+            "onDelete": "restrict"
+          },
+          "ui": {
+            "label": "Property"
+          }
+        },
+        {
+          "name": "unit",
+          "type": "reference",
+          "reference": {
+            "target": "properties::PropertyUnit",
+            "displayField": "code",
+            "onDelete": "restrict"
+          },
+          "ui": {
+            "label": "Property unit"
+          }
+        },
+        {
+          "name": "propertyAddress",
+          "type": "string",
+          "required": true,
+          "maxLength": 200,
+          "ui": {
+            "label": "Property address"
+          }
+        },
+        {
+          "name": "landlord",
+          "type": "reference",
+          "reference": {
+            "target": "contacts::Organization",
+            "displayField": "name",
+            "onDelete": "restrict"
+          },
+          "ui": {
+            "label": "Landlord"
+          }
+        },
+        {
+          "name": "tenantName",
+          "type": "string",
+          "required": true,
+          "maxLength": 160,
+          "ui": {
+            "label": "Tenant name"
+          }
+        },
+        {
+          "name": "tenantTaxId",
+          "type": "string",
+          "domainType": "cpf-cnpj::CpfCnpj",
+          "required": true,
+          "maxLength": 14,
+          "ui": {
+            "label": "Tenant CPF or CNPJ"
+          }
+        },
+        {
+          "name": "tenantUserId",
+          "type": "string",
+          "maxLength": 255,
+          "ui": {
+            "label": "Tenant login"
+          }
+        },
+        {
+          "name": "startsOn",
+          "type": "date",
+          "required": true,
+          "ui": {
+            "label": "Starts on"
+          }
+        },
+        {
+          "name": "endsOn",
+          "type": "date",
+          "required": true,
+          "ui": {
+            "label": "Ends on"
+          }
+        },
+        {
+          "name": "monthlyRent",
+          "type": "decimal",
+          "required": true,
+          "precision": 16,
+          "scale": 2,
+          "min": 0.01,
+          "ui": {
+            "label": "Monthly rent"
+          }
+        },
+        {
+          "name": "dueDay",
+          "type": "integer",
+          "required": true,
+          "default": 5,
+          "min": 1,
+          "max": 28,
+          "ui": {
+            "label": "Due day of the month"
+          }
+        },
+        {
+          "name": "adjustmentIndex",
+          "type": "enum",
+          "required": true,
+          "enumValues": [
+            "IGPM",
+            "IPCA",
+            "INPC",
+            "FIXED",
+            "NONE"
+          ],
+          "default": "NONE",
+          "ui": {
+            "label": "Adjustment index"
+          }
+        },
+        {
+          "name": "adjustmentMonth",
+          "type": "integer",
+          "min": 1,
+          "max": 12,
+          "ui": {
+            "label": "Adjustment month"
+          }
+        },
+        {
+          "name": "adminFeePercent",
+          "type": "decimal",
+          "precision": 16,
+          "scale": 2,
+          "min": 0,
+          "max": 100,
+          "ui": {
+            "label": "Administration fee (%)"
+          }
+        },
+        {
+          "name": "document",
+          "type": "reference",
+          "reference": {
+            "target": "documents::Document",
+            "displayField": "title",
+            "onDelete": "restrict"
+          },
+          "ui": {
+            "label": "Lease document"
+          }
+        },
+        {
+          "name": "signatureRequest",
+          "type": "reference",
+          "reference": {
+            "target": "e-signature::SignatureRequest",
+            "displayField": "title",
+            "onDelete": "restrict"
+          },
+          "ui": {
+            "label": "Signature request"
+          }
+        },
+        {
+          "name": "signedOn",
+          "type": "date",
+          "ui": {
+            "label": "Signed on"
+          }
+        },
+        {
+          "name": "status",
+          "type": "enum",
+          "required": true,
+          "enumValues": [
+            "DRAFT",
+            "AWAITING_SIGNATURE",
+            "ACTIVE",
+            "ENDED",
+            "TERMINATED"
+          ],
+          "default": "DRAFT",
+          "ui": {
+            "label": "Status"
+          }
+        }
+      ],
+      "invariants": [
+        {
+          "name": "LeaseEndsAfterStart",
+          "expr": "endsOn > startsOn"
+        },
+        {
+          "name": "LeaseActiveNeedsSigningDate",
+          "expr": "status != 'ACTIVE' || signedOn != null"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "idx_rentals_lease_property",
+          "fields": [
+            "property"
+          ]
+        },
+        {
+          "name": "idx_rentals_lease_unit",
+          "fields": [
+            "unit"
+          ]
+        },
+        {
+          "name": "idx_rentals_lease_landlord",
+          "fields": [
+            "landlord"
+          ]
+        },
+        {
+          "name": "idx_rentals_lease_tenantuserid",
+          "fields": [
+            "tenantUserId"
+          ]
+        },
+        {
+          "name": "idx_rentals_lease_document",
+          "fields": [
+            "document"
+          ]
+        },
+        {
+          "name": "idx_rentals_lease_signaturerequest",
+          "fields": [
+            "signatureRequest"
+          ]
+        },
+        {
+          "name": "idx_rentals_lease_status",
+          "fields": [
+            "status"
+          ]
+        }
+      ],
+      "access": {
+        "read": "$user.roles.contains('ADMIN') || $user.roles.contains(role('leaseManager')) || $user.roles.contains(role('leaseTenant')) && tenantUserId == $user.id",
+        "write": "$user.roles.contains('ADMIN') || $user.roles.contains(role('leaseManager'))"
+      },
+      "lifecycle": {
+        "statusField": "status",
+        "states": [
+          {
+            "value": "DRAFT",
+            "label": "Draft",
+            "initial": true
+          },
+          {
+            "value": "AWAITING_SIGNATURE",
+            "label": "Awaiting signature"
+          },
+          {
+            "value": "ACTIVE",
+            "label": "Active"
+          },
+          {
+            "value": "ENDED",
+            "label": "Ended",
+            "terminal": true
+          },
+          {
+            "value": "TERMINATED",
+            "label": "Terminated",
+            "terminal": true
+          }
+        ],
+        "transitions": [
+          {
+            "from": "DRAFT",
+            "to": "AWAITING_SIGNATURE",
+            "event": "LeaseSentForSignature",
+            "actionLabel": "Send for signature",
+            "guard": "$user.roles.contains('ADMIN') || $user.roles.contains(role('leaseManager'))"
+          },
+          {
+            "from": "AWAITING_SIGNATURE",
+            "to": "DRAFT",
+            "event": "LeaseReturnedToDraft",
+            "actionLabel": "Back to draft",
+            "guard": "$user.roles.contains('ADMIN') || $user.roles.contains(role('leaseManager'))"
+          },
+          {
+            "from": "AWAITING_SIGNATURE",
+            "to": "ACTIVE",
+            "event": "LeaseActivated",
+            "actionLabel": "Activate",
+            "guard": "$user.roles.contains('ADMIN') || $user.roles.contains(role('leaseManager'))"
+          },
+          {
+            "from": "ACTIVE",
+            "to": "ENDED",
+            "event": "LeaseEnded",
+            "actionLabel": "End at term",
+            "guard": "$user.roles.contains('ADMIN') || $user.roles.contains(role('leaseManager'))"
+          },
+          {
+            "from": "ACTIVE",
+            "to": "TERMINATED",
+            "event": "LeaseTerminated",
+            "actionLabel": "Terminate early",
+            "guard": "$user.roles.contains('ADMIN') || $user.roles.contains(role('leaseManager'))"
+          }
+        ]
+      }
+    },
+    {
+      "name": "RentInvoice",
+      "truthLevel": "T2",
+      "ui": {
+        "label": "Rent invoice"
+      },
+      "fields": [
+        {
+          "name": "invoiceNumber",
+          "type": "string",
+          "required": true,
+          "unique": true,
+          "maxLength": 40,
+          "ui": {
+            "label": "Invoice number"
+          }
+        },
+        {
+          "name": "lease",
+          "type": "reference",
+          "required": true,
+          "reference": {
+            "target": "rentals::Lease",
+            "displayField": "leaseNumber",
+            "onDelete": "restrict"
+          },
+          "ui": {
+            "label": "Lease"
+          }
+        },
+        {
+          "name": "referenceMonth",
+          "type": "string",
+          "required": true,
+          "maxLength": 7,
+          "ui": {
+            "label": "Reference month (YYYY-MM)"
+          }
+        },
+        {
+          "name": "tenantUserId",
+          "type": "string",
+          "maxLength": 255,
+          "ui": {
+            "label": "Tenant login"
+          }
+        },
+        {
+          "name": "rentAmount",
+          "type": "decimal",
+          "required": true,
+          "precision": 16,
+          "scale": 2,
+          "min": 0,
+          "ui": {
+            "label": "Rent"
+          }
+        },
+        {
+          "name": "condoFee",
+          "type": "decimal",
+          "precision": 16,
+          "scale": 2,
+          "default": 0.0,
+          "min": 0,
+          "ui": {
+            "label": "Condominium fee"
+          }
+        },
+        {
+          "name": "propertyTax",
+          "type": "decimal",
+          "precision": 16,
+          "scale": 2,
+          "default": 0.0,
+          "min": 0,
+          "ui": {
+            "label": "Property tax"
+          }
+        },
+        {
+          "name": "otherCharges",
+          "type": "decimal",
+          "precision": 16,
+          "scale": 2,
+          "default": 0.0,
+          "min": 0,
+          "ui": {
+            "label": "Other charges"
+          }
+        },
+        {
+          "name": "discountAmount",
+          "type": "decimal",
+          "precision": 16,
+          "scale": 2,
+          "default": 0.0,
+          "min": 0,
+          "ui": {
+            "label": "Discount"
+          }
+        },
+        {
+          "name": "totalAmount",
+          "type": "decimal",
+          "required": true,
+          "precision": 16,
+          "scale": 2,
+          "min": 0.01,
+          "ui": {
+            "label": "Total to pay"
+          }
+        },
+        {
+          "name": "dueDate",
+          "type": "date",
+          "required": true,
+          "ui": {
+            "label": "Due date"
+          }
+        },
+        {
+          "name": "paidOn",
+          "type": "date",
+          "ui": {
+            "label": "Paid on"
+          }
+        },
+        {
+          "name": "boletoRef",
+          "type": "string",
+          "maxLength": 60,
+          "ui": {
+            "label": "Boleto reference"
+          }
+        },
+        {
+          "name": "receivable",
+          "type": "reference",
+          "reference": {
+            "target": "receivables::Receivable",
+            "displayField": "documentNumber",
+            "onDelete": "restrict"
+          },
+          "ui": {
+            "label": "Receivable"
+          }
+        },
+        {
+          "name": "status",
+          "type": "enum",
+          "required": true,
+          "enumValues": [
+            "ISSUED",
+            "OVERDUE",
+            "PAID",
+            "CANCELLED"
+          ],
+          "default": "ISSUED",
+          "ui": {
+            "label": "Status"
+          }
+        }
+      ],
+      "invariants": [
+        {
+          "name": "InvoiceDiscountWithinRent",
+          "expr": "discountAmount == null || discountAmount <= rentAmount"
+        },
+        {
+          "name": "InvoicePaidNeedsPaymentDate",
+          "expr": "status != 'PAID' || paidOn != null"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "idx_rentals_rentinvoice_lease",
+          "fields": [
+            "lease"
+          ]
+        },
+        {
+          "name": "idx_rentals_rentinvoice_tenantuserid",
+          "fields": [
+            "tenantUserId"
+          ]
+        },
+        {
+          "name": "idx_rentals_rentinvoice_receivable",
+          "fields": [
+            "receivable"
+          ]
+        },
+        {
+          "name": "idx_rentals_rentinvoice_status",
+          "fields": [
+            "status"
+          ]
+        }
+      ],
+      "access": {
+        "read": "$user.roles.contains('ADMIN') || $user.roles.contains(role('leaseManager')) || $user.roles.contains(role('leaseTenant')) && tenantUserId == $user.id",
+        "write": "$user.roles.contains('ADMIN') || $user.roles.contains(role('leaseManager'))"
+      },
+      "lifecycle": {
+        "statusField": "status",
+        "states": [
+          {
+            "value": "ISSUED",
+            "label": "Issued",
+            "initial": true
+          },
+          {
+            "value": "OVERDUE",
+            "label": "Overdue"
+          },
+          {
+            "value": "PAID",
+            "label": "Paid",
+            "terminal": true
+          },
+          {
+            "value": "CANCELLED",
+            "label": "Cancelled",
+            "terminal": true
+          }
+        ],
+        "transitions": [
+          {
+            "from": "ISSUED",
+            "to": "OVERDUE",
+            "event": "RentInvoiceOverdue",
+            "actionLabel": "Mark overdue",
+            "guard": "$user.roles.contains('ADMIN') || $user.roles.contains(role('leaseManager'))"
+          },
+          {
+            "from": "ISSUED",
+            "to": "PAID",
+            "event": "RentInvoicePaid",
+            "actionLabel": "Mark paid",
+            "guard": "$user.roles.contains('ADMIN') || $user.roles.contains(role('leaseManager'))"
+          },
+          {
+            "from": "OVERDUE",
+            "to": "PAID",
+            "event": "OverdueRentInvoicePaid",
+            "actionLabel": "Mark paid",
+            "guard": "$user.roles.contains('ADMIN') || $user.roles.contains(role('leaseManager'))"
+          },
+          {
+            "from": "ISSUED",
+            "to": "CANCELLED",
+            "event": "RentInvoiceCancelled",
+            "actionLabel": "Cancel",
+            "guard": "$user.roles.contains('ADMIN') || $user.roles.contains(role('leaseManager'))"
+          },
+          {
+            "from": "OVERDUE",
+            "to": "CANCELLED",
+            "event": "OverdueRentInvoiceCancelled",
+            "actionLabel": "Cancel",
+            "guard": "$user.roles.contains('ADMIN') || $user.roles.contains(role('leaseManager'))"
+          }
+        ]
+      }
+    }
+  ],
+  "events": [
+    {
+      "name": "LeaseGuaranteeReleased",
+      "payload": [
+        "kind"
+      ]
+    },
+    {
+      "name": "LeaseGuaranteeClaimed",
+      "payload": [
+        "kind"
+      ]
+    },
+    {
+      "name": "LeaseSentForSignature",
+      "payload": [
+        "leaseNumber",
+        "startsOn"
+      ]
+    },
+    {
+      "name": "LeaseReturnedToDraft",
+      "payload": [
+        "leaseNumber",
+        "startsOn"
+      ]
+    },
+    {
+      "name": "LeaseActivated",
+      "payload": [
+        "leaseNumber",
+        "startsOn"
+      ]
+    },
+    {
+      "name": "LeaseEnded",
+      "payload": [
+        "leaseNumber",
+        "startsOn"
+      ]
+    },
+    {
+      "name": "LeaseTerminated",
+      "payload": [
+        "leaseNumber",
+        "startsOn"
+      ]
+    },
+    {
+      "name": "RentInvoiceOverdue",
+      "payload": [
+        "invoiceNumber",
+        "totalAmount"
+      ]
+    },
+    {
+      "name": "RentInvoicePaid",
+      "payload": [
+        "invoiceNumber",
+        "totalAmount"
+      ]
+    },
+    {
+      "name": "OverdueRentInvoicePaid",
+      "payload": [
+        "invoiceNumber",
+        "totalAmount"
+      ]
+    },
+    {
+      "name": "RentInvoiceCancelled",
+      "payload": [
+        "invoiceNumber",
+        "totalAmount"
+      ]
+    },
+    {
+      "name": "OverdueRentInvoiceCancelled",
+      "payload": [
+        "invoiceNumber",
+        "totalAmount"
+      ]
+    }
+  ],
+  "queries": [
+    {
+      "name": "RentInvoicesIssued",
+      "concept": "RentInvoice",
+      "where": "status == 'ISSUED'"
+    },
+    {
+      "name": "LeasesDraft",
+      "concept": "Lease",
+      "where": "status == 'DRAFT'"
+    },
+    {
+      "name": "LeaseGuaranteesActive",
+      "concept": "LeaseGuarantee",
+      "where": "status == 'ACTIVE'"
+    },
+    {
+      "name": "BilledByLease",
+      "concept": "RentInvoice",
+      "groupBy": [
+        "lease"
+      ],
+      "aggregates": [
+        {
+          "name": "billed",
+          "fn": "sum",
+          "field": "totalAmount"
+        },
+        {
+          "name": "invoices",
+          "fn": "count"
+        }
+      ]
+    }
+  ],
+  "screens": [
+    {
+      "name": "rentals-lease-guarantee-list",
+      "kind": "list",
+      "concept": "LeaseGuarantee",
+      "columns": [
+        "guaranteeCode",
+        "kind",
+        "amount",
+        "guarantorName",
+        "policyNumber",
+        "validUntil",
+        "status"
+      ]
+    },
+    {
+      "name": "rentals-lease-list",
+      "kind": "list",
+      "concept": "Lease",
+      "columns": [
+        "leaseNumber",
+        "propertyAddress",
+        "tenantName",
+        "startsOn",
+        "endsOn",
+        "monthlyRent",
+        "status"
+      ]
+    },
+    {
+      "name": "rentals-rent-invoice-list",
+      "kind": "list",
+      "concept": "RentInvoice",
+      "columns": [
+        "invoiceNumber",
+        "lease",
+        "referenceMonth",
+        "totalAmount",
+        "dueDate",
+        "status",
+        "tenantUserId"
+      ]
+    }
+  ]
+}

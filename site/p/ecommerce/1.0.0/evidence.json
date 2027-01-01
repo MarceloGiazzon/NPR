@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "npdev-pack-evidence.v1",
+  "pack": "ecommerce",
+  "version": "1.0.0",
+  "run": "20261204-031104",
+  "builtAt": "2026-12-04T03:51:01Z",
+  "summary": {
+    "probeSteps": 69,
+    "probeStepsPassed": 69,
+    "refusalsExpected": 32,
+    "refusalsHeld": 32,
+    "exposureRoutes": 33,
+    "exposureIdentities": 9,
+    "exposureViolations": 0,
+    "screenshots": 105,
+    "screenshotIdentities": 9,
+    "demoRows": 54,
+    "demoIdentities": 4,
+    "demoRefusals": 0,
+    "line": "69/69 probe steps passed · 32/32 expected refusals held · demo data: 54 row(s) in 14 table(s) by 4 identities, 0 refusals · 33 route(s) read as 9 identities, 0 violation(s) · 105 screenshot(s) for 9 identities",
+    "rung": "browsed"
+  },
+  "logs": [
+    "build.log",
+    "generate.log",
+    "start.log"
+  ],
+  "modelMap": true,
+  "modelGraph": true
+}

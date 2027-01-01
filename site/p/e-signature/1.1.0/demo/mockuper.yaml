@@ -1,0 +1,95 @@
+# Demo data for e-signature 1.1.0: DRAFT made by npdev_pack_demo_draft from the pack, its probes and the app's api-docs.
+# The author runs Mockuper once with the AI, adjusts what reads badly (hints, seed), and exports the answers to demo/cache.
+schema_version: 2
+schema: {openapi: api-docs.json}   # the workshop passes the app's saved /v3/api-docs with --openapi
+
+demand: "Demo data for the e-signature pack: electronic signature requests on stored documents: who must sign, where each request stands, and the evidence the signature service returned. A small, believable set of records that shows each concept in use, some records at each stage of their life, texts in Brazilian Portuguese."
+seed: 7
+locale: pt_BR
+period: "2026-01-01/2026-11-15"
+cache_dir: cache
+
+openapi:
+  ref_extensions: [x-npdev-ref]
+  lifecycle_extensions: [x-npdev-lifecycle]
+  ref_description_patterns: ['^id of (\S+)$']
+  unique_extensions: [x-npdev-unique]
+  # the other packs' tables nothing here must point at: no entity, no rows
+  exclude_paths: ["/api/concepts/documents_attachments", "/api/concepts/identity_external_identities", "/api/concepts/identity_roles", "/api/concepts/identity_users", "/api/concepts/identity_user_roles", "/api/concepts/identity_user_role_permissions"]
+
+tables:
+  documents__Document:
+    rows: 5
+    unique: ["documentNumber"]
+    columns:
+      documentNumber: {strategy: local, faker: ean8}   # unique or very long text: made locally, never by the AI
+      description: {strategy: local, faker: sentence}   # unique or very long text: made locally, never by the AI
+  documents__DocumentVersion:
+    rows: 1
+    columns:
+      checksumSha256: {strategy: local, faker: sha256}   # unique or very long text: made locally, never by the AI
+      changeNotes: {strategy: local, faker: sentence}   # unique or very long text: made locally, never by the AI
+  e-signature__SignatureRequest:
+    rows: 8
+    unique: ["requestNumber"]
+    columns:
+      completedAt: {after: sentAt, gap_days: {min: 0, max: 30}}   # the pack's invariant: completedAt is not before sentAt
+      documentVersion: {null_rate: 1}   # optional reference to another pack's table: left empty (see notes)
+      requestedBy: {strategy: local, null_rate: 1}   # stamped by the server with the caller (never sent)
+      requestNumber: {strategy: local, faker: ean8}   # unique or very long text: made locally, never by the AI
+  e-signature__Signer:
+    per_parent: {e-signature__SignatureRequest: {min: 1, max: 3}}
+    columns:
+      requestedBy: {strategy: local, null_rate: 1}   # stamped by the server with the caller (never sent)
+  e-signature__SignatureEvidence:
+    per_parent: {e-signature__SignatureRequest: {min: 1, max: 3}}
+    unique: ["signatureRequest"]
+    columns:
+      signedDocumentVersion: {null_rate: 1}   # optional reference to another pack's table: left empty (see notes)
+      signedDocumentSha256: {strategy: local, faker: sha256}   # unique or very long text: made locally, never by the AI
+      signedDocumentUrl: {strategy: local, faker: sentence}   # unique or very long text: made locally, never by the AI
+      evidenceUrl: {strategy: local, faker: sentence}   # unique or very long text: made locally, never by the AI
+
+output:
+  api:
+    base_url_env: TARGET_API_URL
+    rps: 20
+    identities:
+      admin: {type: header, header_name: X-Api-Key, value_env: DEMO_ADMIN_KEY, roles: [ADMIN]}
+      documentadmin: {type: header, header_name: X-Api-Key, value_env: DEMO_DOCUMENTADMIN_KEY, roles: [DOCUMENTADMIN]}
+      documenteditor: {type: header, header_name: X-Api-Key, value_env: DEMO_DOCUMENTEDITOR_KEY, roles: [DOCUMENTEDITOR]}
+      documenteditor2: {type: header, header_name: X-Api-Key, value_env: DEMO_DOCUMENTEDITOR_2_KEY, roles: [DOCUMENTEDITOR]}
+    tables:
+      documents__Document: {path: /api/concepts/documents_documents, as: {documenteditor: 3, documenteditor2: 2}}
+      documents__DocumentVersion: {path: /api/concepts/documents_document_versions, as: {admin: 1}}
+      e-signature__SignatureRequest:
+        path: /api/concepts/e_signature_signature_requests
+        as: {documenteditor: 4, documenteditor2: 4}
+        # `body` sends only the business fields, on the create AND on the lifecycle update: `omit` would re-send the
+        # server-owned values as the create answered them (stale rollups), which the app's invariants may refuse (REG-371).
+        body:
+          requestNumber: "{requestNumber}"
+          document: "{document}"
+          documentVersion: "{documentVersion}"
+          title: "{title}"
+          legalLevel: "{legalLevel}"
+          expiresInDays: "{expiresInDays}"
+          envelopeId: "{envelopeId}"
+          sentAt: "{sentAt}"
+          expiresAt: "{expiresAt}"
+          completedAt: "{completedAt}"
+          providerErrorCode: "{providerErrorCode}"
+          status: "{status}"
+      e-signature__Signer:
+        path: /api/concepts/e_signature_signers
+        as_parent: e-signature__SignatureRequest
+        # `body` sends only the business fields, on the create AND on the lifecycle update: `omit` would re-send the
+        # server-owned values as the create answered them (stale rollups), which the app's invariants may refuse (REG-371).
+        body:
+          signatureRequest: "{signatureRequest}"
+          name: "{name}"
+          email: "{email}"
+          status: "{status}"
+          signedAt: "{signedAt}"
+          declineReason: "{declineReason}"
+      e-signature__SignatureEvidence: {path: /api/concepts/e_signature_signature_evidences, as: {documentadmin: 10}}

@@ -1,0 +1,63 @@
+{
+  "schemaVersion": "npdev-pack-verdict.v1",
+  "pack": "receivables",
+  "version": "1.0.0",
+  "status": "browsed",
+  "steps": [
+    {
+      "step": "static",
+      "result": "pass",
+      "seconds": 0.02
+    },
+    {
+      "step": "compose",
+      "result": "pass",
+      "seconds": 4.8,
+      "detail": "with contacts, pix-key, pix-charge, payments"
+    },
+    {
+      "step": "access-lint",
+      "result": "pass",
+      "seconds": 0.02,
+      "detail": "1 warning(s)"
+    },
+    {
+      "step": "model-map",
+      "result": "pass",
+      "seconds": 0.22,
+      "detail": "9 concept(s) drawn",
+      "evidence": "model-map/model-map.html"
+    },
+    {
+      "step": "behavior-probes",
+      "result": "pass",
+      "seconds": 176.88,
+      "detail": "1 probe file(s), 36 step(s)",
+      "evidence": "probes.json"
+    },
+    {
+      "step": "populate",
+      "result": "pass",
+      "seconds": 111.53,
+      "detail": "27 row(s) in 5 table(s) by 3 identities, 0 refusals",
+      "evidence": "populate/summary.json"
+    },
+    {
+      "step": "exposure-matrix",
+      "result": "pass",
+      "seconds": 106.44,
+      "detail": "9 concept route(s) read as 8 identities, no role reads a system concept",
+      "evidence": "exposure-matrix.json"
+    },
+    {
+      "step": "screens",
+      "result": "pass",
+      "seconds": 113.38,
+      "detail": "71 screenshot(s) for 8 identities",
+      "evidence": "screens/gallery.html"
+    }
+  ],
+  "feedbackForAi": [
+    "(warning) Installment.access.delete - the parentField rule in access.write is not consulted when receivables::Receivable is deleted (onDelete cascade: the database deletes the Installment rows) - guard receivables::Receivable with access.delete, or use onDelete restrict"
+  ]
+}

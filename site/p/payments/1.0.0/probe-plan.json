@@ -1,0 +1,540 @@
+[
+  {
+    "file": "payments.json",
+    "derived": false,
+    "name": "the manager creates a payment method",
+    "as": "manager",
+    "role": "PAYMENTSMANAGER",
+    "method": "POST",
+    "path": "/api/payments_payment_methods",
+    "expected": 201,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "payments.json",
+    "derived": false,
+    "name": "an operator cannot create a payment method",
+    "as": "op1",
+    "role": "PAYMENTSOPERATOR",
+    "method": "POST",
+    "path": "/api/payments_payment_methods",
+    "expected": [
+      403,
+      404
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "payments.json",
+    "derived": false,
+    "name": "op1 creates a payment and is stamped as its creator",
+    "as": "op1",
+    "role": "PAYMENTSOPERATOR",
+    "method": "POST",
+    "path": "/api/payments_payments",
+    "expected": 201,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "payments.json",
+    "derived": false,
+    "name": "op1 reads their payment",
+    "as": "op1",
+    "role": "PAYMENTSOPERATOR",
+    "method": "GET",
+    "path": "/api/payments_payments/${payId}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "payments.json",
+    "derived": false,
+    "name": "op2 cannot read op1's payment",
+    "as": "op2",
+    "role": "PAYMENTSOPERATOR",
+    "method": "GET",
+    "path": "/api/payments_payments/${payId}",
+    "expected": [
+      403,
+      404
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "payments.json",
+    "derived": false,
+    "name": "the viewer reads the payment",
+    "as": "viewer",
+    "role": "PAYMENTSVIEWER",
+    "method": "GET",
+    "path": "/api/payments_payments/${payId}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "payments.json",
+    "derived": false,
+    "name": "a user without a role cannot read the payment",
+    "as": "plain",
+    "role": "",
+    "method": "GET",
+    "path": "/api/payments_payments/${payId}",
+    "expected": [
+      403,
+      404
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "payments.json",
+    "derived": false,
+    "name": "the viewer cannot change the payment",
+    "as": "viewer",
+    "role": "PAYMENTSVIEWER",
+    "method": "PUT",
+    "path": "/api/payments_payments/${payId}",
+    "expected": [
+      403,
+      404
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "payments.json",
+    "derived": false,
+    "name": "op1 cannot confirm their own payment",
+    "as": "op1",
+    "role": "PAYMENTSOPERATOR",
+    "method": "PUT",
+    "path": "/api/payments_payments/${payId}",
+    "expected": [
+      400,
+      403,
+      409,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "payments.json",
+    "derived": false,
+    "name": "the payment is still PENDING",
+    "as": "admin",
+    "role": "ADMIN",
+    "method": "GET",
+    "path": "/api/payments_payments/${payId}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "payments.json",
+    "derived": false,
+    "name": "op1 can still edit the amount while PENDING",
+    "as": "op1",
+    "role": "PAYMENTSOPERATOR",
+    "method": "PUT",
+    "path": "/api/payments_payments/${payId}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "payments.json",
+    "derived": false,
+    "name": "the manager confirms the payment",
+    "as": "manager",
+    "role": "PAYMENTSMANAGER",
+    "method": "PUT",
+    "path": "/api/payments_payments/${payId}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "payments.json",
+    "derived": false,
+    "name": "the payment is PAID",
+    "as": "admin",
+    "role": "ADMIN",
+    "method": "GET",
+    "path": "/api/payments_payments/${payId}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "payments.json",
+    "derived": false,
+    "name": "the manager cannot change the amount of a paid payment",
+    "as": "manager",
+    "role": "PAYMENTSMANAGER",
+    "method": "PUT",
+    "path": "/api/payments_payments/${payId}",
+    "expected": [
+      400,
+      403,
+      409,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "payments.json",
+    "derived": false,
+    "name": "op1 cannot change a paid payment",
+    "as": "op1",
+    "role": "PAYMENTSOPERATOR",
+    "method": "PUT",
+    "path": "/api/payments_payments/${payId}",
+    "expected": [
+      400,
+      403,
+      409,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "payments.json",
+    "derived": false,
+    "name": "a payment with a zero amount is refused",
+    "as": "op1",
+    "role": "PAYMENTSOPERATOR",
+    "method": "POST",
+    "path": "/api/payments_payments",
+    "expected": [
+      400,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "payments.json",
+    "derived": false,
+    "name": "op1 creates a second payment",
+    "as": "op1",
+    "role": "PAYMENTSOPERATOR",
+    "method": "POST",
+    "path": "/api/payments_payments",
+    "expected": 201,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "payments.json",
+    "derived": false,
+    "name": "op2 cannot open a Pix charge on op1's payment",
+    "as": "op2",
+    "role": "PAYMENTSOPERATOR",
+    "method": "POST",
+    "path": "/api/payments_pix_charges",
+    "expected": [
+      400,
+      403,
+      409,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "payments.json",
+    "derived": false,
+    "name": "op1 creates a third payment",
+    "as": "op1",
+    "role": "PAYMENTSOPERATOR",
+    "method": "POST",
+    "path": "/api/payments_payments",
+    "expected": 201,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "payments.json",
+    "derived": false,
+    "name": "op1 cancels their pending payment",
+    "as": "op1",
+    "role": "PAYMENTSOPERATOR",
+    "method": "PUT",
+    "path": "/api/payments_payments/${pay3Id}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "payments.json",
+    "derived": false,
+    "name": "the payment is CANCELLED",
+    "as": "admin",
+    "role": "ADMIN",
+    "method": "GET",
+    "path": "/api/payments_payments/${pay3Id}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "payments.json",
+    "derived": false,
+    "name": "op1 cannot change the amount of a cancelled payment",
+    "as": "op1",
+    "role": "PAYMENTSOPERATOR",
+    "method": "PUT",
+    "path": "/api/payments_payments/${pay3Id}",
+    "expected": [
+      400,
+      403,
+      409,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "payments.json",
+    "derived": false,
+    "name": "op1 creates a Pix charge with a valid key",
+    "as": "op1",
+    "role": "PAYMENTSOPERATOR",
+    "method": "POST",
+    "path": "/api/payments_pix_charges",
+    "expected": 201,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "payments.json",
+    "derived": false,
+    "name": "a Pix charge with a malformed key is refused",
+    "as": "op1",
+    "role": "PAYMENTSOPERATOR",
+    "method": "POST",
+    "path": "/api/payments_pix_charges",
+    "expected": [
+      400,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "payments.json",
+    "derived": false,
+    "name": "op2 cannot read op1's Pix charge",
+    "as": "op2",
+    "role": "PAYMENTSOPERATOR",
+    "method": "GET",
+    "path": "/api/payments_pix_charges/${chargeId}",
+    "expected": [
+      403,
+      404
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "payments.json",
+    "derived": false,
+    "name": "op1 cannot mark their charge paid",
+    "as": "op1",
+    "role": "PAYMENTSOPERATOR",
+    "method": "PUT",
+    "path": "/api/payments_pix_charges/${chargeId}",
+    "expected": [
+      400,
+      403,
+      409,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "payments.json",
+    "derived": false,
+    "name": "the charge is still CREATED",
+    "as": "admin",
+    "role": "ADMIN",
+    "method": "GET",
+    "path": "/api/payments_pix_charges/${chargeId}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "payments.json",
+    "derived": false,
+    "name": "the manager marks the charge paid",
+    "as": "manager",
+    "role": "PAYMENTSMANAGER",
+    "method": "PUT",
+    "path": "/api/payments_pix_charges/${chargeId}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "payments.json",
+    "derived": false,
+    "name": "op1 requests a refund of the paid payment",
+    "as": "op1",
+    "role": "PAYMENTSOPERATOR",
+    "method": "POST",
+    "path": "/api/payments_refunds",
+    "expected": 201,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "payments.json",
+    "derived": false,
+    "name": "a refund of zero is refused",
+    "as": "op1",
+    "role": "PAYMENTSOPERATOR",
+    "method": "POST",
+    "path": "/api/payments_refunds",
+    "expected": [
+      400,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "payments.json",
+    "derived": false,
+    "name": "op2 cannot request a refund on op1's payment",
+    "as": "op2",
+    "role": "PAYMENTSOPERATOR",
+    "method": "POST",
+    "path": "/api/payments_refunds",
+    "expected": [
+      400,
+      403,
+      409,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "payments.json",
+    "derived": false,
+    "name": "op2 cannot read op1's refund",
+    "as": "op2",
+    "role": "PAYMENTSOPERATOR",
+    "method": "GET",
+    "path": "/api/payments_refunds/${refundId}",
+    "expected": [
+      403,
+      404
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "payments.json",
+    "derived": false,
+    "name": "op1 cannot approve their own refund",
+    "as": "op1",
+    "role": "PAYMENTSOPERATOR",
+    "method": "PUT",
+    "path": "/api/payments_refunds/${refundId}",
+    "expected": [
+      400,
+      403,
+      409,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "payments.json",
+    "derived": false,
+    "name": "the refund is still REQUESTED",
+    "as": "admin",
+    "role": "ADMIN",
+    "method": "GET",
+    "path": "/api/payments_refunds/${refundId}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "payments.json",
+    "derived": false,
+    "name": "the manager approves the refund",
+    "as": "manager",
+    "role": "PAYMENTSMANAGER",
+    "method": "PUT",
+    "path": "/api/payments_refunds/${refundId}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "payments.json",
+    "derived": false,
+    "name": "the manager marks the refund processed",
+    "as": "manager",
+    "role": "PAYMENTSMANAGER",
+    "method": "PUT",
+    "path": "/api/payments_refunds/${refundId}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "payments.json",
+    "derived": false,
+    "name": "the manager marks the payment refunded",
+    "as": "manager",
+    "role": "PAYMENTSMANAGER",
+    "method": "PUT",
+    "path": "/api/payments_payments/${payId}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "payments.json",
+    "derived": false,
+    "name": "the payment is REFUNDED",
+    "as": "admin",
+    "role": "ADMIN",
+    "method": "GET",
+    "path": "/api/payments_payments/${payId}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "payments.json",
+    "derived": false,
+    "name": "a user without a role cannot create a payment",
+    "as": "plain",
+    "role": "",
+    "method": "POST",
+    "path": "/api/payments_payments",
+    "expected": [
+      403,
+      404
+    ],
+    "ok": true,
+    "detail": ""
+  }
+]

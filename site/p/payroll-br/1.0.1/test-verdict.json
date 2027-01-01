@@ -1,0 +1,59 @@
+{
+  "schemaVersion": "npdev-pack-verdict.v1",
+  "pack": "payroll-br",
+  "version": "1.0.1",
+  "status": "browsed",
+  "steps": [
+    {
+      "step": "static",
+      "result": "pass",
+      "seconds": 0.03
+    },
+    {
+      "step": "compose",
+      "result": "pass",
+      "seconds": 3.38,
+      "detail": "with cpf-cnpj, phone-br, person, staff"
+    },
+    {
+      "step": "access-lint",
+      "result": "pass",
+      "seconds": 0.02
+    },
+    {
+      "step": "model-map",
+      "result": "pass",
+      "seconds": 0.14,
+      "detail": "8 concept(s) drawn",
+      "evidence": "model-map/model-map.html"
+    },
+    {
+      "step": "behavior-probes",
+      "result": "pass",
+      "seconds": 179.2,
+      "detail": "1 probe file(s), 103 step(s)",
+      "evidence": "probes.json"
+    },
+    {
+      "step": "populate",
+      "result": "pass",
+      "seconds": 130.02,
+      "detail": "65 row(s) in 6 table(s) by 3 identities, 0 refusals",
+      "evidence": "populate/summary.json"
+    },
+    {
+      "step": "exposure-matrix",
+      "result": "pass",
+      "seconds": 124.08,
+      "detail": "8 concept route(s) read as 10 identities, no role reads a system concept",
+      "evidence": "exposure-matrix.json"
+    },
+    {
+      "step": "screens",
+      "result": "pass",
+      "seconds": 133.59,
+      "detail": "82 screenshot(s) for 10 identities",
+      "evidence": "screens/gallery.html"
+    }
+  ]
+}

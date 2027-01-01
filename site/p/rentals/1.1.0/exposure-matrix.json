@@ -1,0 +1,732 @@
+{
+  "matrix": {
+    "contacts_address": {
+      "admin": {
+        "read": 200,
+        "rows": 0
+      },
+      "mgr": {
+        "read": 200,
+        "rows": 0
+      },
+      "u1": {
+        "read": 200,
+        "rows": 0
+      },
+      "u2": {
+        "read": 200,
+        "rows": 0
+      },
+      "plain": {
+        "read": 403,
+        "rows": 0
+      }
+    },
+    "contacts_contacts": {
+      "admin": {
+        "read": 200,
+        "rows": 0
+      },
+      "mgr": {
+        "read": 200,
+        "rows": 0
+      },
+      "u1": {
+        "read": 200,
+        "rows": 0
+      },
+      "u2": {
+        "read": 200,
+        "rows": 0
+      },
+      "plain": {
+        "read": 403,
+        "rows": 0
+      }
+    },
+    "contacts_organizations": {
+      "admin": {
+        "read": 200,
+        "rows": 1
+      },
+      "mgr": {
+        "read": 200,
+        "rows": 1
+      },
+      "u1": {
+        "read": 200,
+        "rows": 1
+      },
+      "u2": {
+        "read": 200,
+        "rows": 1
+      },
+      "plain": {
+        "read": 403,
+        "rows": 0
+      }
+    },
+    "documents_attachments": {
+      "admin": {
+        "read": 200,
+        "rows": 0
+      },
+      "mgr": {
+        "read": 200,
+        "rows": 0
+      },
+      "u1": {
+        "read": 200,
+        "rows": 0
+      },
+      "u2": {
+        "read": 200,
+        "rows": 0
+      },
+      "plain": {
+        "read": 403,
+        "rows": 0
+      }
+    },
+    "documents_document_versions": {
+      "admin": {
+        "read": 200,
+        "rows": 0
+      },
+      "mgr": {
+        "read": 200,
+        "rows": 0
+      },
+      "u1": {
+        "read": 200,
+        "rows": 0
+      },
+      "u2": {
+        "read": 200,
+        "rows": 0
+      },
+      "plain": {
+        "read": 403,
+        "rows": 0
+      }
+    },
+    "documents_documents": {
+      "admin": {
+        "read": 200,
+        "rows": 1
+      },
+      "mgr": {
+        "read": 200,
+        "rows": 0
+      },
+      "u1": {
+        "read": 200,
+        "rows": 0
+      },
+      "u2": {
+        "read": 200,
+        "rows": 0
+      },
+      "plain": {
+        "read": 403,
+        "rows": 0
+      }
+    },
+    "e_signature_signature_evidences": {
+      "admin": {
+        "read": 200,
+        "rows": 0
+      },
+      "mgr": {
+        "read": 200,
+        "rows": 0
+      },
+      "u1": {
+        "read": 200,
+        "rows": 0
+      },
+      "u2": {
+        "read": 200,
+        "rows": 0
+      },
+      "plain": {
+        "read": 403,
+        "rows": 0
+      }
+    },
+    "e_signature_signature_requests": {
+      "admin": {
+        "read": 200,
+        "rows": 1
+      },
+      "mgr": {
+        "read": 200,
+        "rows": 0
+      },
+      "u1": {
+        "read": 200,
+        "rows": 0
+      },
+      "u2": {
+        "read": 200,
+        "rows": 0
+      },
+      "plain": {
+        "read": 403,
+        "rows": 0
+      }
+    },
+    "e_signature_signers": {
+      "admin": {
+        "read": 200,
+        "rows": 0
+      },
+      "mgr": {
+        "read": 200,
+        "rows": 0
+      },
+      "u1": {
+        "read": 200,
+        "rows": 0
+      },
+      "u2": {
+        "read": 200,
+        "rows": 0
+      },
+      "plain": {
+        "read": 403,
+        "rows": 0
+      }
+    },
+    "identity_external_identities": {
+      "admin": {
+        "read": 200,
+        "rows": 0
+      },
+      "mgr": {
+        "read": 403,
+        "rows": 0
+      },
+      "u1": {
+        "read": 403,
+        "rows": 0
+      },
+      "u2": {
+        "read": 403,
+        "rows": 0
+      },
+      "plain": {
+        "read": 403,
+        "rows": 0
+      }
+    },
+    "identity_roles": {
+      "admin": {
+        "read": 200,
+        "rows": 0
+      },
+      "mgr": {
+        "read": 403,
+        "rows": 0
+      },
+      "u1": {
+        "read": 403,
+        "rows": 0
+      },
+      "u2": {
+        "read": 403,
+        "rows": 0
+      },
+      "plain": {
+        "read": 403,
+        "rows": 0
+      }
+    },
+    "identity_user_role_permissions": {
+      "admin": {
+        "read": 200,
+        "rows": 0
+      },
+      "mgr": {
+        "read": 403,
+        "rows": 0
+      },
+      "u1": {
+        "read": 403,
+        "rows": 0
+      },
+      "u2": {
+        "read": 403,
+        "rows": 0
+      },
+      "plain": {
+        "read": 403,
+        "rows": 0
+      }
+    },
+    "identity_user_roles": {
+      "admin": {
+        "read": 200,
+        "rows": 0
+      },
+      "mgr": {
+        "read": 403,
+        "rows": 0
+      },
+      "u1": {
+        "read": 403,
+        "rows": 0
+      },
+      "u2": {
+        "read": 403,
+        "rows": 0
+      },
+      "plain": {
+        "read": 403,
+        "rows": 0
+      }
+    },
+    "identity_users": {
+      "admin": {
+        "read": 200,
+        "rows": 0
+      },
+      "mgr": {
+        "read": 403,
+        "rows": 0
+      },
+      "u1": {
+        "read": 403,
+        "rows": 0
+      },
+      "u2": {
+        "read": 403,
+        "rows": 0
+      },
+      "plain": {
+        "read": 403,
+        "rows": 0
+      }
+    },
+    "payments_payment_methods": {
+      "admin": {
+        "read": 200,
+        "rows": 0
+      },
+      "mgr": {
+        "read": 200,
+        "rows": 0
+      },
+      "u1": {
+        "read": 200,
+        "rows": 0
+      },
+      "u2": {
+        "read": 200,
+        "rows": 0
+      },
+      "plain": {
+        "read": 403,
+        "rows": 0
+      }
+    },
+    "payments_payments": {
+      "admin": {
+        "read": 200,
+        "rows": 0
+      },
+      "mgr": {
+        "read": 200,
+        "rows": 0
+      },
+      "u1": {
+        "read": 200,
+        "rows": 0
+      },
+      "u2": {
+        "read": 200,
+        "rows": 0
+      },
+      "plain": {
+        "read": 403,
+        "rows": 0
+      }
+    },
+    "payments_pix_charges": {
+      "admin": {
+        "read": 200,
+        "rows": 0
+      },
+      "mgr": {
+        "read": 200,
+        "rows": 0
+      },
+      "u1": {
+        "read": 200,
+        "rows": 0
+      },
+      "u2": {
+        "read": 200,
+        "rows": 0
+      },
+      "plain": {
+        "read": 403,
+        "rows": 0
+      }
+    },
+    "payments_refunds": {
+      "admin": {
+        "read": 200,
+        "rows": 0
+      },
+      "mgr": {
+        "read": 200,
+        "rows": 0
+      },
+      "u1": {
+        "read": 200,
+        "rows": 0
+      },
+      "u2": {
+        "read": 200,
+        "rows": 0
+      },
+      "plain": {
+        "read": 403,
+        "rows": 0
+      }
+    },
+    "properties_properties": {
+      "admin": {
+        "read": 200,
+        "rows": 1
+      },
+      "mgr": {
+        "read": 200,
+        "rows": 0
+      },
+      "u1": {
+        "read": 200,
+        "rows": 0
+      },
+      "u2": {
+        "read": 200,
+        "rows": 0
+      },
+      "plain": {
+        "read": 403,
+        "rows": 0
+      }
+    },
+    "properties_property_units": {
+      "admin": {
+        "read": 200,
+        "rows": 1
+      },
+      "mgr": {
+        "read": 200,
+        "rows": 0
+      },
+      "u1": {
+        "read": 200,
+        "rows": 0
+      },
+      "u2": {
+        "read": 200,
+        "rows": 0
+      },
+      "plain": {
+        "read": 403,
+        "rows": 0
+      }
+    },
+    "receivables_installments": {
+      "admin": {
+        "read": 200,
+        "rows": 0
+      },
+      "mgr": {
+        "read": 200,
+        "rows": 0
+      },
+      "u1": {
+        "read": 200,
+        "rows": 0
+      },
+      "u2": {
+        "read": 200,
+        "rows": 0
+      },
+      "plain": {
+        "read": 403,
+        "rows": 0
+      }
+    },
+    "receivables_receivables": {
+      "admin": {
+        "read": 200,
+        "rows": 1
+      },
+      "mgr": {
+        "read": 200,
+        "rows": 0
+      },
+      "u1": {
+        "read": 200,
+        "rows": 0
+      },
+      "u2": {
+        "read": 200,
+        "rows": 0
+      },
+      "plain": {
+        "read": 403,
+        "rows": 0
+      }
+    },
+    "rentals_lease_guarantees": {
+      "admin": {
+        "read": 200,
+        "rows": 4
+      },
+      "mgr": {
+        "read": 200,
+        "rows": 4
+      },
+      "u1": {
+        "read": 200,
+        "rows": 0
+      },
+      "u2": {
+        "read": 200,
+        "rows": 0
+      },
+      "plain": {
+        "read": 403,
+        "rows": 0
+      }
+    },
+    "rentals_leases": {
+      "admin": {
+        "read": 200,
+        "rows": 6
+      },
+      "mgr": {
+        "read": 200,
+        "rows": 6
+      },
+      "u1": {
+        "read": 200,
+        "rows": 6
+      },
+      "u2": {
+        "read": 200,
+        "rows": 0
+      },
+      "plain": {
+        "read": 403,
+        "rows": 0
+      }
+    },
+    "rentals_rent_invoices": {
+      "admin": {
+        "read": 200,
+        "rows": 4
+      },
+      "mgr": {
+        "read": 200,
+        "rows": 4
+      },
+      "u1": {
+        "read": 200,
+        "rows": 4
+      },
+      "u2": {
+        "read": 200,
+        "rows": 0
+      },
+      "plain": {
+        "read": 403,
+        "rows": 0
+      }
+    },
+    "credentials": {
+      "admin": {
+        "read": 400,
+        "rows": 0
+      },
+      "mgr": {
+        "read": 400,
+        "rows": 0
+      },
+      "u1": {
+        "read": 400,
+        "rows": 0
+      },
+      "u2": {
+        "read": 400,
+        "rows": 0
+      },
+      "plain": {
+        "read": 400,
+        "rows": 0
+      }
+    },
+    "password_reset_tokens": {
+      "admin": {
+        "read": 400,
+        "rows": 0
+      },
+      "mgr": {
+        "read": 400,
+        "rows": 0
+      },
+      "u1": {
+        "read": 400,
+        "rows": 0
+      },
+      "u2": {
+        "read": 400,
+        "rows": 0
+      },
+      "plain": {
+        "read": 400,
+        "rows": 0
+      }
+    },
+    "user_mfas": {
+      "admin": {
+        "read": 400,
+        "rows": 0
+      },
+      "mgr": {
+        "read": 400,
+        "rows": 0
+      },
+      "u1": {
+        "read": 400,
+        "rows": 0
+      },
+      "u2": {
+        "read": 400,
+        "rows": 0
+      },
+      "plain": {
+        "read": 400,
+        "rows": 0
+      }
+    },
+    "user_sessions": {
+      "admin": {
+        "read": 400,
+        "rows": 0
+      },
+      "mgr": {
+        "read": 400,
+        "rows": 0
+      },
+      "u1": {
+        "read": 400,
+        "rows": 0
+      },
+      "u2": {
+        "read": 400,
+        "rows": 0
+      },
+      "plain": {
+        "read": 400,
+        "rows": 0
+      }
+    },
+    "/api/identity_credentials": {
+      "admin": {
+        "read": 404,
+        "rows": 0
+      },
+      "mgr": {
+        "read": 404,
+        "rows": 0
+      },
+      "u1": {
+        "read": 404,
+        "rows": 0
+      },
+      "u2": {
+        "read": 404,
+        "rows": 0
+      },
+      "plain": {
+        "read": 404,
+        "rows": 0
+      }
+    },
+    "/api/identity_password_reset_tokens": {
+      "admin": {
+        "read": 404,
+        "rows": 0
+      },
+      "mgr": {
+        "read": 404,
+        "rows": 0
+      },
+      "u1": {
+        "read": 404,
+        "rows": 0
+      },
+      "u2": {
+        "read": 404,
+        "rows": 0
+      },
+      "plain": {
+        "read": 404,
+        "rows": 0
+      }
+    },
+    "/api/identity_user_mfas": {
+      "admin": {
+        "read": 404,
+        "rows": 0
+      },
+      "mgr": {
+        "read": 404,
+        "rows": 0
+      },
+      "u1": {
+        "read": 404,
+        "rows": 0
+      },
+      "u2": {
+        "read": 404,
+        "rows": 0
+      },
+      "plain": {
+        "read": 404,
+        "rows": 0
+      }
+    },
+    "/api/identity_user_sessions": {
+      "admin": {
+        "read": 404,
+        "rows": 0
+      },
+      "mgr": {
+        "read": 404,
+        "rows": 0
+      },
+      "u1": {
+        "read": 404,
+        "rows": 0
+      },
+      "u2": {
+        "read": 404,
+        "rows": 0
+      },
+      "plain": {
+        "read": 404,
+        "rows": 0
+      }
+    }
+  },
+  "violations": [],
+  "warnings": []
+}

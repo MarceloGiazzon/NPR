@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "npdev-pack-evidence.v1",
+  "pack": "mrp",
+  "version": "1.0.0",
+  "run": "20261201-183212",
+  "builtAt": "2026-12-01T18:36:32Z",
+  "summary": {
+    "probeSteps": 80,
+    "probeStepsPassed": 80,
+    "refusalsExpected": 31,
+    "refusalsHeld": 31,
+    "exposureRoutes": 25,
+    "exposureIdentities": 6,
+    "exposureViolations": 0,
+    "screenshots": 66,
+    "screenshotIdentities": 6,
+    "demoRows": 0,
+    "demoIdentities": 0,
+    "demoRefusals": 0,
+    "line": "80/80 probe steps passed · 31/31 expected refusals held · 25 route(s) read as 6 identities, 0 violation(s) · 66 screenshot(s) for 6 identities",
+    "rung": "browsed"
+  },
+  "logs": [
+    "build.log",
+    "generate.log",
+    "start.log"
+  ],
+  "modelGraph": true
+}

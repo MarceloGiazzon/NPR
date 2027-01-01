@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "npdev-pack-evidence.v1",
+  "pack": "accounting-br",
+  "version": "1.0.1",
+  "run": "20261204-034826",
+  "builtAt": "2026-12-04T03:50:54Z",
+  "summary": {
+    "probeSteps": 72,
+    "probeStepsPassed": 72,
+    "refusalsExpected": 30,
+    "refusalsHeld": 30,
+    "exposureRoutes": 11,
+    "exposureIdentities": 10,
+    "exposureViolations": 0,
+    "screenshots": 37,
+    "screenshotIdentities": 10,
+    "demoRows": 61,
+    "demoIdentities": 3,
+    "demoRefusals": 0,
+    "line": "72/72 probe steps passed · 30/30 expected refusals held · demo data: 61 row(s) in 3 table(s) by 3 identities, 0 refusals · 11 route(s) read as 10 identities, 0 violation(s) · 37 screenshot(s) for 10 identities",
+    "rung": "browsed"
+  },
+  "logs": [
+    "build.log",
+    "generate.log",
+    "start.log"
+  ],
+  "modelMap": true,
+  "modelGraph": true
+}

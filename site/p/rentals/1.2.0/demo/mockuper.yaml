@@ -1,0 +1,164 @@
+# Demo data for rentals 1.2.0: DRAFT made by npdev_pack_demo_draft from the pack, its probes and the app's api-docs.
+# The author runs Mockuper once with the AI, adjusts what reads badly (hints, seed), and exports the answers to demo/cache.
+schema_version: 2
+schema: {openapi: api-docs.json}   # the workshop passes the app's saved /v3/api-docs with --openapi
+
+demand: "Demo data for the rentals pack: the lease book of a rental agency: each lease with its rent and dates, its single guarantee and the monthly rent invoices. The manager keeps everything; each tenant sees only their own lease and invoices. A small, believable set of records that shows each concept in use, some records at each stage of their life, texts in Brazilian Portuguese."
+seed: 7
+locale: pt_BR
+period: "2026-01-01/2026-11-15"
+cache_dir: cache
+
+openapi:
+  ref_extensions: [x-npdev-ref]
+  lifecycle_extensions: [x-npdev-lifecycle]
+  ref_description_patterns: ['^id of (\S+)$']
+  unique_extensions: [x-npdev-unique]
+  # the other packs' tables nothing here must point at: no entity, no rows
+  exclude_paths: ["/api/concepts/contacts_address", "/api/concepts/contacts_contacts", "/api/concepts/documents_attachments", "/api/concepts/e_signature_signature_evidences", "/api/concepts/e_signature_signers", "/api/concepts/identity_external_identities", "/api/concepts/identity_roles", "/api/concepts/identity_users", "/api/concepts/identity_user_roles", "/api/concepts/identity_user_role_permissions", "/api/concepts/payments_payments", "/api/concepts/payments_payment_methods", "/api/concepts/payments_pix_charges", "/api/concepts/payments_refunds", "/api/concepts/receivables_installments"]
+
+tables:
+  properties__Property:
+    rows: 1
+    unique: ["code"]
+    columns:
+      owner: {null_rate: 1}   # optional reference to another pack's table: left empty (see notes)
+      cep: {values: ["95010000", "01310100"]}   # the examples of the field's domain type
+      code: {strategy: local, faker: ean8}   # unique or very long text: made locally, never by the AI
+  properties__PropertyUnit:
+    rows: 1
+  contacts__Organization:
+    rows: 1
+    columns:
+      notes: {strategy: local, faker: sentence}   # unique or very long text: made locally, never by the AI
+  documents__Document:
+    rows: 1
+    unique: ["documentNumber"]
+    columns:
+      ownerId: {strategy: local, null_rate: 1}   # stamped by the server with the caller (never sent)
+      documentNumber: {strategy: local, faker: ean8}   # unique or very long text: made locally, never by the AI
+      description: {strategy: local, faker: sentence}   # unique or very long text: made locally, never by the AI
+  e-signature__SignatureRequest:
+    rows: 1
+    unique: ["requestNumber"]
+    columns:
+      completedAt: {after: sentAt, gap_days: {min: 0, max: 30}}   # the pack's invariant: completedAt is not before sentAt
+      documentVersion: {null_rate: 1}   # optional reference to another pack's table: left empty (see notes)
+      requestedBy: {strategy: local, null_rate: 1}   # stamped by the server with the caller (never sent)
+      requestNumber: {strategy: local, faker: ean8}   # unique or very long text: made locally, never by the AI
+  receivables__Receivable:
+    rows: 1
+    unique: ["documentNumber"]
+    columns:
+      dueDate: {after: issueDate, gap_days: {min: 0, max: 30}}   # the pack's invariant: dueDate is not before issueDate
+      customer: {null_rate: 1}   # optional reference to another pack's table: left empty (see notes)
+      ownerId: {strategy: local, null_rate: 1}   # stamped by the server with the caller (never sent)
+      documentNumber: {strategy: local, faker: ean8}   # unique or very long text: made locally, never by the AI
+  documents__DocumentVersion:
+    rows: 1
+    columns:
+      uploadedBy: {strategy: local, null_rate: 1}   # stamped by the server with the caller (never sent)
+      checksumSha256: {strategy: local, faker: sha256}   # unique or very long text: made locally, never by the AI
+      changeNotes: {strategy: local, faker: sentence}   # unique or very long text: made locally, never by the AI
+  rentals__LeaseGuarantee:
+    rows: 8
+    unique: ["guaranteeCode", "lease"]
+    columns:
+      guarantorTaxId: {values: ["12345678909", "11222333000181"]}   # the examples of the field's domain type
+      guaranteeCode: {strategy: local, faker: ean8}   # unique or very long text: made locally, never by the AI
+  rentals__Lease:
+    rows: 8
+    unique: ["leaseNumber"]
+    columns:
+      endsOn: {after: startsOn, gap_days: {min: 1, max: 30}}   # the pack's invariant: endsOn is not before startsOn
+      property: {null_rate: 1}   # optional reference to another pack's table: left empty (see notes)
+      unit: {null_rate: 1}   # optional reference to another pack's table: left empty (see notes)
+      landlord: {null_rate: 1}   # optional reference to another pack's table: left empty (see notes)
+      document: {null_rate: 1}   # optional reference to another pack's table: left empty (see notes)
+      signatureRequest: {null_rate: 1}   # optional reference to another pack's table: left empty (see notes)
+      tenantTaxId: {values: ["12345678909", "11222333000181"]}   # the examples of the field's domain type
+      leaseNumber: {strategy: local, faker: ean8}   # unique or very long text: made locally, never by the AI
+  rentals__RentInvoice:
+    per_parent: {rentals__Lease: {min: 1, max: 3}}
+    unique: ["invoiceNumber"]
+    columns:
+      discountAmount: {null_rate: 1}   # the pack's invariant keeps it below another number: left empty
+      receivable: {null_rate: 1}   # optional reference to another pack's table: left empty (see notes)
+      invoiceNumber: {strategy: local, faker: ean8}   # unique or very long text: made locally, never by the AI
+
+output:
+  api:
+    base_url_env: TARGET_API_URL
+    rps: 20
+    identities:
+      admin: {type: header, header_name: X-Api-Key, value_env: DEMO_ADMIN_KEY, roles: [ADMIN]}
+      leasemanager: {type: header, header_name: X-Api-Key, value_env: DEMO_LEASEMANAGER_KEY, roles: [LEASEMANAGER]}
+    tables:
+      properties__Property: {path: /api/concepts/properties_properties, as: {admin: 1}}
+      properties__PropertyUnit: {path: /api/concepts/properties_property_units, as: {admin: 1}}
+      contacts__Organization: {path: /api/concepts/contacts_organizations, as: {admin: 1}}
+      documents__Document: {path: /api/concepts/documents_documents, as: {admin: 1}, omit: ["ownerId"]}
+      e-signature__SignatureRequest: {path: /api/concepts/e_signature_signature_requests, as: {admin: 1}, omit: ["requestedBy"]}
+      receivables__Receivable: {path: /api/concepts/receivables_receivables, as: {admin: 1}, omit: ["ownerId"]}
+      documents__DocumentVersion: {path: /api/concepts/documents_document_versions, as: {admin: 1}, omit: ["uploadedBy"]}
+      rentals__LeaseGuarantee:
+        path: /api/concepts/rentals_lease_guarantees
+        as: {leasemanager: 8}
+        # `body` sends only the business fields, on the create AND on the lifecycle update: `omit` would re-send the
+        # server-owned values as the create answered them (stale rollups), which the app's invariants may refuse (REG-371).
+        body:
+          guaranteeCode: "{guaranteeCode}"
+          lease: "{lease}"
+          kind: "{kind}"
+          amount: "{amount}"
+          guarantorName: "{guarantorName}"
+          guarantorTaxId: "{guarantorTaxId}"
+          policyNumber: "{policyNumber}"
+          validUntil: "{validUntil}"
+          status: "{status}"
+      rentals__Lease:
+        path: /api/concepts/rentals_leases
+        as: {leasemanager: 8}
+        # `body` sends only the business fields, on the create AND on the lifecycle update: `omit` would re-send the
+        # server-owned values as the create answered them (stale rollups), which the app's invariants may refuse (REG-371).
+        body:
+          leaseNumber: "{leaseNumber}"
+          property: "{property}"
+          unit: "{unit}"
+          propertyAddress: "{propertyAddress}"
+          landlord: "{landlord}"
+          tenantName: "{tenantName}"
+          tenantTaxId: "{tenantTaxId}"
+          tenantUserId: "{tenantUserId}"
+          startsOn: "{startsOn}"
+          endsOn: "{endsOn}"
+          monthlyRent: "{monthlyRent}"
+          dueDay: "{dueDay}"
+          adjustmentIndex: "{adjustmentIndex}"
+          adjustmentMonth: "{adjustmentMonth}"
+          adminFeePercent: "{adminFeePercent}"
+          document: "{document}"
+          signatureRequest: "{signatureRequest}"
+          signedOn: "{signedOn}"
+          status: "{status}"
+      rentals__RentInvoice:
+        path: /api/concepts/rentals_rent_invoices
+        as: {leasemanager: 10}
+        # `body` sends only the business fields, on the create AND on the lifecycle update: `omit` would re-send the
+        # server-owned values as the create answered them (stale rollups), which the app's invariants may refuse (REG-371).
+        body:
+          invoiceNumber: "{invoiceNumber}"
+          lease: "{lease}"
+          referenceMonth: "{referenceMonth}"
+          tenantUserId: "{tenantUserId}"
+          rentAmount: "{rentAmount}"
+          condoFee: "{condoFee}"
+          propertyTax: "{propertyTax}"
+          otherCharges: "{otherCharges}"
+          discountAmount: "{discountAmount}"
+          totalAmount: "{totalAmount}"
+          dueDate: "{dueDate}"
+          paidOn: "{paidOn}"
+          boletoRef: "{boletoRef}"
+          receivable: "{receivable}"
+          status: "{status}"

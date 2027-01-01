@@ -1,0 +1,299 @@
+[
+  {
+    "user": "admin",
+    "role": "ADMIN",
+    "screen": "home",
+    "file": "00-admin-home.png"
+  },
+  {
+    "user": "admin",
+    "role": "ADMIN",
+    "screen": "Address",
+    "file": "01-admin-Address.png",
+    "section": "concept-contacts--Address",
+    "panelVisible": true,
+    "rows": 7
+  },
+  {
+    "user": "admin",
+    "role": "ADMIN",
+    "screen": "Contact",
+    "file": "02-admin-Contact.png",
+    "section": "concept-contacts--Contact",
+    "panelVisible": true,
+    "rows": 10
+  },
+  {
+    "user": "admin",
+    "role": "ADMIN",
+    "screen": "Organization",
+    "file": "03-admin-Organization.png",
+    "section": "concept-contacts--Organization",
+    "panelVisible": true,
+    "rows": 6
+  },
+  {
+    "user": "admin",
+    "role": "ADMIN",
+    "screen": "Property",
+    "file": "04-admin-Property.png",
+    "section": "concept-properties--Property",
+    "panelVisible": true,
+    "rows": 10
+  },
+  {
+    "user": "admin",
+    "role": "ADMIN",
+    "screen": "Unit",
+    "file": "05-admin-Unit.png",
+    "section": "concept-properties--PropertyUnit",
+    "panelVisible": true,
+    "rows": 11
+  },
+  {
+    "user": "admin",
+    "role": "ADMIN",
+    "navLinks": 5,
+    "consoleErrors": []
+  },
+  {
+    "user": "mgr",
+    "role": "PROPERTYMANAGER",
+    "screen": "home",
+    "file": "06-mgr-home.png"
+  },
+  {
+    "user": "mgr",
+    "role": "PROPERTYMANAGER",
+    "screen": "Address",
+    "file": "07-mgr-Address.png",
+    "section": "concept-contacts--Address",
+    "panelVisible": true,
+    "rows": 7
+  },
+  {
+    "user": "mgr",
+    "role": "PROPERTYMANAGER",
+    "screen": "Contact",
+    "file": "08-mgr-Contact.png",
+    "section": "concept-contacts--Contact",
+    "panelVisible": true,
+    "rows": 10
+  },
+  {
+    "user": "mgr",
+    "role": "PROPERTYMANAGER",
+    "screen": "Organization",
+    "file": "09-mgr-Organization.png",
+    "section": "concept-contacts--Organization",
+    "panelVisible": true,
+    "rows": 6
+  },
+  {
+    "user": "mgr",
+    "role": "PROPERTYMANAGER",
+    "screen": "Property",
+    "file": "10-mgr-Property.png",
+    "section": "concept-properties--Property",
+    "panelVisible": true,
+    "rows": 10
+  },
+  {
+    "user": "mgr",
+    "role": "PROPERTYMANAGER",
+    "screen": "Unit",
+    "file": "11-mgr-Unit.png",
+    "section": "concept-properties--PropertyUnit",
+    "panelVisible": true,
+    "rows": 11
+  },
+  {
+    "user": "mgr",
+    "role": "PROPERTYMANAGER",
+    "navLinks": 5,
+    "consoleErrors": []
+  },
+  {
+    "user": "u1",
+    "role": "PROPERTYVIEWER",
+    "screen": "home",
+    "file": "12-u1-home.png"
+  },
+  {
+    "user": "u1",
+    "role": "PROPERTYVIEWER",
+    "screen": "Address",
+    "file": "13-u1-Address.png",
+    "section": "concept-contacts--Address",
+    "panelVisible": true,
+    "rows": 7
+  },
+  {
+    "user": "u1",
+    "role": "PROPERTYVIEWER",
+    "screen": "Contact",
+    "file": "14-u1-Contact.png",
+    "section": "concept-contacts--Contact",
+    "panelVisible": true,
+    "rows": 10
+  },
+  {
+    "user": "u1",
+    "role": "PROPERTYVIEWER",
+    "screen": "Organization",
+    "file": "15-u1-Organization.png",
+    "section": "concept-contacts--Organization",
+    "panelVisible": true,
+    "rows": 6
+  },
+  {
+    "user": "u1",
+    "role": "PROPERTYVIEWER",
+    "screen": "Property",
+    "file": "16-u1-Property.png",
+    "section": "concept-properties--Property",
+    "panelVisible": true,
+    "rows": 10
+  },
+  {
+    "user": "u1",
+    "role": "PROPERTYVIEWER",
+    "screen": "Unit",
+    "file": "17-u1-Unit.png",
+    "section": "concept-properties--PropertyUnit",
+    "panelVisible": true,
+    "rows": 11
+  },
+  {
+    "user": "u1",
+    "role": "PROPERTYVIEWER",
+    "navLinks": 5,
+    "consoleErrors": []
+  },
+  {
+    "user": "u2",
+    "role": "PROPERTYVIEWER",
+    "screen": "home",
+    "file": "18-u2-home.png"
+  },
+  {
+    "user": "u2",
+    "role": "PROPERTYVIEWER",
+    "screen": "Address",
+    "file": "19-u2-Address.png",
+    "section": "concept-contacts--Address",
+    "panelVisible": true,
+    "rows": 7
+  },
+  {
+    "user": "u2",
+    "role": "PROPERTYVIEWER",
+    "screen": "Contact",
+    "file": "20-u2-Contact.png",
+    "section": "concept-contacts--Contact",
+    "panelVisible": true,
+    "rows": 10
+  },
+  {
+    "user": "u2",
+    "role": "PROPERTYVIEWER",
+    "screen": "Organization",
+    "file": "21-u2-Organization.png",
+    "section": "concept-contacts--Organization",
+    "panelVisible": true,
+    "rows": 6
+  },
+  {
+    "user": "u2",
+    "role": "PROPERTYVIEWER",
+    "screen": "Property",
+    "file": "22-u2-Property.png",
+    "section": "concept-properties--Property",
+    "panelVisible": true,
+    "rows": 10
+  },
+  {
+    "user": "u2",
+    "role": "PROPERTYVIEWER",
+    "screen": "Unit",
+    "file": "23-u2-Unit.png",
+    "section": "concept-properties--PropertyUnit",
+    "panelVisible": true,
+    "rows": 11
+  },
+  {
+    "user": "u2",
+    "role": "PROPERTYVIEWER",
+    "navLinks": 5,
+    "consoleErrors": []
+  },
+  {
+    "user": "plain",
+    "role": "",
+    "screen": "home",
+    "file": "24-plain-home.png"
+  },
+  {
+    "user": "plain",
+    "role": "",
+    "navLinks": 0,
+    "consoleErrors": []
+  },
+  {
+    "user": "demo-propertymanager",
+    "role": "PROPERTYMANAGER",
+    "screen": "home",
+    "file": "25-demo-propertymanager-home.png"
+  },
+  {
+    "user": "demo-propertymanager",
+    "role": "PROPERTYMANAGER",
+    "screen": "Address",
+    "file": "26-demo-propertymanager-Address.png",
+    "section": "concept-contacts--Address",
+    "panelVisible": true,
+    "rows": 7
+  },
+  {
+    "user": "demo-propertymanager",
+    "role": "PROPERTYMANAGER",
+    "screen": "Contact",
+    "file": "27-demo-propertymanager-Contact.png",
+    "section": "concept-contacts--Contact",
+    "panelVisible": true,
+    "rows": 10
+  },
+  {
+    "user": "demo-propertymanager",
+    "role": "PROPERTYMANAGER",
+    "screen": "Organization",
+    "file": "28-demo-propertymanager-Organization.png",
+    "section": "concept-contacts--Organization",
+    "panelVisible": true,
+    "rows": 6
+  },
+  {
+    "user": "demo-propertymanager",
+    "role": "PROPERTYMANAGER",
+    "screen": "Property",
+    "file": "29-demo-propertymanager-Property.png",
+    "section": "concept-properties--Property",
+    "panelVisible": true,
+    "rows": 10
+  },
+  {
+    "user": "demo-propertymanager",
+    "role": "PROPERTYMANAGER",
+    "screen": "Unit",
+    "file": "30-demo-propertymanager-Unit.png",
+    "section": "concept-properties--PropertyUnit",
+    "panelVisible": true,
+    "rows": 11
+  },
+  {
+    "user": "demo-propertymanager",
+    "role": "PROPERTYMANAGER",
+    "navLinks": 5,
+    "consoleErrors": []
+  }
+]

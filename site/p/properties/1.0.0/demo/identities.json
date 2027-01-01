@@ -1,0 +1,11 @@
+{
+  "schemaVersion": "npdev-pack-demo.v1",
+  "targetUrlEnv": "TARGET_API_URL",
+  "identities": [
+    {
+      "name": "propertymanager",
+      "role": "PROPERTYMANAGER",
+      "keyEnv": "DEMO_PROPERTYMANAGER_KEY"
+    }
+  ]
+}

@@ -1,0 +1,276 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'>
+<title>payroll-br@1.0.1 — promotion evidence</title><style>
+:root{color-scheme:light dark;--fg:#1d1d1f;--muted:#6e6e73;--line:#d2d2d7;--bg:#fff;--card:#f5f5f7;--ok:#1a7f37;--bad:#c62828;--refuse:#8250df}
+@media (prefers-color-scheme:dark){:root{--fg:#f5f5f7;--muted:#a1a1a6;--line:#3a3a3c;--bg:#161618;--card:#1f1f22;--ok:#3fb950;--bad:#ff7b72;--refuse:#bc8cff}}
+body{font:14px/1.5 system-ui,sans-serif;margin:0;background:var(--bg);color:var(--fg)}
+main{max-width:1200px;margin:0 auto;padding:2rem 1.5rem 4rem}
+h1{font-size:1.6rem;margin:0 0 .25rem}h2{font-size:1.15rem;margin:2.5rem 0 .75rem;border-bottom:1px solid var(--line);padding-bottom:.3rem}
+.muted{color:var(--muted)}.lead{font-size:1.05rem;background:var(--card);border-radius:10px;padding:.9rem 1.1rem;margin:1rem 0}
+table{border-collapse:collapse;width:100%;font-size:13px}th,td{text-align:left;padding:.35rem .5rem;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600}code{font:12px ui-monospace,monospace}
+.ok{color:var(--ok);font-weight:600}.bad{color:var(--bad);font-weight:600}.refuse{color:var(--refuse)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1rem}
+figure{margin:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--card)}
+img{width:100%;display:block}figcaption{padding:.4rem .7rem;font-size:12px}
+</style><main>
+<h1>payroll-br@1.0.1</h1>
+<div class=muted>rung <b>browsed</b> · test run 20261204-032912</div>
+<p class=muted><a href='../../../index.html'>All packs</a> · versions: <a href='../1.0.0/index.html'>1.0.0</a> · <b>1.0.1</b></p><p>Depends on: <a href='../../staff/1.0.0/index.html'>staff <span class=muted>^1.0</span></a>, <a href='../../cpf-cnpj/1.0.1/index.html'>cpf-cnpj <span class=muted>^1.0</span></a>.</p>
+<p>NPDev payroll-br pack: a register of payroll results produced elsewhere (an accountant&#x27;s system, a payroll engine or a spreadsheet): runs, payslips and pay items with the rubric code typed in. A payrollClerk drafts payslips and items; a payrollManager approves, marks the run paid and may keep a payslip confidential, which then only the manager reads; an employee (staffMember of the staff pack) reads only their own payslip, and only once it is approved. Earnings and deductions are rollups of the pay items and net is derived, never typed in. An approved payslip and its items are locked for everyone but ADMIN. The run keeps the eSocial status and receipt that the importing app writes back. hrManager and accounting roles read nothing of payroll. The pack is NOT a payroll engine: it calculates no tax, contribution, FGTS, overtime, vacation, 13th salary or termination pay, embeds no rate or table, builds, signs and sends no eSocial event, pays nobody and guarantees no legal payslip layout. Records only, not certified.</p>
+<div class=lead>103/103 probe steps passed · 46/46 expected refusals held · demo data: 65 row(s) in 6 table(s) by 3 identities, 0 refusals · 16 route(s) read as 10 identities, 0 violation(s) · 82 screenshot(s) for 10 identities</div>
+<p class=muted>Each probe step below declared, before the run, who acts and what status the app must answer; the result column is what the running app answered. A step expecting 4xx is a refusal the pack's rules must hold.</p>
+<h2>Ladder</h2><table><tr><th>step</th><th>result</th><th>seconds</th><th>detail</th></tr>
+<tr><td>static</td><td class=ok>pass</td><td>0.03</td><td></td></tr>
+<tr><td>compose</td><td class=ok>pass</td><td>3.38</td><td>with cpf-cnpj, phone-br, person, staff</td></tr>
+<tr><td>access-lint</td><td class=ok>pass</td><td>0.02</td><td></td></tr>
+<tr><td>model-map</td><td class=ok>pass</td><td>0.14</td><td>8 concept(s) drawn</td></tr>
+<tr><td>behavior-probes</td><td class=ok>pass</td><td>179.2</td><td>1 probe file(s), 103 step(s)</td></tr>
+<tr><td>populate</td><td class=ok>pass</td><td>130.02</td><td>65 row(s) in 6 table(s) by 3 identities, 0 refusals</td></tr>
+<tr><td>exposure-matrix</td><td class=ok>pass</td><td>124.08</td><td>8 concept route(s) read as 10 identities, no role reads a system concept</td></tr>
+<tr><td>screens</td><td class=ok>pass</td><td>133.59</td><td>82 screenshot(s) for 10 identities</td></tr>
+</table>
+<h2>Probes: expected before, observed during the run</h2>
+<table><tr><th>#</th><th>step</th><th>as</th><th>request</th><th>expected</th><th>result</th></tr>
+<tr><td>1</td><td>setup: admin creates the employee record of e1 with a client id</td><td>admin <span class=muted>(ADMIN)</span></td><td><code>POST /api/staff_employees</code></td><td class=>201</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>2</td><td>setup: admin creates the employee record of e2 with a client id</td><td>admin <span class=muted>(ADMIN)</span></td><td><code>POST /api/staff_employees</code></td><td class=>201</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>3</td><td>the clerk opens run 1</td><td>pc <span class=muted>(PAYROLLCLERK)</span></td><td><code>POST /api/payroll_br_payroll_runs</code></td><td class=>201</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>4</td><td>the manager opens run 2</td><td>pm <span class=muted>(PAYROLLMANAGER)</span></td><td><code>POST /api/payroll_br_payroll_runs</code></td><td class=>201</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>5</td><td>the clerk cannot create a run that claims an eSocial status</td><td>pc <span class=muted>(PAYROLLCLERK)</span></td><td><code>POST /api/payroll_br_payroll_runs</code></td><td class=refuse>403 or 422 refusal</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>6</td><td>the clerk reads run 1</td><td>pc <span class=muted>(PAYROLLCLERK)</span></td><td><code>GET /api/payroll_br_payroll_runs/${run1}</code></td><td class=>200</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>7</td><td>an employee cannot read the run</td><td>e1 <span class=muted>(STAFFMEMBER)</span></td><td><code>GET /api/payroll_br_payroll_runs/${run1}</code></td><td class=refuse>403 or 404 refusal</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>8</td><td>the HR manager cannot read the run</td><td>hr <span class=muted>(HRMANAGER)</span></td><td><code>GET /api/payroll_br_payroll_runs/${run1}</code></td><td class=refuse>403 or 404 refusal</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>9</td><td>the clerk drafts the payslip of e1 without the employee link</td><td>pc <span class=muted>(PAYROLLCLERK)</span></td><td><code>POST /api/payroll_br_payslips</code></td><td class=>201</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>10</td><td>the clerk drafts the payslip of e2 in the same run</td><td>pc <span class=muted>(PAYROLLCLERK)</span></td><td><code>POST /api/payroll_br_payslips</code></td><td class=>201</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>11</td><td>a second payslip for e1 in the same run is refused</td><td>pc <span class=muted>(PAYROLLCLERK)</span></td><td><code>POST /api/payroll_br_payslips</code></td><td class=refuse>409 or 422 refusal</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>12</td><td>the clerk cannot create a confidential payslip</td><td>pc <span class=muted>(PAYROLLCLERK)</span></td><td><code>POST /api/payroll_br_payslips</code></td><td class=refuse>403 or 422 refusal</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>13</td><td>the clerk cannot link the employee record (cannot read it)</td><td>pc <span class=muted>(PAYROLLCLERK)</span></td><td><code>PUT /api/payroll_br_payslips/${ps1}</code></td><td class=refuse>422 refusal</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>14</td><td>admin links the employee record to the payslip</td><td>admin <span class=muted>(ADMIN)</span></td><td><code>PUT /api/payroll_br_payslips/${ps1}</code></td><td class=>200</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>15</td><td>the manager reads the employee name through the label lookup</td><td>pm <span class=muted>(PAYROLLMANAGER)</span></td><td><code>GET /api/concepts/_labels?from=payroll-br::Payslip.employee&amp;ids=b2c00000-0000-4000-8000-00000000e001</code></td><td class=>200</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>16</td><td>the HR manager reads the employee record directly</td><td>hr <span class=muted>(HRMANAGER)</span></td><td><code>GET /api/staff_employees/b2c00000-0000-4000-8000-00000000e001</code></td><td class=>200</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>17</td><td>the payroll manager cannot read the employee record directly</td><td>pm <span class=muted>(PAYROLLMANAGER)</span></td><td><code>GET /api/staff_employees/b2c00000-0000-4000-8000-00000000e001</code></td><td class=refuse>403 or 404 refusal</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>18</td><td>the clerk adds the earning item</td><td>pc <span class=muted>(PAYROLLCLERK)</span></td><td><code>POST /api/payroll_br_pay_items</code></td><td class=>201</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>19</td><td>the clerk adds the deduction item</td><td>pc <span class=muted>(PAYROLLCLERK)</span></td><td><code>POST /api/payroll_br_pay_items</code></td><td class=>201</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>20</td><td>the payslip totals 5000 earnings, 550 deductions and 4450 net (rollups, derived net)</td><td>pc <span class=muted>(PAYROLLCLERK)</span></td><td><code>GET /api/payroll_br_payslips/${ps1}</code></td><td class=>200</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>21</td><td>an item with earning and deduction at once is refused</td><td>pc <span class=muted>(PAYROLLCLERK)</span></td><td><code>POST /api/payroll_br_pay_items</code></td><td class=refuse>400 or 422 refusal</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>22</td><td>an item with zero on both sides is refused</td><td>pc <span class=muted>(PAYROLLCLERK)</span></td><td><code>POST /api/payroll_br_pay_items</code></td><td class=refuse>400 or 422 refusal</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>23</td><td>the clerk adds a split item (one side only, positive)</td><td>pc <span class=muted>(PAYROLLCLERK)</span></td><td><code>POST /api/payroll_br_pay_items</code></td><td class=>201</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>24</td><td>F8 trial: the clerk types earnings, deductions and net (ignored or refused)</td><td>pc <span class=muted>(PAYROLLCLERK)</span></td><td><code>PUT /api/payroll_br_payslips/${ps1}</code></td><td class=>200 or 400 or 403 or 422</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>25</td><td>F8 trial: the payslip still totals the items</td><td>pc <span class=muted>(PAYROLLCLERK)</span></td><td><code>GET /api/payroll_br_payslips/${ps1}</code></td><td class=>200</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>26</td><td>the manager changes the amount of the overtime item while the payslip is DRAFT</td><td>pm <span class=muted>(PAYROLLMANAGER)</span></td><td><code>PUT /api/payroll_br_pay_items/${it3}</code></td><td class=>200</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>27</td><td>the totals follow the changed item</td><td>pc <span class=muted>(PAYROLLCLERK)</span></td><td><code>GET /api/payroll_br_payslips/${ps1}</code></td><td class=>200</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>28</td><td>the manager corrects the employee name while the payslip is DRAFT</td><td>pm <span class=muted>(PAYROLLMANAGER)</span></td><td><code>PUT /api/payroll_br_payslips/${ps1}</code></td><td class=>200</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>29</td><td>the manager drafts a confidential payslip</td><td>pm <span class=muted>(PAYROLLMANAGER)</span></td><td><code>POST /api/payroll_br_payslips</code></td><td class=>201</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>30</td><td>the manager adds an item to the confidential payslip</td><td>pm <span class=muted>(PAYROLLMANAGER)</span></td><td><code>POST /api/payroll_br_pay_items</code></td><td class=>201</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>31</td><td>the clerk reads a non-confidential payslip</td><td>pc <span class=muted>(PAYROLLCLERK)</span></td><td><code>GET /api/payroll_br_payslips/${ps1}</code></td><td class=>200</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>32</td><td>the clerk cannot read the confidential payslip</td><td>pc <span class=muted>(PAYROLLCLERK)</span></td><td><code>GET /api/payroll_br_payslips/${psc}</code></td><td class=refuse>403 or 404 refusal</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>33</td><td>the clerk reads an item of a non-confidential payslip</td><td>pc <span class=muted>(PAYROLLCLERK)</span></td><td><code>GET /api/payroll_br_pay_items/${it1}</code></td><td class=>200</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>34</td><td>the clerk cannot read the items of the confidential payslip</td><td>pc <span class=muted>(PAYROLLCLERK)</span></td><td><code>GET /api/payroll_br_pay_items/${itc}</code></td><td class=refuse>403 or 404 refusal</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>35</td><td>the clerk changes the employee name on a draft payslip</td><td>pc <span class=muted>(PAYROLLCLERK)</span></td><td><code>PUT /api/payroll_br_payslips/${ps2}</code></td><td class=>200</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>36</td><td>the clerk cannot mark a draft payslip confidential</td><td>pc <span class=muted>(PAYROLLCLERK)</span></td><td><code>PUT /api/payroll_br_payslips/${ps2}</code></td><td class=refuse>403 or 422 refusal</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>37</td><td>the clerk cannot add an item to the confidential payslip</td><td>pc <span class=muted>(PAYROLLCLERK)</span></td><td><code>POST /api/payroll_br_pay_items</code></td><td class=refuse>403 or 422 refusal</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>38</td><td>the manager changes the amount of the confidential item (flag stays true)</td><td>pm <span class=muted>(PAYROLLMANAGER)</span></td><td><code>PUT /api/payroll_br_pay_items/${itc}</code></td><td class=>200</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>39</td><td>an item of a confidential payslip created without the flag is refused</td><td>pm <span class=muted>(PAYROLLMANAGER)</span></td><td><code>POST /api/payroll_br_pay_items</code></td><td class=refuse>403 or 422 refusal</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>40</td><td>an item of a confidential payslip created with the flag false is refused</td><td>pm <span class=muted>(PAYROLLMANAGER)</span></td><td><code>POST /api/payroll_br_pay_items</code></td><td class=refuse>403 or 422 refusal</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>41</td><td>the flag of an item of a confidential payslip cannot be cleared</td><td>pm <span class=muted>(PAYROLLMANAGER)</span></td><td><code>PUT /api/payroll_br_pay_items/${itc}</code></td><td class=refuse>403 or 422 refusal</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>42</td><td>the manager adds a second item with the flag true to the confidential payslip</td><td>pm <span class=muted>(PAYROLLMANAGER)</span></td><td><code>POST /api/payroll_br_pay_items</code></td><td class=>201</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>43</td><td>the clerk cannot read the second confidential item</td><td>pc <span class=muted>(PAYROLLCLERK)</span></td><td><code>GET /api/payroll_br_pay_items/${itc2}</code></td><td class=refuse>403 or 404 refusal</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>44</td><td>the manager marks the item-less draft payslip confidential</td><td>pm <span class=muted>(PAYROLLMANAGER)</span></td><td><code>PUT /api/payroll_br_payslips/${ps2}</code></td><td class=>200</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>45</td><td>the manager clears the flag again while the payslip has no items</td><td>pm <span class=muted>(PAYROLLMANAGER)</span></td><td><code>PUT /api/payroll_br_payslips/${ps2}</code></td><td class=>200</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>46</td><td>the manager cannot mark a payslip that has items confidential</td><td>pm <span class=muted>(PAYROLLMANAGER)</span></td><td><code>PUT /api/payroll_br_payslips/${ps1}</code></td><td class=refuse>403 or 422 refusal</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>47</td><td>the manager cannot clear the flag of a payslip that has items</td><td>pm <span class=muted>(PAYROLLMANAGER)</span></td><td><code>PUT /api/payroll_br_payslips/${psc}</code></td><td class=refuse>403 or 422 refusal</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>48</td><td>the manager drafts a scratch payslip with no items</td><td>pm <span class=muted>(PAYROLLMANAGER)</span></td><td><code>POST /api/payroll_br_payslips</code></td><td class=>201</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>49</td><td>the clerk cannot delete the confidential DRAFT payslip</td><td>pc <span class=muted>(PAYROLLCLERK)</span></td><td><code>DELETE /api/payroll_br_payslips/${psc}</code></td><td class=refuse>403 or 404 refusal</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>50</td><td>the confidential payslip is still there</td><td>pm <span class=muted>(PAYROLLMANAGER)</span></td><td><code>GET /api/payroll_br_payslips/${psc}</code></td><td class=>200</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>51</td><td>the manager deletes a DRAFT payslip that has no items</td><td>pm <span class=muted>(PAYROLLMANAGER)</span></td><td><code>DELETE /api/payroll_br_payslips/${psd}</code></td><td class=>200 or 204</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>52</td><td>the clerk drafts a scratch payslip in the open run</td><td>pc <span class=muted>(PAYROLLCLERK)</span></td><td><code>POST /api/payroll_br_payslips</code></td><td class=>201</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>53</td><td>the clerk deletes their non-confidential DRAFT payslip that has no items</td><td>pc <span class=muted>(PAYROLLCLERK)</span></td><td><code>DELETE /api/payroll_br_payslips/${psp}</code></td><td class=>200 or 204</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>54</td><td>before the manager flags them e1 lists no items</td><td>e1 <span class=muted>(STAFFMEMBER)</span></td><td><code>GET /api/payroll_br_pay_items</code></td><td class=>200</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>55</td><td>the clerk cannot flag an item as shown to the employee</td><td>pc <span class=muted>(PAYROLLCLERK)</span></td><td><code>PUT /api/payroll_br_pay_items/${it1}</code></td><td class=refuse>403 or 422 refusal</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>56</td><td>the manager flags item 1 as shown to the employee</td><td>pm <span class=muted>(PAYROLLMANAGER)</span></td><td><code>PUT /api/payroll_br_pay_items/${it1}</code></td><td class=>200</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>57</td><td>the manager flags item 2 as shown to the employee</td><td>pm <span class=muted>(PAYROLLMANAGER)</span></td><td><code>PUT /api/payroll_br_pay_items/${it2}</code></td><td class=>200</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>58</td><td>the manager flags item 3 as shown to the employee</td><td>pm <span class=muted>(PAYROLLMANAGER)</span></td><td><code>PUT /api/payroll_br_pay_items/${it3}</code></td><td class=>200</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>59</td><td>while DRAFT e1 cannot read the payslip</td><td>e1 <span class=muted>(STAFFMEMBER)</span></td><td><code>GET /api/payroll_br_payslips/${ps1}</code></td><td class=refuse>403 or 404 refusal</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>60</td><td>the clerk cannot approve the payslip</td><td>pc <span class=muted>(PAYROLLCLERK)</span></td><td><code>PUT /api/payroll_br_payslips/${ps1}</code></td><td class=refuse>403 or 422 refusal</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>61</td><td>the manager approves the payslip</td><td>pm <span class=muted>(PAYROLLMANAGER)</span></td><td><code>PUT /api/payroll_br_payslips/${ps1}</code></td><td class=>200</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>62</td><td>after approval e1 reads the SAME payslip</td><td>e1 <span class=muted>(STAFFMEMBER)</span></td><td><code>GET /api/payroll_br_payslips/${ps1}</code></td><td class=>200</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>63</td><td>e1 lists exactly their own approved payslip</td><td>e1 <span class=muted>(STAFFMEMBER)</span></td><td><code>GET /api/payroll_br_payslips</code></td><td class=>200</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>64</td><td>e1 lists the three items of their payslip (parentField read rule)</td><td>e1 <span class=muted>(STAFFMEMBER)</span></td><td><code>GET /api/payroll_br_pay_items</code></td><td class=>200</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>65</td><td>e1 reads one item of their approved payslip</td><td>e1 <span class=muted>(STAFFMEMBER)</span></td><td><code>GET /api/payroll_br_pay_items/${it1}</code></td><td class=>200</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>66</td><td>e2 cannot read e1&#x27;s payslip</td><td>e2 <span class=muted>(STAFFMEMBER)</span></td><td><code>GET /api/payroll_br_payslips/${ps1}</code></td><td class=refuse>403 or 404 refusal</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>67</td><td>the HR manager cannot read the payslip</td><td>hr <span class=muted>(HRMANAGER)</span></td><td><code>GET /api/payroll_br_payslips/${ps1}</code></td><td class=refuse>403 or 404 refusal</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>68</td><td>a user with no role cannot read the payslip</td><td>plain</td><td><code>GET /api/payroll_br_payslips/${ps1}</code></td><td class=refuse>403 or 404 refusal</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>69</td><td>e2 cannot read e1&#x27;s item</td><td>e2 <span class=muted>(STAFFMEMBER)</span></td><td><code>GET /api/payroll_br_pay_items/${it1}</code></td><td class=refuse>403 or 404 refusal</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>70</td><td>the HR manager cannot read the item</td><td>hr <span class=muted>(HRMANAGER)</span></td><td><code>GET /api/payroll_br_pay_items/${it1}</code></td><td class=refuse>403 or 404 refusal</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>71</td><td>e2 lists no items</td><td>e2 <span class=muted>(STAFFMEMBER)</span></td><td><code>GET /api/payroll_br_pay_items</code></td><td class=>200</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>72</td><td>the HR manager lists no items</td><td>hr <span class=muted>(HRMANAGER)</span></td><td><code>GET /api/payroll_br_pay_items</code></td><td class=>200</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>73</td><td>the HR manager lists no payslips</td><td>hr <span class=muted>(HRMANAGER)</span></td><td><code>GET /api/payroll_br_payslips</code></td><td class=>200</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>74</td><td>e1 cannot change their own payslip</td><td>e1 <span class=muted>(STAFFMEMBER)</span></td><td><code>PUT /api/payroll_br_payslips/${ps1}</code></td><td class=refuse>403 or 404 refusal</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>75</td><td>after approval the clerk cannot add an item</td><td>pc <span class=muted>(PAYROLLCLERK)</span></td><td><code>POST /api/payroll_br_pay_items</code></td><td class=refuse>403 or 404 or 422 refusal</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>76</td><td>after approval the clerk cannot change an item</td><td>pc <span class=muted>(PAYROLLCLERK)</span></td><td><code>PUT /api/payroll_br_pay_items/${it1}</code></td><td class=refuse>403 or 404 or 422 refusal</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>77</td><td>after approval the manager cannot change an item amount</td><td>pm <span class=muted>(PAYROLLMANAGER)</span></td><td><code>PUT /api/payroll_br_pay_items/${it3}</code></td><td class=refuse>403 or 404 or 422 refusal</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>78</td><td>the manager cannot delete an APPROVED payslip that has items (access.delete)</td><td>pm <span class=muted>(PAYROLLMANAGER)</span></td><td><code>DELETE /api/payroll_br_payslips/${ps1}</code></td><td class=refuse>403 refusal</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>79</td><td>the clerk cannot delete an APPROVED payslip</td><td>pc <span class=muted>(PAYROLLCLERK)</span></td><td><code>DELETE /api/payroll_br_payslips/${ps1}</code></td><td class=refuse>403 refusal</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>80</td><td>the employee cannot delete their own approved payslip</td><td>e1 <span class=muted>(STAFFMEMBER)</span></td><td><code>DELETE /api/payroll_br_payslips/${ps1}</code></td><td class=refuse>403 or 404 refusal</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>81</td><td>the manager drafts a payslip with no items in run 2</td><td>pm <span class=muted>(PAYROLLMANAGER)</span></td><td><code>POST /api/payroll_br_payslips</code></td><td class=>201</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>82</td><td>the manager approves the payslip that has no items</td><td>pm <span class=muted>(PAYROLLMANAGER)</span></td><td><code>PUT /api/payroll_br_payslips/${pse}</code></td><td class=>200</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>83</td><td>the manager cannot delete an APPROVED payslip that has no items either (access.delete, not the restrict)</td><td>pm <span class=muted>(PAYROLLMANAGER)</span></td><td><code>DELETE /api/payroll_br_payslips/${pse}</code></td><td class=refuse>403 refusal</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>84</td><td>the approved payslip with no items is still there</td><td>pm <span class=muted>(PAYROLLMANAGER)</span></td><td><code>GET /api/payroll_br_payslips/${pse}</code></td><td class=>200</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>85</td><td>after approval the manager cannot change the employee tax id</td><td>pm <span class=muted>(PAYROLLMANAGER)</span></td><td><code>PUT /api/payroll_br_payslips/${ps1}</code></td><td class=refuse>403 or 422 refusal</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>86</td><td>the clerk cannot approve the run</td><td>pc <span class=muted>(PAYROLLCLERK)</span></td><td><code>PUT /api/payroll_br_payroll_runs/${run1}</code></td><td class=refuse>403 or 422 refusal</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>87</td><td>the manager approves the run</td><td>pm <span class=muted>(PAYROLLMANAGER)</span></td><td><code>PUT /api/payroll_br_payroll_runs/${run1}</code></td><td class=>200</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>88</td><td>the clerk cannot add a payslip to the approved run</td><td>pc <span class=muted>(PAYROLLCLERK)</span></td><td><code>POST /api/payroll_br_payslips</code></td><td class=refuse>403 or 422 refusal</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>89</td><td>the clerk cannot delete a DRAFT payslip of the approved run (parent run rule)</td><td>pc <span class=muted>(PAYROLLCLERK)</span></td><td><code>DELETE /api/payroll_br_payslips/${ps2}</code></td><td class=refuse>403 refusal</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>90</td><td>the manager cannot mark the run paid without a pay date</td><td>pm <span class=muted>(PAYROLLMANAGER)</span></td><td><code>PUT /api/payroll_br_payroll_runs/${run1}</code></td><td class=refuse>400 or 422 refusal</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>91</td><td>the manager marks the run paid with a pay date</td><td>pm <span class=muted>(PAYROLLMANAGER)</span></td><td><code>PUT /api/payroll_br_payroll_runs/${run1}</code></td><td class=>200</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>92</td><td>the manager cannot record ACCEPTED without a receipt</td><td>pm <span class=muted>(PAYROLLMANAGER)</span></td><td><code>PUT /api/payroll_br_payroll_runs/${run1}</code></td><td class=refuse>400 or 422 refusal</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>93</td><td>the manager records the ACCEPTED answer with its receipt</td><td>pm <span class=muted>(PAYROLLMANAGER)</span></td><td><code>PUT /api/payroll_br_payroll_runs/${run1}</code></td><td class=>200</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>94</td><td>the clerk changes the run type of the open run</td><td>pc <span class=muted>(PAYROLLCLERK)</span></td><td><code>PUT /api/payroll_br_payroll_runs/${run2}</code></td><td class=>200</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>95</td><td>the clerk cannot write the eSocial status</td><td>pc <span class=muted>(PAYROLLCLERK)</span></td><td><code>PUT /api/payroll_br_payroll_runs/${run2}</code></td><td class=refuse>403 or 422 refusal</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>96</td><td>the manager records that run 2 was sent</td><td>pm <span class=muted>(PAYROLLMANAGER)</span></td><td><code>PUT /api/payroll_br_payroll_runs/${run2}</code></td><td class=>200</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>97</td><td>the manager opens a scratch run 3</td><td>pm <span class=muted>(PAYROLLMANAGER)</span></td><td><code>POST /api/payroll_br_payroll_runs</code></td><td class=>201</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>98</td><td>the clerk cannot delete the OPEN scratch run</td><td>pc <span class=muted>(PAYROLLCLERK)</span></td><td><code>DELETE /api/payroll_br_payroll_runs/${run3}</code></td><td class=refuse>403 refusal</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>99</td><td>the scratch run is still there after the clerk&#x27;s refused delete</td><td>pm <span class=muted>(PAYROLLMANAGER)</span></td><td><code>GET /api/payroll_br_payroll_runs/${run3}</code></td><td class=>200</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>100</td><td>the manager deletes the OPEN scratch run</td><td>pm <span class=muted>(PAYROLLMANAGER)</span></td><td><code>DELETE /api/payroll_br_payroll_runs/${run3}</code></td><td class=>200 or 204</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>101</td><td>the manager cannot delete the PAID run (access.delete)</td><td>pm <span class=muted>(PAYROLLMANAGER)</span></td><td><code>DELETE /api/payroll_br_payroll_runs/${run1}</code></td><td class=refuse>403 refusal</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>102</td><td>the manager cannot delete an OPEN run that still has a payslip (restrict)</td><td>pm <span class=muted>(PAYROLLMANAGER)</span></td><td><code>DELETE /api/payroll_br_payroll_runs/${run2}</code></td><td class=refuse>409 or 422 refusal</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>103</td><td>run 2 and its payslip are still there</td><td>pm <span class=muted>(PAYROLLMANAGER)</span></td><td><code>GET /api/payroll_br_payroll_runs/${run2}</code></td><td class=>200</td><td><span class=ok>as expected</span></td></tr>
+</table>
+<h2>Demo data: what Mockuper loaded, and what the app counted back</h2>
+<p>65 row(s) in 6 table(s) by 3 identities, 0 refusals. Files: <a href='populate/summary.json'>summary.json</a>, <a href='populate/plan.json'>plan.json</a>, <a href='populate/requests.jsonl'>requests.jsonl</a>, <a href='populate/created.jsonl'>created.jsonl</a>.</p>
+<table><tr><th>route</th><th>table</th><th>created</th><th>count before</th><th>count after</th></tr>
+<tr><td><code>/api/concepts/payroll_br_pay_items</code></td><td>payroll-br__PayItem</td><td>37</td><td>5</td><td class=ok>42</td></tr>
+<tr><td><code>/api/concepts/payroll_br_payroll_runs</code></td><td>payroll-br__PayrollRun</td><td>8</td><td>2</td><td class=ok>10</td></tr>
+<tr><td><code>/api/concepts/payroll_br_payslips</code></td><td>payroll-br__Payslip</td><td>17</td><td>4</td><td class=ok>21</td></tr>
+<tr><td><code>/api/concepts/person_persons</code></td><td>person__Person</td><td>1</td><td>0</td><td class=ok>1</td></tr>
+<tr><td><code>/api/concepts/staff_employees</code></td><td>staff__Employee</td><td>1</td><td>2</td><td class=ok>3</td></tr>
+<tr><td><code>/api/concepts/staff_teams</code></td><td>staff__Team</td><td>1</td><td>0</td><td class=ok>1</td></tr>
+</table>
+<p class=muted>Rows created per identity: admin 3, payrollclerk 35, payrollmanager 27</p>
+<h2>Exposure matrix: what each identity could read</h2><table><tr><th>route</th><th>admin</th><th>demo-admin</th><th>demo-payrollclerk</th><th>demo-payrollmanager</th><th>e1</th><th>e2</th><th>hr</th><th>pc</th><th>plain</th><th>pm</th></tr>
+<tr><td><code>/api/identity_credentials</code></td><td class=refuse>404</td><td class=refuse>404</td><td class=refuse>404</td><td class=refuse>404</td><td class=refuse>404</td><td class=refuse>404</td><td class=refuse>404</td><td class=refuse>404</td><td class=refuse>404</td><td class=refuse>404</td></tr>
+<tr><td><code>/api/identity_password_reset_tokens</code></td><td class=refuse>404</td><td class=refuse>404</td><td class=refuse>404</td><td class=refuse>404</td><td class=refuse>404</td><td class=refuse>404</td><td class=refuse>404</td><td class=refuse>404</td><td class=refuse>404</td><td class=refuse>404</td></tr>
+<tr><td><code>/api/identity_user_mfas</code></td><td class=refuse>404</td><td class=refuse>404</td><td class=refuse>404</td><td class=refuse>404</td><td class=refuse>404</td><td class=refuse>404</td><td class=refuse>404</td><td class=refuse>404</td><td class=refuse>404</td><td class=refuse>404</td></tr>
+<tr><td><code>/api/identity_user_sessions</code></td><td class=refuse>404</td><td class=refuse>404</td><td class=refuse>404</td><td class=refuse>404</td><td class=refuse>404</td><td class=refuse>404</td><td class=refuse>404</td><td class=refuse>404</td><td class=refuse>404</td><td class=refuse>404</td></tr>
+<tr><td><code>credentials</code></td><td class=refuse>400</td><td class=refuse>400</td><td class=refuse>400</td><td class=refuse>400</td><td class=refuse>400</td><td class=refuse>400</td><td class=refuse>400</td><td class=refuse>400</td><td class=refuse>400</td><td class=refuse>400</td></tr>
+<tr><td><code>password_reset_tokens</code></td><td class=refuse>400</td><td class=refuse>400</td><td class=refuse>400</td><td class=refuse>400</td><td class=refuse>400</td><td class=refuse>400</td><td class=refuse>400</td><td class=refuse>400</td><td class=refuse>400</td><td class=refuse>400</td></tr>
+<tr><td><code>payroll_br_pay_items</code></td><td class=ok>200 · 42 row(s)</td><td class=ok>200 · 42 row(s)</td><td class=ok>200 · 40 row(s)</td><td class=ok>200 · 42 row(s)</td><td class=ok>200 · 3 row(s)</td><td class=ok>200 · 0 row(s)</td><td class=ok>200 · 0 row(s)</td><td class=ok>200 · 40 row(s)</td><td class=refuse>403</td><td class=ok>200 · 42 row(s)</td></tr>
+<tr><td><code>payroll_br_payroll_runs</code></td><td class=ok>200 · 10 row(s)</td><td class=ok>200 · 10 row(s)</td><td class=ok>200 · 10 row(s)</td><td class=ok>200 · 10 row(s)</td><td class=ok>200 · 0 row(s)</td><td class=ok>200 · 0 row(s)</td><td class=ok>200 · 0 row(s)</td><td class=ok>200 · 10 row(s)</td><td class=refuse>403</td><td class=ok>200 · 10 row(s)</td></tr>
+<tr><td><code>payroll_br_payslips</code></td><td class=ok>200 · 21 row(s)</td><td class=ok>200 · 21 row(s)</td><td class=ok>200 · 20 row(s)</td><td class=ok>200 · 21 row(s)</td><td class=ok>200 · 1 row(s)</td><td class=ok>200 · 0 row(s)</td><td class=ok>200 · 0 row(s)</td><td class=ok>200 · 20 row(s)</td><td class=refuse>403</td><td class=ok>200 · 21 row(s)</td></tr>
+<tr><td><code>person_person_profiles</code></td><td class=ok>200 · 0 row(s)</td><td class=ok>200 · 0 row(s)</td><td class=ok>200 · 0 row(s)</td><td class=ok>200 · 0 row(s)</td><td class=ok>200 · 0 row(s)</td><td class=ok>200 · 0 row(s)</td><td class=ok>200 · 0 row(s)</td><td class=ok>200 · 0 row(s)</td><td class=refuse>403</td><td class=ok>200 · 0 row(s)</td></tr>
+<tr><td><code>person_persons</code></td><td class=ok>200 · 1 row(s)</td><td class=ok>200 · 1 row(s)</td><td class=ok>200 · 0 row(s)</td><td class=ok>200 · 0 row(s)</td><td class=ok>200 · 0 row(s)</td><td class=ok>200 · 0 row(s)</td><td class=ok>200 · 0 row(s)</td><td class=ok>200 · 0 row(s)</td><td class=refuse>403</td><td class=ok>200 · 0 row(s)</td></tr>
+<tr><td><code>staff_employees</code></td><td class=ok>200 · 3 row(s)</td><td class=ok>200 · 3 row(s)</td><td class=ok>200 · 0 row(s)</td><td class=ok>200 · 0 row(s)</td><td class=ok>200 · 1 row(s)</td><td class=ok>200 · 1 row(s)</td><td class=ok>200 · 3 row(s)</td><td class=ok>200 · 0 row(s)</td><td class=refuse>403</td><td class=ok>200 · 0 row(s)</td></tr>
+<tr><td><code>staff_shifts</code></td><td class=ok>200 · 0 row(s)</td><td class=ok>200 · 0 row(s)</td><td class=ok>200 · 0 row(s)</td><td class=ok>200 · 0 row(s)</td><td class=ok>200 · 0 row(s)</td><td class=ok>200 · 0 row(s)</td><td class=ok>200 · 0 row(s)</td><td class=ok>200 · 0 row(s)</td><td class=refuse>403</td><td class=ok>200 · 0 row(s)</td></tr>
+<tr><td><code>staff_teams</code></td><td class=ok>200 · 1 row(s)</td><td class=ok>200 · 1 row(s)</td><td class=ok>200 · 0 row(s)</td><td class=ok>200 · 0 row(s)</td><td class=ok>200 · 1 row(s)</td><td class=ok>200 · 1 row(s)</td><td class=ok>200 · 1 row(s)</td><td class=ok>200 · 0 row(s)</td><td class=refuse>403</td><td class=ok>200 · 0 row(s)</td></tr>
+<tr><td><code>user_mfas</code></td><td class=refuse>400</td><td class=refuse>400</td><td class=refuse>400</td><td class=refuse>400</td><td class=refuse>400</td><td class=refuse>400</td><td class=refuse>400</td><td class=refuse>400</td><td class=refuse>400</td><td class=refuse>400</td></tr>
+<tr><td><code>user_sessions</code></td><td class=refuse>400</td><td class=refuse>400</td><td class=refuse>400</td><td class=refuse>400</td><td class=refuse>400</td><td class=refuse>400</td><td class=refuse>400</td><td class=refuse>400</td><td class=refuse>400</td><td class=refuse>400</td></tr>
+</table>
+<h2>Model map</h2>
+<p><a href="../../../viewer.html?graph=p%2Fpayroll-br%2F1.0.1%2Fmodel-graph.json&amp;pack=payroll-br">Open the model map</a> · <a href="../../../viewer.html?graph=p%2Fpayroll-br%2F1.0.1%2Fmodel-graph.json&amp;pack=payroll-br&amp;compare=p%2Fpayroll-br%2F1.0.0%2Fmodel-graph.json&amp;compareName=payroll-br%401.0.0">what changed since 1.0.0</a>: this pack's concepts, references, lifecycles and processes, drawn from its own definition (the pack under test is in focus, its dependencies are grey). The comparison lists what a consumer of the older version would break on, and suggests the version increment.</p>
+<h2>Screens per identity</h2>
+<h3>admin <small class=muted>role ADMIN</small></h3><div class=grid>
+<figure><a href='screens/00-admin-home.png'><img loading=lazy src='screens/00-admin-home.png' alt='home'></a><figcaption>home</figcaption></figure>
+<figure><a href='screens/01-admin-Pay-item.png'><img loading=lazy src='screens/01-admin-Pay-item.png' alt='Pay item'></a><figcaption>Pay item · 20 row(s)</figcaption></figure>
+<figure><a href='screens/02-admin-Payroll-run.png'><img loading=lazy src='screens/02-admin-Payroll-run.png' alt='Payroll run'></a><figcaption>Payroll run · 10 row(s)</figcaption></figure>
+<figure><a href='screens/03-admin-Payslip.png'><img loading=lazy src='screens/03-admin-Payslip.png' alt='Payslip'></a><figcaption>Payslip · 20 row(s)</figcaption></figure>
+<figure><a href='screens/04-admin-Person.png'><img loading=lazy src='screens/04-admin-Person.png' alt='Person'></a><figcaption>Person · 1 row(s)</figcaption></figure>
+<figure><a href='screens/05-admin-Person-profile.png'><img loading=lazy src='screens/05-admin-Person-profile.png' alt='Person profile'></a><figcaption>Person profile · 0 row(s)</figcaption></figure>
+<figure><a href='screens/06-admin-Employee.png'><img loading=lazy src='screens/06-admin-Employee.png' alt='Employee'></a><figcaption>Employee · 3 row(s)</figcaption></figure>
+<figure><a href='screens/07-admin-Shift.png'><img loading=lazy src='screens/07-admin-Shift.png' alt='Shift'></a><figcaption>Shift · 0 row(s)</figcaption></figure>
+<figure><a href='screens/08-admin-Team.png'><img loading=lazy src='screens/08-admin-Team.png' alt='Team'></a><figcaption>Team · 1 row(s)</figcaption></figure>
+</div>
+<h3>pm <small class=muted>role PAYROLLMANAGER</small></h3><div class=grid>
+<figure><a href='screens/09-pm-home.png'><img loading=lazy src='screens/09-pm-home.png' alt='home'></a><figcaption>home</figcaption></figure>
+<figure><a href='screens/10-pm-Pay-item.png'><img loading=lazy src='screens/10-pm-Pay-item.png' alt='Pay item'></a><figcaption>Pay item · 20 row(s)</figcaption></figure>
+<figure><a href='screens/11-pm-Payroll-run.png'><img loading=lazy src='screens/11-pm-Payroll-run.png' alt='Payroll run'></a><figcaption>Payroll run · 10 row(s)</figcaption></figure>
+<figure><a href='screens/12-pm-Payslip.png'><img loading=lazy src='screens/12-pm-Payslip.png' alt='Payslip'></a><figcaption>Payslip · 20 row(s)</figcaption></figure>
+<figure><a href='screens/13-pm-Person.png'><img loading=lazy src='screens/13-pm-Person.png' alt='Person'></a><figcaption>Person · 0 row(s)</figcaption></figure>
+<figure><a href='screens/14-pm-Person-profile.png'><img loading=lazy src='screens/14-pm-Person-profile.png' alt='Person profile'></a><figcaption>Person profile · 0 row(s)</figcaption></figure>
+<figure><a href='screens/15-pm-Employee.png'><img loading=lazy src='screens/15-pm-Employee.png' alt='Employee'></a><figcaption>Employee · 0 row(s)</figcaption></figure>
+<figure><a href='screens/16-pm-Shift.png'><img loading=lazy src='screens/16-pm-Shift.png' alt='Shift'></a><figcaption>Shift · 0 row(s)</figcaption></figure>
+<figure><a href='screens/17-pm-Team.png'><img loading=lazy src='screens/17-pm-Team.png' alt='Team'></a><figcaption>Team · 0 row(s)</figcaption></figure>
+</div>
+<h3>pc <small class=muted>role PAYROLLCLERK</small></h3><div class=grid>
+<figure><a href='screens/18-pc-home.png'><img loading=lazy src='screens/18-pc-home.png' alt='home'></a><figcaption>home</figcaption></figure>
+<figure><a href='screens/19-pc-Pay-item.png'><img loading=lazy src='screens/19-pc-Pay-item.png' alt='Pay item'></a><figcaption>Pay item · 20 row(s)</figcaption></figure>
+<figure><a href='screens/20-pc-Payroll-run.png'><img loading=lazy src='screens/20-pc-Payroll-run.png' alt='Payroll run'></a><figcaption>Payroll run · 10 row(s)</figcaption></figure>
+<figure><a href='screens/21-pc-Payslip.png'><img loading=lazy src='screens/21-pc-Payslip.png' alt='Payslip'></a><figcaption>Payslip · 19 row(s)</figcaption></figure>
+<figure><a href='screens/22-pc-Person.png'><img loading=lazy src='screens/22-pc-Person.png' alt='Person'></a><figcaption>Person · 0 row(s)</figcaption></figure>
+<figure><a href='screens/23-pc-Person-profile.png'><img loading=lazy src='screens/23-pc-Person-profile.png' alt='Person profile'></a><figcaption>Person profile · 0 row(s)</figcaption></figure>
+<figure><a href='screens/24-pc-Employee.png'><img loading=lazy src='screens/24-pc-Employee.png' alt='Employee'></a><figcaption>Employee · 0 row(s)</figcaption></figure>
+<figure><a href='screens/25-pc-Shift.png'><img loading=lazy src='screens/25-pc-Shift.png' alt='Shift'></a><figcaption>Shift · 0 row(s)</figcaption></figure>
+<figure><a href='screens/26-pc-Team.png'><img loading=lazy src='screens/26-pc-Team.png' alt='Team'></a><figcaption>Team · 0 row(s)</figcaption></figure>
+</div>
+<h3>e1 <small class=muted>role STAFFMEMBER</small></h3><div class=grid>
+<figure><a href='screens/27-e1-home.png'><img loading=lazy src='screens/27-e1-home.png' alt='home'></a><figcaption>home</figcaption></figure>
+<figure><a href='screens/28-e1-Pay-item.png'><img loading=lazy src='screens/28-e1-Pay-item.png' alt='Pay item'></a><figcaption>Pay item · 2 row(s)</figcaption></figure>
+<figure><a href='screens/29-e1-Payroll-run.png'><img loading=lazy src='screens/29-e1-Payroll-run.png' alt='Payroll run'></a><figcaption>Payroll run · 0 row(s)</figcaption></figure>
+<figure><a href='screens/30-e1-Payslip.png'><img loading=lazy src='screens/30-e1-Payslip.png' alt='Payslip'></a><figcaption>Payslip · 1 row(s)</figcaption></figure>
+<figure><a href='screens/31-e1-Person.png'><img loading=lazy src='screens/31-e1-Person.png' alt='Person'></a><figcaption>Person · 0 row(s)</figcaption></figure>
+<figure><a href='screens/32-e1-Person-profile.png'><img loading=lazy src='screens/32-e1-Person-profile.png' alt='Person profile'></a><figcaption>Person profile · 0 row(s)</figcaption></figure>
+<figure><a href='screens/33-e1-Employee.png'><img loading=lazy src='screens/33-e1-Employee.png' alt='Employee'></a><figcaption>Employee · 1 row(s)</figcaption></figure>
+<figure><a href='screens/34-e1-Shift.png'><img loading=lazy src='screens/34-e1-Shift.png' alt='Shift'></a><figcaption>Shift · 0 row(s)</figcaption></figure>
+<figure><a href='screens/35-e1-Team.png'><img loading=lazy src='screens/35-e1-Team.png' alt='Team'></a><figcaption>Team · 1 row(s)</figcaption></figure>
+</div>
+<h3>e2 <small class=muted>role STAFFMEMBER</small></h3><div class=grid>
+<figure><a href='screens/36-e2-home.png'><img loading=lazy src='screens/36-e2-home.png' alt='home'></a><figcaption>home</figcaption></figure>
+<figure><a href='screens/37-e2-Pay-item.png'><img loading=lazy src='screens/37-e2-Pay-item.png' alt='Pay item'></a><figcaption>Pay item · 0 row(s)</figcaption></figure>
+<figure><a href='screens/38-e2-Payroll-run.png'><img loading=lazy src='screens/38-e2-Payroll-run.png' alt='Payroll run'></a><figcaption>Payroll run · 0 row(s)</figcaption></figure>
+<figure><a href='screens/39-e2-Payslip.png'><img loading=lazy src='screens/39-e2-Payslip.png' alt='Payslip'></a><figcaption>Payslip · 0 row(s)</figcaption></figure>
+<figure><a href='screens/40-e2-Person.png'><img loading=lazy src='screens/40-e2-Person.png' alt='Person'></a><figcaption>Person · 0 row(s)</figcaption></figure>
+<figure><a href='screens/41-e2-Person-profile.png'><img loading=lazy src='screens/41-e2-Person-profile.png' alt='Person profile'></a><figcaption>Person profile · 0 row(s)</figcaption></figure>
+<figure><a href='screens/42-e2-Employee.png'><img loading=lazy src='screens/42-e2-Employee.png' alt='Employee'></a><figcaption>Employee · 1 row(s)</figcaption></figure>
+<figure><a href='screens/43-e2-Shift.png'><img loading=lazy src='screens/43-e2-Shift.png' alt='Shift'></a><figcaption>Shift · 0 row(s)</figcaption></figure>
+<figure><a href='screens/44-e2-Team.png'><img loading=lazy src='screens/44-e2-Team.png' alt='Team'></a><figcaption>Team · 1 row(s)</figcaption></figure>
+</div>
+<h3>hr <small class=muted>role HRMANAGER</small></h3><div class=grid>
+<figure><a href='screens/45-hr-home.png'><img loading=lazy src='screens/45-hr-home.png' alt='home'></a><figcaption>home</figcaption></figure>
+<figure><a href='screens/46-hr-Pay-item.png'><img loading=lazy src='screens/46-hr-Pay-item.png' alt='Pay item'></a><figcaption>Pay item · 0 row(s)</figcaption></figure>
+<figure><a href='screens/47-hr-Payroll-run.png'><img loading=lazy src='screens/47-hr-Payroll-run.png' alt='Payroll run'></a><figcaption>Payroll run · 0 row(s)</figcaption></figure>
+<figure><a href='screens/48-hr-Payslip.png'><img loading=lazy src='screens/48-hr-Payslip.png' alt='Payslip'></a><figcaption>Payslip · 0 row(s)</figcaption></figure>
+<figure><a href='screens/49-hr-Person.png'><img loading=lazy src='screens/49-hr-Person.png' alt='Person'></a><figcaption>Person · 0 row(s)</figcaption></figure>
+<figure><a href='screens/50-hr-Person-profile.png'><img loading=lazy src='screens/50-hr-Person-profile.png' alt='Person profile'></a><figcaption>Person profile · 0 row(s)</figcaption></figure>
+<figure><a href='screens/51-hr-Employee.png'><img loading=lazy src='screens/51-hr-Employee.png' alt='Employee'></a><figcaption>Employee · 3 row(s)</figcaption></figure>
+<figure><a href='screens/52-hr-Shift.png'><img loading=lazy src='screens/52-hr-Shift.png' alt='Shift'></a><figcaption>Shift · 0 row(s)</figcaption></figure>
+<figure><a href='screens/53-hr-Team.png'><img loading=lazy src='screens/53-hr-Team.png' alt='Team'></a><figcaption>Team · 1 row(s)</figcaption></figure>
+</div>
+<h3>plain <small class=muted>role </small></h3><div class=grid>
+<figure><a href='screens/54-plain-home.png'><img loading=lazy src='screens/54-plain-home.png' alt='home'></a><figcaption>home</figcaption></figure>
+</div>
+<h3>demo-admin <small class=muted>role ADMIN</small></h3><div class=grid>
+<figure><a href='screens/55-demo-admin-home.png'><img loading=lazy src='screens/55-demo-admin-home.png' alt='home'></a><figcaption>home</figcaption></figure>
+<figure><a href='screens/56-demo-admin-Pay-item.png'><img loading=lazy src='screens/56-demo-admin-Pay-item.png' alt='Pay item'></a><figcaption>Pay item · 20 row(s)</figcaption></figure>
+<figure><a href='screens/57-demo-admin-Payroll-run.png'><img loading=lazy src='screens/57-demo-admin-Payroll-run.png' alt='Payroll run'></a><figcaption>Payroll run · 10 row(s)</figcaption></figure>
+<figure><a href='screens/58-demo-admin-Payslip.png'><img loading=lazy src='screens/58-demo-admin-Payslip.png' alt='Payslip'></a><figcaption>Payslip · 20 row(s)</figcaption></figure>
+<figure><a href='screens/59-demo-admin-Person.png'><img loading=lazy src='screens/59-demo-admin-Person.png' alt='Person'></a><figcaption>Person · 1 row(s)</figcaption></figure>
+<figure><a href='screens/60-demo-admin-Person-profile.png'><img loading=lazy src='screens/60-demo-admin-Person-profile.png' alt='Person profile'></a><figcaption>Person profile · 0 row(s)</figcaption></figure>
+<figure><a href='screens/61-demo-admin-Employee.png'><img loading=lazy src='screens/61-demo-admin-Employee.png' alt='Employee'></a><figcaption>Employee · 3 row(s)</figcaption></figure>
+<figure><a href='screens/62-demo-admin-Shift.png'><img loading=lazy src='screens/62-demo-admin-Shift.png' alt='Shift'></a><figcaption>Shift · 0 row(s)</figcaption></figure>
+<figure><a href='screens/63-demo-admin-Team.png'><img loading=lazy src='screens/63-demo-admin-Team.png' alt='Team'></a><figcaption>Team · 1 row(s)</figcaption></figure>
+</div>
+<h3>demo-payrollclerk <small class=muted>role PAYROLLCLERK</small></h3><div class=grid>
+<figure><a href='screens/64-demo-payrollclerk-home.png'><img loading=lazy src='screens/64-demo-payrollclerk-home.png' alt='home'></a><figcaption>home</figcaption></figure>
+<figure><a href='screens/65-demo-payrollclerk-Pay-item.png'><img loading=lazy src='screens/65-demo-payrollclerk-Pay-item.png' alt='Pay item'></a><figcaption>Pay item · 20 row(s)</figcaption></figure>
+<figure><a href='screens/66-demo-payrollclerk-Payroll-run.png'><img loading=lazy src='screens/66-demo-payrollclerk-Payroll-run.png' alt='Payroll run'></a><figcaption>Payroll run · 10 row(s)</figcaption></figure>
+<figure><a href='screens/67-demo-payrollclerk-Payslip.png'><img loading=lazy src='screens/67-demo-payrollclerk-Payslip.png' alt='Payslip'></a><figcaption>Payslip · 19 row(s)</figcaption></figure>
+<figure><a href='screens/68-demo-payrollclerk-Person.png'><img loading=lazy src='screens/68-demo-payrollclerk-Person.png' alt='Person'></a><figcaption>Person · 0 row(s)</figcaption></figure>
+<figure><a href='screens/69-demo-payrollclerk-Person-profile.png'><img loading=lazy src='screens/69-demo-payrollclerk-Person-profile.png' alt='Person profile'></a><figcaption>Person profile · 0 row(s)</figcaption></figure>
+<figure><a href='screens/70-demo-payrollclerk-Employee.png'><img loading=lazy src='screens/70-demo-payrollclerk-Employee.png' alt='Employee'></a><figcaption>Employee · 0 row(s)</figcaption></figure>
+<figure><a href='screens/71-demo-payrollclerk-Shift.png'><img loading=lazy src='screens/71-demo-payrollclerk-Shift.png' alt='Shift'></a><figcaption>Shift · 0 row(s)</figcaption></figure>
+<figure><a href='screens/72-demo-payrollclerk-Team.png'><img loading=lazy src='screens/72-demo-payrollclerk-Team.png' alt='Team'></a><figcaption>Team · 0 row(s)</figcaption></figure>
+</div>
+<h3>demo-payrollmanager <small class=muted>role PAYROLLMANAGER</small></h3><div class=grid>
+<figure><a href='screens/73-demo-payrollmanager-home.png'><img loading=lazy src='screens/73-demo-payrollmanager-home.png' alt='home'></a><figcaption>home</figcaption></figure>
+<figure><a href='screens/74-demo-payrollmanager-Pay-item.png'><img loading=lazy src='screens/74-demo-payrollmanager-Pay-item.png' alt='Pay item'></a><figcaption>Pay item · 20 row(s)</figcaption></figure>
+<figure><a href='screens/75-demo-payrollmanager-Payroll-run.png'><img loading=lazy src='screens/75-demo-payrollmanager-Payroll-run.png' alt='Payroll run'></a><figcaption>Payroll run · 10 row(s)</figcaption></figure>
+<figure><a href='screens/76-demo-payrollmanager-Payslip.png'><img loading=lazy src='screens/76-demo-payrollmanager-Payslip.png' alt='Payslip'></a><figcaption>Payslip · 20 row(s)</figcaption></figure>
+<figure><a href='screens/77-demo-payrollmanager-Person.png'><img loading=lazy src='screens/77-demo-payrollmanager-Person.png' alt='Person'></a><figcaption>Person · 0 row(s)</figcaption></figure>
+<figure><a href='screens/78-demo-payrollmanager-Person-profile.png'><img loading=lazy src='screens/78-demo-payrollmanager-Person-profile.png' alt='Person profile'></a><figcaption>Person profile · 0 row(s)</figcaption></figure>
+<figure><a href='screens/79-demo-payrollmanager-Employee.png'><img loading=lazy src='screens/79-demo-payrollmanager-Employee.png' alt='Employee'></a><figcaption>Employee · 0 row(s)</figcaption></figure>
+<figure><a href='screens/80-demo-payrollmanager-Shift.png'><img loading=lazy src='screens/80-demo-payrollmanager-Shift.png' alt='Shift'></a><figcaption>Shift · 0 row(s)</figcaption></figure>
+<figure><a href='screens/81-demo-payrollmanager-Team.png'><img loading=lazy src='screens/81-demo-payrollmanager-Team.png' alt='Team'></a><figcaption>Team · 0 row(s)</figcaption></figure>
+</div>
+<h2>Raw files</h2><ul><li><a href='pack.json'>pack.json</a></li><li><a href='evidence.json'>evidence.json</a></li><li><a href='probe-plan.json'>probe-plan.json</a></li><li><a href='exposure-matrix.json'>exposure-matrix.json</a></li><li><a href='test-verdict.json'>test-verdict.json</a></li><li><a href='model-graph.json'>model-graph.json</a></li><li><a href='seeds.json'>seeds.json</a></li></ul>
+<h2>Seeds</h2>
+<p>Demo data the pack ships for Mockuper: <a href='demo/identities.json'>identities.json</a>, <a href='demo/mockuper.yaml'>mockuper.yaml</a> (and 14 cached answer file(s), not published).</p>
+<p class=muted>The list of demo files is in <a href='seeds.json'>seeds.json</a>.</p>
+</main></html>

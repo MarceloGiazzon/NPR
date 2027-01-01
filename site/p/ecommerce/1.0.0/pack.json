@@ -1,0 +1,889 @@
+{
+  "$schema": "../../schemas/pack.schema.json",
+  "dslVersion": "3.0.0",
+  "pack": "ecommerce",
+  "version": "1.0.0",
+  "namespace": "com.npdev.ecommerce",
+  "description": "An online store: the listings, the shoppers' carts and the orders placed. A shopManager keeps the store listings, reads every cart and cart item, marks a checked-out cart as paid and records each online order, moving it from placed to packed, shipped and delivered (or cancelled); a shopper reads every listing, fills their own carts with items and checks them out, seeing and changing only their own carts and cart items (a paid cart is locked for the shopper), and reads only the online orders that carry their login (customerUserId, copied by the shopManager). A listing's sale price is not above its price, a checked-out cart carries a recipient and an address and an order's total is not below its items total. A listing may point at the products pack's product and an order at the sales pack's order, the payments pack's payment and the shipping pack's shipment. The value of orders per status is a query, never typed in. ADMIN reaches everything.",
+  "category": "other",
+  "author": "NPDev",
+  "metadata": {
+    "summary": "The shop window and the order desk of an online store. The manager publishes the listings; shoppers fill a cart, give the delivery details and check out; once the payment is confirmed the manager records the order and takes it through packing, shipping and delivery, while each shopper sees only their own carts and orders.",
+    "reviewNotes": [
+      "Say whether a cart item must take its price from the listing (today the shopper types the unit price on each item and nothing compares it with the listing or with the cart's items total).",
+      "Say whether adding an item must check and reduce stock (today nothing counts stock: the inventory pack is not linked).",
+      "Say whether marking a cart paid must create the online order, the payment and the shipment (today the manager records the order and links the sales order, payment and shipment by hand).",
+      "Say whether the items of a paid cart must stop changing (today the shopper can still edit them: an item cannot see its cart's status).",
+      "The shopper's login is copied onto each order by the manager: say whether that is acceptable (today yes; nothing compares it with the cart's owner).",
+      "Say whether a shopper should see unpublished listings (today every listing is readable, drafts included, and 'published' is only a flag).",
+      "Say whether a shopper should see the sales order, payment and shipment labels on an order (today they are blank, because those packs show their records only to their own roles)."
+    ]
+  },
+  "packs": [
+    {
+      "pack": "products",
+      "version": "^2.0"
+    },
+    {
+      "pack": "sales",
+      "version": "^3.0"
+    },
+    {
+      "pack": "payments",
+      "version": "^1.0"
+    },
+    {
+      "pack": "shipping",
+      "version": "^1.0"
+    }
+  ],
+  "concepts": [
+    {
+      "name": "StoreListing",
+      "truthLevel": "T2",
+      "ui": {
+        "label": "Store listing"
+      },
+      "fields": [
+        {
+          "name": "code",
+          "type": "string",
+          "required": true,
+          "unique": true,
+          "maxLength": 30,
+          "ui": {
+            "label": "Code"
+          }
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": true,
+          "maxLength": 160,
+          "ui": {
+            "label": "Title"
+          }
+        },
+        {
+          "name": "price",
+          "type": "decimal",
+          "required": true,
+          "precision": 16,
+          "scale": 2,
+          "min": 0,
+          "ui": {
+            "label": "Price"
+          }
+        },
+        {
+          "name": "salePrice",
+          "type": "decimal",
+          "precision": 16,
+          "scale": 2,
+          "min": 0,
+          "ui": {
+            "label": "Sale price"
+          }
+        },
+        {
+          "name": "maxPerOrder",
+          "type": "integer",
+          "default": 10,
+          "min": 1,
+          "ui": {
+            "label": "Maximum per order"
+          }
+        },
+        {
+          "name": "product",
+          "type": "reference",
+          "reference": {
+            "target": "products::Product",
+            "displayField": "name",
+            "onDelete": "restrict"
+          },
+          "ui": {
+            "label": "Product record"
+          }
+        },
+        {
+          "name": "published",
+          "type": "boolean",
+          "default": true,
+          "ui": {
+            "label": "Published"
+          }
+        }
+      ],
+      "invariants": [
+        {
+          "name": "ListingSaleNotAbovePrice",
+          "expr": "salePrice == null || salePrice <= price"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "idx_ecommerce_storelisting_product",
+          "fields": [
+            "product"
+          ]
+        }
+      ],
+      "access": {
+        "read": "$user.roles.contains('ADMIN') || $user.roles.contains(role('shopManager')) || $user.roles.contains(role('shopper'))",
+        "write": "$user.roles.contains('ADMIN') || $user.roles.contains(role('shopManager'))"
+      }
+    },
+    {
+      "name": "Cart",
+      "truthLevel": "T2",
+      "ui": {
+        "label": "Cart"
+      },
+      "fields": [
+        {
+          "name": "cartLabel",
+          "type": "string",
+          "required": true,
+          "maxLength": 60,
+          "ui": {
+            "label": "Cart name"
+          }
+        },
+        {
+          "name": "recipientName",
+          "type": "string",
+          "maxLength": 160,
+          "ui": {
+            "label": "Recipient name"
+          }
+        },
+        {
+          "name": "addressLine",
+          "type": "string",
+          "maxLength": 200,
+          "ui": {
+            "label": "Address"
+          }
+        },
+        {
+          "name": "city",
+          "type": "string",
+          "maxLength": 100,
+          "ui": {
+            "label": "City"
+          }
+        },
+        {
+          "name": "uf",
+          "type": "enum",
+          "enumValues": [
+            "AC",
+            "AL",
+            "AP",
+            "AM",
+            "BA",
+            "CE",
+            "DF",
+            "ES",
+            "GO",
+            "MA",
+            "MT",
+            "MS",
+            "MG",
+            "PA",
+            "PB",
+            "PR",
+            "PE",
+            "PI",
+            "RJ",
+            "RN",
+            "RS",
+            "RO",
+            "RR",
+            "SC",
+            "SP",
+            "SE",
+            "TO"
+          ],
+          "ui": {
+            "label": "State (UF)"
+          }
+        },
+        {
+          "name": "postalCode",
+          "type": "string",
+          "maxLength": 9,
+          "ui": {
+            "label": "Postal code"
+          }
+        },
+        {
+          "name": "shippingMethod",
+          "type": "enum",
+          "required": true,
+          "enumValues": [
+            "STANDARD",
+            "EXPRESS",
+            "PICKUP"
+          ],
+          "default": "STANDARD",
+          "ui": {
+            "label": "Shipping method"
+          }
+        },
+        {
+          "name": "paymentKind",
+          "type": "enum",
+          "required": true,
+          "enumValues": [
+            "PIX",
+            "CARD",
+            "BOLETO"
+          ],
+          "default": "PIX",
+          "ui": {
+            "label": "Payment kind"
+          }
+        },
+        {
+          "name": "itemsTotal",
+          "type": "decimal",
+          "precision": 16,
+          "scale": 2,
+          "default": 0.0,
+          "min": 0,
+          "ui": {
+            "label": "Items total"
+          }
+        },
+        {
+          "name": "shippingFee",
+          "type": "decimal",
+          "precision": 16,
+          "scale": 2,
+          "default": 0.0,
+          "min": 0,
+          "ui": {
+            "label": "Shipping fee"
+          }
+        },
+        {
+          "name": "couponCode",
+          "type": "string",
+          "maxLength": 30,
+          "ui": {
+            "label": "Coupon code"
+          }
+        },
+        {
+          "name": "ownerId",
+          "type": "string",
+          "maxLength": 255,
+          "defaultExpression": "$user.id",
+          "ui": {
+            "label": "Owner"
+          }
+        },
+        {
+          "name": "status",
+          "type": "enum",
+          "required": true,
+          "enumValues": [
+            "OPEN",
+            "CHECKED_OUT",
+            "PAID",
+            "ABANDONED"
+          ],
+          "default": "OPEN",
+          "ui": {
+            "label": "Status"
+          }
+        }
+      ],
+      "invariants": [
+        {
+          "name": "CheckedOutCartNeedsDelivery",
+          "expr": "status == 'OPEN' || status == 'ABANDONED' || (recipientName != null && addressLine != null)"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "idx_ecommerce_cart_ownerid",
+          "fields": [
+            "ownerId"
+          ]
+        },
+        {
+          "name": "idx_ecommerce_cart_status",
+          "fields": [
+            "status"
+          ]
+        }
+      ],
+      "access": {
+        "read": "$user.roles.contains('ADMIN') || $user.roles.contains(role('shopManager')) || $user.roles.contains(role('shopper')) && ownerId == $user.id",
+        "write": "$user.roles.contains('ADMIN') || $user.roles.contains(role('shopManager')) || $user.roles.contains(role('shopper')) && ownerId == $user.id && status != 'PAID' || $user.roles.contains(role('shopper')) && ownerId == null && status != 'PAID'"
+      },
+      "lifecycle": {
+        "statusField": "status",
+        "states": [
+          {
+            "value": "OPEN",
+            "label": "Open",
+            "initial": true
+          },
+          {
+            "value": "CHECKED_OUT",
+            "label": "Checked out"
+          },
+          {
+            "value": "PAID",
+            "label": "Paid",
+            "terminal": true
+          },
+          {
+            "value": "ABANDONED",
+            "label": "Abandoned",
+            "terminal": true
+          }
+        ],
+        "transitions": [
+          {
+            "from": "OPEN",
+            "to": "CHECKED_OUT",
+            "event": "CartCheckedOut",
+            "actionLabel": "Check out"
+          },
+          {
+            "from": "CHECKED_OUT",
+            "to": "PAID",
+            "event": "CartPaid",
+            "actionLabel": "Mark paid",
+            "guard": "$user.roles.contains('ADMIN') || $user.roles.contains(role('shopManager'))"
+          },
+          {
+            "from": "OPEN",
+            "to": "ABANDONED",
+            "event": "OpenCartAbandoned",
+            "actionLabel": "Abandon"
+          },
+          {
+            "from": "CHECKED_OUT",
+            "to": "ABANDONED",
+            "event": "CheckedOutCartAbandoned",
+            "actionLabel": "Abandon"
+          }
+        ]
+      }
+    },
+    {
+      "name": "CartItem",
+      "truthLevel": "T2",
+      "ui": {
+        "label": "Cart item"
+      },
+      "fields": [
+        {
+          "name": "cart",
+          "type": "reference",
+          "required": true,
+          "reference": {
+            "target": "ecommerce::Cart",
+            "displayField": "cartLabel",
+            "onDelete": "cascade"
+          },
+          "ui": {
+            "label": "Cart"
+          }
+        },
+        {
+          "name": "listing",
+          "type": "reference",
+          "required": true,
+          "reference": {
+            "target": "ecommerce::StoreListing",
+            "displayField": "title",
+            "onDelete": "restrict"
+          },
+          "ui": {
+            "label": "Listing"
+          }
+        },
+        {
+          "name": "quantity",
+          "type": "integer",
+          "required": true,
+          "default": 1,
+          "min": 1,
+          "ui": {
+            "label": "Quantity"
+          }
+        },
+        {
+          "name": "unitPrice",
+          "type": "decimal",
+          "required": true,
+          "precision": 16,
+          "scale": 2,
+          "min": 0,
+          "ui": {
+            "label": "Unit price"
+          }
+        },
+        {
+          "name": "note",
+          "type": "string",
+          "maxLength": 200,
+          "ui": {
+            "label": "Note"
+          }
+        },
+        {
+          "name": "ownerId",
+          "type": "string",
+          "maxLength": 255,
+          "defaultExpression": "$user.id",
+          "ui": {
+            "label": "Owner"
+          }
+        }
+      ],
+      "indexes": [
+        {
+          "name": "idx_ecommerce_cartitem_cart",
+          "fields": [
+            "cart"
+          ]
+        },
+        {
+          "name": "idx_ecommerce_cartitem_listing",
+          "fields": [
+            "listing"
+          ]
+        },
+        {
+          "name": "idx_ecommerce_cartitem_ownerid",
+          "fields": [
+            "ownerId"
+          ]
+        }
+      ],
+      "access": {
+        "read": "$user.roles.contains('ADMIN') || $user.roles.contains(role('shopManager')) || $user.roles.contains(role('shopper')) && ownerId == $user.id",
+        "write": "$user.roles.contains('ADMIN') || $user.roles.contains(role('shopManager')) || $user.roles.contains(role('shopper')) && ownerId == $user.id && parentField('cart', 'ownerId') == $user.id || $user.roles.contains(role('shopper')) && ownerId == null && parentField('cart', 'ownerId') == $user.id"
+      }
+    },
+    {
+      "name": "OnlineOrder",
+      "truthLevel": "T2",
+      "ui": {
+        "label": "Online order"
+      },
+      "fields": [
+        {
+          "name": "orderNumber",
+          "type": "string",
+          "required": true,
+          "unique": true,
+          "maxLength": 40,
+          "ui": {
+            "label": "Order number"
+          }
+        },
+        {
+          "name": "cart",
+          "type": "reference",
+          "reference": {
+            "target": "ecommerce::Cart",
+            "displayField": "cartLabel",
+            "onDelete": "restrict"
+          },
+          "ui": {
+            "label": "Cart"
+          }
+        },
+        {
+          "name": "customerName",
+          "type": "string",
+          "required": true,
+          "maxLength": 160,
+          "ui": {
+            "label": "Customer name"
+          }
+        },
+        {
+          "name": "customerUserId",
+          "type": "string",
+          "maxLength": 255,
+          "ui": {
+            "label": "Customer login"
+          }
+        },
+        {
+          "name": "itemsTotal",
+          "type": "decimal",
+          "required": true,
+          "precision": 16,
+          "scale": 2,
+          "min": 0,
+          "ui": {
+            "label": "Items total"
+          }
+        },
+        {
+          "name": "shippingFee",
+          "type": "decimal",
+          "precision": 16,
+          "scale": 2,
+          "default": 0.0,
+          "min": 0,
+          "ui": {
+            "label": "Shipping fee"
+          }
+        },
+        {
+          "name": "orderTotal",
+          "type": "decimal",
+          "required": true,
+          "precision": 16,
+          "scale": 2,
+          "min": 0,
+          "ui": {
+            "label": "Order total"
+          }
+        },
+        {
+          "name": "placedOn",
+          "type": "date",
+          "required": true,
+          "ui": {
+            "label": "Placed on"
+          }
+        },
+        {
+          "name": "trackingCode",
+          "type": "string",
+          "maxLength": 60,
+          "ui": {
+            "label": "Tracking code"
+          }
+        },
+        {
+          "name": "salesOrder",
+          "type": "reference",
+          "reference": {
+            "target": "sales::SalesOrder",
+            "displayField": "orderNumber",
+            "onDelete": "restrict"
+          },
+          "ui": {
+            "label": "Sales order"
+          }
+        },
+        {
+          "name": "payment",
+          "type": "reference",
+          "reference": {
+            "target": "payments::Payment",
+            "displayField": "reference",
+            "onDelete": "restrict"
+          },
+          "ui": {
+            "label": "Payment"
+          }
+        },
+        {
+          "name": "shipment",
+          "type": "reference",
+          "reference": {
+            "target": "shipping::Shipment",
+            "displayField": "shipmentNumber",
+            "onDelete": "restrict"
+          },
+          "ui": {
+            "label": "Shipment"
+          }
+        },
+        {
+          "name": "status",
+          "type": "enum",
+          "required": true,
+          "enumValues": [
+            "PLACED",
+            "PACKED",
+            "SHIPPED",
+            "DELIVERED",
+            "CANCELLED"
+          ],
+          "default": "PLACED",
+          "ui": {
+            "label": "Status"
+          }
+        }
+      ],
+      "invariants": [
+        {
+          "name": "OrderTotalCoversItems",
+          "expr": "orderTotal >= itemsTotal"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "idx_ecommerce_onlineorder_cart",
+          "fields": [
+            "cart"
+          ]
+        },
+        {
+          "name": "idx_ecommerce_onlineorder_customeruserid",
+          "fields": [
+            "customerUserId"
+          ]
+        },
+        {
+          "name": "idx_ecommerce_onlineorder_salesorder",
+          "fields": [
+            "salesOrder"
+          ]
+        },
+        {
+          "name": "idx_ecommerce_onlineorder_payment",
+          "fields": [
+            "payment"
+          ]
+        },
+        {
+          "name": "idx_ecommerce_onlineorder_shipment",
+          "fields": [
+            "shipment"
+          ]
+        },
+        {
+          "name": "idx_ecommerce_onlineorder_status",
+          "fields": [
+            "status"
+          ]
+        }
+      ],
+      "access": {
+        "read": "$user.roles.contains('ADMIN') || $user.roles.contains(role('shopManager')) || $user.roles.contains(role('shopper')) && customerUserId == $user.id",
+        "write": "$user.roles.contains('ADMIN') || $user.roles.contains(role('shopManager'))"
+      },
+      "lifecycle": {
+        "statusField": "status",
+        "states": [
+          {
+            "value": "PLACED",
+            "label": "Placed",
+            "initial": true
+          },
+          {
+            "value": "PACKED",
+            "label": "Packed"
+          },
+          {
+            "value": "SHIPPED",
+            "label": "Shipped"
+          },
+          {
+            "value": "DELIVERED",
+            "label": "Delivered",
+            "terminal": true
+          },
+          {
+            "value": "CANCELLED",
+            "label": "Cancelled",
+            "terminal": true
+          }
+        ],
+        "transitions": [
+          {
+            "from": "PLACED",
+            "to": "PACKED",
+            "event": "OnlineOrderPacked",
+            "actionLabel": "Pack",
+            "guard": "$user.roles.contains('ADMIN') || $user.roles.contains(role('shopManager'))"
+          },
+          {
+            "from": "PACKED",
+            "to": "SHIPPED",
+            "event": "OnlineOrderShipped",
+            "actionLabel": "Ship",
+            "guard": "$user.roles.contains('ADMIN') || $user.roles.contains(role('shopManager'))"
+          },
+          {
+            "from": "SHIPPED",
+            "to": "DELIVERED",
+            "event": "OnlineOrderDelivered",
+            "actionLabel": "Mark delivered",
+            "guard": "$user.roles.contains('ADMIN') || $user.roles.contains(role('shopManager'))"
+          },
+          {
+            "from": "PLACED",
+            "to": "CANCELLED",
+            "event": "PlacedOrderCancelled",
+            "actionLabel": "Cancel",
+            "guard": "$user.roles.contains('ADMIN') || $user.roles.contains(role('shopManager'))"
+          },
+          {
+            "from": "PACKED",
+            "to": "CANCELLED",
+            "event": "PackedOrderCancelled",
+            "actionLabel": "Cancel",
+            "guard": "$user.roles.contains('ADMIN') || $user.roles.contains(role('shopManager'))"
+          }
+        ]
+      }
+    }
+  ],
+  "events": [
+    {
+      "name": "CartCheckedOut",
+      "payload": [
+        "cartLabel",
+        "itemsTotal"
+      ]
+    },
+    {
+      "name": "CartPaid",
+      "payload": [
+        "cartLabel",
+        "itemsTotal"
+      ]
+    },
+    {
+      "name": "OpenCartAbandoned",
+      "payload": [
+        "cartLabel",
+        "itemsTotal"
+      ]
+    },
+    {
+      "name": "CheckedOutCartAbandoned",
+      "payload": [
+        "cartLabel",
+        "itemsTotal"
+      ]
+    },
+    {
+      "name": "OnlineOrderPacked",
+      "payload": [
+        "orderNumber",
+        "orderTotal"
+      ]
+    },
+    {
+      "name": "OnlineOrderShipped",
+      "payload": [
+        "orderNumber",
+        "orderTotal"
+      ]
+    },
+    {
+      "name": "OnlineOrderDelivered",
+      "payload": [
+        "orderNumber",
+        "orderTotal"
+      ]
+    },
+    {
+      "name": "PlacedOrderCancelled",
+      "payload": [
+        "orderNumber",
+        "orderTotal"
+      ]
+    },
+    {
+      "name": "PackedOrderCancelled",
+      "payload": [
+        "orderNumber",
+        "orderTotal"
+      ]
+    }
+  ],
+  "queries": [
+    {
+      "name": "OnlineOrdersPlaced",
+      "concept": "OnlineOrder",
+      "where": "status == 'PLACED'"
+    },
+    {
+      "name": "CartsOpen",
+      "concept": "Cart",
+      "where": "status == 'OPEN'"
+    },
+    {
+      "name": "OrderValueByStatus",
+      "concept": "OnlineOrder",
+      "groupBy": [
+        "status"
+      ],
+      "aggregates": [
+        {
+          "name": "orderValue",
+          "fn": "sum",
+          "field": "orderTotal"
+        },
+        {
+          "name": "orders",
+          "fn": "count"
+        }
+      ]
+    }
+  ],
+  "screens": [
+    {
+      "name": "ecommerce-store-listing-list",
+      "kind": "list",
+      "concept": "StoreListing",
+      "columns": [
+        "code",
+        "title",
+        "price",
+        "salePrice",
+        "maxPerOrder",
+        "published"
+      ]
+    },
+    {
+      "name": "ecommerce-cart-list",
+      "kind": "list",
+      "concept": "Cart",
+      "columns": [
+        "cartLabel",
+        "recipientName",
+        "shippingMethod",
+        "itemsTotal",
+        "shippingFee",
+        "status",
+        "ownerId"
+      ]
+    },
+    {
+      "name": "ecommerce-cart-item-list",
+      "kind": "list",
+      "concept": "CartItem",
+      "columns": [
+        "cart",
+        "listing",
+        "quantity",
+        "unitPrice",
+        "ownerId"
+      ]
+    },
+    {
+      "name": "ecommerce-online-order-list",
+      "kind": "list",
+      "concept": "OnlineOrder",
+      "columns": [
+        "orderNumber",
+        "customerName",
+        "itemsTotal",
+        "orderTotal",
+        "placedOn",
+        "status"
+      ]
+    }
+  ]
+}

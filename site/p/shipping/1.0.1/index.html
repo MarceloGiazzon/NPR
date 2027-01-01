@@ -1,0 +1,200 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'>
+<title>shipping@1.0.1 — promotion evidence</title><style>
+:root{color-scheme:light dark;--fg:#1d1d1f;--muted:#6e6e73;--line:#d2d2d7;--bg:#fff;--card:#f5f5f7;--ok:#1a7f37;--bad:#c62828;--refuse:#8250df}
+@media (prefers-color-scheme:dark){:root{--fg:#f5f5f7;--muted:#a1a1a6;--line:#3a3a3c;--bg:#161618;--card:#1f1f22;--ok:#3fb950;--bad:#ff7b72;--refuse:#bc8cff}}
+body{font:14px/1.5 system-ui,sans-serif;margin:0;background:var(--bg);color:var(--fg)}
+main{max-width:1200px;margin:0 auto;padding:2rem 1.5rem 4rem}
+h1{font-size:1.6rem;margin:0 0 .25rem}h2{font-size:1.15rem;margin:2.5rem 0 .75rem;border-bottom:1px solid var(--line);padding-bottom:.3rem}
+.muted{color:var(--muted)}.lead{font-size:1.05rem;background:var(--card);border-radius:10px;padding:.9rem 1.1rem;margin:1rem 0}
+table{border-collapse:collapse;width:100%;font-size:13px}th,td{text-align:left;padding:.35rem .5rem;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600}code{font:12px ui-monospace,monospace}
+.ok{color:var(--ok);font-weight:600}.bad{color:var(--bad);font-weight:600}.refuse{color:var(--refuse)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1rem}
+figure{margin:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--card)}
+img{width:100%;display:block}figcaption{padding:.4rem .7rem;font-size:12px}
+</style><main>
+<h1>shipping@1.0.1</h1>
+<div class=muted>rung <b>browsed</b> · test run 20261204-014809</div>
+<p class=muted><a href='../../../index.html'>All packs</a> · versions: <b>1.0.1</b></p><p>Depends on: inventory <span class=muted>^3.0</span> <span class=muted>(not on this site)</span>, contacts <span class=muted>^2.0</span> <span class=muted>(not on this site)</span>.</p>
+<p>NPDev shipping pack: carriers (satellites of contacts::Organization), shipments with dispatch and delivery lifecycle, cargo manifests and manifest lines. Line weight is derived from package count times unit weight and manifest totals are derived by query, never typed in. Once a manifest reaches COMPLETED or CANCELLED, its lines are locked against edits via parentField(). &#x27;shippingManager&#x27; maintains carriers, shipments and manifests; &#x27;dispatcher&#x27; manages shipments, manifests and lines; &#x27;carrierAgent&#x27; reads shipping records and updates shipment status. Bind logical roles via provides.roleBindings { &quot;shippingManager&quot;: ..., &quot;dispatcher&quot;: ..., &quot;carrierAgent&quot;: ... } and grant concept permissions in the importing app&#x27;s roles[]. Depends on inventory@^3.0 and contacts@^2.0.</p>
+<div class=lead>15/15 probe steps passed · 5/5 expected refusals held · demo data: 42 row(s) in 7 table(s) by 3 identities, 0 refusals · 20 route(s) read as 8 identities, 0 violation(s) · 92 screenshot(s) for 8 identities</div>
+<p class=muted>Each probe step below declared, before the run, who acts and what status the app must answer; the result column is what the running app answered. A step expecting 4xx is a refusal the pack's rules must hold.</p>
+<h2>Ladder</h2><table><tr><th>step</th><th>result</th><th>seconds</th><th>detail</th></tr>
+<tr><td>static</td><td class=ok>pass</td><td>0.03</td><td></td></tr>
+<tr><td>compose</td><td class=ok>pass</td><td>4.73</td><td>with products, inventory, contacts</td></tr>
+<tr><td>access-lint</td><td class=ok>pass</td><td>0.02</td><td>1 warning(s)</td></tr>
+<tr><td>model-map</td><td class=ok>pass</td><td>0.39</td><td>12 concept(s) drawn</td></tr>
+<tr><td>behavior-probes</td><td class=ok>pass</td><td>208.16</td><td>1 probe file(s), 15 step(s)</td></tr>
+<tr><td>populate</td><td class=ok>pass</td><td>144.2</td><td>42 row(s) in 7 table(s) by 3 identities, 0 refusals</td></tr>
+<tr><td>exposure-matrix</td><td class=ok>pass</td><td>136.3</td><td>12 concept route(s) read as 8 identities, no role reads a system concept</td></tr>
+<tr><td>screens</td><td class=ok>pass</td><td>146.08</td><td>92 screenshot(s) for 8 identities</td></tr>
+</table>
+<p class=muted>Warnings (not blocking):</p><ul><li>ManifestLine.access.delete - the parentField rule in access.write is not consulted when Manifest is deleted (onDelete cascade: the database deletes the ManifestLine rows) - guard Manifest with access.delete, or use onDelete restrict</li></ul>
+<h2>Probes: expected before, observed during the run</h2>
+<table><tr><th>#</th><th>step</th><th>as</th><th>request</th><th>expected</th><th>result</th></tr>
+<tr><td>1</td><td>admin creates carrier organization fixture</td><td>admin <span class=muted>(ADMIN)</span></td><td><code>POST /api/contacts_organizations</code></td><td class=>201</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>2</td><td>admin creates recipient organization fixture</td><td>admin <span class=muted>(ADMIN)</span></td><td><code>POST /api/contacts_organizations</code></td><td class=>201</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>3</td><td>dispatcher cannot create carrier</td><td>disp <span class=muted>(DISPATCHER)</span></td><td><code>POST /api/shipping_carriers</code></td><td class=refuse>403 or 422 refusal</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>4</td><td>manager creates carrier</td><td>mgr <span class=muted>(SHIPPINGMANAGER)</span></td><td><code>POST /api/shipping_carriers</code></td><td class=>201</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>5</td><td>dispatcher creates draft shipment</td><td>disp <span class=muted>(DISPATCHER)</span></td><td><code>POST /api/shipping_shipments</code></td><td class=>201</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>6</td><td>refused negative weight shipment</td><td>disp <span class=muted>(DISPATCHER)</span></td><td><code>POST /api/shipping_shipments</code></td><td class=refuse>400 or 422 refusal</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>7</td><td>dispatcher moves shipment to READY then dispatches with carrier</td><td>disp <span class=muted>(DISPATCHER)</span></td><td><code>PUT /api/shipping_shipments/${shipmentId}</code></td><td class=>200</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>8</td><td>agent dispatches and delivers shipment</td><td>agent <span class=muted>(CARRIERAGENT)</span></td><td><code>PUT /api/shipping_shipments/${shipmentId}</code></td><td class=>200</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>9</td><td>dispatcher creates manifest and line checking derived weight</td><td>disp <span class=muted>(DISPATCHER)</span></td><td><code>POST /api/shipping_manifests</code></td><td class=>201</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>10</td><td>dispatcher adds manifest line with derived lineWeightKg</td><td>disp <span class=muted>(DISPATCHER)</span></td><td><code>POST /api/shipping_manifest_lines</code></td><td class=>201</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>11</td><td>agent cannot write manifest</td><td>agent <span class=muted>(CARRIERAGENT)</span></td><td><code>PUT /api/shipping_manifests/${manifestId}</code></td><td class=refuse>403 or 422 refusal</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>12</td><td>dispatcher dispatches and completes manifest locking its lines</td><td>disp <span class=muted>(DISPATCHER)</span></td><td><code>PUT /api/shipping_manifests/${manifestId}</code></td><td class=>200</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>13</td><td>dispatcher completes manifest</td><td>disp <span class=muted>(DISPATCHER)</span></td><td><code>PUT /api/shipping_manifests/${manifestId}</code></td><td class=>200</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>14</td><td>editing line on COMPLETED manifest is refused</td><td>disp <span class=muted>(DISPATCHER)</span></td><td><code>PUT /api/shipping_manifest_lines/${lineId}</code></td><td class=refuse>403 or 422 refusal</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>15</td><td>plain user cannot list shipments</td><td>plain</td><td><code>GET /api/shipping_shipments</code></td><td class=refuse>403 or 404 refusal</td><td><span class=ok>as expected</span></td></tr>
+</table>
+<h2>Demo data: what Mockuper loaded, and what the app counted back</h2>
+<p>42 row(s) in 7 table(s) by 3 identities, 0 refusals. Files: <a href='populate/summary.json'>summary.json</a>, <a href='populate/plan.json'>plan.json</a>, <a href='populate/requests.jsonl'>requests.jsonl</a>, <a href='populate/created.jsonl'>created.jsonl</a>.</p>
+<table><tr><th>route</th><th>table</th><th>created</th><th>count before</th><th>count after</th></tr>
+<tr><td><code>/api/concepts/contacts_address</code></td><td>contacts__Address</td><td>1</td><td>0</td><td class=ok>1</td></tr>
+<tr><td><code>/api/concepts/contacts_organizations</code></td><td>contacts__Organization</td><td>5</td><td>2</td><td class=ok>7</td></tr>
+<tr><td><code>/api/concepts/inventory_warehouses</code></td><td>inventory__Warehouse</td><td>1</td><td>0</td><td class=ok>1</td></tr>
+<tr><td><code>/api/concepts/shipping_carriers</code></td><td>shipping__Carrier</td><td>5</td><td>1</td><td class=ok>6</td></tr>
+<tr><td><code>/api/concepts/shipping_manifest_lines</code></td><td>shipping__ManifestLine</td><td>15</td><td>1</td><td class=ok>16</td></tr>
+<tr><td><code>/api/concepts/shipping_manifests</code></td><td>shipping__Manifest</td><td>7</td><td>1</td><td class=ok>8</td></tr>
+<tr><td><code>/api/concepts/shipping_shipments</code></td><td>shipping__Shipment</td><td>8</td><td>1</td><td class=ok>9</td></tr>
+</table>
+<p class=muted>Rows created per identity: admin 7, dispatcher 30, shippingmanager 5</p>
+<h2>Exposure matrix: what each identity could read</h2><table><tr><th>route</th><th>admin</th><th>agent</th><th>demo-admin</th><th>demo-dispatcher</th><th>demo-shippingmanager</th><th>disp</th><th>mgr</th><th>plain</th></tr>
+<tr><td><code>/api/identity_credentials</code></td><td class=refuse>404</td><td class=refuse>404</td><td class=refuse>404</td><td class=refuse>404</td><td class=refuse>404</td><td class=refuse>404</td><td class=refuse>404</td><td class=refuse>404</td></tr>
+<tr><td><code>/api/identity_password_reset_tokens</code></td><td class=refuse>404</td><td class=refuse>404</td><td class=refuse>404</td><td class=refuse>404</td><td class=refuse>404</td><td class=refuse>404</td><td class=refuse>404</td><td class=refuse>404</td></tr>
+<tr><td><code>/api/identity_user_mfas</code></td><td class=refuse>404</td><td class=refuse>404</td><td class=refuse>404</td><td class=refuse>404</td><td class=refuse>404</td><td class=refuse>404</td><td class=refuse>404</td><td class=refuse>404</td></tr>
+<tr><td><code>/api/identity_user_sessions</code></td><td class=refuse>404</td><td class=refuse>404</td><td class=refuse>404</td><td class=refuse>404</td><td class=refuse>404</td><td class=refuse>404</td><td class=refuse>404</td><td class=refuse>404</td></tr>
+<tr><td><code>contacts_address</code></td><td class=ok>200 · 1 row(s)</td><td class=ok>200 · 1 row(s)</td><td class=ok>200 · 1 row(s)</td><td class=ok>200 · 1 row(s)</td><td class=ok>200 · 1 row(s)</td><td class=ok>200 · 1 row(s)</td><td class=ok>200 · 1 row(s)</td><td class=refuse>403</td></tr>
+<tr><td><code>contacts_contacts</code></td><td class=ok>200 · 0 row(s)</td><td class=ok>200 · 0 row(s)</td><td class=ok>200 · 0 row(s)</td><td class=ok>200 · 0 row(s)</td><td class=ok>200 · 0 row(s)</td><td class=ok>200 · 0 row(s)</td><td class=ok>200 · 0 row(s)</td><td class=refuse>403</td></tr>
+<tr><td><code>contacts_organizations</code></td><td class=ok>200 · 7 row(s)</td><td class=ok>200 · 7 row(s)</td><td class=ok>200 · 7 row(s)</td><td class=ok>200 · 7 row(s)</td><td class=ok>200 · 7 row(s)</td><td class=ok>200 · 7 row(s)</td><td class=ok>200 · 7 row(s)</td><td class=refuse>403</td></tr>
+<tr><td><code>credentials</code></td><td class=refuse>400</td><td class=refuse>400</td><td class=refuse>400</td><td class=refuse>400</td><td class=refuse>400</td><td class=refuse>400</td><td class=refuse>400</td><td class=refuse>400</td></tr>
+<tr><td><code>inventory_stock_items</code></td><td class=ok>200 · 0 row(s)</td><td class=ok>200 · 0 row(s)</td><td class=ok>200 · 0 row(s)</td><td class=ok>200 · 0 row(s)</td><td class=ok>200 · 0 row(s)</td><td class=ok>200 · 0 row(s)</td><td class=ok>200 · 0 row(s)</td><td class=refuse>403</td></tr>
+<tr><td><code>inventory_stock_movements</code></td><td class=ok>200 · 0 row(s)</td><td class=ok>200 · 0 row(s)</td><td class=ok>200 · 0 row(s)</td><td class=ok>200 · 0 row(s)</td><td class=ok>200 · 0 row(s)</td><td class=ok>200 · 0 row(s)</td><td class=ok>200 · 0 row(s)</td><td class=refuse>403</td></tr>
+<tr><td><code>inventory_storage_locations</code></td><td class=ok>200 · 0 row(s)</td><td class=ok>200 · 0 row(s)</td><td class=ok>200 · 0 row(s)</td><td class=ok>200 · 0 row(s)</td><td class=ok>200 · 0 row(s)</td><td class=ok>200 · 0 row(s)</td><td class=ok>200 · 0 row(s)</td><td class=refuse>403</td></tr>
+<tr><td><code>inventory_warehouses</code></td><td class=ok>200 · 1 row(s)</td><td class=ok>200 · 0 row(s)</td><td class=ok>200 · 1 row(s)</td><td class=ok>200 · 0 row(s)</td><td class=ok>200 · 0 row(s)</td><td class=ok>200 · 0 row(s)</td><td class=ok>200 · 0 row(s)</td><td class=refuse>403</td></tr>
+<tr><td><code>password_reset_tokens</code></td><td class=refuse>400</td><td class=refuse>400</td><td class=refuse>400</td><td class=refuse>400</td><td class=refuse>400</td><td class=refuse>400</td><td class=refuse>400</td><td class=refuse>400</td></tr>
+<tr><td><code>products_products</code></td><td class=ok>200 · 0 row(s)</td><td class=ok>200 · 0 row(s)</td><td class=ok>200 · 0 row(s)</td><td class=ok>200 · 0 row(s)</td><td class=ok>200 · 0 row(s)</td><td class=ok>200 · 0 row(s)</td><td class=ok>200 · 0 row(s)</td><td class=refuse>403</td></tr>
+<tr><td><code>shipping_carriers</code></td><td class=ok>200 · 6 row(s)</td><td class=ok>200 · 6 row(s)</td><td class=ok>200 · 6 row(s)</td><td class=ok>200 · 6 row(s)</td><td class=ok>200 · 6 row(s)</td><td class=ok>200 · 6 row(s)</td><td class=ok>200 · 6 row(s)</td><td class=refuse>403</td></tr>
+<tr><td><code>shipping_manifest_lines</code></td><td class=ok>200 · 16 row(s)</td><td class=ok>200 · 16 row(s)</td><td class=ok>200 · 16 row(s)</td><td class=ok>200 · 16 row(s)</td><td class=ok>200 · 16 row(s)</td><td class=ok>200 · 16 row(s)</td><td class=ok>200 · 16 row(s)</td><td class=refuse>403</td></tr>
+<tr><td><code>shipping_manifests</code></td><td class=ok>200 · 8 row(s)</td><td class=ok>200 · 8 row(s)</td><td class=ok>200 · 8 row(s)</td><td class=ok>200 · 8 row(s)</td><td class=ok>200 · 8 row(s)</td><td class=ok>200 · 8 row(s)</td><td class=ok>200 · 8 row(s)</td><td class=refuse>403</td></tr>
+<tr><td><code>shipping_shipments</code></td><td class=ok>200 · 9 row(s)</td><td class=ok>200 · 9 row(s)</td><td class=ok>200 · 9 row(s)</td><td class=ok>200 · 9 row(s)</td><td class=ok>200 · 9 row(s)</td><td class=ok>200 · 9 row(s)</td><td class=ok>200 · 9 row(s)</td><td class=refuse>403</td></tr>
+<tr><td><code>user_mfas</code></td><td class=refuse>400</td><td class=refuse>400</td><td class=refuse>400</td><td class=refuse>400</td><td class=refuse>400</td><td class=refuse>400</td><td class=refuse>400</td><td class=refuse>400</td></tr>
+<tr><td><code>user_sessions</code></td><td class=refuse>400</td><td class=refuse>400</td><td class=refuse>400</td><td class=refuse>400</td><td class=refuse>400</td><td class=refuse>400</td><td class=refuse>400</td><td class=refuse>400</td></tr>
+</table>
+<h2>Model map</h2>
+<p><a href="../../../viewer.html?graph=p%2Fshipping%2F1.0.1%2Fmodel-graph.json&amp;pack=shipping">Open the model map</a>: this pack's concepts, references, lifecycles and processes, drawn from its own definition (the pack under test is in focus, its dependencies are grey). The comparison lists what a consumer of the older version would break on, and suggests the version increment.</p>
+<h2>Screens per identity</h2>
+<h3>admin <small class=muted>role ADMIN</small></h3><div class=grid>
+<figure><a href='screens/00-admin-home.png'><img loading=lazy src='screens/00-admin-home.png' alt='home'></a><figcaption>home</figcaption></figure>
+<figure><a href='screens/01-admin-Address.png'><img loading=lazy src='screens/01-admin-Address.png' alt='Address'></a><figcaption>Address · 1 row(s)</figcaption></figure>
+<figure><a href='screens/02-admin-Contact.png'><img loading=lazy src='screens/02-admin-Contact.png' alt='Contact'></a><figcaption>Contact · 0 row(s)</figcaption></figure>
+<figure><a href='screens/03-admin-Organization.png'><img loading=lazy src='screens/03-admin-Organization.png' alt='Organization'></a><figcaption>Organization · 7 row(s)</figcaption></figure>
+<figure><a href='screens/04-admin-Stock-item.png'><img loading=lazy src='screens/04-admin-Stock-item.png' alt='Stock item'></a><figcaption>Stock item · 0 row(s)</figcaption></figure>
+<figure><a href='screens/05-admin-Stock-movement.png'><img loading=lazy src='screens/05-admin-Stock-movement.png' alt='Stock movement'></a><figcaption>Stock movement · 0 row(s)</figcaption></figure>
+<figure><a href='screens/06-admin-Storage-location.png'><img loading=lazy src='screens/06-admin-Storage-location.png' alt='Storage location'></a><figcaption>Storage location · 0 row(s)</figcaption></figure>
+<figure><a href='screens/07-admin-Warehouse.png'><img loading=lazy src='screens/07-admin-Warehouse.png' alt='Warehouse'></a><figcaption>Warehouse · 1 row(s)</figcaption></figure>
+<figure><a href='screens/08-admin-Product.png'><img loading=lazy src='screens/08-admin-Product.png' alt='Product'></a><figcaption>Product · 0 row(s)</figcaption></figure>
+<figure><a href='screens/09-admin-Carrier.png'><img loading=lazy src='screens/09-admin-Carrier.png' alt='Carrier'></a><figcaption>Carrier · 6 row(s)</figcaption></figure>
+<figure><a href='screens/10-admin-Cargo-manifest.png'><img loading=lazy src='screens/10-admin-Cargo-manifest.png' alt='Cargo manifest'></a><figcaption>Cargo manifest · 8 row(s)</figcaption></figure>
+<figure><a href='screens/11-admin-Manifest-line.png'><img loading=lazy src='screens/11-admin-Manifest-line.png' alt='Manifest line'></a><figcaption>Manifest line · 16 row(s)</figcaption></figure>
+<figure><a href='screens/12-admin-Shipment.png'><img loading=lazy src='screens/12-admin-Shipment.png' alt='Shipment'></a><figcaption>Shipment · 9 row(s)</figcaption></figure>
+</div>
+<h3>mgr <small class=muted>role SHIPPINGMANAGER</small></h3><div class=grid>
+<figure><a href='screens/13-mgr-home.png'><img loading=lazy src='screens/13-mgr-home.png' alt='home'></a><figcaption>home</figcaption></figure>
+<figure><a href='screens/14-mgr-Address.png'><img loading=lazy src='screens/14-mgr-Address.png' alt='Address'></a><figcaption>Address · 1 row(s)</figcaption></figure>
+<figure><a href='screens/15-mgr-Contact.png'><img loading=lazy src='screens/15-mgr-Contact.png' alt='Contact'></a><figcaption>Contact · 0 row(s)</figcaption></figure>
+<figure><a href='screens/16-mgr-Organization.png'><img loading=lazy src='screens/16-mgr-Organization.png' alt='Organization'></a><figcaption>Organization · 7 row(s)</figcaption></figure>
+<figure><a href='screens/17-mgr-Stock-item.png'><img loading=lazy src='screens/17-mgr-Stock-item.png' alt='Stock item'></a><figcaption>Stock item · 0 row(s)</figcaption></figure>
+<figure><a href='screens/18-mgr-Stock-movement.png'><img loading=lazy src='screens/18-mgr-Stock-movement.png' alt='Stock movement'></a><figcaption>Stock movement · 0 row(s)</figcaption></figure>
+<figure><a href='screens/19-mgr-Storage-location.png'><img loading=lazy src='screens/19-mgr-Storage-location.png' alt='Storage location'></a><figcaption>Storage location · 0 row(s)</figcaption></figure>
+<figure><a href='screens/20-mgr-Warehouse.png'><img loading=lazy src='screens/20-mgr-Warehouse.png' alt='Warehouse'></a><figcaption>Warehouse · 0 row(s)</figcaption></figure>
+<figure><a href='screens/21-mgr-Product.png'><img loading=lazy src='screens/21-mgr-Product.png' alt='Product'></a><figcaption>Product · 0 row(s)</figcaption></figure>
+<figure><a href='screens/22-mgr-Carrier.png'><img loading=lazy src='screens/22-mgr-Carrier.png' alt='Carrier'></a><figcaption>Carrier · 6 row(s)</figcaption></figure>
+<figure><a href='screens/23-mgr-Cargo-manifest.png'><img loading=lazy src='screens/23-mgr-Cargo-manifest.png' alt='Cargo manifest'></a><figcaption>Cargo manifest · 8 row(s)</figcaption></figure>
+<figure><a href='screens/24-mgr-Manifest-line.png'><img loading=lazy src='screens/24-mgr-Manifest-line.png' alt='Manifest line'></a><figcaption>Manifest line · 16 row(s)</figcaption></figure>
+<figure><a href='screens/25-mgr-Shipment.png'><img loading=lazy src='screens/25-mgr-Shipment.png' alt='Shipment'></a><figcaption>Shipment · 9 row(s)</figcaption></figure>
+</div>
+<h3>disp <small class=muted>role DISPATCHER</small></h3><div class=grid>
+<figure><a href='screens/26-disp-home.png'><img loading=lazy src='screens/26-disp-home.png' alt='home'></a><figcaption>home</figcaption></figure>
+<figure><a href='screens/27-disp-Address.png'><img loading=lazy src='screens/27-disp-Address.png' alt='Address'></a><figcaption>Address · 1 row(s)</figcaption></figure>
+<figure><a href='screens/28-disp-Contact.png'><img loading=lazy src='screens/28-disp-Contact.png' alt='Contact'></a><figcaption>Contact · 0 row(s)</figcaption></figure>
+<figure><a href='screens/29-disp-Organization.png'><img loading=lazy src='screens/29-disp-Organization.png' alt='Organization'></a><figcaption>Organization · 7 row(s)</figcaption></figure>
+<figure><a href='screens/30-disp-Stock-item.png'><img loading=lazy src='screens/30-disp-Stock-item.png' alt='Stock item'></a><figcaption>Stock item · 0 row(s)</figcaption></figure>
+<figure><a href='screens/31-disp-Stock-movement.png'><img loading=lazy src='screens/31-disp-Stock-movement.png' alt='Stock movement'></a><figcaption>Stock movement · 0 row(s)</figcaption></figure>
+<figure><a href='screens/32-disp-Storage-location.png'><img loading=lazy src='screens/32-disp-Storage-location.png' alt='Storage location'></a><figcaption>Storage location · 0 row(s)</figcaption></figure>
+<figure><a href='screens/33-disp-Warehouse.png'><img loading=lazy src='screens/33-disp-Warehouse.png' alt='Warehouse'></a><figcaption>Warehouse · 0 row(s)</figcaption></figure>
+<figure><a href='screens/34-disp-Product.png'><img loading=lazy src='screens/34-disp-Product.png' alt='Product'></a><figcaption>Product · 0 row(s)</figcaption></figure>
+<figure><a href='screens/35-disp-Carrier.png'><img loading=lazy src='screens/35-disp-Carrier.png' alt='Carrier'></a><figcaption>Carrier · 6 row(s)</figcaption></figure>
+<figure><a href='screens/36-disp-Cargo-manifest.png'><img loading=lazy src='screens/36-disp-Cargo-manifest.png' alt='Cargo manifest'></a><figcaption>Cargo manifest · 8 row(s)</figcaption></figure>
+<figure><a href='screens/37-disp-Manifest-line.png'><img loading=lazy src='screens/37-disp-Manifest-line.png' alt='Manifest line'></a><figcaption>Manifest line · 16 row(s)</figcaption></figure>
+<figure><a href='screens/38-disp-Shipment.png'><img loading=lazy src='screens/38-disp-Shipment.png' alt='Shipment'></a><figcaption>Shipment · 9 row(s)</figcaption></figure>
+</div>
+<h3>agent <small class=muted>role CARRIERAGENT</small></h3><div class=grid>
+<figure><a href='screens/39-agent-home.png'><img loading=lazy src='screens/39-agent-home.png' alt='home'></a><figcaption>home</figcaption></figure>
+<figure><a href='screens/40-agent-Address.png'><img loading=lazy src='screens/40-agent-Address.png' alt='Address'></a><figcaption>Address · 1 row(s)</figcaption></figure>
+<figure><a href='screens/41-agent-Contact.png'><img loading=lazy src='screens/41-agent-Contact.png' alt='Contact'></a><figcaption>Contact · 0 row(s)</figcaption></figure>
+<figure><a href='screens/42-agent-Organization.png'><img loading=lazy src='screens/42-agent-Organization.png' alt='Organization'></a><figcaption>Organization · 7 row(s)</figcaption></figure>
+<figure><a href='screens/43-agent-Stock-item.png'><img loading=lazy src='screens/43-agent-Stock-item.png' alt='Stock item'></a><figcaption>Stock item · 0 row(s)</figcaption></figure>
+<figure><a href='screens/44-agent-Stock-movement.png'><img loading=lazy src='screens/44-agent-Stock-movement.png' alt='Stock movement'></a><figcaption>Stock movement · 0 row(s)</figcaption></figure>
+<figure><a href='screens/45-agent-Storage-location.png'><img loading=lazy src='screens/45-agent-Storage-location.png' alt='Storage location'></a><figcaption>Storage location · 0 row(s)</figcaption></figure>
+<figure><a href='screens/46-agent-Warehouse.png'><img loading=lazy src='screens/46-agent-Warehouse.png' alt='Warehouse'></a><figcaption>Warehouse · 0 row(s)</figcaption></figure>
+<figure><a href='screens/47-agent-Product.png'><img loading=lazy src='screens/47-agent-Product.png' alt='Product'></a><figcaption>Product · 0 row(s)</figcaption></figure>
+<figure><a href='screens/48-agent-Carrier.png'><img loading=lazy src='screens/48-agent-Carrier.png' alt='Carrier'></a><figcaption>Carrier · 6 row(s)</figcaption></figure>
+<figure><a href='screens/49-agent-Cargo-manifest.png'><img loading=lazy src='screens/49-agent-Cargo-manifest.png' alt='Cargo manifest'></a><figcaption>Cargo manifest · 8 row(s)</figcaption></figure>
+<figure><a href='screens/50-agent-Manifest-line.png'><img loading=lazy src='screens/50-agent-Manifest-line.png' alt='Manifest line'></a><figcaption>Manifest line · 16 row(s)</figcaption></figure>
+<figure><a href='screens/51-agent-Shipment.png'><img loading=lazy src='screens/51-agent-Shipment.png' alt='Shipment'></a><figcaption>Shipment · 9 row(s)</figcaption></figure>
+</div>
+<h3>plain <small class=muted>role </small></h3><div class=grid>
+<figure><a href='screens/52-plain-home.png'><img loading=lazy src='screens/52-plain-home.png' alt='home'></a><figcaption>home</figcaption></figure>
+</div>
+<h3>demo-admin <small class=muted>role ADMIN</small></h3><div class=grid>
+<figure><a href='screens/53-demo-admin-home.png'><img loading=lazy src='screens/53-demo-admin-home.png' alt='home'></a><figcaption>home</figcaption></figure>
+<figure><a href='screens/54-demo-admin-Address.png'><img loading=lazy src='screens/54-demo-admin-Address.png' alt='Address'></a><figcaption>Address · 1 row(s)</figcaption></figure>
+<figure><a href='screens/55-demo-admin-Contact.png'><img loading=lazy src='screens/55-demo-admin-Contact.png' alt='Contact'></a><figcaption>Contact · 0 row(s)</figcaption></figure>
+<figure><a href='screens/56-demo-admin-Organization.png'><img loading=lazy src='screens/56-demo-admin-Organization.png' alt='Organization'></a><figcaption>Organization · 7 row(s)</figcaption></figure>
+<figure><a href='screens/57-demo-admin-Stock-item.png'><img loading=lazy src='screens/57-demo-admin-Stock-item.png' alt='Stock item'></a><figcaption>Stock item · 0 row(s)</figcaption></figure>
+<figure><a href='screens/58-demo-admin-Stock-movement.png'><img loading=lazy src='screens/58-demo-admin-Stock-movement.png' alt='Stock movement'></a><figcaption>Stock movement · 0 row(s)</figcaption></figure>
+<figure><a href='screens/59-demo-admin-Storage-location.png'><img loading=lazy src='screens/59-demo-admin-Storage-location.png' alt='Storage location'></a><figcaption>Storage location · 0 row(s)</figcaption></figure>
+<figure><a href='screens/60-demo-admin-Warehouse.png'><img loading=lazy src='screens/60-demo-admin-Warehouse.png' alt='Warehouse'></a><figcaption>Warehouse · 1 row(s)</figcaption></figure>
+<figure><a href='screens/61-demo-admin-Product.png'><img loading=lazy src='screens/61-demo-admin-Product.png' alt='Product'></a><figcaption>Product · 0 row(s)</figcaption></figure>
+<figure><a href='screens/62-demo-admin-Carrier.png'><img loading=lazy src='screens/62-demo-admin-Carrier.png' alt='Carrier'></a><figcaption>Carrier · 6 row(s)</figcaption></figure>
+<figure><a href='screens/63-demo-admin-Cargo-manifest.png'><img loading=lazy src='screens/63-demo-admin-Cargo-manifest.png' alt='Cargo manifest'></a><figcaption>Cargo manifest · 8 row(s)</figcaption></figure>
+<figure><a href='screens/64-demo-admin-Manifest-line.png'><img loading=lazy src='screens/64-demo-admin-Manifest-line.png' alt='Manifest line'></a><figcaption>Manifest line · 16 row(s)</figcaption></figure>
+<figure><a href='screens/65-demo-admin-Shipment.png'><img loading=lazy src='screens/65-demo-admin-Shipment.png' alt='Shipment'></a><figcaption>Shipment · 9 row(s)</figcaption></figure>
+</div>
+<h3>demo-dispatcher <small class=muted>role DISPATCHER</small></h3><div class=grid>
+<figure><a href='screens/66-demo-dispatcher-home.png'><img loading=lazy src='screens/66-demo-dispatcher-home.png' alt='home'></a><figcaption>home</figcaption></figure>
+<figure><a href='screens/67-demo-dispatcher-Address.png'><img loading=lazy src='screens/67-demo-dispatcher-Address.png' alt='Address'></a><figcaption>Address · 1 row(s)</figcaption></figure>
+<figure><a href='screens/68-demo-dispatcher-Contact.png'><img loading=lazy src='screens/68-demo-dispatcher-Contact.png' alt='Contact'></a><figcaption>Contact · 0 row(s)</figcaption></figure>
+<figure><a href='screens/69-demo-dispatcher-Organization.png'><img loading=lazy src='screens/69-demo-dispatcher-Organization.png' alt='Organization'></a><figcaption>Organization · 7 row(s)</figcaption></figure>
+<figure><a href='screens/70-demo-dispatcher-Stock-item.png'><img loading=lazy src='screens/70-demo-dispatcher-Stock-item.png' alt='Stock item'></a><figcaption>Stock item · 0 row(s)</figcaption></figure>
+<figure><a href='screens/71-demo-dispatcher-Stock-movement.png'><img loading=lazy src='screens/71-demo-dispatcher-Stock-movement.png' alt='Stock movement'></a><figcaption>Stock movement · 0 row(s)</figcaption></figure>
+<figure><a href='screens/72-demo-dispatcher-Storage-location.png'><img loading=lazy src='screens/72-demo-dispatcher-Storage-location.png' alt='Storage location'></a><figcaption>Storage location · 0 row(s)</figcaption></figure>
+<figure><a href='screens/73-demo-dispatcher-Warehouse.png'><img loading=lazy src='screens/73-demo-dispatcher-Warehouse.png' alt='Warehouse'></a><figcaption>Warehouse · 0 row(s)</figcaption></figure>
+<figure><a href='screens/74-demo-dispatcher-Product.png'><img loading=lazy src='screens/74-demo-dispatcher-Product.png' alt='Product'></a><figcaption>Product · 0 row(s)</figcaption></figure>
+<figure><a href='screens/75-demo-dispatcher-Carrier.png'><img loading=lazy src='screens/75-demo-dispatcher-Carrier.png' alt='Carrier'></a><figcaption>Carrier · 6 row(s)</figcaption></figure>
+<figure><a href='screens/76-demo-dispatcher-Cargo-manifest.png'><img loading=lazy src='screens/76-demo-dispatcher-Cargo-manifest.png' alt='Cargo manifest'></a><figcaption>Cargo manifest · 8 row(s)</figcaption></figure>
+<figure><a href='screens/77-demo-dispatcher-Manifest-line.png'><img loading=lazy src='screens/77-demo-dispatcher-Manifest-line.png' alt='Manifest line'></a><figcaption>Manifest line · 16 row(s)</figcaption></figure>
+<figure><a href='screens/78-demo-dispatcher-Shipment.png'><img loading=lazy src='screens/78-demo-dispatcher-Shipment.png' alt='Shipment'></a><figcaption>Shipment · 9 row(s)</figcaption></figure>
+</div>
+<h3>demo-shippingmanager <small class=muted>role SHIPPINGMANAGER</small></h3><div class=grid>
+<figure><a href='screens/79-demo-shippingmanager-home.png'><img loading=lazy src='screens/79-demo-shippingmanager-home.png' alt='home'></a><figcaption>home</figcaption></figure>
+<figure><a href='screens/80-demo-shippingmanager-Address.png'><img loading=lazy src='screens/80-demo-shippingmanager-Address.png' alt='Address'></a><figcaption>Address · 1 row(s)</figcaption></figure>
+<figure><a href='screens/81-demo-shippingmanager-Contact.png'><img loading=lazy src='screens/81-demo-shippingmanager-Contact.png' alt='Contact'></a><figcaption>Contact · 0 row(s)</figcaption></figure>
+<figure><a href='screens/82-demo-shippingmanager-Organization.png'><img loading=lazy src='screens/82-demo-shippingmanager-Organization.png' alt='Organization'></a><figcaption>Organization · 7 row(s)</figcaption></figure>
+<figure><a href='screens/83-demo-shippingmanager-Stock-item.png'><img loading=lazy src='screens/83-demo-shippingmanager-Stock-item.png' alt='Stock item'></a><figcaption>Stock item · 0 row(s)</figcaption></figure>
+<figure><a href='screens/84-demo-shippingmanager-Stock-movement.png'><img loading=lazy src='screens/84-demo-shippingmanager-Stock-movement.png' alt='Stock movement'></a><figcaption>Stock movement · 0 row(s)</figcaption></figure>
+<figure><a href='screens/85-demo-shippingmanager-Storage-location.png'><img loading=lazy src='screens/85-demo-shippingmanager-Storage-location.png' alt='Storage location'></a><figcaption>Storage location · 0 row(s)</figcaption></figure>
+<figure><a href='screens/86-demo-shippingmanager-Warehouse.png'><img loading=lazy src='screens/86-demo-shippingmanager-Warehouse.png' alt='Warehouse'></a><figcaption>Warehouse · 0 row(s)</figcaption></figure>
+<figure><a href='screens/87-demo-shippingmanager-Product.png'><img loading=lazy src='screens/87-demo-shippingmanager-Product.png' alt='Product'></a><figcaption>Product · 0 row(s)</figcaption></figure>
+<figure><a href='screens/88-demo-shippingmanager-Carrier.png'><img loading=lazy src='screens/88-demo-shippingmanager-Carrier.png' alt='Carrier'></a><figcaption>Carrier · 6 row(s)</figcaption></figure>
+<figure><a href='screens/89-demo-shippingmanager-Cargo-manifest.png'><img loading=lazy src='screens/89-demo-shippingmanager-Cargo-manifest.png' alt='Cargo manifest'></a><figcaption>Cargo manifest · 8 row(s)</figcaption></figure>
+<figure><a href='screens/90-demo-shippingmanager-Manifest-line.png'><img loading=lazy src='screens/90-demo-shippingmanager-Manifest-line.png' alt='Manifest line'></a><figcaption>Manifest line · 16 row(s)</figcaption></figure>
+<figure><a href='screens/91-demo-shippingmanager-Shipment.png'><img loading=lazy src='screens/91-demo-shippingmanager-Shipment.png' alt='Shipment'></a><figcaption>Shipment · 9 row(s)</figcaption></figure>
+</div>
+<h2>Raw files</h2><ul><li><a href='pack.json'>pack.json</a></li><li><a href='evidence.json'>evidence.json</a></li><li><a href='probe-plan.json'>probe-plan.json</a></li><li><a href='exposure-matrix.json'>exposure-matrix.json</a></li><li><a href='test-verdict.json'>test-verdict.json</a></li><li><a href='model-graph.json'>model-graph.json</a></li><li><a href='seeds.json'>seeds.json</a></li></ul>
+<h2>Seeds</h2>
+<p>Demo data the pack ships for Mockuper: <a href='demo/identities.json'>identities.json</a>, <a href='demo/mockuper.yaml'>mockuper.yaml</a> (and 15 cached answer file(s), not published).</p>
+<p class=muted>The list of demo files is in <a href='seeds.json'>seeds.json</a>.</p>
+</main></html>

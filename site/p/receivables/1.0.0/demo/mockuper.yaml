@@ -1,0 +1,73 @@
+# Demo data for receivables 1.0.0: DRAFT made by npdev_pack_demo_draft from the pack, its probes and the app's api-docs.
+# The author runs Mockuper once with the AI, adjusts what reads badly (hints, seed), and exports the answers to demo/cache.
+schema_version: 2
+schema: {openapi: api-docs.json}   # the workshop passes the app's saved /v3/api-docs with --openapi
+
+demand: "Demo data for the receivables pack: money customers owe the company, split in installments. Clerks issue them; the receivables manager records payment, overdue and cancellation. A small, believable set of records that shows each concept in use, some records at each stage of their life, texts in Brazilian Portuguese."
+seed: 7
+locale: pt_BR
+period: "2026-01-01/2026-11-15"
+cache_dir: cache
+
+openapi:
+  ref_extensions: [x-npdev-ref]
+  lifecycle_extensions: [x-npdev-lifecycle]
+  ref_description_patterns: ['^id of (\S+)$']
+  unique_extensions: [x-npdev-unique]
+  # the other packs' tables nothing here must point at: no entity, no rows
+  exclude_paths: ["/api/concepts/contacts_address", "/api/concepts/contacts_contacts", "/api/concepts/payments_pix_charges", "/api/concepts/payments_refunds"]
+
+tables:
+  contacts__Organization:
+    rows: 1
+    columns:
+      notes: {strategy: local, faker: sentence}   # unique or very long text: made locally, never by the AI
+  payments__Payment:
+    rows: 1
+    unique: ["reference"]
+    columns:
+      reference: {strategy: local, faker: ean8}   # unique or very long text: made locally, never by the AI
+  payments__PaymentMethod:
+    rows: 1
+    unique: ["code"]
+    columns:
+      code: {strategy: local, faker: ean8}   # unique or very long text: made locally, never by the AI
+  receivables__Receivable:
+    rows: 8
+    unique: ["documentNumber"]
+    columns:
+      customer: {null_rate: 1}   # optional reference to another pack's table: left empty (see notes)
+      ownerId: {strategy: local, null_rate: 1}   # stamped by the server with the caller (never sent)
+      documentNumber: {strategy: local, faker: ean8}   # unique or very long text: made locally, never by the AI
+  receivables__Installment:
+    per_parent: {receivables__Receivable: {min: 1, max: 3}}
+    columns:
+      payment: {null_rate: 1}   # optional reference to another pack's table: left empty (see notes)
+      ownerId: {strategy: local, null_rate: 1}   # stamped by the server with the caller (never sent)
+
+output:
+  api:
+    base_url_env: TARGET_API_URL
+    rps: 20
+    identities:
+      admin: {type: header, header_name: X-Api-Key, value_env: DEMO_ADMIN_KEY, roles: [ADMIN]}
+      billingclerk: {type: header, header_name: X-Api-Key, value_env: DEMO_BILLINGCLERK_KEY, roles: [BILLINGCLERK]}
+      billingclerk2: {type: header, header_name: X-Api-Key, value_env: DEMO_BILLINGCLERK_2_KEY, roles: [BILLINGCLERK]}
+    tables:
+      contacts__Organization: {path: /api/concepts/contacts_organizations, as: {admin: 1}}
+      payments__Payment: {path: /api/concepts/payments_payments, as: {admin: 1}}
+      payments__PaymentMethod: {path: /api/concepts/payments_payment_methods, as: {admin: 1}}
+      receivables__Receivable:
+        path: /api/concepts/receivables_receivables
+        as: {billingclerk: 4, billingclerk2: 4}
+        # `body` sends only the business fields, on the create AND on the lifecycle update: `omit` would re-send the
+        # server-owned values as the create answered them (stale rollups), which the app's invariants may refuse (REG-371).
+        body:
+          documentNumber: "{documentNumber}"
+          customer: "{customer}"
+          description: "{description}"
+          totalAmount: "{totalAmount}"
+          issueDate: "{issueDate}"
+          dueDate: "{dueDate}"
+          status: "{status}"
+      receivables__Installment: {path: /api/concepts/receivables_installments, as_parent: receivables__Receivable, omit: ["ownerId"]}

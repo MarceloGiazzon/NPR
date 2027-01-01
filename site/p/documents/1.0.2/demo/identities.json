@@ -1,0 +1,16 @@
+{
+  "schemaVersion": "npdev-pack-demo.v1",
+  "targetUrlEnv": "TARGET_API_URL",
+  "identities": [
+    {
+      "name": "admin",
+      "role": "ADMIN",
+      "keyEnv": "DEMO_ADMIN_KEY"
+    },
+    {
+      "name": "documentadmin",
+      "role": "DOCUMENTADMIN",
+      "keyEnv": "DEMO_DOCUMENTADMIN_KEY"
+    }
+  ]
+}

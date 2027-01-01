@@ -1,0 +1,462 @@
+{
+  "matrix": {
+    "payments_payment_methods": {
+      "admin": {
+        "read": 200,
+        "rows": 9
+      },
+      "manager": {
+        "read": 200,
+        "rows": 9
+      },
+      "op1": {
+        "read": 200,
+        "rows": 9
+      },
+      "op2": {
+        "read": 200,
+        "rows": 9
+      },
+      "viewer": {
+        "read": 200,
+        "rows": 9
+      },
+      "plain": {
+        "read": 403,
+        "rows": 0
+      },
+      "demo-paymentsmanager": {
+        "read": 200,
+        "rows": 9
+      },
+      "demo-paymentsoperator": {
+        "read": 200,
+        "rows": 9
+      },
+      "demo-paymentsoperator2": {
+        "read": 200,
+        "rows": 9
+      }
+    },
+    "payments_payments": {
+      "admin": {
+        "read": 200,
+        "rows": 24
+      },
+      "manager": {
+        "read": 200,
+        "rows": 24
+      },
+      "op1": {
+        "read": 200,
+        "rows": 3
+      },
+      "op2": {
+        "read": 200,
+        "rows": 0
+      },
+      "viewer": {
+        "read": 200,
+        "rows": 24
+      },
+      "plain": {
+        "read": 403,
+        "rows": 0
+      },
+      "demo-paymentsmanager": {
+        "read": 200,
+        "rows": 24
+      },
+      "demo-paymentsoperator": {
+        "read": 200,
+        "rows": 9
+      },
+      "demo-paymentsoperator2": {
+        "read": 200,
+        "rows": 12
+      }
+    },
+    "payments_pix_charges": {
+      "admin": {
+        "read": 200,
+        "rows": 20
+      },
+      "manager": {
+        "read": 200,
+        "rows": 20
+      },
+      "op1": {
+        "read": 200,
+        "rows": 1
+      },
+      "op2": {
+        "read": 200,
+        "rows": 0
+      },
+      "viewer": {
+        "read": 200,
+        "rows": 20
+      },
+      "plain": {
+        "read": 403,
+        "rows": 0
+      },
+      "demo-paymentsmanager": {
+        "read": 200,
+        "rows": 20
+      },
+      "demo-paymentsoperator": {
+        "read": 200,
+        "rows": 7
+      },
+      "demo-paymentsoperator2": {
+        "read": 200,
+        "rows": 12
+      }
+    },
+    "payments_refunds": {
+      "admin": {
+        "read": 200,
+        "rows": 42
+      },
+      "manager": {
+        "read": 200,
+        "rows": 42
+      },
+      "op1": {
+        "read": 200,
+        "rows": 1
+      },
+      "op2": {
+        "read": 200,
+        "rows": 0
+      },
+      "viewer": {
+        "read": 200,
+        "rows": 42
+      },
+      "plain": {
+        "read": 403,
+        "rows": 0
+      },
+      "demo-paymentsmanager": {
+        "read": 200,
+        "rows": 42
+      },
+      "demo-paymentsoperator": {
+        "read": 200,
+        "rows": 17
+      },
+      "demo-paymentsoperator2": {
+        "read": 200,
+        "rows": 24
+      }
+    },
+    "credentials": {
+      "admin": {
+        "read": 400,
+        "rows": 0
+      },
+      "manager": {
+        "read": 400,
+        "rows": 0
+      },
+      "op1": {
+        "read": 400,
+        "rows": 0
+      },
+      "op2": {
+        "read": 400,
+        "rows": 0
+      },
+      "viewer": {
+        "read": 400,
+        "rows": 0
+      },
+      "plain": {
+        "read": 400,
+        "rows": 0
+      },
+      "demo-paymentsmanager": {
+        "read": 400,
+        "rows": 0
+      },
+      "demo-paymentsoperator": {
+        "read": 400,
+        "rows": 0
+      },
+      "demo-paymentsoperator2": {
+        "read": 400,
+        "rows": 0
+      }
+    },
+    "password_reset_tokens": {
+      "admin": {
+        "read": 400,
+        "rows": 0
+      },
+      "manager": {
+        "read": 400,
+        "rows": 0
+      },
+      "op1": {
+        "read": 400,
+        "rows": 0
+      },
+      "op2": {
+        "read": 400,
+        "rows": 0
+      },
+      "viewer": {
+        "read": 400,
+        "rows": 0
+      },
+      "plain": {
+        "read": 400,
+        "rows": 0
+      },
+      "demo-paymentsmanager": {
+        "read": 400,
+        "rows": 0
+      },
+      "demo-paymentsoperator": {
+        "read": 400,
+        "rows": 0
+      },
+      "demo-paymentsoperator2": {
+        "read": 400,
+        "rows": 0
+      }
+    },
+    "user_mfas": {
+      "admin": {
+        "read": 400,
+        "rows": 0
+      },
+      "manager": {
+        "read": 400,
+        "rows": 0
+      },
+      "op1": {
+        "read": 400,
+        "rows": 0
+      },
+      "op2": {
+        "read": 400,
+        "rows": 0
+      },
+      "viewer": {
+        "read": 400,
+        "rows": 0
+      },
+      "plain": {
+        "read": 400,
+        "rows": 0
+      },
+      "demo-paymentsmanager": {
+        "read": 400,
+        "rows": 0
+      },
+      "demo-paymentsoperator": {
+        "read": 400,
+        "rows": 0
+      },
+      "demo-paymentsoperator2": {
+        "read": 400,
+        "rows": 0
+      }
+    },
+    "user_sessions": {
+      "admin": {
+        "read": 400,
+        "rows": 0
+      },
+      "manager": {
+        "read": 400,
+        "rows": 0
+      },
+      "op1": {
+        "read": 400,
+        "rows": 0
+      },
+      "op2": {
+        "read": 400,
+        "rows": 0
+      },
+      "viewer": {
+        "read": 400,
+        "rows": 0
+      },
+      "plain": {
+        "read": 400,
+        "rows": 0
+      },
+      "demo-paymentsmanager": {
+        "read": 400,
+        "rows": 0
+      },
+      "demo-paymentsoperator": {
+        "read": 400,
+        "rows": 0
+      },
+      "demo-paymentsoperator2": {
+        "read": 400,
+        "rows": 0
+      }
+    },
+    "/api/identity_credentials": {
+      "admin": {
+        "read": 404,
+        "rows": 0
+      },
+      "manager": {
+        "read": 404,
+        "rows": 0
+      },
+      "op1": {
+        "read": 404,
+        "rows": 0
+      },
+      "op2": {
+        "read": 404,
+        "rows": 0
+      },
+      "viewer": {
+        "read": 404,
+        "rows": 0
+      },
+      "plain": {
+        "read": 404,
+        "rows": 0
+      },
+      "demo-paymentsmanager": {
+        "read": 404,
+        "rows": 0
+      },
+      "demo-paymentsoperator": {
+        "read": 404,
+        "rows": 0
+      },
+      "demo-paymentsoperator2": {
+        "read": 404,
+        "rows": 0
+      }
+    },
+    "/api/identity_password_reset_tokens": {
+      "admin": {
+        "read": 404,
+        "rows": 0
+      },
+      "manager": {
+        "read": 404,
+        "rows": 0
+      },
+      "op1": {
+        "read": 404,
+        "rows": 0
+      },
+      "op2": {
+        "read": 404,
+        "rows": 0
+      },
+      "viewer": {
+        "read": 404,
+        "rows": 0
+      },
+      "plain": {
+        "read": 404,
+        "rows": 0
+      },
+      "demo-paymentsmanager": {
+        "read": 404,
+        "rows": 0
+      },
+      "demo-paymentsoperator": {
+        "read": 404,
+        "rows": 0
+      },
+      "demo-paymentsoperator2": {
+        "read": 404,
+        "rows": 0
+      }
+    },
+    "/api/identity_user_mfas": {
+      "admin": {
+        "read": 404,
+        "rows": 0
+      },
+      "manager": {
+        "read": 404,
+        "rows": 0
+      },
+      "op1": {
+        "read": 404,
+        "rows": 0
+      },
+      "op2": {
+        "read": 404,
+        "rows": 0
+      },
+      "viewer": {
+        "read": 404,
+        "rows": 0
+      },
+      "plain": {
+        "read": 404,
+        "rows": 0
+      },
+      "demo-paymentsmanager": {
+        "read": 404,
+        "rows": 0
+      },
+      "demo-paymentsoperator": {
+        "read": 404,
+        "rows": 0
+      },
+      "demo-paymentsoperator2": {
+        "read": 404,
+        "rows": 0
+      }
+    },
+    "/api/identity_user_sessions": {
+      "admin": {
+        "read": 404,
+        "rows": 0
+      },
+      "manager": {
+        "read": 404,
+        "rows": 0
+      },
+      "op1": {
+        "read": 404,
+        "rows": 0
+      },
+      "op2": {
+        "read": 404,
+        "rows": 0
+      },
+      "viewer": {
+        "read": 404,
+        "rows": 0
+      },
+      "plain": {
+        "read": 404,
+        "rows": 0
+      },
+      "demo-paymentsmanager": {
+        "read": 404,
+        "rows": 0
+      },
+      "demo-paymentsoperator": {
+        "read": 404,
+        "rows": 0
+      },
+      "demo-paymentsoperator2": {
+        "read": 404,
+        "rows": 0
+      }
+    }
+  },
+  "violations": [],
+  "warnings": []
+}

@@ -1,0 +1,45 @@
+{
+  "schemaVersion": "npdev-pack-verdict.v1",
+  "pack": "marketplace",
+  "version": "1.0.0",
+  "status": "browsed",
+  "steps": [
+    {
+      "step": "static",
+      "result": "pass",
+      "seconds": 0.05
+    },
+    {
+      "step": "compose",
+      "result": "pass",
+      "seconds": 8.58,
+      "detail": "with products, contacts, sales, pix-key, pix-charge, payments, inventory, shipping, ecommerce"
+    },
+    {
+      "step": "access-lint",
+      "result": "pass",
+      "seconds": 0.02
+    },
+    {
+      "step": "behavior-probes",
+      "result": "pass",
+      "seconds": 228.88,
+      "detail": "1 probe file(s), 68 step(s)",
+      "evidence": "probes.json"
+    },
+    {
+      "step": "exposure-matrix",
+      "result": "pass",
+      "seconds": 112.05,
+      "detail": "29 concept route(s) read as 6 identities, no role reads a system concept",
+      "evidence": "exposure-matrix.json"
+    },
+    {
+      "step": "screens",
+      "result": "pass",
+      "seconds": 117.12,
+      "detail": "66 screenshot(s) for 6 identities",
+      "evidence": "screens/gallery.html"
+    }
+  ]
+}

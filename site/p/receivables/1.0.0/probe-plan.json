@@ -1,0 +1,494 @@
+[
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "setup: an admin registers the customer organization",
+    "as": "admin",
+    "role": "ADMIN",
+    "method": "POST",
+    "path": "/api/contacts_organizations",
+    "expected": 201,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "setup: an admin registers a payment method",
+    "as": "admin",
+    "role": "ADMIN",
+    "method": "POST",
+    "path": "/api/payments_payment_methods",
+    "expected": 201,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "setup: an admin registers the payment that settles an installment",
+    "as": "admin",
+    "role": "ADMIN",
+    "method": "POST",
+    "path": "/api/payments_payments",
+    "expected": 201,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "u1 creates a receivable and the owner is stamped with their login",
+    "as": "u1",
+    "role": "BILLINGCLERK",
+    "method": "POST",
+    "path": "/api/receivables_receivables",
+    "expected": 201,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "u1 reads their receivable",
+    "as": "u1",
+    "role": "BILLINGCLERK",
+    "method": "GET",
+    "path": "/api/receivables_receivables/${receivableId}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "u2 cannot read u1's receivable",
+    "as": "u2",
+    "role": "BILLINGCLERK",
+    "method": "GET",
+    "path": "/api/receivables_receivables/${receivableId}",
+    "expected": [
+      403,
+      404
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "a user with no role cannot read it",
+    "as": "plain",
+    "role": "",
+    "method": "GET",
+    "path": "/api/receivables_receivables/${receivableId}",
+    "expected": [
+      403,
+      404
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the receivablesManager reads it",
+    "as": "mgr",
+    "role": "RECEIVABLESMANAGER",
+    "method": "GET",
+    "path": "/api/receivables_receivables/${receivableId}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "u1 changes their own receivable",
+    "as": "u1",
+    "role": "BILLINGCLERK",
+    "method": "PUT",
+    "path": "/api/receivables_receivables/${receivableId}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "u2 cannot change u1's receivable",
+    "as": "u2",
+    "role": "BILLINGCLERK",
+    "method": "PUT",
+    "path": "/api/receivables_receivables/${receivableId}",
+    "expected": [
+      400,
+      403,
+      404,
+      409,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "u2 cannot file a receivable under u1's login",
+    "as": "u2",
+    "role": "BILLINGCLERK",
+    "method": "POST",
+    "path": "/api/receivables_receivables",
+    "expected": [
+      403,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "u2 lists receivable rows and sees none of u1's",
+    "as": "u2",
+    "role": "BILLINGCLERK",
+    "method": "GET",
+    "path": "/api/receivables_receivables",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the receivablesManager lists receivable rows and sees u1's",
+    "as": "mgr",
+    "role": "RECEIVABLESMANAGER",
+    "method": "GET",
+    "path": "/api/receivables_receivables",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "a user with no role cannot create a receivable",
+    "as": "plain",
+    "role": "",
+    "method": "POST",
+    "path": "/api/receivables_receivables",
+    "expected": [
+      403,
+      404
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "an admin links a receivable to the other pack's record",
+    "as": "admin",
+    "role": "ADMIN",
+    "method": "POST",
+    "path": "/api/receivables_receivables",
+    "expected": 201,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "a receivable that breaks the rule 'ReceivableDueNotBeforeIssue' is refused",
+    "as": "u1",
+    "role": "BILLINGCLERK",
+    "method": "POST",
+    "path": "/api/receivables_receivables",
+    "expected": [
+      400,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "u1 creates a installment and the owner is stamped with their login",
+    "as": "u1",
+    "role": "BILLINGCLERK",
+    "method": "POST",
+    "path": "/api/receivables_installments",
+    "expected": 201,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "u1 reads their installment",
+    "as": "u1",
+    "role": "BILLINGCLERK",
+    "method": "GET",
+    "path": "/api/receivables_installments/${installmentId}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "u2 cannot read u1's installment",
+    "as": "u2",
+    "role": "BILLINGCLERK",
+    "method": "GET",
+    "path": "/api/receivables_installments/${installmentId}",
+    "expected": [
+      403,
+      404
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "a user with no role cannot read it",
+    "as": "plain",
+    "role": "",
+    "method": "GET",
+    "path": "/api/receivables_installments/${installmentId}",
+    "expected": [
+      403,
+      404
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the receivablesManager reads it",
+    "as": "mgr",
+    "role": "RECEIVABLESMANAGER",
+    "method": "GET",
+    "path": "/api/receivables_installments/${installmentId}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "u1 changes their own installment",
+    "as": "u1",
+    "role": "BILLINGCLERK",
+    "method": "PUT",
+    "path": "/api/receivables_installments/${installmentId}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "u2 cannot change u1's installment",
+    "as": "u2",
+    "role": "BILLINGCLERK",
+    "method": "PUT",
+    "path": "/api/receivables_installments/${installmentId}",
+    "expected": [
+      400,
+      403,
+      404,
+      409,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "u2 cannot file a installment under u1's login",
+    "as": "u2",
+    "role": "BILLINGCLERK",
+    "method": "POST",
+    "path": "/api/receivables_installments",
+    "expected": [
+      403,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "u2 lists installment rows and sees none of u1's",
+    "as": "u2",
+    "role": "BILLINGCLERK",
+    "method": "GET",
+    "path": "/api/receivables_installments",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the receivablesManager lists installment rows and sees u1's",
+    "as": "mgr",
+    "role": "RECEIVABLESMANAGER",
+    "method": "GET",
+    "path": "/api/receivables_installments",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "u2 cannot add a installment to u1's receivable",
+    "as": "u2",
+    "role": "BILLINGCLERK",
+    "method": "POST",
+    "path": "/api/receivables_installments",
+    "expected": [
+      400,
+      403,
+      404,
+      409,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "a user with no role cannot create a installment",
+    "as": "plain",
+    "role": "",
+    "method": "POST",
+    "path": "/api/receivables_installments",
+    "expected": [
+      403,
+      404
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "an admin links a installment to the other pack's record",
+    "as": "admin",
+    "role": "ADMIN",
+    "method": "POST",
+    "path": "/api/receivables_installments",
+    "expected": 201,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "a installment that breaks the rule 'InstallmentAmountPositive' is refused",
+    "as": "u1",
+    "role": "BILLINGCLERK",
+    "method": "POST",
+    "path": "/api/receivables_installments",
+    "expected": [
+      400,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "u1 cannot move the receivable to PAID (only the receivablesManager can)",
+    "as": "u1",
+    "role": "BILLINGCLERK",
+    "method": "PUT",
+    "path": "/api/receivables_receivables/${receivableId}",
+    "expected": [
+      400,
+      403,
+      404,
+      409,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the receivablesManager moves the receivable to OVERDUE",
+    "as": "mgr",
+    "role": "RECEIVABLESMANAGER",
+    "method": "PUT",
+    "path": "/api/receivables_receivables/${receivableId}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the receivable is now OVERDUE",
+    "as": "admin",
+    "role": "ADMIN",
+    "method": "GET",
+    "path": "/api/receivables_receivables/${receivableId}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the receivablesManager moves the receivable to PAID",
+    "as": "mgr",
+    "role": "RECEIVABLESMANAGER",
+    "method": "PUT",
+    "path": "/api/receivables_receivables/${receivableId}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the receivable is now PAID",
+    "as": "admin",
+    "role": "ADMIN",
+    "method": "GET",
+    "path": "/api/receivables_receivables/${receivableId}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "u1 can no longer change the receivable once it is PAID",
+    "as": "u1",
+    "role": "BILLINGCLERK",
+    "method": "PUT",
+    "path": "/api/receivables_receivables/${receivableId}",
+    "expected": [
+      400,
+      403,
+      404,
+      409,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  }
+]

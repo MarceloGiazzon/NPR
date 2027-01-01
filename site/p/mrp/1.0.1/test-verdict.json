@@ -1,0 +1,59 @@
+{
+  "schemaVersion": "npdev-pack-verdict.v1",
+  "pack": "mrp",
+  "version": "1.0.1",
+  "status": "browsed",
+  "steps": [
+    {
+      "step": "static",
+      "result": "pass",
+      "seconds": 0.02
+    },
+    {
+      "step": "compose",
+      "result": "pass",
+      "seconds": 3.58,
+      "detail": "with products, bom, production, contacts, purchasing"
+    },
+    {
+      "step": "access-lint",
+      "result": "pass",
+      "seconds": 0.0
+    },
+    {
+      "step": "model-map",
+      "result": "pass",
+      "seconds": 0.16,
+      "detail": "17 concept(s) drawn",
+      "evidence": "model-map/model-map.html"
+    },
+    {
+      "step": "behavior-probes",
+      "result": "pass",
+      "seconds": 193.0,
+      "detail": "1 probe file(s), 102 step(s)",
+      "evidence": "probes.json"
+    },
+    {
+      "step": "populate",
+      "result": "pass",
+      "seconds": 142.41,
+      "detail": "36 row(s) in 9 table(s) by 2 identities, 0 refusals",
+      "evidence": "populate/summary.json"
+    },
+    {
+      "step": "exposure-matrix",
+      "result": "pass",
+      "seconds": 137.08,
+      "detail": "17 concept route(s) read as 8 identities, no role reads a system concept",
+      "evidence": "exposure-matrix.json"
+    },
+    {
+      "step": "screens",
+      "result": "pass",
+      "seconds": 146.09,
+      "detail": "92 screenshot(s) for 8 identities",
+      "evidence": "screens/gallery.html"
+    }
+  ]
+}

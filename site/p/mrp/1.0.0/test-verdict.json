@@ -1,0 +1,45 @@
+{
+  "schemaVersion": "npdev-pack-verdict.v1",
+  "pack": "mrp",
+  "version": "1.0.0",
+  "status": "browsed",
+  "steps": [
+    {
+      "step": "static",
+      "result": "pass",
+      "seconds": 0.05
+    },
+    {
+      "step": "compose",
+      "result": "pass",
+      "seconds": 9.0,
+      "detail": "with products, bom, production, contacts, purchasing"
+    },
+    {
+      "step": "access-lint",
+      "result": "pass",
+      "seconds": 0.05
+    },
+    {
+      "step": "behavior-probes",
+      "result": "pass",
+      "seconds": 228.38,
+      "detail": "1 probe file(s), 80 step(s)",
+      "evidence": "probes.json"
+    },
+    {
+      "step": "exposure-matrix",
+      "result": "pass",
+      "seconds": 106.09,
+      "detail": "17 concept route(s) read as 6 identities, no role reads a system concept",
+      "evidence": "exposure-matrix.json"
+    },
+    {
+      "step": "screens",
+      "result": "pass",
+      "seconds": 110.55,
+      "detail": "66 screenshot(s) for 6 identities",
+      "evidence": "screens/gallery.html"
+    }
+  ]
+}

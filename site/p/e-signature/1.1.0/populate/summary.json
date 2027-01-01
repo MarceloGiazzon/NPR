@@ -1,0 +1,56 @@
+{
+  "rows": 30,
+  "tables": {
+    "documents__Document": 5,
+    "documents__DocumentVersion": 1,
+    "e-signature__SignatureRequest": 8,
+    "e-signature__SignatureEvidence": 3,
+    "e-signature__Signer": 13
+  },
+  "byIdentity": {
+    "documenteditor2": 11,
+    "documenteditor": 15,
+    "admin": 1,
+    "documentadmin": 3
+  },
+  "requests": 49,
+  "refusals": 0,
+  "countsChecked": {
+    "/api/concepts/documents_document_versions": {
+      "table": "documents__DocumentVersion",
+      "before": 0,
+      "after": 1,
+      "created": 1
+    },
+    "/api/concepts/documents_documents": {
+      "table": "documents__Document",
+      "before": 1,
+      "after": 6,
+      "created": 5
+    },
+    "/api/concepts/e_signature_signature_evidences": {
+      "table": "e-signature__SignatureEvidence",
+      "before": 1,
+      "after": 4,
+      "created": 3
+    },
+    "/api/concepts/e_signature_signature_requests": {
+      "table": "e-signature__SignatureRequest",
+      "before": 1,
+      "after": 9,
+      "created": 8
+    },
+    "/api/concepts/e_signature_signers": {
+      "table": "e-signature__Signer",
+      "before": 1,
+      "after": 14,
+      "created": 13
+    }
+  },
+  "countsUnchecked": [],
+  "countsConfirmed": 5,
+  "notes": [],
+  "problems": [],
+  "line": "30 row(s) in 5 table(s) by 4 identities, 0 refusals",
+  "seconds": 5.8
+}

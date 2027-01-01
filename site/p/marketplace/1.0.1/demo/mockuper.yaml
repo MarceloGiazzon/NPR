@@ -1,0 +1,194 @@
+# Demo data for marketplace 1.0.1: DRAFT made by npdev_pack_demo_draft from the pack, its probes and the app's api-docs.
+# The author runs Mockuper once with the AI, adjusts what reads badly (hints, seed), and exports the answers to demo/cache.
+schema_version: 2
+schema: {openapi: api-docs.json}   # the workshop passes the app's saved /v3/api-docs with --openapi
+
+demand: "Demo data for the marketplace pack: sellers, their store listings, the per-seller part of each online order with derived commission and net, and payouts totalled and paid by a person (records only). A small, believable set of records that shows each concept in use, some records at each stage of their life, texts in Brazilian Portuguese."
+seed: 7
+locale: pt_BR
+period: "2026-01-01/2026-11-15"
+cache_dir: cache
+
+openapi:
+  ref_extensions: [x-npdev-ref]
+  lifecycle_extensions: [x-npdev-lifecycle]
+  ref_description_patterns: ['^id of (\S+)$']
+  unique_extensions: [x-npdev-unique]
+  # the other packs' tables nothing here must point at: no entity, no rows
+  exclude_paths: ["/api/concepts/contacts_contacts", "/api/concepts/ecommerce_cart_items", "/api/concepts/inventory_stock_items", "/api/concepts/inventory_stock_movements", "/api/concepts/inventory_storage_locations", "/api/concepts/payments_pix_charges", "/api/concepts/payments_refunds", "/api/concepts/sales_invoices", "/api/concepts/sales_sales_items", "/api/concepts/sales_sales_order_lines", "/api/concepts/shipping_manifests", "/api/concepts/shipping_manifest_lines"]
+
+tables:
+  contacts__Organization:
+    rows: 5
+    columns:
+      notes: {strategy: local, faker: sentence}   # unique or very long text: made locally, never by the AI
+  ecommerce__StoreListing:
+    rows: 5
+    unique: ["code"]
+    columns:
+      salePrice: {null_rate: 1}   # the pack's invariant keeps it below another number: left empty
+      product: {null_rate: 1}   # optional reference to another pack's table: left empty (see notes)
+      code: {strategy: local, faker: ean8}   # unique or very long text: made locally, never by the AI
+  ecommerce__OnlineOrder:
+    rows: 5
+    unique: ["orderNumber"]
+    columns:
+      itemsTotal: {values: [5, 10, 15, 20]}   # the pack's invariant keeps orderTotal >= itemsTotal
+      orderTotal: {values: [25, 50, 75, 100]}
+      cart: {null_rate: 1}   # optional reference to another pack's table: left empty (see notes)
+      salesOrder: {null_rate: 1}   # optional reference to another pack's table: left empty (see notes)
+      payment: {null_rate: 1}   # optional reference to another pack's table: left empty (see notes)
+      shipment: {null_rate: 1}   # optional reference to another pack's table: left empty (see notes)
+      orderNumber: {strategy: local, faker: ean8}   # unique or very long text: made locally, never by the AI
+  products__Product:
+    rows: 1
+    unique: ["sku"]
+    columns:
+      sku: {strategy: local, faker: ean8}   # unique or very long text: made locally, never by the AI
+      description: {strategy: local, faker: sentence}   # unique or very long text: made locally, never by the AI
+  ecommerce__Cart:
+    rows: 1
+    columns:
+      ownerId: {strategy: local, null_rate: 1}   # stamped by the server with the caller (never sent)
+  sales__SalesOrder:
+    rows: 1
+    unique: ["orderNumber"]
+    columns:
+      orderNumber: {strategy: local, faker: ean8}   # unique or very long text: made locally, never by the AI
+      notes: {strategy: local, faker: sentence}   # unique or very long text: made locally, never by the AI
+  payments__Payment:
+    rows: 1
+    unique: ["reference"]
+    columns:
+      createdBy: {strategy: local, null_rate: 1}   # stamped by the server with the caller (never sent)
+      reference: {strategy: local, faker: ean8}   # unique or very long text: made locally, never by the AI
+  shipping__Shipment:
+    rows: 1
+    unique: ["shipmentNumber", "trackingCode"]
+    columns:
+      status: {weights: {DRAFT: 1, READY: 1, CANCELLED: 1}}   # the pack's invariant needs a field Mockuper cannot always fill in the other states
+      originWarehouseId: {null_rate: 1}   # optional reference to another pack's table: left empty (see notes)
+      destinationAddressId: {null_rate: 1}   # optional reference to another pack's table: left empty (see notes)
+      dispatcherId: {strategy: local, null_rate: 1}   # stamped by the server with the caller (never sent)
+      shipmentNumber: {strategy: local, faker: ean8}   # unique or very long text: made locally, never by the AI
+      trackingCode: {strategy: local, faker: ean8}   # unique or very long text: made locally, never by the AI
+      notes: {strategy: local, faker: sentence}   # unique or very long text: made locally, never by the AI
+  sales__Customer:
+    rows: 1
+    unique: ["organizationId", "code"]
+    columns:
+      code: {strategy: local, faker: ean8}   # unique or very long text: made locally, never by the AI
+  payments__PaymentMethod:
+    rows: 1
+    unique: ["code"]
+    columns:
+      code: {strategy: local, faker: ean8}   # unique or very long text: made locally, never by the AI
+  shipping__Carrier:
+    rows: 1
+    unique: ["organizationId", "code"]
+    columns:
+      code: {strategy: local, faker: ean8}   # unique or very long text: made locally, never by the AI
+  inventory__Warehouse:
+    rows: 1
+    unique: ["code"]
+    columns:
+      code: {strategy: local, faker: ean8}   # unique or very long text: made locally, never by the AI
+  contacts__Address:
+    rows: 1
+    columns:
+      country: {strategy: llm_rows, hint: "a value of exactly 2 characters"}   # the server refuses a shorter value; Mockuper only knows maxLength
+  marketplace__Seller:
+    rows: 5
+    unique: ["organization", "code"]
+    columns:
+      code: {strategy: local, faker: ean8}   # unique or very long text: made locally, never by the AI
+  marketplace__SellerListing:
+    per_parent: {marketplace__Seller: {min: 1, max: 3}}
+    unique: ["listing"]
+  marketplace__SellerOrder:
+    per_parent: {marketplace__Seller: {min: 1, max: 3}}
+    unique: [["onlineOrder", "seller"]]
+  marketplace__Payout:
+    per_parent: {marketplace__Seller: {min: 1, max: 3}}
+    unique: ["payoutNumber"]
+    columns:
+      periodTo: {after: periodFrom, gap_days: {min: 0, max: 30}}   # the pack's invariant: periodTo is not before periodFrom
+      payoutNumber: {strategy: local, faker: ean8}   # unique or very long text: made locally, never by the AI
+
+output:
+  api:
+    base_url_env: TARGET_API_URL
+    rps: 20
+    identities:
+      admin: {type: header, header_name: X-Api-Key, value_env: DEMO_ADMIN_KEY, roles: [ADMIN]}
+      shopmanager: {type: header, header_name: X-Api-Key, value_env: DEMO_SHOPMANAGER_KEY, roles: [SHOPMANAGER]}
+    tables:
+      contacts__Organization: {path: /api/concepts/contacts_organizations, as: {admin: 5}}
+      ecommerce__StoreListing: {path: /api/concepts/ecommerce_store_listings, as: {admin: 5}}
+      ecommerce__OnlineOrder: {path: /api/concepts/ecommerce_online_orders, as: {admin: 5}}
+      products__Product: {path: /api/concepts/products_products, as: {admin: 1}}
+      ecommerce__Cart: {path: /api/concepts/ecommerce_carts, as: {admin: 1}, omit: ["ownerId"]}
+      sales__SalesOrder: {path: /api/concepts/sales_sales_orders, as: {admin: 1}}
+      payments__Payment: {path: /api/concepts/payments_payments, as: {admin: 1}, omit: ["createdBy"]}
+      shipping__Shipment: {path: /api/concepts/shipping_shipments, as: {admin: 1}, omit: ["dispatcherId"]}
+      sales__Customer: {path: /api/concepts/sales_customers, as: {admin: 1}}
+      payments__PaymentMethod: {path: /api/concepts/payments_payment_methods, as: {admin: 1}}
+      shipping__Carrier: {path: /api/concepts/shipping_carriers, as: {admin: 1}}
+      inventory__Warehouse: {path: /api/concepts/inventory_warehouses, as: {admin: 1}}
+      contacts__Address: {path: /api/concepts/contacts_address, as: {admin: 1}}
+      marketplace__Seller:
+        path: /api/concepts/marketplace_sellers
+        as: {shopmanager: 5}
+        # `body` sends only the business fields, on the create AND on the lifecycle update: `omit` would re-send the
+        # server-owned values as the create answered them (stale rollups), which the app's invariants may refuse (REG-371).
+        body:
+          organization: "{organization}"
+          code: "{code}"
+          storeName: "{storeName}"
+          commissionPercent: "{commissionPercent}"
+          payoutPixKey: "{payoutPixKey}"
+          sellerUserId: "{sellerUserId}"
+          approvedOn: "{approvedOn}"
+          status: "{status}"
+      marketplace__SellerListing:
+        path: /api/concepts/marketplace_seller_listings
+        as: {shopmanager: 10}
+        # `body` sends only the business fields, on the create AND on the lifecycle update: `omit` would re-send the
+        # server-owned values as the create answered them (stale rollups), which the app's invariants may refuse (REG-371).
+        body:
+          listing: "{listing}"
+          seller: "{seller}"
+          sellerSku: "{sellerSku}"
+          handlingDays: "{handlingDays}"
+          sellerUserId: "{sellerUserId}"
+          status: "{status}"
+      marketplace__SellerOrder:
+        path: /api/concepts/marketplace_seller_orders
+        as: {shopmanager: 10}
+        # `body` sends only the business fields, on the create AND on the lifecycle update: `omit` would re-send the
+        # server-owned values as the create answered them (stale rollups), which the app's invariants may refuse (REG-371).
+        body:
+          onlineOrder: "{onlineOrder}"
+          seller: "{seller}"
+          itemsTotal: "{itemsTotal}"
+          commissionPercent: "{commissionPercent}"
+          commissionAmount: "{commissionAmount}"
+          netToSeller: "{netToSeller}"
+          trackingCode: "{trackingCode}"
+          payout: "{payout}"
+          sellerUserId: "{sellerUserId}"
+          status: "{status}"
+      marketplace__Payout:
+        path: /api/concepts/marketplace_payouts
+        as: {shopmanager: 10}
+        # `body` sends only the business fields, on the create AND on the lifecycle update: `omit` would re-send the
+        # server-owned values as the create answered them (stale rollups), which the app's invariants may refuse (REG-371).
+        body:
+          payoutNumber: "{payoutNumber}"
+          seller: "{seller}"
+          periodFrom: "{periodFrom}"
+          periodTo: "{periodTo}"
+          paymentReference: "{paymentReference}"
+          paidOn: "{paidOn}"
+          sellerUserId: "{sellerUserId}"
+          status: "{status}"

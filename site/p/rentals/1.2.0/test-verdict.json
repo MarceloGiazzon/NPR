@@ -1,0 +1,59 @@
+{
+  "schemaVersion": "npdev-pack-verdict.v1",
+  "pack": "rentals",
+  "version": "1.2.0",
+  "status": "browsed",
+  "steps": [
+    {
+      "step": "static",
+      "result": "pass",
+      "seconds": 0.08
+    },
+    {
+      "step": "compose",
+      "result": "pass",
+      "seconds": 5.92,
+      "detail": "with contacts, cep, properties, pix-key, pix-charge, payments, receivables, identity, documents, e-signature, cpf-cnpj"
+    },
+    {
+      "step": "access-lint",
+      "result": "pass",
+      "seconds": 0.0
+    },
+    {
+      "step": "model-map",
+      "result": "pass",
+      "seconds": 0.23,
+      "detail": "29 concept(s) drawn",
+      "evidence": "model-map/model-map.html"
+    },
+    {
+      "step": "behavior-probes",
+      "result": "pass",
+      "seconds": 254.47,
+      "detail": "1 probe file(s), 110 step(s)",
+      "evidence": "probes.json"
+    },
+    {
+      "step": "populate",
+      "result": "pass",
+      "seconds": 131.25,
+      "detail": "40 row(s) in 10 table(s) by 2 identities, 0 refusals",
+      "evidence": "populate/summary.json"
+    },
+    {
+      "step": "exposure-matrix",
+      "result": "pass",
+      "seconds": 127.16,
+      "detail": "29 concept route(s) read as 7 identities, no role reads a system concept",
+      "evidence": "exposure-matrix.json"
+    },
+    {
+      "step": "screens",
+      "result": "pass",
+      "seconds": 135.31,
+      "detail": "79 screenshot(s) for 7 identities",
+      "evidence": "screens/gallery.html"
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "rows": 42,
+  "tables": {
+    "contacts__Organization": 5,
+    "contacts__Address": 1,
+    "inventory__Warehouse": 1,
+    "shipping__Carrier": 5,
+    "shipping__Manifest": 7,
+    "shipping__Shipment": 8,
+    "shipping__ManifestLine": 15
+  },
+  "byIdentity": {
+    "admin": 7,
+    "shippingmanager": 5,
+    "dispatcher": 30
+  },
+  "requests": 66,
+  "refusals": 0,
+  "countsChecked": {
+    "/api/concepts/contacts_address": {
+      "table": "contacts__Address",
+      "before": 0,
+      "after": 1,
+      "created": 1
+    },
+    "/api/concepts/contacts_organizations": {
+      "table": "contacts__Organization",
+      "before": 2,
+      "after": 7,
+      "created": 5
+    },
+    "/api/concepts/inventory_warehouses": {
+      "table": "inventory__Warehouse",
+      "before": 0,
+      "after": 1,
+      "created": 1
+    },
+    "/api/concepts/shipping_carriers": {
+      "table": "shipping__Carrier",
+      "before": 1,
+      "after": 6,
+      "created": 5
+    },
+    "/api/concepts/shipping_manifest_lines": {
+      "table": "shipping__ManifestLine",
+      "before": 1,
+      "after": 16,
+      "created": 15
+    },
+    "/api/concepts/shipping_manifests": {
+      "table": "shipping__Manifest",
+      "before": 1,
+      "after": 8,
+      "created": 7
+    },
+    "/api/concepts/shipping_shipments": {
+      "table": "shipping__Shipment",
+      "before": 1,
+      "after": 9,
+      "created": 8
+    }
+  },
+  "countsUnchecked": [],
+  "countsConfirmed": 7,
+  "notes": [],
+  "problems": [],
+  "line": "42 row(s) in 7 table(s) by 3 identities, 0 refusals",
+  "seconds": 7.6
+}

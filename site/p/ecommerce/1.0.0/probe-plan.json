@@ -1,0 +1,944 @@
+[
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "setup: an admin registers the product the records point at",
+    "as": "admin",
+    "role": "ADMIN",
+    "method": "POST",
+    "path": "/api/products_products",
+    "expected": 201,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "setup: an admin registers the customer organization",
+    "as": "admin",
+    "role": "ADMIN",
+    "method": "POST",
+    "path": "/api/contacts_organizations",
+    "expected": 201,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "setup: an admin registers the organization as a sales customer",
+    "as": "admin",
+    "role": "ADMIN",
+    "method": "POST",
+    "path": "/api/sales_customers",
+    "expected": 201,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "setup: an admin registers a sales order",
+    "as": "admin",
+    "role": "ADMIN",
+    "method": "POST",
+    "path": "/api/sales_sales_orders",
+    "expected": 201,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "setup: an admin registers a payment method",
+    "as": "admin",
+    "role": "ADMIN",
+    "method": "POST",
+    "path": "/api/payments_payment_methods",
+    "expected": 201,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "setup: an admin registers the payment a record points at",
+    "as": "admin",
+    "role": "ADMIN",
+    "method": "POST",
+    "path": "/api/payments_payments",
+    "expected": 201,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "setup: an admin registers the shipment a record points at",
+    "as": "admin",
+    "role": "ADMIN",
+    "method": "POST",
+    "path": "/api/shipping_shipments",
+    "expected": 201,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the shopManager creates a store listing",
+    "as": "mgr",
+    "role": "SHOPMANAGER",
+    "method": "POST",
+    "path": "/api/ecommerce_store_listings",
+    "expected": 201,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "a shopper cannot create a store listing",
+    "as": "u1",
+    "role": "SHOPPER",
+    "method": "POST",
+    "path": "/api/ecommerce_store_listings",
+    "expected": [
+      403,
+      404
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "a shopper reads the store listing",
+    "as": "u1",
+    "role": "SHOPPER",
+    "method": "GET",
+    "path": "/api/ecommerce_store_listings/${storelistingId}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "a shopper cannot change the store listing",
+    "as": "u1",
+    "role": "SHOPPER",
+    "method": "PUT",
+    "path": "/api/ecommerce_store_listings/${storelistingId}",
+    "expected": [
+      403,
+      404
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "a user with no role cannot read the store listing",
+    "as": "plain",
+    "role": "",
+    "method": "GET",
+    "path": "/api/ecommerce_store_listings/${storelistingId}",
+    "expected": [
+      403,
+      404
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the shopManager links a store listing to the other pack's record",
+    "as": "admin",
+    "role": "ADMIN",
+    "method": "POST",
+    "path": "/api/ecommerce_store_listings",
+    "expected": 201,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "a store listing without a required field is refused",
+    "as": "mgr",
+    "role": "SHOPMANAGER",
+    "method": "POST",
+    "path": "/api/ecommerce_store_listings",
+    "expected": [
+      400,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "a store listing that breaks the rule 'ListingSaleNotAbovePrice' is refused",
+    "as": "mgr",
+    "role": "SHOPMANAGER",
+    "method": "POST",
+    "path": "/api/ecommerce_store_listings",
+    "expected": [
+      400,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "a store listing with a maximum per order of zero is refused",
+    "as": "mgr",
+    "role": "SHOPMANAGER",
+    "method": "POST",
+    "path": "/api/ecommerce_store_listings",
+    "expected": [
+      400,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "u1 creates a cart and the owner is stamped with their login",
+    "as": "u1",
+    "role": "SHOPPER",
+    "method": "POST",
+    "path": "/api/ecommerce_carts",
+    "expected": 201,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "u1 reads their cart",
+    "as": "u1",
+    "role": "SHOPPER",
+    "method": "GET",
+    "path": "/api/ecommerce_carts/${cartId}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "u2 cannot read u1's cart",
+    "as": "u2",
+    "role": "SHOPPER",
+    "method": "GET",
+    "path": "/api/ecommerce_carts/${cartId}",
+    "expected": [
+      403,
+      404
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "a user with no role cannot read it",
+    "as": "plain",
+    "role": "",
+    "method": "GET",
+    "path": "/api/ecommerce_carts/${cartId}",
+    "expected": [
+      403,
+      404
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the shopManager reads it",
+    "as": "mgr",
+    "role": "SHOPMANAGER",
+    "method": "GET",
+    "path": "/api/ecommerce_carts/${cartId}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "u1 changes their own cart",
+    "as": "u1",
+    "role": "SHOPPER",
+    "method": "PUT",
+    "path": "/api/ecommerce_carts/${cartId}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "u2 cannot change u1's cart",
+    "as": "u2",
+    "role": "SHOPPER",
+    "method": "PUT",
+    "path": "/api/ecommerce_carts/${cartId}",
+    "expected": [
+      400,
+      403,
+      404,
+      409,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "u2 cannot file a cart under u1's login",
+    "as": "u2",
+    "role": "SHOPPER",
+    "method": "POST",
+    "path": "/api/ecommerce_carts",
+    "expected": [
+      403,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "u2 lists cart rows and sees none of u1's",
+    "as": "u2",
+    "role": "SHOPPER",
+    "method": "GET",
+    "path": "/api/ecommerce_carts",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the shopManager lists cart rows and sees u1's",
+    "as": "mgr",
+    "role": "SHOPMANAGER",
+    "method": "GET",
+    "path": "/api/ecommerce_carts",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "a user with no role cannot create a cart",
+    "as": "plain",
+    "role": "",
+    "method": "POST",
+    "path": "/api/ecommerce_carts",
+    "expected": [
+      403,
+      404
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "a cart without a required field is refused",
+    "as": "u1",
+    "role": "SHOPPER",
+    "method": "POST",
+    "path": "/api/ecommerce_carts",
+    "expected": [
+      400,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "a cart that breaks the rule 'CheckedOutCartNeedsDelivery' is refused",
+    "as": "u1",
+    "role": "SHOPPER",
+    "method": "POST",
+    "path": "/api/ecommerce_carts",
+    "expected": [
+      400,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "a cart with a negative shipping fee is refused",
+    "as": "u1",
+    "role": "SHOPPER",
+    "method": "POST",
+    "path": "/api/ecommerce_carts",
+    "expected": [
+      400,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "u1 creates a cart item and the owner is stamped with their login",
+    "as": "u1",
+    "role": "SHOPPER",
+    "method": "POST",
+    "path": "/api/ecommerce_cart_items",
+    "expected": 201,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "u1 reads their cart item",
+    "as": "u1",
+    "role": "SHOPPER",
+    "method": "GET",
+    "path": "/api/ecommerce_cart_items/${cartitemId}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "u2 cannot read u1's cart item",
+    "as": "u2",
+    "role": "SHOPPER",
+    "method": "GET",
+    "path": "/api/ecommerce_cart_items/${cartitemId}",
+    "expected": [
+      403,
+      404
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "a user with no role cannot read it",
+    "as": "plain",
+    "role": "",
+    "method": "GET",
+    "path": "/api/ecommerce_cart_items/${cartitemId}",
+    "expected": [
+      403,
+      404
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the shopManager reads it",
+    "as": "mgr",
+    "role": "SHOPMANAGER",
+    "method": "GET",
+    "path": "/api/ecommerce_cart_items/${cartitemId}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "u1 changes their own cart item",
+    "as": "u1",
+    "role": "SHOPPER",
+    "method": "PUT",
+    "path": "/api/ecommerce_cart_items/${cartitemId}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "u2 cannot change u1's cart item",
+    "as": "u2",
+    "role": "SHOPPER",
+    "method": "PUT",
+    "path": "/api/ecommerce_cart_items/${cartitemId}",
+    "expected": [
+      400,
+      403,
+      404,
+      409,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "u2 cannot file a cart item under u1's login",
+    "as": "u2",
+    "role": "SHOPPER",
+    "method": "POST",
+    "path": "/api/ecommerce_cart_items",
+    "expected": [
+      403,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "u2 lists cart item rows and sees none of u1's",
+    "as": "u2",
+    "role": "SHOPPER",
+    "method": "GET",
+    "path": "/api/ecommerce_cart_items",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the shopManager lists cart item rows and sees u1's",
+    "as": "mgr",
+    "role": "SHOPMANAGER",
+    "method": "GET",
+    "path": "/api/ecommerce_cart_items",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "u2 cannot add a cart item to u1's cart",
+    "as": "u2",
+    "role": "SHOPPER",
+    "method": "POST",
+    "path": "/api/ecommerce_cart_items",
+    "expected": [
+      400,
+      403,
+      404,
+      409,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "a user with no role cannot create a cart item",
+    "as": "plain",
+    "role": "",
+    "method": "POST",
+    "path": "/api/ecommerce_cart_items",
+    "expected": [
+      403,
+      404
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "a cart item without a required field is refused",
+    "as": "u1",
+    "role": "SHOPPER",
+    "method": "POST",
+    "path": "/api/ecommerce_cart_items",
+    "expected": [
+      400,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "a cart item with a quantity of zero is refused",
+    "as": "u1",
+    "role": "SHOPPER",
+    "method": "POST",
+    "path": "/api/ecommerce_cart_items",
+    "expected": [
+      400,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "a cart item with a negative unit price is refused",
+    "as": "u1",
+    "role": "SHOPPER",
+    "method": "POST",
+    "path": "/api/ecommerce_cart_items",
+    "expected": [
+      400,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the shopManager creates a online order",
+    "as": "mgr",
+    "role": "SHOPMANAGER",
+    "method": "POST",
+    "path": "/api/ecommerce_online_orders",
+    "expected": 201,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "u1 reads the online order that carries their login",
+    "as": "u1",
+    "role": "SHOPPER",
+    "method": "GET",
+    "path": "/api/ecommerce_online_orders/${onlineorderId}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "u2 cannot read u1's online order",
+    "as": "u2",
+    "role": "SHOPPER",
+    "method": "GET",
+    "path": "/api/ecommerce_online_orders/${onlineorderId}",
+    "expected": [
+      403,
+      404
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "u1 cannot change their own online order",
+    "as": "u1",
+    "role": "SHOPPER",
+    "method": "PUT",
+    "path": "/api/ecommerce_online_orders/${onlineorderId}",
+    "expected": [
+      403,
+      404
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "u2 lists online order rows and sees none of u1's",
+    "as": "u2",
+    "role": "SHOPPER",
+    "method": "GET",
+    "path": "/api/ecommerce_online_orders",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "u1 lists online order rows and sees theirs",
+    "as": "u1",
+    "role": "SHOPPER",
+    "method": "GET",
+    "path": "/api/ecommerce_online_orders",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "a user with no role cannot read the online order",
+    "as": "plain",
+    "role": "",
+    "method": "GET",
+    "path": "/api/ecommerce_online_orders/${onlineorderId}",
+    "expected": [
+      403,
+      404
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the shopManager links a online order to the other pack's record",
+    "as": "admin",
+    "role": "ADMIN",
+    "method": "POST",
+    "path": "/api/ecommerce_online_orders",
+    "expected": 201,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "a online order without a required field is refused",
+    "as": "mgr",
+    "role": "SHOPMANAGER",
+    "method": "POST",
+    "path": "/api/ecommerce_online_orders",
+    "expected": [
+      400,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "a online order that breaks the rule 'OrderTotalCoversItems' is refused",
+    "as": "mgr",
+    "role": "SHOPMANAGER",
+    "method": "POST",
+    "path": "/api/ecommerce_online_orders",
+    "expected": [
+      400,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "a online order with a negative shipping fee is refused",
+    "as": "mgr",
+    "role": "SHOPMANAGER",
+    "method": "POST",
+    "path": "/api/ecommerce_online_orders",
+    "expected": [
+      400,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the u1 moves the cart to CHECKED_OUT",
+    "as": "u1",
+    "role": "SHOPPER",
+    "method": "PUT",
+    "path": "/api/ecommerce_carts/${cartId}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the cart is now CHECKED_OUT",
+    "as": "admin",
+    "role": "ADMIN",
+    "method": "GET",
+    "path": "/api/ecommerce_carts/${cartId}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "u1 cannot move the cart to PAID (only the shopManager can)",
+    "as": "u1",
+    "role": "SHOPPER",
+    "method": "PUT",
+    "path": "/api/ecommerce_carts/${cartId}",
+    "expected": [
+      400,
+      403,
+      404,
+      409,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the shopManager moves the cart to PAID",
+    "as": "mgr",
+    "role": "SHOPMANAGER",
+    "method": "PUT",
+    "path": "/api/ecommerce_carts/${cartId}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the cart is now PAID",
+    "as": "admin",
+    "role": "ADMIN",
+    "method": "GET",
+    "path": "/api/ecommerce_carts/${cartId}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "u1 can no longer change the cart once it is PAID",
+    "as": "u1",
+    "role": "SHOPPER",
+    "method": "PUT",
+    "path": "/api/ecommerce_carts/${cartId}",
+    "expected": [
+      400,
+      403,
+      404,
+      409,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "u1 cannot move the online order to PACKED (only the shopManager can)",
+    "as": "u1",
+    "role": "SHOPPER",
+    "method": "PUT",
+    "path": "/api/ecommerce_online_orders/${onlineorderId}",
+    "expected": [
+      400,
+      403,
+      404,
+      409,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the shopManager moves the online order to PACKED",
+    "as": "mgr",
+    "role": "SHOPMANAGER",
+    "method": "PUT",
+    "path": "/api/ecommerce_online_orders/${onlineorderId}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the online order is now PACKED",
+    "as": "admin",
+    "role": "ADMIN",
+    "method": "GET",
+    "path": "/api/ecommerce_online_orders/${onlineorderId}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the shopManager moves the online order to SHIPPED",
+    "as": "mgr",
+    "role": "SHOPMANAGER",
+    "method": "PUT",
+    "path": "/api/ecommerce_online_orders/${onlineorderId}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the online order is now SHIPPED",
+    "as": "admin",
+    "role": "ADMIN",
+    "method": "GET",
+    "path": "/api/ecommerce_online_orders/${onlineorderId}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the shopManager moves the online order to DELIVERED",
+    "as": "mgr",
+    "role": "SHOPMANAGER",
+    "method": "PUT",
+    "path": "/api/ecommerce_online_orders/${onlineorderId}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the online order is now DELIVERED",
+    "as": "admin",
+    "role": "ADMIN",
+    "method": "GET",
+    "path": "/api/ecommerce_online_orders/${onlineorderId}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  }
+]

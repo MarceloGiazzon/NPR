@@ -1,0 +1,89 @@
+{
+  "rows": 40,
+  "tables": {
+    "contacts__Organization": 1,
+    "documents__Document": 1,
+    "documents__DocumentVersion": 1,
+    "e-signature__SignatureRequest": 1,
+    "properties__Property": 1,
+    "properties__PropertyUnit": 1,
+    "receivables__Receivable": 1,
+    "rentals__Lease": 8,
+    "rentals__LeaseGuarantee": 8,
+    "rentals__RentInvoice": 17
+  },
+  "byIdentity": {
+    "admin": 7,
+    "leasemanager": 33
+  },
+  "requests": 77,
+  "refusals": 0,
+  "countsChecked": {
+    "/api/concepts/contacts_organizations": {
+      "table": "contacts__Organization",
+      "before": 1,
+      "after": 2,
+      "created": 1
+    },
+    "/api/concepts/documents_document_versions": {
+      "table": "documents__DocumentVersion",
+      "before": 0,
+      "after": 1,
+      "created": 1
+    },
+    "/api/concepts/documents_documents": {
+      "table": "documents__Document",
+      "before": 1,
+      "after": 2,
+      "created": 1
+    },
+    "/api/concepts/e_signature_signature_requests": {
+      "table": "e-signature__SignatureRequest",
+      "before": 1,
+      "after": 2,
+      "created": 1
+    },
+    "/api/concepts/properties_properties": {
+      "table": "properties__Property",
+      "before": 1,
+      "after": 2,
+      "created": 1
+    },
+    "/api/concepts/properties_property_units": {
+      "table": "properties__PropertyUnit",
+      "before": 1,
+      "after": 2,
+      "created": 1
+    },
+    "/api/concepts/receivables_receivables": {
+      "table": "receivables__Receivable",
+      "before": 1,
+      "after": 2,
+      "created": 1
+    },
+    "/api/concepts/rentals_lease_guarantees": {
+      "table": "rentals__LeaseGuarantee",
+      "before": 4,
+      "after": 12,
+      "created": 8
+    },
+    "/api/concepts/rentals_leases": {
+      "table": "rentals__Lease",
+      "before": 6,
+      "after": 14,
+      "created": 8
+    },
+    "/api/concepts/rentals_rent_invoices": {
+      "table": "rentals__RentInvoice",
+      "before": 4,
+      "after": 21,
+      "created": 17
+    }
+  },
+  "countsUnchecked": [],
+  "countsConfirmed": 10,
+  "notes": [],
+  "problems": [],
+  "line": "40 row(s) in 10 table(s) by 2 identities, 0 refusals",
+  "seconds": 3.6
+}

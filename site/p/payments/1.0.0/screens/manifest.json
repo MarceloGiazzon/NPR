@@ -1,0 +1,398 @@
+[
+  {
+    "user": "admin",
+    "role": "ADMIN",
+    "screen": "home",
+    "file": "00-admin-home.png"
+  },
+  {
+    "user": "admin",
+    "role": "ADMIN",
+    "screen": "Payment",
+    "file": "01-admin-Payment.png",
+    "section": "concept-payments--Payment",
+    "panelVisible": true,
+    "rows": 20
+  },
+  {
+    "user": "admin",
+    "role": "ADMIN",
+    "screen": "Payment method",
+    "file": "02-admin-Payment-method.png",
+    "section": "concept-payments--PaymentMethod",
+    "panelVisible": true,
+    "rows": 9
+  },
+  {
+    "user": "admin",
+    "role": "ADMIN",
+    "screen": "Pix charge",
+    "file": "03-admin-Pix-charge.png",
+    "section": "concept-payments--PixCharge",
+    "panelVisible": true,
+    "rows": 20
+  },
+  {
+    "user": "admin",
+    "role": "ADMIN",
+    "screen": "Refund",
+    "file": "04-admin-Refund.png",
+    "section": "concept-payments--Refund",
+    "panelVisible": true,
+    "rows": 20
+  },
+  {
+    "user": "admin",
+    "role": "ADMIN",
+    "navLinks": 4,
+    "consoleErrors": []
+  },
+  {
+    "user": "manager",
+    "role": "PAYMENTSMANAGER",
+    "screen": "home",
+    "file": "05-manager-home.png"
+  },
+  {
+    "user": "manager",
+    "role": "PAYMENTSMANAGER",
+    "screen": "Payment",
+    "file": "06-manager-Payment.png",
+    "section": "concept-payments--Payment",
+    "panelVisible": true,
+    "rows": 20
+  },
+  {
+    "user": "manager",
+    "role": "PAYMENTSMANAGER",
+    "screen": "Payment method",
+    "file": "07-manager-Payment-method.png",
+    "section": "concept-payments--PaymentMethod",
+    "panelVisible": true,
+    "rows": 9
+  },
+  {
+    "user": "manager",
+    "role": "PAYMENTSMANAGER",
+    "screen": "Pix charge",
+    "file": "08-manager-Pix-charge.png",
+    "section": "concept-payments--PixCharge",
+    "panelVisible": true,
+    "rows": 20
+  },
+  {
+    "user": "manager",
+    "role": "PAYMENTSMANAGER",
+    "screen": "Refund",
+    "file": "09-manager-Refund.png",
+    "section": "concept-payments--Refund",
+    "panelVisible": true,
+    "rows": 20
+  },
+  {
+    "user": "manager",
+    "role": "PAYMENTSMANAGER",
+    "navLinks": 4,
+    "consoleErrors": []
+  },
+  {
+    "user": "op1",
+    "role": "PAYMENTSOPERATOR",
+    "screen": "home",
+    "file": "10-op1-home.png"
+  },
+  {
+    "user": "op1",
+    "role": "PAYMENTSOPERATOR",
+    "screen": "Payment",
+    "file": "11-op1-Payment.png",
+    "section": "concept-payments--Payment",
+    "panelVisible": true,
+    "rows": 2
+  },
+  {
+    "user": "op1",
+    "role": "PAYMENTSOPERATOR",
+    "screen": "Payment method",
+    "file": "12-op1-Payment-method.png",
+    "section": "concept-payments--PaymentMethod",
+    "panelVisible": true,
+    "rows": 9
+  },
+  {
+    "user": "op1",
+    "role": "PAYMENTSOPERATOR",
+    "screen": "Pix charge",
+    "file": "13-op1-Pix-charge.png",
+    "section": "concept-payments--PixCharge",
+    "panelVisible": true,
+    "rows": 1
+  },
+  {
+    "user": "op1",
+    "role": "PAYMENTSOPERATOR",
+    "screen": "Refund",
+    "file": "14-op1-Refund.png",
+    "section": "concept-payments--Refund",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "op1",
+    "role": "PAYMENTSOPERATOR",
+    "navLinks": 4,
+    "consoleErrors": []
+  },
+  {
+    "user": "op2",
+    "role": "PAYMENTSOPERATOR",
+    "screen": "home",
+    "file": "15-op2-home.png"
+  },
+  {
+    "user": "op2",
+    "role": "PAYMENTSOPERATOR",
+    "screen": "Payment",
+    "file": "16-op2-Payment.png",
+    "section": "concept-payments--Payment",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "op2",
+    "role": "PAYMENTSOPERATOR",
+    "screen": "Payment method",
+    "file": "17-op2-Payment-method.png",
+    "section": "concept-payments--PaymentMethod",
+    "panelVisible": true,
+    "rows": 9
+  },
+  {
+    "user": "op2",
+    "role": "PAYMENTSOPERATOR",
+    "screen": "Pix charge",
+    "file": "18-op2-Pix-charge.png",
+    "section": "concept-payments--PixCharge",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "op2",
+    "role": "PAYMENTSOPERATOR",
+    "screen": "Refund",
+    "file": "19-op2-Refund.png",
+    "section": "concept-payments--Refund",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "op2",
+    "role": "PAYMENTSOPERATOR",
+    "navLinks": 4,
+    "consoleErrors": []
+  },
+  {
+    "user": "viewer",
+    "role": "PAYMENTSVIEWER",
+    "screen": "home",
+    "file": "20-viewer-home.png"
+  },
+  {
+    "user": "viewer",
+    "role": "PAYMENTSVIEWER",
+    "screen": "Payment",
+    "file": "21-viewer-Payment.png",
+    "section": "concept-payments--Payment",
+    "panelVisible": true,
+    "rows": 20
+  },
+  {
+    "user": "viewer",
+    "role": "PAYMENTSVIEWER",
+    "screen": "Payment method",
+    "file": "22-viewer-Payment-method.png",
+    "section": "concept-payments--PaymentMethod",
+    "panelVisible": true,
+    "rows": 9
+  },
+  {
+    "user": "viewer",
+    "role": "PAYMENTSVIEWER",
+    "screen": "Pix charge",
+    "file": "23-viewer-Pix-charge.png",
+    "section": "concept-payments--PixCharge",
+    "panelVisible": true,
+    "rows": 20
+  },
+  {
+    "user": "viewer",
+    "role": "PAYMENTSVIEWER",
+    "screen": "Refund",
+    "file": "24-viewer-Refund.png",
+    "section": "concept-payments--Refund",
+    "panelVisible": true,
+    "rows": 20
+  },
+  {
+    "user": "viewer",
+    "role": "PAYMENTSVIEWER",
+    "navLinks": 4,
+    "consoleErrors": []
+  },
+  {
+    "user": "plain",
+    "role": "",
+    "screen": "home",
+    "file": "25-plain-home.png"
+  },
+  {
+    "user": "plain",
+    "role": "",
+    "navLinks": 0,
+    "consoleErrors": []
+  },
+  {
+    "user": "demo-paymentsmanager",
+    "role": "PAYMENTSMANAGER",
+    "screen": "home",
+    "file": "26-demo-paymentsmanager-home.png"
+  },
+  {
+    "user": "demo-paymentsmanager",
+    "role": "PAYMENTSMANAGER",
+    "screen": "Payment",
+    "file": "27-demo-paymentsmanager-Payment.png",
+    "section": "concept-payments--Payment",
+    "panelVisible": true,
+    "rows": 20
+  },
+  {
+    "user": "demo-paymentsmanager",
+    "role": "PAYMENTSMANAGER",
+    "screen": "Payment method",
+    "file": "28-demo-paymentsmanager-Payment-method.png",
+    "section": "concept-payments--PaymentMethod",
+    "panelVisible": true,
+    "rows": 9
+  },
+  {
+    "user": "demo-paymentsmanager",
+    "role": "PAYMENTSMANAGER",
+    "screen": "Pix charge",
+    "file": "29-demo-paymentsmanager-Pix-charge.png",
+    "section": "concept-payments--PixCharge",
+    "panelVisible": true,
+    "rows": 20
+  },
+  {
+    "user": "demo-paymentsmanager",
+    "role": "PAYMENTSMANAGER",
+    "screen": "Refund",
+    "file": "30-demo-paymentsmanager-Refund.png",
+    "section": "concept-payments--Refund",
+    "panelVisible": true,
+    "rows": 20
+  },
+  {
+    "user": "demo-paymentsmanager",
+    "role": "PAYMENTSMANAGER",
+    "navLinks": 4,
+    "consoleErrors": []
+  },
+  {
+    "user": "demo-paymentsoperator",
+    "role": "PAYMENTSOPERATOR",
+    "screen": "home",
+    "file": "31-demo-paymentsoperator-home.png"
+  },
+  {
+    "user": "demo-paymentsoperator",
+    "role": "PAYMENTSOPERATOR",
+    "screen": "Payment",
+    "file": "32-demo-paymentsoperator-Payment.png",
+    "section": "concept-payments--Payment",
+    "panelVisible": true,
+    "rows": 7
+  },
+  {
+    "user": "demo-paymentsoperator",
+    "role": "PAYMENTSOPERATOR",
+    "screen": "Payment method",
+    "file": "33-demo-paymentsoperator-Payment-method.png",
+    "section": "concept-payments--PaymentMethod",
+    "panelVisible": true,
+    "rows": 9
+  },
+  {
+    "user": "demo-paymentsoperator",
+    "role": "PAYMENTSOPERATOR",
+    "screen": "Pix charge",
+    "file": "34-demo-paymentsoperator-Pix-charge.png",
+    "section": "concept-payments--PixCharge",
+    "panelVisible": true,
+    "rows": 7
+  },
+  {
+    "user": "demo-paymentsoperator",
+    "role": "PAYMENTSOPERATOR",
+    "screen": "Refund",
+    "file": "35-demo-paymentsoperator-Refund.png",
+    "section": "concept-payments--Refund",
+    "panelVisible": true,
+    "rows": 9
+  },
+  {
+    "user": "demo-paymentsoperator",
+    "role": "PAYMENTSOPERATOR",
+    "navLinks": 4,
+    "consoleErrors": []
+  },
+  {
+    "user": "demo-paymentsoperator2",
+    "role": "PAYMENTSOPERATOR",
+    "screen": "home",
+    "file": "36-demo-paymentsoperator2-home.png"
+  },
+  {
+    "user": "demo-paymentsoperator2",
+    "role": "PAYMENTSOPERATOR",
+    "screen": "Payment",
+    "file": "37-demo-paymentsoperator2-Payment.png",
+    "section": "concept-payments--Payment",
+    "panelVisible": true,
+    "rows": 11
+  },
+  {
+    "user": "demo-paymentsoperator2",
+    "role": "PAYMENTSOPERATOR",
+    "screen": "Payment method",
+    "file": "38-demo-paymentsoperator2-Payment-method.png",
+    "section": "concept-payments--PaymentMethod",
+    "panelVisible": true,
+    "rows": 9
+  },
+  {
+    "user": "demo-paymentsoperator2",
+    "role": "PAYMENTSOPERATOR",
+    "screen": "Pix charge",
+    "file": "39-demo-paymentsoperator2-Pix-charge.png",
+    "section": "concept-payments--PixCharge",
+    "panelVisible": true,
+    "rows": 12
+  },
+  {
+    "user": "demo-paymentsoperator2",
+    "role": "PAYMENTSOPERATOR",
+    "screen": "Refund",
+    "file": "40-demo-paymentsoperator2-Refund.png",
+    "section": "concept-payments--Refund",
+    "panelVisible": true,
+    "rows": 11
+  },
+  {
+    "user": "demo-paymentsoperator2",
+    "role": "PAYMENTSOPERATOR",
+    "navLinks": 4,
+    "consoleErrors": []
+  }
+]

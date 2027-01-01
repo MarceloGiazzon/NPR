@@ -1,0 +1,1255 @@
+[
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "setup: admin creates organization 1",
+    "as": "admin",
+    "role": "ADMIN",
+    "method": "POST",
+    "path": "/api/contacts_organizations",
+    "expected": 201,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "setup: admin creates organization 2",
+    "as": "admin",
+    "role": "ADMIN",
+    "method": "POST",
+    "path": "/api/contacts_organizations",
+    "expected": 201,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "setup: admin creates store listing 1",
+    "as": "admin",
+    "role": "ADMIN",
+    "method": "POST",
+    "path": "/api/ecommerce_store_listings",
+    "expected": 201,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "setup: admin creates store listing 2",
+    "as": "admin",
+    "role": "ADMIN",
+    "method": "POST",
+    "path": "/api/ecommerce_store_listings",
+    "expected": 201,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "setup: admin creates the online order with a client id",
+    "as": "admin",
+    "role": "ADMIN",
+    "method": "POST",
+    "path": "/api/ecommerce_online_orders",
+    "expected": 201,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the operator reads the store listing (token reuse)",
+    "as": "sh",
+    "role": "SHOPMANAGER",
+    "method": "GET",
+    "path": "/api/ecommerce_store_listings/${lst1}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the operator reads the online order (token reuse)",
+    "as": "sh",
+    "role": "SHOPMANAGER",
+    "method": "GET",
+    "path": "/api/ecommerce_online_orders/c3d00000-0000-4000-8000-00000000a001",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the operator registers the seller of s1",
+    "as": "sh",
+    "role": "SHOPMANAGER",
+    "method": "POST",
+    "path": "/api/marketplace_sellers",
+    "expected": 201,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the operator registers a seller on the other organization",
+    "as": "sh",
+    "role": "SHOPMANAGER",
+    "method": "POST",
+    "path": "/api/marketplace_sellers",
+    "expected": 201,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "a second seller on the same organization is refused",
+    "as": "sh",
+    "role": "SHOPMANAGER",
+    "method": "POST",
+    "path": "/api/marketplace_sellers",
+    "expected": [
+      409,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "a seller cannot register a seller (the answer is a refusal, never 409)",
+    "as": "s1",
+    "role": "MARKETPLACESELLER",
+    "method": "POST",
+    "path": "/api/marketplace_sellers",
+    "expected": [
+      403,
+      404
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "s1 reads their seller record",
+    "as": "s1",
+    "role": "MARKETPLACESELLER",
+    "method": "GET",
+    "path": "/api/marketplace_sellers/${sel1}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "s2 cannot read s1's seller record",
+    "as": "s2",
+    "role": "MARKETPLACESELLER",
+    "method": "GET",
+    "path": "/api/marketplace_sellers/${sel1}",
+    "expected": [
+      403,
+      404
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the shopper cannot read the seller record",
+    "as": "buyer",
+    "role": "SHOPPER",
+    "method": "GET",
+    "path": "/api/marketplace_sellers/${sel1}",
+    "expected": [
+      403,
+      404
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "a user with no role cannot read the seller record",
+    "as": "plain",
+    "role": "",
+    "method": "GET",
+    "path": "/api/marketplace_sellers/${sel1}",
+    "expected": [
+      403,
+      404
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the operator changes the commission of the seller",
+    "as": "sh",
+    "role": "SHOPMANAGER",
+    "method": "PUT",
+    "path": "/api/marketplace_sellers/${sel1}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "s1 cannot change their own commission",
+    "as": "s1",
+    "role": "MARKETPLACESELLER",
+    "method": "PUT",
+    "path": "/api/marketplace_sellers/${sel1}",
+    "expected": [
+      403,
+      404
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "a seller cannot be ACTIVE without an approval date",
+    "as": "sh",
+    "role": "SHOPMANAGER",
+    "method": "PUT",
+    "path": "/api/marketplace_sellers/${sel1}",
+    "expected": [
+      400,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the operator activates the seller with an approval date",
+    "as": "sh",
+    "role": "SHOPMANAGER",
+    "method": "PUT",
+    "path": "/api/marketplace_sellers/${sel1}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the operator links store listing 1 to the seller of s1",
+    "as": "sh",
+    "role": "SHOPMANAGER",
+    "method": "POST",
+    "path": "/api/marketplace_seller_listings",
+    "expected": 201,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the operator links the other listing to the other seller",
+    "as": "sh",
+    "role": "SHOPMANAGER",
+    "method": "POST",
+    "path": "/api/marketplace_seller_listings",
+    "expected": 201,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "a second seller listing on the same store listing is refused",
+    "as": "sh",
+    "role": "SHOPMANAGER",
+    "method": "POST",
+    "path": "/api/marketplace_seller_listings",
+    "expected": [
+      409,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "s1 reads their seller listing (typed login copy)",
+    "as": "s1",
+    "role": "MARKETPLACESELLER",
+    "method": "GET",
+    "path": "/api/marketplace_seller_listings/${sl1}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "s2 cannot read s1's seller listing",
+    "as": "s2",
+    "role": "MARKETPLACESELLER",
+    "method": "GET",
+    "path": "/api/marketplace_seller_listings/${sl1}",
+    "expected": [
+      403,
+      404
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the shopper cannot read the seller listing",
+    "as": "buyer",
+    "role": "SHOPPER",
+    "method": "GET",
+    "path": "/api/marketplace_seller_listings/${sl1}",
+    "expected": [
+      403,
+      404
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "s1 lists exactly their own seller listing",
+    "as": "s1",
+    "role": "MARKETPLACESELLER",
+    "method": "GET",
+    "path": "/api/marketplace_seller_listings",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "s1 cannot approve their own listing",
+    "as": "s1",
+    "role": "MARKETPLACESELLER",
+    "method": "PUT",
+    "path": "/api/marketplace_seller_listings/${sl1}",
+    "expected": [
+      403,
+      404
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the operator approves the seller listing",
+    "as": "sh",
+    "role": "SHOPMANAGER",
+    "method": "PUT",
+    "path": "/api/marketplace_seller_listings/${sl1}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the operator records the part of s1 in the online order",
+    "as": "sh",
+    "role": "SHOPMANAGER",
+    "method": "POST",
+    "path": "/api/marketplace_seller_orders",
+    "expected": 201,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the commission is 24.00 and the net 176.00 (derived)",
+    "as": "sh",
+    "role": "SHOPMANAGER",
+    "method": "GET",
+    "path": "/api/marketplace_seller_orders/${so1}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the operator records the part of s2 in the same online order",
+    "as": "sh",
+    "role": "SHOPMANAGER",
+    "method": "POST",
+    "path": "/api/marketplace_seller_orders",
+    "expected": 201,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "a second part for the same order and seller is refused",
+    "as": "sh",
+    "role": "SHOPMANAGER",
+    "method": "POST",
+    "path": "/api/marketplace_seller_orders",
+    "expected": [
+      409,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "F8 trial: the operator types a commission and a net (ignored or refused)",
+    "as": "sh",
+    "role": "SHOPMANAGER",
+    "method": "PUT",
+    "path": "/api/marketplace_seller_orders/${so1}",
+    "expected": [
+      200,
+      400,
+      403,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "F8 trial: the part still shows the derived commission and net",
+    "as": "sh",
+    "role": "SHOPMANAGER",
+    "method": "GET",
+    "path": "/api/marketplace_seller_orders/${so1}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "a seller cannot create a seller order (the answer is a refusal, never 409)",
+    "as": "s1",
+    "role": "MARKETPLACESELLER",
+    "method": "POST",
+    "path": "/api/marketplace_seller_orders",
+    "expected": [
+      403,
+      404
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "s1 reads their seller order",
+    "as": "s1",
+    "role": "MARKETPLACESELLER",
+    "method": "GET",
+    "path": "/api/marketplace_seller_orders/${so1}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "s2 cannot read s1's seller order",
+    "as": "s2",
+    "role": "MARKETPLACESELLER",
+    "method": "GET",
+    "path": "/api/marketplace_seller_orders/${so1}",
+    "expected": [
+      403,
+      404
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the shopper reads a store listing (the decoy role works)",
+    "as": "buyer",
+    "role": "SHOPPER",
+    "method": "GET",
+    "path": "/api/ecommerce_store_listings/${lst1}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the shopper cannot read a seller order",
+    "as": "buyer",
+    "role": "SHOPPER",
+    "method": "GET",
+    "path": "/api/marketplace_seller_orders/${so1}",
+    "expected": [
+      403,
+      404
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "s2 cannot accept s1's order",
+    "as": "s2",
+    "role": "MARKETPLACESELLER",
+    "method": "PUT",
+    "path": "/api/marketplace_seller_orders/${so1}",
+    "expected": [
+      403,
+      404
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "s1 accepts their own order",
+    "as": "s1",
+    "role": "MARKETPLACESELLER",
+    "method": "PUT",
+    "path": "/api/marketplace_seller_orders/${so1}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "s1 sets the tracking code",
+    "as": "s1",
+    "role": "MARKETPLACESELLER",
+    "method": "PUT",
+    "path": "/api/marketplace_seller_orders/${so1}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "s1 cannot change the items total",
+    "as": "s1",
+    "role": "MARKETPLACESELLER",
+    "method": "PUT",
+    "path": "/api/marketplace_seller_orders/${so1}",
+    "expected": [
+      403,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "s1 cannot change the commission percent",
+    "as": "s1",
+    "role": "MARKETPLACESELLER",
+    "method": "PUT",
+    "path": "/api/marketplace_seller_orders/${so1}",
+    "expected": [
+      403,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "s1 ships their order",
+    "as": "s1",
+    "role": "MARKETPLACESELLER",
+    "method": "PUT",
+    "path": "/api/marketplace_seller_orders/${so1}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "s1 cannot mark their order DELIVERED",
+    "as": "s1",
+    "role": "MARKETPLACESELLER",
+    "method": "PUT",
+    "path": "/api/marketplace_seller_orders/${so1}",
+    "expected": [
+      403,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the operator marks the order DELIVERED",
+    "as": "sh",
+    "role": "SHOPMANAGER",
+    "method": "PUT",
+    "path": "/api/marketplace_seller_orders/${so1}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "after DELIVERED s1 cannot change the tracking code",
+    "as": "s1",
+    "role": "MARKETPLACESELLER",
+    "method": "PUT",
+    "path": "/api/marketplace_seller_orders/${so1}",
+    "expected": [
+      403,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "s2 accepts their own order",
+    "as": "s2",
+    "role": "MARKETPLACESELLER",
+    "method": "PUT",
+    "path": "/api/marketplace_seller_orders/${so2}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "s2 cannot ship without a tracking code",
+    "as": "s2",
+    "role": "MARKETPLACESELLER",
+    "method": "PUT",
+    "path": "/api/marketplace_seller_orders/${so2}",
+    "expected": [
+      400,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "s2 ships with a tracking code",
+    "as": "s2",
+    "role": "MARKETPLACESELLER",
+    "method": "PUT",
+    "path": "/api/marketplace_seller_orders/${so2}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "s1 reads the online order number through the label lookup",
+    "as": "s1",
+    "role": "MARKETPLACESELLER",
+    "method": "GET",
+    "path": "/api/concepts/_labels?from=marketplace::SellerOrder.onlineOrder&ids=c3d00000-0000-4000-8000-00000000a001",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "s1 cannot read the online order directly",
+    "as": "s1",
+    "role": "MARKETPLACESELLER",
+    "method": "GET",
+    "path": "/api/ecommerce_online_orders/c3d00000-0000-4000-8000-00000000a001",
+    "expected": [
+      403,
+      404
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the operator drafts the payout of s1",
+    "as": "sh",
+    "role": "SHOPMANAGER",
+    "method": "POST",
+    "path": "/api/marketplace_payouts",
+    "expected": 201,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "a payout whose period ends before it starts is refused",
+    "as": "sh",
+    "role": "SHOPMANAGER",
+    "method": "POST",
+    "path": "/api/marketplace_payouts",
+    "expected": [
+      400,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "a seller cannot create a payout",
+    "as": "s1",
+    "role": "MARKETPLACESELLER",
+    "method": "POST",
+    "path": "/api/marketplace_payouts",
+    "expected": [
+      403,
+      404
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the operator links the delivered order of s1 to the payout",
+    "as": "sh",
+    "role": "SHOPMANAGER",
+    "method": "PUT",
+    "path": "/api/marketplace_seller_orders/${so1}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the payout totals the linked order (rollups of a typed and a derived child field)",
+    "as": "sh",
+    "role": "SHOPMANAGER",
+    "method": "GET",
+    "path": "/api/marketplace_payouts/${pay1}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "while DRAFT s1 cannot read the payout",
+    "as": "s1",
+    "role": "MARKETPLACESELLER",
+    "method": "GET",
+    "path": "/api/marketplace_payouts/${pay1}",
+    "expected": [
+      403,
+      404
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the operator approves the payout",
+    "as": "sh",
+    "role": "SHOPMANAGER",
+    "method": "PUT",
+    "path": "/api/marketplace_payouts/${pay1}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "after approval s1 reads the SAME payout",
+    "as": "s1",
+    "role": "MARKETPLACESELLER",
+    "method": "GET",
+    "path": "/api/marketplace_payouts/${pay1}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "s2 cannot read s1's payout",
+    "as": "s2",
+    "role": "MARKETPLACESELLER",
+    "method": "GET",
+    "path": "/api/marketplace_payouts/${pay1}",
+    "expected": [
+      403,
+      404
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the shopper cannot read the payout",
+    "as": "buyer",
+    "role": "SHOPPER",
+    "method": "GET",
+    "path": "/api/marketplace_payouts/${pay1}",
+    "expected": [
+      403,
+      404
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "a user with no role cannot read the payout",
+    "as": "plain",
+    "role": "",
+    "method": "GET",
+    "path": "/api/marketplace_payouts/${pay1}",
+    "expected": [
+      403,
+      404
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the operator cannot mark the payout paid without a reference and a date",
+    "as": "sh",
+    "role": "SHOPMANAGER",
+    "method": "PUT",
+    "path": "/api/marketplace_payouts/${pay1}",
+    "expected": [
+      400,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the operator marks the payout paid with a reference and a date",
+    "as": "sh",
+    "role": "SHOPMANAGER",
+    "method": "PUT",
+    "path": "/api/marketplace_payouts/${pay1}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "after PAID the operator cannot change the payment reference",
+    "as": "sh",
+    "role": "SHOPMANAGER",
+    "method": "PUT",
+    "path": "/api/marketplace_payouts/${pay1}",
+    "expected": [
+      403,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "after PAID the operator cannot change the payout period",
+    "as": "sh",
+    "role": "SHOPMANAGER",
+    "method": "PUT",
+    "path": "/api/marketplace_payouts/${pay1}",
+    "expected": [
+      403,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "setup: admin creates a second online order with a client id",
+    "as": "admin",
+    "role": "ADMIN",
+    "method": "POST",
+    "path": "/api/ecommerce_online_orders",
+    "expected": 201,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "setup: admin creates organization 3",
+    "as": "admin",
+    "role": "ADMIN",
+    "method": "POST",
+    "path": "/api/contacts_organizations",
+    "expected": 201,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the operator records the part of s2 in the second online order",
+    "as": "sh",
+    "role": "SHOPMANAGER",
+    "method": "POST",
+    "path": "/api/marketplace_seller_orders",
+    "expected": 201,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "s2 cannot delete their own NEW seller order (access.delete)",
+    "as": "s2",
+    "role": "MARKETPLACESELLER",
+    "method": "DELETE",
+    "path": "/api/marketplace_seller_orders/${so3}",
+    "expected": 403,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the NEW part is still there after the refused delete",
+    "as": "s2",
+    "role": "MARKETPLACESELLER",
+    "method": "GET",
+    "path": "/api/marketplace_seller_orders/${so3}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the operator deletes the NEW part of the second order",
+    "as": "sh",
+    "role": "SHOPMANAGER",
+    "method": "DELETE",
+    "path": "/api/marketplace_seller_orders/${so3}",
+    "expected": [
+      200,
+      204
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "s2 cannot delete their own SHIPPED seller order (access.delete)",
+    "as": "s2",
+    "role": "MARKETPLACESELLER",
+    "method": "DELETE",
+    "path": "/api/marketplace_seller_orders/${so2}",
+    "expected": 403,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the operator cannot delete a DELIVERED seller order",
+    "as": "sh",
+    "role": "SHOPMANAGER",
+    "method": "DELETE",
+    "path": "/api/marketplace_seller_orders/${so1}",
+    "expected": 403,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the shopper cannot delete a seller order",
+    "as": "buyer",
+    "role": "SHOPPER",
+    "method": "DELETE",
+    "path": "/api/marketplace_seller_orders/${so1}",
+    "expected": [
+      403,
+      404
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the delivered order is still there after the refused deletes",
+    "as": "sh",
+    "role": "SHOPMANAGER",
+    "method": "GET",
+    "path": "/api/marketplace_seller_orders/${so1}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the operator drafts a second payout of s1",
+    "as": "sh",
+    "role": "SHOPMANAGER",
+    "method": "POST",
+    "path": "/api/marketplace_payouts",
+    "expected": 201,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "s1 cannot delete a DRAFT payout (they cannot read it)",
+    "as": "s1",
+    "role": "MARKETPLACESELLER",
+    "method": "DELETE",
+    "path": "/api/marketplace_payouts/${pay2}",
+    "expected": [
+      403,
+      404
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the DRAFT payout is still there after the refused delete",
+    "as": "sh",
+    "role": "SHOPMANAGER",
+    "method": "GET",
+    "path": "/api/marketplace_payouts/${pay2}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the operator deletes the DRAFT payout",
+    "as": "sh",
+    "role": "SHOPMANAGER",
+    "method": "DELETE",
+    "path": "/api/marketplace_payouts/${pay2}",
+    "expected": [
+      200,
+      204
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the operator cannot delete the PAID payout (access.delete)",
+    "as": "sh",
+    "role": "SHOPMANAGER",
+    "method": "DELETE",
+    "path": "/api/marketplace_payouts/${pay1}",
+    "expected": 403,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "s1 cannot delete their own PAID payout",
+    "as": "s1",
+    "role": "MARKETPLACESELLER",
+    "method": "DELETE",
+    "path": "/api/marketplace_payouts/${pay1}",
+    "expected": [
+      403,
+      404
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the paid payout is still there after the refused deletes",
+    "as": "sh",
+    "role": "SHOPMANAGER",
+    "method": "GET",
+    "path": "/api/marketplace_payouts/${pay1}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the operator registers a scratch seller",
+    "as": "sh",
+    "role": "SHOPMANAGER",
+    "method": "POST",
+    "path": "/api/marketplace_sellers",
+    "expected": 201,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the operator deletes the PENDING scratch seller",
+    "as": "sh",
+    "role": "SHOPMANAGER",
+    "method": "DELETE",
+    "path": "/api/marketplace_sellers/${sel3}",
+    "expected": [
+      200,
+      204
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the operator cannot delete the ACTIVE seller (access.delete)",
+    "as": "sh",
+    "role": "SHOPMANAGER",
+    "method": "DELETE",
+    "path": "/api/marketplace_sellers/${sel1}",
+    "expected": 403,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "s1 cannot delete their own seller record",
+    "as": "s1",
+    "role": "MARKETPLACESELLER",
+    "method": "DELETE",
+    "path": "/api/marketplace_sellers/${sel1}",
+    "expected": [
+      403,
+      404
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the operator deletes the PENDING seller listing of the other seller",
+    "as": "sh",
+    "role": "SHOPMANAGER",
+    "method": "DELETE",
+    "path": "/api/marketplace_seller_listings/${sl2}",
+    "expected": [
+      200,
+      204
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the operator cannot delete the APPROVED seller listing (access.delete)",
+    "as": "sh",
+    "role": "SHOPMANAGER",
+    "method": "DELETE",
+    "path": "/api/marketplace_seller_listings/${sl1}",
+    "expected": 403,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "s1 cannot delete their own APPROVED seller listing",
+    "as": "s1",
+    "role": "MARKETPLACESELLER",
+    "method": "DELETE",
+    "path": "/api/marketplace_seller_listings/${sl1}",
+    "expected": [
+      403,
+      404
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the approved listing and the active seller are still there",
+    "as": "sh",
+    "role": "SHOPMANAGER",
+    "method": "GET",
+    "path": "/api/marketplace_seller_listings/${sl1}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the active seller is still there",
+    "as": "sh",
+    "role": "SHOPMANAGER",
+    "method": "GET",
+    "path": "/api/marketplace_sellers/${sel1}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  }
+]

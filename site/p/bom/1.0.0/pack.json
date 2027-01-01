@@ -1,0 +1,493 @@
+{
+  "$schema": "../../schemas/pack.schema.json",
+  "dslVersion": "3.0.0",
+  "pack": "bom",
+  "version": "1.0.0",
+  "namespace": "com.npdev.bom",
+  "description": "Bills of materials: what each finished product is made of. A bomManager keeps the bills (a revision of a product and the quantity it produces) and their component lines, and moves a bill from draft to active to obsolete; a bomUser reads every bill and line and asks for changes, seeing and changing only their own change requests while they are requested (an accepted or rejected request is locked for the user). A line's quantity is positive, its scrap is between 0 and 100 percent and a bill's valid-to date is not before its valid-from date. A bill and a line may point at the products pack's products. ADMIN reaches everything.",
+  "category": "other",
+  "author": "NPDev",
+  "metadata": {
+    "summary": "The recipe of each finished product: its components and how much of each. Engineering keeps the bills and moves each one from draft to active; the shop floor reads them and asks for changes that the manager accepts or rejects.",
+    "reviewNotes": [
+      "Say whether only one active revision of a product may exist at a time (today nothing stops two).",
+      "Say whether the lines of an active bill must stop accepting changes (today they stay editable: a line cannot see its bill's status).",
+      "Say whether a product may be a component of itself, directly or through another bill (today nothing checks it).",
+      "Say whether an accepted change request must change the bill by itself (today the manager edits the bill by hand)."
+    ]
+  },
+  "packs": [
+    {
+      "pack": "products",
+      "version": "^2.0"
+    }
+  ],
+  "concepts": [
+    {
+      "name": "Bom",
+      "truthLevel": "T2",
+      "ui": {
+        "label": "Bill of materials"
+      },
+      "fields": [
+        {
+          "name": "code",
+          "type": "string",
+          "required": true,
+          "unique": true,
+          "maxLength": 30,
+          "ui": {
+            "label": "Code"
+          }
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": true,
+          "maxLength": 160,
+          "ui": {
+            "label": "Name"
+          }
+        },
+        {
+          "name": "finishedProductName",
+          "type": "string",
+          "required": true,
+          "maxLength": 160,
+          "ui": {
+            "label": "Finished product"
+          }
+        },
+        {
+          "name": "product",
+          "type": "reference",
+          "reference": {
+            "target": "products::Product",
+            "displayField": "name",
+            "onDelete": "restrict"
+          },
+          "ui": {
+            "label": "Finished product record"
+          }
+        },
+        {
+          "name": "revision",
+          "type": "string",
+          "maxLength": 20,
+          "ui": {
+            "label": "Revision"
+          }
+        },
+        {
+          "name": "outputQuantity",
+          "type": "decimal",
+          "required": true,
+          "precision": 16,
+          "scale": 2,
+          "min": 0.01,
+          "ui": {
+            "label": "Quantity produced"
+          }
+        },
+        {
+          "name": "validFrom",
+          "type": "date",
+          "ui": {
+            "label": "Valid from"
+          }
+        },
+        {
+          "name": "validTo",
+          "type": "date",
+          "ui": {
+            "label": "Valid to"
+          }
+        },
+        {
+          "name": "status",
+          "type": "enum",
+          "required": true,
+          "enumValues": [
+            "DRAFT",
+            "ACTIVE",
+            "OBSOLETE"
+          ],
+          "default": "DRAFT",
+          "ui": {
+            "label": "Status"
+          }
+        }
+      ],
+      "invariants": [
+        {
+          "name": "BomValidToNotBeforeFrom",
+          "expr": "validTo == null || validFrom == null || validTo >= validFrom"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "idx_bom_bom_product",
+          "fields": [
+            "product"
+          ]
+        },
+        {
+          "name": "idx_bom_bom_status",
+          "fields": [
+            "status"
+          ]
+        }
+      ],
+      "access": {
+        "read": "$user.roles.contains('ADMIN') || $user.roles.contains(role('bomManager')) || $user.roles.contains(role('bomUser'))",
+        "write": "$user.roles.contains('ADMIN') || $user.roles.contains(role('bomManager'))"
+      },
+      "lifecycle": {
+        "statusField": "status",
+        "states": [
+          {
+            "value": "DRAFT",
+            "label": "Draft",
+            "initial": true
+          },
+          {
+            "value": "ACTIVE",
+            "label": "Active"
+          },
+          {
+            "value": "OBSOLETE",
+            "label": "Obsolete",
+            "terminal": true
+          }
+        ],
+        "transitions": [
+          {
+            "from": "DRAFT",
+            "to": "ACTIVE",
+            "event": "BomActivated",
+            "actionLabel": "Activate",
+            "guard": "$user.roles.contains('ADMIN') || $user.roles.contains(role('bomManager'))"
+          },
+          {
+            "from": "ACTIVE",
+            "to": "OBSOLETE",
+            "event": "BomMadeObsolete",
+            "actionLabel": "Make obsolete",
+            "guard": "$user.roles.contains('ADMIN') || $user.roles.contains(role('bomManager'))"
+          }
+        ]
+      }
+    },
+    {
+      "name": "BomLine",
+      "truthLevel": "T2",
+      "ui": {
+        "label": "Bill line"
+      },
+      "fields": [
+        {
+          "name": "bom",
+          "type": "reference",
+          "required": true,
+          "reference": {
+            "target": "bom::Bom",
+            "displayField": "code",
+            "onDelete": "cascade"
+          },
+          "ui": {
+            "label": "Bill of materials"
+          }
+        },
+        {
+          "name": "lineNumber",
+          "type": "integer",
+          "required": true,
+          "min": 1,
+          "ui": {
+            "label": "Line number"
+          }
+        },
+        {
+          "name": "componentName",
+          "type": "string",
+          "required": true,
+          "maxLength": 160,
+          "ui": {
+            "label": "Component"
+          }
+        },
+        {
+          "name": "product",
+          "type": "reference",
+          "reference": {
+            "target": "products::Product",
+            "displayField": "name",
+            "onDelete": "restrict"
+          },
+          "ui": {
+            "label": "Component record"
+          }
+        },
+        {
+          "name": "quantity",
+          "type": "decimal",
+          "required": true,
+          "precision": 16,
+          "scale": 2,
+          "min": 0.01,
+          "ui": {
+            "label": "Quantity"
+          }
+        },
+        {
+          "name": "scrapPercent",
+          "type": "decimal",
+          "precision": 16,
+          "scale": 2,
+          "min": 0,
+          "max": 100,
+          "ui": {
+            "label": "Scrap (%)"
+          }
+        },
+        {
+          "name": "notes",
+          "type": "string",
+          "maxLength": 300,
+          "ui": {
+            "label": "Notes"
+          }
+        }
+      ],
+      "indexes": [
+        {
+          "name": "idx_bom_bomline_bom",
+          "fields": [
+            "bom"
+          ]
+        },
+        {
+          "name": "idx_bom_bomline_product",
+          "fields": [
+            "product"
+          ]
+        }
+      ],
+      "access": {
+        "read": "$user.roles.contains('ADMIN') || $user.roles.contains(role('bomManager')) || $user.roles.contains(role('bomUser'))",
+        "write": "$user.roles.contains('ADMIN') || $user.roles.contains(role('bomManager'))"
+      }
+    },
+    {
+      "name": "BomChangeRequest",
+      "truthLevel": "T2",
+      "ui": {
+        "label": "Change request"
+      },
+      "fields": [
+        {
+          "name": "bom",
+          "type": "reference",
+          "required": true,
+          "reference": {
+            "target": "bom::Bom",
+            "displayField": "code",
+            "onDelete": "restrict"
+          },
+          "ui": {
+            "label": "Bill of materials"
+          }
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": true,
+          "maxLength": 160,
+          "ui": {
+            "label": "Title"
+          }
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "maxLength": 1000,
+          "ui": {
+            "label": "Description"
+          }
+        },
+        {
+          "name": "requestedOn",
+          "type": "date",
+          "required": true,
+          "ui": {
+            "label": "Requested on"
+          }
+        },
+        {
+          "name": "ownerId",
+          "type": "string",
+          "maxLength": 255,
+          "defaultExpression": "$user.id",
+          "ui": {
+            "label": "Owner"
+          }
+        },
+        {
+          "name": "status",
+          "type": "enum",
+          "required": true,
+          "enumValues": [
+            "REQUESTED",
+            "ACCEPTED",
+            "REJECTED"
+          ],
+          "default": "REQUESTED",
+          "ui": {
+            "label": "Status"
+          }
+        }
+      ],
+      "indexes": [
+        {
+          "name": "idx_bom_bomchangerequest_bom",
+          "fields": [
+            "bom"
+          ]
+        },
+        {
+          "name": "idx_bom_bomchangerequest_ownerid",
+          "fields": [
+            "ownerId"
+          ]
+        },
+        {
+          "name": "idx_bom_bomchangerequest_status",
+          "fields": [
+            "status"
+          ]
+        }
+      ],
+      "access": {
+        "read": "$user.roles.contains('ADMIN') || $user.roles.contains(role('bomManager')) || $user.roles.contains(role('bomUser')) && ownerId == $user.id",
+        "write": "$user.roles.contains('ADMIN') || $user.roles.contains(role('bomManager')) || $user.roles.contains(role('bomUser')) && ownerId == $user.id && status != 'ACCEPTED' && status != 'REJECTED' || $user.roles.contains(role('bomUser')) && ownerId == null && status != 'ACCEPTED' && status != 'REJECTED'"
+      },
+      "lifecycle": {
+        "statusField": "status",
+        "states": [
+          {
+            "value": "REQUESTED",
+            "label": "Requested",
+            "initial": true
+          },
+          {
+            "value": "ACCEPTED",
+            "label": "Accepted",
+            "terminal": true
+          },
+          {
+            "value": "REJECTED",
+            "label": "Rejected",
+            "terminal": true
+          }
+        ],
+        "transitions": [
+          {
+            "from": "REQUESTED",
+            "to": "ACCEPTED",
+            "event": "BomChangeAccepted",
+            "actionLabel": "Accept",
+            "guard": "$user.roles.contains('ADMIN') || $user.roles.contains(role('bomManager'))"
+          },
+          {
+            "from": "REQUESTED",
+            "to": "REJECTED",
+            "event": "BomChangeRejected",
+            "actionLabel": "Reject",
+            "guard": "$user.roles.contains('ADMIN') || $user.roles.contains(role('bomManager'))"
+          }
+        ]
+      }
+    }
+  ],
+  "events": [
+    {
+      "name": "BomActivated",
+      "payload": [
+        "code",
+        "name"
+      ]
+    },
+    {
+      "name": "BomMadeObsolete",
+      "payload": [
+        "code",
+        "name"
+      ]
+    },
+    {
+      "name": "BomChangeAccepted",
+      "payload": [
+        "title",
+        "requestedOn"
+      ]
+    },
+    {
+      "name": "BomChangeRejected",
+      "payload": [
+        "title",
+        "requestedOn"
+      ]
+    }
+  ],
+  "queries": [
+    {
+      "name": "BomChangeRequestsRequested",
+      "concept": "BomChangeRequest",
+      "where": "status == 'REQUESTED'"
+    },
+    {
+      "name": "BomsDraft",
+      "concept": "Bom",
+      "where": "status == 'DRAFT'"
+    }
+  ],
+  "screens": [
+    {
+      "name": "bom-bom-list",
+      "kind": "list",
+      "concept": "Bom",
+      "columns": [
+        "code",
+        "name",
+        "finishedProductName",
+        "revision",
+        "outputQuantity",
+        "status"
+      ]
+    },
+    {
+      "name": "bom-bom-line-list",
+      "kind": "list",
+      "concept": "BomLine",
+      "columns": [
+        "bom",
+        "lineNumber",
+        "componentName",
+        "quantity",
+        "scrapPercent"
+      ]
+    },
+    {
+      "name": "bom-bom-change-request-list",
+      "kind": "list",
+      "concept": "BomChangeRequest",
+      "columns": [
+        "bom",
+        "title",
+        "requestedOn",
+        "status",
+        "ownerId"
+      ]
+    }
+  ]
+}

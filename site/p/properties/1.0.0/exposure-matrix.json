@@ -1,0 +1,344 @@
+{
+  "matrix": {
+    "contacts_address": {
+      "admin": {
+        "read": 200,
+        "rows": 7
+      },
+      "mgr": {
+        "read": 200,
+        "rows": 7
+      },
+      "u1": {
+        "read": 200,
+        "rows": 7
+      },
+      "u2": {
+        "read": 200,
+        "rows": 7
+      },
+      "plain": {
+        "read": 403,
+        "rows": 0
+      },
+      "demo-propertymanager": {
+        "read": 200,
+        "rows": 7
+      }
+    },
+    "contacts_contacts": {
+      "admin": {
+        "read": 200,
+        "rows": 10
+      },
+      "mgr": {
+        "read": 200,
+        "rows": 10
+      },
+      "u1": {
+        "read": 200,
+        "rows": 10
+      },
+      "u2": {
+        "read": 200,
+        "rows": 10
+      },
+      "plain": {
+        "read": 403,
+        "rows": 0
+      },
+      "demo-propertymanager": {
+        "read": 200,
+        "rows": 10
+      }
+    },
+    "contacts_organizations": {
+      "admin": {
+        "read": 200,
+        "rows": 6
+      },
+      "mgr": {
+        "read": 200,
+        "rows": 6
+      },
+      "u1": {
+        "read": 200,
+        "rows": 6
+      },
+      "u2": {
+        "read": 200,
+        "rows": 6
+      },
+      "plain": {
+        "read": 403,
+        "rows": 0
+      },
+      "demo-propertymanager": {
+        "read": 200,
+        "rows": 6
+      }
+    },
+    "properties_properties": {
+      "admin": {
+        "read": 200,
+        "rows": 10
+      },
+      "mgr": {
+        "read": 200,
+        "rows": 10
+      },
+      "u1": {
+        "read": 200,
+        "rows": 10
+      },
+      "u2": {
+        "read": 200,
+        "rows": 10
+      },
+      "plain": {
+        "read": 403,
+        "rows": 0
+      },
+      "demo-propertymanager": {
+        "read": 200,
+        "rows": 10
+      }
+    },
+    "properties_property_units": {
+      "admin": {
+        "read": 200,
+        "rows": 11
+      },
+      "mgr": {
+        "read": 200,
+        "rows": 11
+      },
+      "u1": {
+        "read": 200,
+        "rows": 11
+      },
+      "u2": {
+        "read": 200,
+        "rows": 11
+      },
+      "plain": {
+        "read": 403,
+        "rows": 0
+      },
+      "demo-propertymanager": {
+        "read": 200,
+        "rows": 11
+      }
+    },
+    "credentials": {
+      "admin": {
+        "read": 400,
+        "rows": 0
+      },
+      "mgr": {
+        "read": 400,
+        "rows": 0
+      },
+      "u1": {
+        "read": 400,
+        "rows": 0
+      },
+      "u2": {
+        "read": 400,
+        "rows": 0
+      },
+      "plain": {
+        "read": 400,
+        "rows": 0
+      },
+      "demo-propertymanager": {
+        "read": 400,
+        "rows": 0
+      }
+    },
+    "password_reset_tokens": {
+      "admin": {
+        "read": 400,
+        "rows": 0
+      },
+      "mgr": {
+        "read": 400,
+        "rows": 0
+      },
+      "u1": {
+        "read": 400,
+        "rows": 0
+      },
+      "u2": {
+        "read": 400,
+        "rows": 0
+      },
+      "plain": {
+        "read": 400,
+        "rows": 0
+      },
+      "demo-propertymanager": {
+        "read": 400,
+        "rows": 0
+      }
+    },
+    "user_mfas": {
+      "admin": {
+        "read": 400,
+        "rows": 0
+      },
+      "mgr": {
+        "read": 400,
+        "rows": 0
+      },
+      "u1": {
+        "read": 400,
+        "rows": 0
+      },
+      "u2": {
+        "read": 400,
+        "rows": 0
+      },
+      "plain": {
+        "read": 400,
+        "rows": 0
+      },
+      "demo-propertymanager": {
+        "read": 400,
+        "rows": 0
+      }
+    },
+    "user_sessions": {
+      "admin": {
+        "read": 400,
+        "rows": 0
+      },
+      "mgr": {
+        "read": 400,
+        "rows": 0
+      },
+      "u1": {
+        "read": 400,
+        "rows": 0
+      },
+      "u2": {
+        "read": 400,
+        "rows": 0
+      },
+      "plain": {
+        "read": 400,
+        "rows": 0
+      },
+      "demo-propertymanager": {
+        "read": 400,
+        "rows": 0
+      }
+    },
+    "/api/identity_credentials": {
+      "admin": {
+        "read": 404,
+        "rows": 0
+      },
+      "mgr": {
+        "read": 404,
+        "rows": 0
+      },
+      "u1": {
+        "read": 404,
+        "rows": 0
+      },
+      "u2": {
+        "read": 404,
+        "rows": 0
+      },
+      "plain": {
+        "read": 404,
+        "rows": 0
+      },
+      "demo-propertymanager": {
+        "read": 404,
+        "rows": 0
+      }
+    },
+    "/api/identity_password_reset_tokens": {
+      "admin": {
+        "read": 404,
+        "rows": 0
+      },
+      "mgr": {
+        "read": 404,
+        "rows": 0
+      },
+      "u1": {
+        "read": 404,
+        "rows": 0
+      },
+      "u2": {
+        "read": 404,
+        "rows": 0
+      },
+      "plain": {
+        "read": 404,
+        "rows": 0
+      },
+      "demo-propertymanager": {
+        "read": 404,
+        "rows": 0
+      }
+    },
+    "/api/identity_user_mfas": {
+      "admin": {
+        "read": 404,
+        "rows": 0
+      },
+      "mgr": {
+        "read": 404,
+        "rows": 0
+      },
+      "u1": {
+        "read": 404,
+        "rows": 0
+      },
+      "u2": {
+        "read": 404,
+        "rows": 0
+      },
+      "plain": {
+        "read": 404,
+        "rows": 0
+      },
+      "demo-propertymanager": {
+        "read": 404,
+        "rows": 0
+      }
+    },
+    "/api/identity_user_sessions": {
+      "admin": {
+        "read": 404,
+        "rows": 0
+      },
+      "mgr": {
+        "read": 404,
+        "rows": 0
+      },
+      "u1": {
+        "read": 404,
+        "rows": 0
+      },
+      "u2": {
+        "read": 404,
+        "rows": 0
+      },
+      "plain": {
+        "read": 404,
+        "rows": 0
+      },
+      "demo-propertymanager": {
+        "read": 404,
+        "rows": 0
+      }
+    }
+  },
+  "violations": [],
+  "warnings": []
+}

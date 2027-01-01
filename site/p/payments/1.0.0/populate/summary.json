@@ -1,0 +1,48 @@
+{
+  "rows": 89,
+  "tables": {
+    "payments__PaymentMethod": 8,
+    "payments__Payment": 21,
+    "payments__PixCharge": 19,
+    "payments__Refund": 41
+  },
+  "byIdentity": {
+    "paymentsmanager": 8,
+    "paymentsoperator2": 48,
+    "paymentsoperator": 33
+  },
+  "requests": 167,
+  "refusals": 0,
+  "countsChecked": {
+    "/api/concepts/payments_payment_methods": {
+      "table": "payments__PaymentMethod",
+      "before": 1,
+      "after": 9,
+      "created": 8
+    },
+    "/api/concepts/payments_payments": {
+      "table": "payments__Payment",
+      "before": 3,
+      "after": 24,
+      "created": 21
+    },
+    "/api/concepts/payments_pix_charges": {
+      "table": "payments__PixCharge",
+      "before": 1,
+      "after": 20,
+      "created": 19
+    },
+    "/api/concepts/payments_refunds": {
+      "table": "payments__Refund",
+      "before": 1,
+      "after": 42,
+      "created": 41
+    }
+  },
+  "countsUnchecked": [],
+  "countsConfirmed": 4,
+  "notes": [],
+  "problems": [],
+  "line": "89 row(s) in 4 table(s) by 3 identities, 0 refusals",
+  "seconds": 10.7
+}

@@ -1,0 +1,63 @@
+{
+  "schemaVersion": "npdev-pack-verdict.v1",
+  "pack": "ecommerce",
+  "version": "1.0.0",
+  "status": "browsed",
+  "steps": [
+    {
+      "step": "static",
+      "result": "pass",
+      "seconds": 0.03
+    },
+    {
+      "step": "compose",
+      "result": "pass",
+      "seconds": 4.41,
+      "detail": "with products, contacts, sales, pix-key, pix-charge, payments, inventory, shipping"
+    },
+    {
+      "step": "access-lint",
+      "result": "pass",
+      "seconds": 0.02,
+      "detail": "1 warning(s)"
+    },
+    {
+      "step": "model-map",
+      "result": "pass",
+      "seconds": 0.12,
+      "detail": "25 concept(s) drawn",
+      "evidence": "model-map/model-map.html"
+    },
+    {
+      "step": "behavior-probes",
+      "result": "pass",
+      "seconds": 229.27,
+      "detail": "1 probe file(s), 69 step(s)",
+      "evidence": "probes.json"
+    },
+    {
+      "step": "populate",
+      "result": "pass",
+      "seconds": 166.73,
+      "detail": "54 row(s) in 14 table(s) by 4 identities, 0 refusals",
+      "evidence": "populate/summary.json"
+    },
+    {
+      "step": "exposure-matrix",
+      "result": "pass",
+      "seconds": 158.89,
+      "detail": "25 concept route(s) read as 9 identities, no role reads a system concept",
+      "evidence": "exposure-matrix.json"
+    },
+    {
+      "step": "screens",
+      "result": "pass",
+      "seconds": 169.16,
+      "detail": "105 screenshot(s) for 9 identities",
+      "evidence": "screens/gallery.html"
+    }
+  ],
+  "feedbackForAi": [
+    "(warning) CartItem.access.delete - the parentField rule in access.write is not consulted when ecommerce::Cart is deleted (onDelete cascade: the database deletes the CartItem rows) - guard ecommerce::Cart with access.delete, or use onDelete restrict"
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "schemaVersion": "npdev-pack-verdict.v1",
+  "pack": "properties",
+  "version": "1.0.0",
+  "status": "browsed",
+  "steps": [
+    {
+      "step": "static",
+      "result": "pass",
+      "seconds": 0.02
+    },
+    {
+      "step": "compose",
+      "result": "pass",
+      "seconds": 3.23,
+      "detail": "with contacts, cep"
+    },
+    {
+      "step": "access-lint",
+      "result": "pass",
+      "seconds": 0.02
+    },
+    {
+      "step": "model-map",
+      "result": "pass",
+      "seconds": 0.19,
+      "detail": "5 concept(s) drawn",
+      "evidence": "model-map/model-map.html"
+    },
+    {
+      "step": "behavior-probes",
+      "result": "pass",
+      "seconds": 105.89,
+      "detail": "1 probe file(s), 15 step(s)",
+      "evidence": "probes.json"
+    },
+    {
+      "step": "populate",
+      "result": "pass",
+      "seconds": 56.78,
+      "detail": "40 row(s) in 5 table(s) by 1 identity, 0 refusals",
+      "evidence": "populate/summary.json"
+    },
+    {
+      "step": "exposure-matrix",
+      "result": "pass",
+      "seconds": 51.91,
+      "detail": "5 concept route(s) read as 6 identities, no role reads a system concept",
+      "evidence": "exposure-matrix.json"
+    },
+    {
+      "step": "screens",
+      "result": "pass",
+      "seconds": 57.88,
+      "detail": "31 screenshot(s) for 6 identities",
+      "evidence": "screens/gallery.html"
+    }
+  ]
+}

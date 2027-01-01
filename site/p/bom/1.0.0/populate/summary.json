@@ -1,0 +1,49 @@
+{
+  "rows": 44,
+  "tables": {
+    "products__Product": 1,
+    "bom__Bom": 8,
+    "bom__BomChangeRequest": 20,
+    "bom__BomLine": 15
+  },
+  "byIdentity": {
+    "admin": 1,
+    "bommanager": 23,
+    "bomuser2": 9,
+    "bomuser": 11
+  },
+  "requests": 66,
+  "refusals": 0,
+  "countsChecked": {
+    "/api/concepts/bom_bom_change_requests": {
+      "table": "bom__BomChangeRequest",
+      "before": 1,
+      "after": 21,
+      "created": 20
+    },
+    "/api/concepts/bom_bom_lines": {
+      "table": "bom__BomLine",
+      "before": 2,
+      "after": 17,
+      "created": 15
+    },
+    "/api/concepts/bom_boms": {
+      "table": "bom__Bom",
+      "before": 2,
+      "after": 10,
+      "created": 8
+    },
+    "/api/concepts/products_products": {
+      "table": "products__Product",
+      "before": 1,
+      "after": 2,
+      "created": 1
+    }
+  },
+  "countsUnchecked": [],
+  "countsConfirmed": 4,
+  "notes": [],
+  "problems": [],
+  "line": "44 row(s) in 4 table(s) by 4 identities, 0 refusals",
+  "seconds": 6.0
+}

@@ -1,0 +1,734 @@
+[
+  {
+    "user": "admin",
+    "role": "ADMIN",
+    "screen": "home",
+    "file": "00-admin-home.png"
+  },
+  {
+    "user": "admin",
+    "role": "ADMIN",
+    "screen": "Lease",
+    "file": "01-admin-Lease.png",
+    "section": "concept-rentals--Lease",
+    "panelVisible": true,
+    "rows": 14
+  },
+  {
+    "user": "admin",
+    "role": "ADMIN",
+    "screen": "Lease guarantee",
+    "file": "02-admin-Lease-guarantee.png",
+    "section": "concept-rentals--LeaseGuarantee",
+    "panelVisible": true,
+    "rows": 12
+  },
+  {
+    "user": "admin",
+    "role": "ADMIN",
+    "screen": "Rent invoice",
+    "file": "03-admin-Rent-invoice.png",
+    "section": "concept-rentals--RentInvoice",
+    "panelVisible": true,
+    "rows": 20
+  },
+  {
+    "user": "admin",
+    "role": "ADMIN",
+    "screen": "Address",
+    "file": "04-admin-Address.png",
+    "section": "concept-contacts--Address",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "admin",
+    "role": "ADMIN",
+    "screen": "Contact",
+    "file": "05-admin-Contact.png",
+    "section": "concept-contacts--Contact",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "admin",
+    "role": "ADMIN",
+    "screen": "Organization",
+    "file": "06-admin-Organization.png",
+    "section": "concept-contacts--Organization",
+    "panelVisible": true,
+    "rows": 2
+  },
+  {
+    "user": "admin",
+    "role": "ADMIN",
+    "screen": "Attachment",
+    "file": "07-admin-Attachment.png",
+    "section": "concept-documents--Attachment",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "admin",
+    "role": "ADMIN",
+    "screen": "Document",
+    "file": "08-admin-Document.png",
+    "section": "concept-documents--Document",
+    "panelVisible": true,
+    "rows": 2
+  },
+  {
+    "user": "admin",
+    "role": "ADMIN",
+    "screen": "Document version",
+    "file": "09-admin-Document-version.png",
+    "section": "concept-documents--DocumentVersion",
+    "panelVisible": true,
+    "rows": 1
+  },
+  {
+    "user": "admin",
+    "role": "ADMIN",
+    "screen": "Signature evidence",
+    "file": "10-admin-Signature-evidence.png",
+    "section": "concept-e-signature--SignatureEvidence",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "admin",
+    "role": "ADMIN",
+    "screen": "Signature request",
+    "file": "11-admin-Signature-request.png",
+    "section": "concept-e-signature--SignatureRequest",
+    "panelVisible": true,
+    "rows": 2
+  },
+  {
+    "user": "admin",
+    "role": "ADMIN",
+    "screen": "Signer",
+    "file": "12-admin-Signer.png",
+    "section": "concept-e-signature--Signer",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "admin",
+    "role": "ADMIN",
+    "navLinks": 28,
+    "consoleErrors": []
+  },
+  {
+    "user": "mgr",
+    "role": "LEASEMANAGER",
+    "screen": "home",
+    "file": "13-mgr-home.png"
+  },
+  {
+    "user": "mgr",
+    "role": "LEASEMANAGER",
+    "screen": "Lease",
+    "file": "14-mgr-Lease.png",
+    "section": "concept-rentals--Lease",
+    "panelVisible": true,
+    "rows": 14
+  },
+  {
+    "user": "mgr",
+    "role": "LEASEMANAGER",
+    "screen": "Lease guarantee",
+    "file": "15-mgr-Lease-guarantee.png",
+    "section": "concept-rentals--LeaseGuarantee",
+    "panelVisible": true,
+    "rows": 12
+  },
+  {
+    "user": "mgr",
+    "role": "LEASEMANAGER",
+    "screen": "Rent invoice",
+    "file": "16-mgr-Rent-invoice.png",
+    "section": "concept-rentals--RentInvoice",
+    "panelVisible": true,
+    "rows": 20
+  },
+  {
+    "user": "mgr",
+    "role": "LEASEMANAGER",
+    "screen": "Address",
+    "file": "17-mgr-Address.png",
+    "section": "concept-contacts--Address",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "mgr",
+    "role": "LEASEMANAGER",
+    "screen": "Contact",
+    "file": "18-mgr-Contact.png",
+    "section": "concept-contacts--Contact",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "mgr",
+    "role": "LEASEMANAGER",
+    "screen": "Organization",
+    "file": "19-mgr-Organization.png",
+    "section": "concept-contacts--Organization",
+    "panelVisible": true,
+    "rows": 2
+  },
+  {
+    "user": "mgr",
+    "role": "LEASEMANAGER",
+    "screen": "Attachment",
+    "file": "20-mgr-Attachment.png",
+    "section": "concept-documents--Attachment",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "mgr",
+    "role": "LEASEMANAGER",
+    "screen": "Document",
+    "file": "21-mgr-Document.png",
+    "section": "concept-documents--Document",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "mgr",
+    "role": "LEASEMANAGER",
+    "screen": "Document version",
+    "file": "22-mgr-Document-version.png",
+    "section": "concept-documents--DocumentVersion",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "mgr",
+    "role": "LEASEMANAGER",
+    "screen": "Signature evidence",
+    "file": "23-mgr-Signature-evidence.png",
+    "section": "concept-e-signature--SignatureEvidence",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "mgr",
+    "role": "LEASEMANAGER",
+    "screen": "Signature request",
+    "file": "24-mgr-Signature-request.png",
+    "section": "concept-e-signature--SignatureRequest",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "mgr",
+    "role": "LEASEMANAGER",
+    "screen": "Signer",
+    "file": "25-mgr-Signer.png",
+    "section": "concept-e-signature--Signer",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "mgr",
+    "role": "LEASEMANAGER",
+    "navLinks": 20,
+    "consoleErrors": []
+  },
+  {
+    "user": "u1",
+    "role": "LEASETENANT",
+    "screen": "home",
+    "file": "26-u1-home.png"
+  },
+  {
+    "user": "u1",
+    "role": "LEASETENANT",
+    "screen": "Lease",
+    "file": "27-u1-Lease.png",
+    "section": "concept-rentals--Lease",
+    "panelVisible": true,
+    "rows": 6
+  },
+  {
+    "user": "u1",
+    "role": "LEASETENANT",
+    "screen": "Lease guarantee",
+    "file": "28-u1-Lease-guarantee.png",
+    "section": "concept-rentals--LeaseGuarantee",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "u1",
+    "role": "LEASETENANT",
+    "screen": "Rent invoice",
+    "file": "29-u1-Rent-invoice.png",
+    "section": "concept-rentals--RentInvoice",
+    "panelVisible": true,
+    "rows": 4
+  },
+  {
+    "user": "u1",
+    "role": "LEASETENANT",
+    "screen": "Address",
+    "file": "30-u1-Address.png",
+    "section": "concept-contacts--Address",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "u1",
+    "role": "LEASETENANT",
+    "screen": "Contact",
+    "file": "31-u1-Contact.png",
+    "section": "concept-contacts--Contact",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "u1",
+    "role": "LEASETENANT",
+    "screen": "Organization",
+    "file": "32-u1-Organization.png",
+    "section": "concept-contacts--Organization",
+    "panelVisible": true,
+    "rows": 2
+  },
+  {
+    "user": "u1",
+    "role": "LEASETENANT",
+    "screen": "Attachment",
+    "file": "33-u1-Attachment.png",
+    "section": "concept-documents--Attachment",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "u1",
+    "role": "LEASETENANT",
+    "screen": "Document",
+    "file": "34-u1-Document.png",
+    "section": "concept-documents--Document",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "u1",
+    "role": "LEASETENANT",
+    "screen": "Document version",
+    "file": "35-u1-Document-version.png",
+    "section": "concept-documents--DocumentVersion",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "u1",
+    "role": "LEASETENANT",
+    "screen": "Signature evidence",
+    "file": "36-u1-Signature-evidence.png",
+    "section": "concept-e-signature--SignatureEvidence",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "u1",
+    "role": "LEASETENANT",
+    "screen": "Signature request",
+    "file": "37-u1-Signature-request.png",
+    "section": "concept-e-signature--SignatureRequest",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "u1",
+    "role": "LEASETENANT",
+    "screen": "Signer",
+    "file": "38-u1-Signer.png",
+    "section": "concept-e-signature--Signer",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "u1",
+    "role": "LEASETENANT",
+    "navLinks": 20,
+    "consoleErrors": []
+  },
+  {
+    "user": "u2",
+    "role": "LEASETENANT",
+    "screen": "home",
+    "file": "39-u2-home.png"
+  },
+  {
+    "user": "u2",
+    "role": "LEASETENANT",
+    "screen": "Lease",
+    "file": "40-u2-Lease.png",
+    "section": "concept-rentals--Lease",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "u2",
+    "role": "LEASETENANT",
+    "screen": "Lease guarantee",
+    "file": "41-u2-Lease-guarantee.png",
+    "section": "concept-rentals--LeaseGuarantee",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "u2",
+    "role": "LEASETENANT",
+    "screen": "Rent invoice",
+    "file": "42-u2-Rent-invoice.png",
+    "section": "concept-rentals--RentInvoice",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "u2",
+    "role": "LEASETENANT",
+    "screen": "Address",
+    "file": "43-u2-Address.png",
+    "section": "concept-contacts--Address",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "u2",
+    "role": "LEASETENANT",
+    "screen": "Contact",
+    "file": "44-u2-Contact.png",
+    "section": "concept-contacts--Contact",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "u2",
+    "role": "LEASETENANT",
+    "screen": "Organization",
+    "file": "45-u2-Organization.png",
+    "section": "concept-contacts--Organization",
+    "panelVisible": true,
+    "rows": 2
+  },
+  {
+    "user": "u2",
+    "role": "LEASETENANT",
+    "screen": "Attachment",
+    "file": "46-u2-Attachment.png",
+    "section": "concept-documents--Attachment",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "u2",
+    "role": "LEASETENANT",
+    "screen": "Document",
+    "file": "47-u2-Document.png",
+    "section": "concept-documents--Document",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "u2",
+    "role": "LEASETENANT",
+    "screen": "Document version",
+    "file": "48-u2-Document-version.png",
+    "section": "concept-documents--DocumentVersion",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "u2",
+    "role": "LEASETENANT",
+    "screen": "Signature evidence",
+    "file": "49-u2-Signature-evidence.png",
+    "section": "concept-e-signature--SignatureEvidence",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "u2",
+    "role": "LEASETENANT",
+    "screen": "Signature request",
+    "file": "50-u2-Signature-request.png",
+    "section": "concept-e-signature--SignatureRequest",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "u2",
+    "role": "LEASETENANT",
+    "screen": "Signer",
+    "file": "51-u2-Signer.png",
+    "section": "concept-e-signature--Signer",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "u2",
+    "role": "LEASETENANT",
+    "navLinks": 20,
+    "consoleErrors": []
+  },
+  {
+    "user": "plain",
+    "role": "",
+    "screen": "home",
+    "file": "52-plain-home.png"
+  },
+  {
+    "user": "plain",
+    "role": "",
+    "navLinks": 0,
+    "consoleErrors": []
+  },
+  {
+    "user": "demo-admin",
+    "role": "ADMIN",
+    "screen": "home",
+    "file": "53-demo-admin-home.png"
+  },
+  {
+    "user": "demo-admin",
+    "role": "ADMIN",
+    "screen": "Lease",
+    "file": "54-demo-admin-Lease.png",
+    "section": "concept-rentals--Lease",
+    "panelVisible": true,
+    "rows": 14
+  },
+  {
+    "user": "demo-admin",
+    "role": "ADMIN",
+    "screen": "Lease guarantee",
+    "file": "55-demo-admin-Lease-guarantee.png",
+    "section": "concept-rentals--LeaseGuarantee",
+    "panelVisible": true,
+    "rows": 12
+  },
+  {
+    "user": "demo-admin",
+    "role": "ADMIN",
+    "screen": "Rent invoice",
+    "file": "56-demo-admin-Rent-invoice.png",
+    "section": "concept-rentals--RentInvoice",
+    "panelVisible": true,
+    "rows": 20
+  },
+  {
+    "user": "demo-admin",
+    "role": "ADMIN",
+    "screen": "Address",
+    "file": "57-demo-admin-Address.png",
+    "section": "concept-contacts--Address",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "demo-admin",
+    "role": "ADMIN",
+    "screen": "Contact",
+    "file": "58-demo-admin-Contact.png",
+    "section": "concept-contacts--Contact",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "demo-admin",
+    "role": "ADMIN",
+    "screen": "Organization",
+    "file": "59-demo-admin-Organization.png",
+    "section": "concept-contacts--Organization",
+    "panelVisible": true,
+    "rows": 2
+  },
+  {
+    "user": "demo-admin",
+    "role": "ADMIN",
+    "screen": "Attachment",
+    "file": "60-demo-admin-Attachment.png",
+    "section": "concept-documents--Attachment",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "demo-admin",
+    "role": "ADMIN",
+    "screen": "Document",
+    "file": "61-demo-admin-Document.png",
+    "section": "concept-documents--Document",
+    "panelVisible": true,
+    "rows": 2
+  },
+  {
+    "user": "demo-admin",
+    "role": "ADMIN",
+    "screen": "Document version",
+    "file": "62-demo-admin-Document-version.png",
+    "section": "concept-documents--DocumentVersion",
+    "panelVisible": true,
+    "rows": 1
+  },
+  {
+    "user": "demo-admin",
+    "role": "ADMIN",
+    "screen": "Signature evidence",
+    "file": "63-demo-admin-Signature-evidence.png",
+    "section": "concept-e-signature--SignatureEvidence",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "demo-admin",
+    "role": "ADMIN",
+    "screen": "Signature request",
+    "file": "64-demo-admin-Signature-request.png",
+    "section": "concept-e-signature--SignatureRequest",
+    "panelVisible": true,
+    "rows": 2
+  },
+  {
+    "user": "demo-admin",
+    "role": "ADMIN",
+    "screen": "Signer",
+    "file": "65-demo-admin-Signer.png",
+    "section": "concept-e-signature--Signer",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "demo-admin",
+    "role": "ADMIN",
+    "navLinks": 28,
+    "consoleErrors": []
+  },
+  {
+    "user": "demo-leasemanager",
+    "role": "LEASEMANAGER",
+    "screen": "home",
+    "file": "66-demo-leasemanager-home.png"
+  },
+  {
+    "user": "demo-leasemanager",
+    "role": "LEASEMANAGER",
+    "screen": "Lease",
+    "file": "67-demo-leasemanager-Lease.png",
+    "section": "concept-rentals--Lease",
+    "panelVisible": true,
+    "rows": 14
+  },
+  {
+    "user": "demo-leasemanager",
+    "role": "LEASEMANAGER",
+    "screen": "Lease guarantee",
+    "file": "68-demo-leasemanager-Lease-guarantee.png",
+    "section": "concept-rentals--LeaseGuarantee",
+    "panelVisible": true,
+    "rows": 12
+  },
+  {
+    "user": "demo-leasemanager",
+    "role": "LEASEMANAGER",
+    "screen": "Rent invoice",
+    "file": "69-demo-leasemanager-Rent-invoice.png",
+    "section": "concept-rentals--RentInvoice",
+    "panelVisible": true,
+    "rows": 20
+  },
+  {
+    "user": "demo-leasemanager",
+    "role": "LEASEMANAGER",
+    "screen": "Address",
+    "file": "70-demo-leasemanager-Address.png",
+    "section": "concept-contacts--Address",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "demo-leasemanager",
+    "role": "LEASEMANAGER",
+    "screen": "Contact",
+    "file": "71-demo-leasemanager-Contact.png",
+    "section": "concept-contacts--Contact",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "demo-leasemanager",
+    "role": "LEASEMANAGER",
+    "screen": "Organization",
+    "file": "72-demo-leasemanager-Organization.png",
+    "section": "concept-contacts--Organization",
+    "panelVisible": true,
+    "rows": 2
+  },
+  {
+    "user": "demo-leasemanager",
+    "role": "LEASEMANAGER",
+    "screen": "Attachment",
+    "file": "73-demo-leasemanager-Attachment.png",
+    "section": "concept-documents--Attachment",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "demo-leasemanager",
+    "role": "LEASEMANAGER",
+    "screen": "Document",
+    "file": "74-demo-leasemanager-Document.png",
+    "section": "concept-documents--Document",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "demo-leasemanager",
+    "role": "LEASEMANAGER",
+    "screen": "Document version",
+    "file": "75-demo-leasemanager-Document-version.png",
+    "section": "concept-documents--DocumentVersion",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "demo-leasemanager",
+    "role": "LEASEMANAGER",
+    "screen": "Signature evidence",
+    "file": "76-demo-leasemanager-Signature-evidence.png",
+    "section": "concept-e-signature--SignatureEvidence",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "demo-leasemanager",
+    "role": "LEASEMANAGER",
+    "screen": "Signature request",
+    "file": "77-demo-leasemanager-Signature-request.png",
+    "section": "concept-e-signature--SignatureRequest",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "demo-leasemanager",
+    "role": "LEASEMANAGER",
+    "screen": "Signer",
+    "file": "78-demo-leasemanager-Signer.png",
+    "section": "concept-e-signature--Signer",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "demo-leasemanager",
+    "role": "LEASEMANAGER",
+    "navLinks": 20,
+    "consoleErrors": []
+  }
+]

@@ -1,0 +1,10 @@
+exit code 0
+--- stdout
+enviando para http://127.0.0.1:54568 …
+linhas: payments__PaymentMethod=8, payments__Payment=21, payments__PixCharge=19, payments__Refund=41
+IA: 32 chamada(s), 20591 tokens, 32 do cache
+transições de estado: 78
+enviado: 167 requisição(ões); criados em .mockuper\runs\20261204-033944-7/created.jsonl
+
+--- stderr
+

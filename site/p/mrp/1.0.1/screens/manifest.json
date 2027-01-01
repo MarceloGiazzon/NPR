@@ -1,0 +1,854 @@
+[
+  {
+    "user": "admin",
+    "role": "ADMIN",
+    "screen": "home",
+    "file": "00-admin-home.png"
+  },
+  {
+    "user": "admin",
+    "role": "ADMIN",
+    "screen": "Bill of materials",
+    "file": "01-admin-Bill-of-materials.png",
+    "section": "concept-bom--Bom",
+    "panelVisible": true,
+    "rows": 1
+  },
+  {
+    "user": "admin",
+    "role": "ADMIN",
+    "screen": "Change request",
+    "file": "02-admin-Change-request.png",
+    "section": "concept-bom--BomChangeRequest",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "admin",
+    "role": "ADMIN",
+    "screen": "Bill line",
+    "file": "03-admin-Bill-line.png",
+    "section": "concept-bom--BomLine",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "admin",
+    "role": "ADMIN",
+    "screen": "Address",
+    "file": "04-admin-Address.png",
+    "section": "concept-contacts--Address",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "admin",
+    "role": "ADMIN",
+    "screen": "Contact",
+    "file": "05-admin-Contact.png",
+    "section": "concept-contacts--Contact",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "admin",
+    "role": "ADMIN",
+    "screen": "Organization",
+    "file": "06-admin-Organization.png",
+    "section": "concept-contacts--Organization",
+    "panelVisible": true,
+    "rows": 2
+  },
+  {
+    "user": "admin",
+    "role": "ADMIN",
+    "screen": "Planning run",
+    "file": "07-admin-Planning-run.png",
+    "section": "concept-mrp--MrpRun",
+    "panelVisible": true,
+    "rows": 12
+  },
+  {
+    "user": "admin",
+    "role": "ADMIN",
+    "screen": "Planned order",
+    "file": "08-admin-Planned-order.png",
+    "section": "concept-mrp--PlannedOrder",
+    "panelVisible": true,
+    "rows": 20
+  },
+  {
+    "user": "admin",
+    "role": "ADMIN",
+    "screen": "Production order",
+    "file": "09-admin-Production-order.png",
+    "section": "concept-production--ProductionOrder",
+    "panelVisible": true,
+    "rows": 3
+  },
+  {
+    "user": "admin",
+    "role": "ADMIN",
+    "screen": "Production report",
+    "file": "10-admin-Production-report.png",
+    "section": "concept-production--ProductionReport",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "admin",
+    "role": "ADMIN",
+    "screen": "Work center",
+    "file": "11-admin-Work-center.png",
+    "section": "concept-production--WorkCenter",
+    "panelVisible": true,
+    "rows": 2
+  },
+  {
+    "user": "admin",
+    "role": "ADMIN",
+    "screen": "Product",
+    "file": "12-admin-Product.png",
+    "section": "concept-products--Product",
+    "panelVisible": true,
+    "rows": 6
+  },
+  {
+    "user": "admin",
+    "role": "ADMIN",
+    "navLinks": 17,
+    "consoleErrors": []
+  },
+  {
+    "user": "pl",
+    "role": "MRPPLANNER",
+    "screen": "home",
+    "file": "13-pl-home.png"
+  },
+  {
+    "user": "pl",
+    "role": "MRPPLANNER",
+    "screen": "Bill of materials",
+    "file": "14-pl-Bill-of-materials.png",
+    "section": "concept-bom--Bom",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "pl",
+    "role": "MRPPLANNER",
+    "screen": "Change request",
+    "file": "15-pl-Change-request.png",
+    "section": "concept-bom--BomChangeRequest",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "pl",
+    "role": "MRPPLANNER",
+    "screen": "Bill line",
+    "file": "16-pl-Bill-line.png",
+    "section": "concept-bom--BomLine",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "pl",
+    "role": "MRPPLANNER",
+    "screen": "Address",
+    "file": "17-pl-Address.png",
+    "section": "concept-contacts--Address",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "pl",
+    "role": "MRPPLANNER",
+    "screen": "Contact",
+    "file": "18-pl-Contact.png",
+    "section": "concept-contacts--Contact",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "pl",
+    "role": "MRPPLANNER",
+    "screen": "Organization",
+    "file": "19-pl-Organization.png",
+    "section": "concept-contacts--Organization",
+    "panelVisible": true,
+    "rows": 2
+  },
+  {
+    "user": "pl",
+    "role": "MRPPLANNER",
+    "screen": "Planning run",
+    "file": "20-pl-Planning-run.png",
+    "section": "concept-mrp--MrpRun",
+    "panelVisible": true,
+    "rows": 12
+  },
+  {
+    "user": "pl",
+    "role": "MRPPLANNER",
+    "screen": "Planned order",
+    "file": "21-pl-Planned-order.png",
+    "section": "concept-mrp--PlannedOrder",
+    "panelVisible": true,
+    "rows": 20
+  },
+  {
+    "user": "pl",
+    "role": "MRPPLANNER",
+    "screen": "Production order",
+    "file": "22-pl-Production-order.png",
+    "section": "concept-production--ProductionOrder",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "pl",
+    "role": "MRPPLANNER",
+    "screen": "Production report",
+    "file": "23-pl-Production-report.png",
+    "section": "concept-production--ProductionReport",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "pl",
+    "role": "MRPPLANNER",
+    "screen": "Work center",
+    "file": "24-pl-Work-center.png",
+    "section": "concept-production--WorkCenter",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "pl",
+    "role": "MRPPLANNER",
+    "screen": "Product",
+    "file": "25-pl-Product.png",
+    "section": "concept-products--Product",
+    "panelVisible": true,
+    "rows": 6
+  },
+  {
+    "user": "pl",
+    "role": "MRPPLANNER",
+    "navLinks": 17,
+    "consoleErrors": []
+  },
+  {
+    "user": "pm",
+    "role": "PRODUCTIONMANAGER",
+    "screen": "home",
+    "file": "26-pm-home.png"
+  },
+  {
+    "user": "pm",
+    "role": "PRODUCTIONMANAGER",
+    "screen": "Bill of materials",
+    "file": "27-pm-Bill-of-materials.png",
+    "section": "concept-bom--Bom",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "pm",
+    "role": "PRODUCTIONMANAGER",
+    "screen": "Change request",
+    "file": "28-pm-Change-request.png",
+    "section": "concept-bom--BomChangeRequest",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "pm",
+    "role": "PRODUCTIONMANAGER",
+    "screen": "Bill line",
+    "file": "29-pm-Bill-line.png",
+    "section": "concept-bom--BomLine",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "pm",
+    "role": "PRODUCTIONMANAGER",
+    "screen": "Address",
+    "file": "30-pm-Address.png",
+    "section": "concept-contacts--Address",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "pm",
+    "role": "PRODUCTIONMANAGER",
+    "screen": "Contact",
+    "file": "31-pm-Contact.png",
+    "section": "concept-contacts--Contact",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "pm",
+    "role": "PRODUCTIONMANAGER",
+    "screen": "Organization",
+    "file": "32-pm-Organization.png",
+    "section": "concept-contacts--Organization",
+    "panelVisible": true,
+    "rows": 2
+  },
+  {
+    "user": "pm",
+    "role": "PRODUCTIONMANAGER",
+    "screen": "Planning run",
+    "file": "33-pm-Planning-run.png",
+    "section": "concept-mrp--MrpRun",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "pm",
+    "role": "PRODUCTIONMANAGER",
+    "screen": "Planned order",
+    "file": "34-pm-Planned-order.png",
+    "section": "concept-mrp--PlannedOrder",
+    "panelVisible": true,
+    "rows": 5
+  },
+  {
+    "user": "pm",
+    "role": "PRODUCTIONMANAGER",
+    "screen": "Production order",
+    "file": "35-pm-Production-order.png",
+    "section": "concept-production--ProductionOrder",
+    "panelVisible": true,
+    "rows": 3
+  },
+  {
+    "user": "pm",
+    "role": "PRODUCTIONMANAGER",
+    "screen": "Production report",
+    "file": "36-pm-Production-report.png",
+    "section": "concept-production--ProductionReport",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "pm",
+    "role": "PRODUCTIONMANAGER",
+    "screen": "Work center",
+    "file": "37-pm-Work-center.png",
+    "section": "concept-production--WorkCenter",
+    "panelVisible": true,
+    "rows": 2
+  },
+  {
+    "user": "pm",
+    "role": "PRODUCTIONMANAGER",
+    "screen": "Product",
+    "file": "38-pm-Product.png",
+    "section": "concept-products--Product",
+    "panelVisible": true,
+    "rows": 6
+  },
+  {
+    "user": "pm",
+    "role": "PRODUCTIONMANAGER",
+    "navLinks": 17,
+    "consoleErrors": []
+  },
+  {
+    "user": "by",
+    "role": "BUYER",
+    "screen": "home",
+    "file": "39-by-home.png"
+  },
+  {
+    "user": "by",
+    "role": "BUYER",
+    "screen": "Bill of materials",
+    "file": "40-by-Bill-of-materials.png",
+    "section": "concept-bom--Bom",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "by",
+    "role": "BUYER",
+    "screen": "Change request",
+    "file": "41-by-Change-request.png",
+    "section": "concept-bom--BomChangeRequest",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "by",
+    "role": "BUYER",
+    "screen": "Bill line",
+    "file": "42-by-Bill-line.png",
+    "section": "concept-bom--BomLine",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "by",
+    "role": "BUYER",
+    "screen": "Address",
+    "file": "43-by-Address.png",
+    "section": "concept-contacts--Address",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "by",
+    "role": "BUYER",
+    "screen": "Contact",
+    "file": "44-by-Contact.png",
+    "section": "concept-contacts--Contact",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "by",
+    "role": "BUYER",
+    "screen": "Organization",
+    "file": "45-by-Organization.png",
+    "section": "concept-contacts--Organization",
+    "panelVisible": true,
+    "rows": 2
+  },
+  {
+    "user": "by",
+    "role": "BUYER",
+    "screen": "Planning run",
+    "file": "46-by-Planning-run.png",
+    "section": "concept-mrp--MrpRun",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "by",
+    "role": "BUYER",
+    "screen": "Planned order",
+    "file": "47-by-Planned-order.png",
+    "section": "concept-mrp--PlannedOrder",
+    "panelVisible": true,
+    "rows": 6
+  },
+  {
+    "user": "by",
+    "role": "BUYER",
+    "screen": "Production order",
+    "file": "48-by-Production-order.png",
+    "section": "concept-production--ProductionOrder",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "by",
+    "role": "BUYER",
+    "screen": "Production report",
+    "file": "49-by-Production-report.png",
+    "section": "concept-production--ProductionReport",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "by",
+    "role": "BUYER",
+    "screen": "Work center",
+    "file": "50-by-Work-center.png",
+    "section": "concept-production--WorkCenter",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "by",
+    "role": "BUYER",
+    "screen": "Product",
+    "file": "51-by-Product.png",
+    "section": "concept-products--Product",
+    "panelVisible": true,
+    "rows": 6
+  },
+  {
+    "user": "by",
+    "role": "BUYER",
+    "navLinks": 17,
+    "consoleErrors": []
+  },
+  {
+    "user": "op",
+    "role": "SHOPOPERATOR",
+    "screen": "home",
+    "file": "52-op-home.png"
+  },
+  {
+    "user": "op",
+    "role": "SHOPOPERATOR",
+    "screen": "Bill of materials",
+    "file": "53-op-Bill-of-materials.png",
+    "section": "concept-bom--Bom",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "op",
+    "role": "SHOPOPERATOR",
+    "screen": "Change request",
+    "file": "54-op-Change-request.png",
+    "section": "concept-bom--BomChangeRequest",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "op",
+    "role": "SHOPOPERATOR",
+    "screen": "Bill line",
+    "file": "55-op-Bill-line.png",
+    "section": "concept-bom--BomLine",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "op",
+    "role": "SHOPOPERATOR",
+    "screen": "Address",
+    "file": "56-op-Address.png",
+    "section": "concept-contacts--Address",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "op",
+    "role": "SHOPOPERATOR",
+    "screen": "Contact",
+    "file": "57-op-Contact.png",
+    "section": "concept-contacts--Contact",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "op",
+    "role": "SHOPOPERATOR",
+    "screen": "Organization",
+    "file": "58-op-Organization.png",
+    "section": "concept-contacts--Organization",
+    "panelVisible": true,
+    "rows": 2
+  },
+  {
+    "user": "op",
+    "role": "SHOPOPERATOR",
+    "screen": "Planning run",
+    "file": "59-op-Planning-run.png",
+    "section": "concept-mrp--MrpRun",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "op",
+    "role": "SHOPOPERATOR",
+    "screen": "Planned order",
+    "file": "60-op-Planned-order.png",
+    "section": "concept-mrp--PlannedOrder",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "op",
+    "role": "SHOPOPERATOR",
+    "screen": "Production order",
+    "file": "61-op-Production-order.png",
+    "section": "concept-production--ProductionOrder",
+    "panelVisible": true,
+    "rows": 3
+  },
+  {
+    "user": "op",
+    "role": "SHOPOPERATOR",
+    "screen": "Production report",
+    "file": "62-op-Production-report.png",
+    "section": "concept-production--ProductionReport",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "op",
+    "role": "SHOPOPERATOR",
+    "screen": "Work center",
+    "file": "63-op-Work-center.png",
+    "section": "concept-production--WorkCenter",
+    "panelVisible": true,
+    "rows": 2
+  },
+  {
+    "user": "op",
+    "role": "SHOPOPERATOR",
+    "screen": "Product",
+    "file": "64-op-Product.png",
+    "section": "concept-products--Product",
+    "panelVisible": true,
+    "rows": 6
+  },
+  {
+    "user": "op",
+    "role": "SHOPOPERATOR",
+    "navLinks": 17,
+    "consoleErrors": []
+  },
+  {
+    "user": "plain",
+    "role": "",
+    "screen": "home",
+    "file": "65-plain-home.png"
+  },
+  {
+    "user": "plain",
+    "role": "",
+    "navLinks": 0,
+    "consoleErrors": []
+  },
+  {
+    "user": "demo-admin",
+    "role": "ADMIN",
+    "screen": "home",
+    "file": "66-demo-admin-home.png"
+  },
+  {
+    "user": "demo-admin",
+    "role": "ADMIN",
+    "screen": "Bill of materials",
+    "file": "67-demo-admin-Bill-of-materials.png",
+    "section": "concept-bom--Bom",
+    "panelVisible": true,
+    "rows": 1
+  },
+  {
+    "user": "demo-admin",
+    "role": "ADMIN",
+    "screen": "Change request",
+    "file": "68-demo-admin-Change-request.png",
+    "section": "concept-bom--BomChangeRequest",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "demo-admin",
+    "role": "ADMIN",
+    "screen": "Bill line",
+    "file": "69-demo-admin-Bill-line.png",
+    "section": "concept-bom--BomLine",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "demo-admin",
+    "role": "ADMIN",
+    "screen": "Address",
+    "file": "70-demo-admin-Address.png",
+    "section": "concept-contacts--Address",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "demo-admin",
+    "role": "ADMIN",
+    "screen": "Contact",
+    "file": "71-demo-admin-Contact.png",
+    "section": "concept-contacts--Contact",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "demo-admin",
+    "role": "ADMIN",
+    "screen": "Organization",
+    "file": "72-demo-admin-Organization.png",
+    "section": "concept-contacts--Organization",
+    "panelVisible": true,
+    "rows": 2
+  },
+  {
+    "user": "demo-admin",
+    "role": "ADMIN",
+    "screen": "Planning run",
+    "file": "73-demo-admin-Planning-run.png",
+    "section": "concept-mrp--MrpRun",
+    "panelVisible": true,
+    "rows": 12
+  },
+  {
+    "user": "demo-admin",
+    "role": "ADMIN",
+    "screen": "Planned order",
+    "file": "74-demo-admin-Planned-order.png",
+    "section": "concept-mrp--PlannedOrder",
+    "panelVisible": true,
+    "rows": 20
+  },
+  {
+    "user": "demo-admin",
+    "role": "ADMIN",
+    "screen": "Production order",
+    "file": "75-demo-admin-Production-order.png",
+    "section": "concept-production--ProductionOrder",
+    "panelVisible": true,
+    "rows": 3
+  },
+  {
+    "user": "demo-admin",
+    "role": "ADMIN",
+    "screen": "Production report",
+    "file": "76-demo-admin-Production-report.png",
+    "section": "concept-production--ProductionReport",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "demo-admin",
+    "role": "ADMIN",
+    "screen": "Work center",
+    "file": "77-demo-admin-Work-center.png",
+    "section": "concept-production--WorkCenter",
+    "panelVisible": true,
+    "rows": 2
+  },
+  {
+    "user": "demo-admin",
+    "role": "ADMIN",
+    "screen": "Product",
+    "file": "78-demo-admin-Product.png",
+    "section": "concept-products--Product",
+    "panelVisible": true,
+    "rows": 6
+  },
+  {
+    "user": "demo-admin",
+    "role": "ADMIN",
+    "navLinks": 17,
+    "consoleErrors": []
+  },
+  {
+    "user": "demo-mrpplanner",
+    "role": "MRPPLANNER",
+    "screen": "home",
+    "file": "79-demo-mrpplanner-home.png"
+  },
+  {
+    "user": "demo-mrpplanner",
+    "role": "MRPPLANNER",
+    "screen": "Bill of materials",
+    "file": "80-demo-mrpplanner-Bill-of-materials.png",
+    "section": "concept-bom--Bom",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "demo-mrpplanner",
+    "role": "MRPPLANNER",
+    "screen": "Change request",
+    "file": "81-demo-mrpplanner-Change-request.png",
+    "section": "concept-bom--BomChangeRequest",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "demo-mrpplanner",
+    "role": "MRPPLANNER",
+    "screen": "Bill line",
+    "file": "82-demo-mrpplanner-Bill-line.png",
+    "section": "concept-bom--BomLine",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "demo-mrpplanner",
+    "role": "MRPPLANNER",
+    "screen": "Address",
+    "file": "83-demo-mrpplanner-Address.png",
+    "section": "concept-contacts--Address",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "demo-mrpplanner",
+    "role": "MRPPLANNER",
+    "screen": "Contact",
+    "file": "84-demo-mrpplanner-Contact.png",
+    "section": "concept-contacts--Contact",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "demo-mrpplanner",
+    "role": "MRPPLANNER",
+    "screen": "Organization",
+    "file": "85-demo-mrpplanner-Organization.png",
+    "section": "concept-contacts--Organization",
+    "panelVisible": true,
+    "rows": 2
+  },
+  {
+    "user": "demo-mrpplanner",
+    "role": "MRPPLANNER",
+    "screen": "Planning run",
+    "file": "86-demo-mrpplanner-Planning-run.png",
+    "section": "concept-mrp--MrpRun",
+    "panelVisible": true,
+    "rows": 12
+  },
+  {
+    "user": "demo-mrpplanner",
+    "role": "MRPPLANNER",
+    "screen": "Planned order",
+    "file": "87-demo-mrpplanner-Planned-order.png",
+    "section": "concept-mrp--PlannedOrder",
+    "panelVisible": true,
+    "rows": 20
+  },
+  {
+    "user": "demo-mrpplanner",
+    "role": "MRPPLANNER",
+    "screen": "Production order",
+    "file": "88-demo-mrpplanner-Production-order.png",
+    "section": "concept-production--ProductionOrder",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "demo-mrpplanner",
+    "role": "MRPPLANNER",
+    "screen": "Production report",
+    "file": "89-demo-mrpplanner-Production-report.png",
+    "section": "concept-production--ProductionReport",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "demo-mrpplanner",
+    "role": "MRPPLANNER",
+    "screen": "Work center",
+    "file": "90-demo-mrpplanner-Work-center.png",
+    "section": "concept-production--WorkCenter",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "demo-mrpplanner",
+    "role": "MRPPLANNER",
+    "screen": "Product",
+    "file": "91-demo-mrpplanner-Product.png",
+    "section": "concept-products--Product",
+    "panelVisible": true,
+    "rows": 6
+  },
+  {
+    "user": "demo-mrpplanner",
+    "role": "MRPPLANNER",
+    "navLinks": 17,
+    "consoleErrors": []
+  }
+]

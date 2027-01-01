@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "npdev-pack-evidence.v1",
+  "pack": "rentals",
+  "version": "1.2.0",
+  "run": "20261225-083148",
+  "builtAt": "2026-12-25T08:36:09Z",
+  "summary": {
+    "probeSteps": 110,
+    "probeStepsPassed": 110,
+    "refusalsExpected": 48,
+    "refusalsHeld": 48,
+    "exposureRoutes": 46,
+    "exposureIdentities": 7,
+    "exposureViolations": 0,
+    "screenshots": 79,
+    "screenshotIdentities": 7,
+    "demoRows": 40,
+    "demoIdentities": 2,
+    "demoRefusals": 0,
+    "line": "110/110 probe steps passed · 48/48 expected refusals held · demo data: 40 row(s) in 10 table(s) by 2 identities, 0 refusals · 46 route(s) read as 7 identities, 0 violation(s) · 79 screenshot(s) for 7 identities",
+    "rung": "browsed"
+  },
+  "logs": [
+    "build.log",
+    "generate.log",
+    "start.log"
+  ],
+  "modelMap": true,
+  "modelGraph": true
+}

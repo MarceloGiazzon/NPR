@@ -1,0 +1,82 @@
+{
+  "rows": 36,
+  "tables": {
+    "contacts__Organization": 1,
+    "mrp__MrpRun": 8,
+    "production__WorkCenter": 1,
+    "products__Product": 5,
+    "bom__Bom": 1,
+    "production__ProductionOrder": 1,
+    "purchasing__Supplier": 1,
+    "purchasing__PurchaseOrder": 1,
+    "mrp__PlannedOrder": 17
+  },
+  "byIdentity": {
+    "admin": 11,
+    "mrpplanner": 25
+  },
+  "requests": 48,
+  "refusals": 0,
+  "countsChecked": {
+    "/api/concepts/bom_boms": {
+      "table": "bom__Bom",
+      "before": 0,
+      "after": 1,
+      "created": 1
+    },
+    "/api/concepts/contacts_organizations": {
+      "table": "contacts__Organization",
+      "before": 1,
+      "after": 2,
+      "created": 1
+    },
+    "/api/concepts/mrp_mrp_runs": {
+      "table": "mrp__MrpRun",
+      "before": 4,
+      "after": 12,
+      "created": 8
+    },
+    "/api/concepts/mrp_planned_orders": {
+      "table": "mrp__PlannedOrder",
+      "before": 10,
+      "after": 27,
+      "created": 17
+    },
+    "/api/concepts/production_production_orders": {
+      "table": "production__ProductionOrder",
+      "before": 2,
+      "after": 3,
+      "created": 1
+    },
+    "/api/concepts/production_work_centers": {
+      "table": "production__WorkCenter",
+      "before": 1,
+      "after": 2,
+      "created": 1
+    },
+    "/api/concepts/products_products": {
+      "table": "products__Product",
+      "before": 1,
+      "after": 6,
+      "created": 5
+    },
+    "/api/concepts/purchasing_purchase_orders": {
+      "table": "purchasing__PurchaseOrder",
+      "before": 2,
+      "after": 3,
+      "created": 1
+    },
+    "/api/concepts/purchasing_suppliers": {
+      "table": "purchasing__Supplier",
+      "before": 1,
+      "after": 2,
+      "created": 1
+    }
+  },
+  "countsUnchecked": [],
+  "countsConfirmed": 9,
+  "notes": [],
+  "problems": [],
+  "line": "36 row(s) in 9 table(s) by 2 identities, 0 refusals",
+  "seconds": 5.0
+}

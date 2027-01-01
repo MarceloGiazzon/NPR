@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "npdev-pack-demo.v1",
+  "targetUrlEnv": "TARGET_API_URL",
+  "identities": [
+    {
+      "name": "admin",
+      "role": "ADMIN",
+      "keyEnv": "DEMO_ADMIN_KEY"
+    },
+    {
+      "name": "productionmanager",
+      "role": "PRODUCTIONMANAGER",
+      "keyEnv": "DEMO_PRODUCTIONMANAGER_KEY"
+    },
+    {
+      "name": "shopoperator",
+      "role": "SHOPOPERATOR",
+      "keyEnv": "DEMO_SHOPOPERATOR_KEY"
+    },
+    {
+      "name": "shopoperator2",
+      "role": "SHOPOPERATOR",
+      "keyEnv": "DEMO_SHOPOPERATOR_2_KEY"
+    }
+  ]
+}

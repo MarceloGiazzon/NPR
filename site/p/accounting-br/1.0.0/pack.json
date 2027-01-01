@@ -1,0 +1,580 @@
+{
+  "$schema": "../../schemas/pack.schema.json",
+  "dslVersion": "3.0.0",
+  "pack": "accounting-br",
+  "version": "1.0.0",
+  "namespace": "com.npdev.accountingbr",
+  "description": "NPDev accounting-br pack: a recording aid for a Brazilian small business or accounting office. An accountingManager keeps the chart of accounts (with the tax authority's referential code typed in) and posts journal entries; an accountingClerk drafts entries and sees only their own; an accountingAuditor reads everything and writes nothing. Every journal line is a balanced pair (one debit account, one credit account, one amount), so every entry is balanced by construction; a compound entry is several lines under one entry. How many lines an entry has and their total are derived by rollups, never typed in. An entry is posted once by the manager and is then locked for everyone but ADMIN. The source of an entry (sale, purchase, payroll and so on) is a typed kind and reference, not a link. The pack is NOT certified accounting software: it computes no tax, produces no SPED, ECD or ECF file, closes no period, depreciates nothing and replaces no registered accountant.",
+  "category": "finance",
+  "author": "NPDev",
+  "metadata": {
+    "summary": "Chart of accounts and balanced double-entry journal entries, posted by the accountant and locked afterwards (records only, not certified).",
+    "reviewNotes": [
+      "Records only, not certified: it calculates no tax, produces no SPED ECD or ECF file, closes no period, depreciates nothing, presents no statutory statement and does not choose the accounts for a business event (the importing app's posting rules do). It does not replace the registered accountant's signature.",
+      "Line shape: each line is a balanced debit/credit pair with one amount, so entries balance by construction. A SPED export has to split each line into its debit leg and its credit leg. The classic one-sided lines with a check at posting are not used because that check would need a guard over rollup totals.",
+      "Roles: accountingManager (posts, reverses, keeps the chart), accountingClerk (drafts own entries and lines), accountingAuditor (reads all, writes nothing). All three are new tokens: the app binds them. A manager's line added to a clerk's entry is owned by the manager and is invisible to that clerk.",
+      "Locks: an entry and its lines are locked once POSTED for every role except ADMIN. ADMIN passes every lock because resumed flows act as a trusted principal: keep ADMIN for a technical account. Correct a posted entry with a reversing entry (reversesEntry) and a new one.",
+      "Deleting: JournalLine.entry is onDelete restrict, so an entry that has lines (every posted entry has) cannot be deleted by anyone, the manager included; the probes prove it. A manager's row rule still cannot refuse deleting a DRAFT entry or a line of a DRAFT entry (needed to correct drafts), and ADMIN passes every rule: the app should grant DELETE on JournalEntry and JournalLine to nobody but ADMIN and the manager.",
+      "Accounts: the pack does not check that a line uses a postable or active account (a rule cannot see another row), and the per-account queries count DRAFT lines too because a line cannot see its entry's status in a read rule that a grouped query accepts.",
+      "One entry can be reversed twice: reversesEntry is not unique (a unique optional field would let SQL Server hold one NULL only). The cost center is a typed code, not a reference: the app may add the cost-centers pack.",
+      "A posted entry needs a posting date and at least one line (invariants over the stored rollup count; the probes prove the second one). Sources are typed text: nothing here links to sales, purchases, payroll or fiscal documents."
+    ]
+  },
+  "concepts": [
+    {
+      "name": "LedgerAccount",
+      "truthLevel": "T2",
+      "ui": {
+        "label": "Ledger account"
+      },
+      "fields": [
+        {
+          "name": "code",
+          "type": "string",
+          "required": true,
+          "unique": true,
+          "maxLength": 30,
+          "ui": {
+            "label": "Account code"
+          }
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": true,
+          "maxLength": 120,
+          "ui": {
+            "label": "Account name"
+          }
+        },
+        {
+          "name": "accountType",
+          "type": "enum",
+          "required": true,
+          "enumValues": [
+            "ASSET",
+            "LIABILITY",
+            "EQUITY",
+            "REVENUE",
+            "EXPENSE"
+          ],
+          "ui": {
+            "label": "Account type"
+          }
+        },
+        {
+          "name": "parent",
+          "type": "reference",
+          "reference": {
+            "target": "accounting-br::LedgerAccount",
+            "displayField": "name",
+            "onDelete": "restrict"
+          },
+          "ui": {
+            "label": "Parent account"
+          }
+        },
+        {
+          "name": "postable",
+          "type": "boolean",
+          "default": false,
+          "ui": {
+            "label": "Accepts lines"
+          }
+        },
+        {
+          "name": "referentialCode",
+          "type": "string",
+          "maxLength": 30,
+          "ui": {
+            "label": "Referential chart code (typed)"
+          }
+        },
+        {
+          "name": "active",
+          "type": "boolean",
+          "default": true,
+          "ui": {
+            "label": "Active"
+          }
+        }
+      ],
+      "indexes": [
+        {
+          "name": "idx_accountingbr_ledgeraccount_parent",
+          "fields": [
+            "parent"
+          ]
+        }
+      ],
+      "access": {
+        "read": "$user.roles.contains('ADMIN') || $user.roles.contains(role('accountingManager')) || $user.roles.contains(role('accountingClerk')) || $user.roles.contains(role('accountingAuditor'))",
+        "write": "$user.roles.contains('ADMIN') || $user.roles.contains(role('accountingManager'))"
+      }
+    },
+    {
+      "name": "JournalEntry",
+      "truthLevel": "T2",
+      "ui": {
+        "label": "Journal entry"
+      },
+      "fields": [
+        {
+          "name": "entryNumber",
+          "type": "string",
+          "required": true,
+          "unique": true,
+          "maxLength": 30,
+          "ui": {
+            "label": "Entry number"
+          },
+          "access": {
+            "write": "$user.roles.contains('ADMIN') || ($user.roles.contains(role('accountingManager')) || $user.roles.contains(role('accountingClerk'))) && status != 'POSTED'"
+          }
+        },
+        {
+          "name": "entryDate",
+          "type": "date",
+          "required": true,
+          "ui": {
+            "label": "Entry date"
+          },
+          "access": {
+            "write": "$user.roles.contains('ADMIN') || ($user.roles.contains(role('accountingManager')) || $user.roles.contains(role('accountingClerk'))) && status != 'POSTED'"
+          }
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": true,
+          "maxLength": 300,
+          "ui": {
+            "label": "Description"
+          },
+          "access": {
+            "write": "$user.roles.contains('ADMIN') || ($user.roles.contains(role('accountingManager')) || $user.roles.contains(role('accountingClerk'))) && status != 'POSTED'"
+          }
+        },
+        {
+          "name": "sourceKind",
+          "type": "enum",
+          "required": true,
+          "enumValues": [
+            "MANUAL",
+            "SALE",
+            "PURCHASE",
+            "RECEIPT",
+            "PAYMENT",
+            "PAYROLL",
+            "FISCAL_DOCUMENT",
+            "ADJUSTMENT",
+            "OTHER"
+          ],
+          "default": "MANUAL",
+          "ui": {
+            "label": "Source kind"
+          },
+          "access": {
+            "write": "$user.roles.contains('ADMIN') || ($user.roles.contains(role('accountingManager')) || $user.roles.contains(role('accountingClerk'))) && status != 'POSTED'"
+          }
+        },
+        {
+          "name": "sourceReference",
+          "type": "string",
+          "maxLength": 80,
+          "ui": {
+            "label": "Source reference (typed)"
+          },
+          "access": {
+            "write": "$user.roles.contains('ADMIN') || ($user.roles.contains(role('accountingManager')) || $user.roles.contains(role('accountingClerk'))) && status != 'POSTED'"
+          }
+        },
+        {
+          "name": "reversesEntry",
+          "type": "reference",
+          "reference": {
+            "target": "accounting-br::JournalEntry",
+            "displayField": "entryNumber",
+            "onDelete": "restrict"
+          },
+          "ui": {
+            "label": "Reverses entry"
+          },
+          "access": {
+            "write": "$user.roles.contains('ADMIN') || ($user.roles.contains(role('accountingManager')) || $user.roles.contains(role('accountingClerk'))) && status != 'POSTED'"
+          }
+        },
+        {
+          "name": "postedOn",
+          "type": "date",
+          "ui": {
+            "label": "Posted on"
+          },
+          "access": {
+            "write": "$user.roles.contains('ADMIN') || ($user.roles.contains(role('accountingManager')) || $user.roles.contains(role('accountingClerk'))) && status != 'POSTED'"
+          }
+        },
+        {
+          "name": "lineCount",
+          "type": "integer",
+          "default": 0,
+          "ui": {
+            "label": "Lines"
+          }
+        },
+        {
+          "name": "totalAmount",
+          "type": "decimal",
+          "precision": 16,
+          "scale": 2,
+          "default": 0,
+          "ui": {
+            "label": "Total amount"
+          }
+        },
+        {
+          "name": "ownerId",
+          "type": "string",
+          "maxLength": 255,
+          "defaultExpression": "$user.id",
+          "ui": {
+            "label": "Owner"
+          }
+        },
+        {
+          "name": "status",
+          "type": "enum",
+          "required": true,
+          "enumValues": [
+            "DRAFT",
+            "POSTED"
+          ],
+          "default": "DRAFT",
+          "ui": {
+            "label": "Status"
+          }
+        }
+      ],
+      "rollups": [
+        {
+          "field": "lineCount",
+          "from": "accounting-br::JournalLine",
+          "via": "entry",
+          "fn": "count"
+        },
+        {
+          "field": "totalAmount",
+          "from": "accounting-br::JournalLine",
+          "via": "entry",
+          "fn": "sum",
+          "of": "amount"
+        }
+      ],
+      "invariants": [
+        {
+          "name": "PostedHasDate",
+          "expr": "status != 'POSTED' || postedOn != null"
+        },
+        {
+          "name": "PostedHasLines",
+          "expr": "status != 'POSTED' || lineCount > 0"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "idx_accountingbr_journalentry_reversesentry",
+          "fields": [
+            "reversesEntry"
+          ]
+        },
+        {
+          "name": "idx_accountingbr_journalentry_ownerid",
+          "fields": [
+            "ownerId"
+          ]
+        },
+        {
+          "name": "idx_accountingbr_journalentry_status",
+          "fields": [
+            "status"
+          ]
+        }
+      ],
+      "access": {
+        "read": "$user.roles.contains('ADMIN') || $user.roles.contains(role('accountingManager')) || $user.roles.contains(role('accountingAuditor')) || $user.roles.contains(role('accountingClerk')) && ownerId == $user.id",
+        "write": "$user.roles.contains('ADMIN') || $user.roles.contains(role('accountingManager')) || $user.roles.contains(role('accountingClerk')) && ownerId == $user.id && status != 'POSTED' || $user.roles.contains(role('accountingClerk')) && ownerId == null && status != 'POSTED'"
+      },
+      "lifecycle": {
+        "statusField": "status",
+        "states": [
+          {
+            "value": "DRAFT",
+            "label": "Draft",
+            "initial": true
+          },
+          {
+            "value": "POSTED",
+            "label": "Posted",
+            "terminal": true
+          }
+        ],
+        "transitions": [
+          {
+            "from": "DRAFT",
+            "to": "POSTED",
+            "event": "EntryPosted",
+            "actionLabel": "Post the entry",
+            "guard": "$user.roles.contains('ADMIN') || $user.roles.contains(role('accountingManager'))"
+          }
+        ]
+      }
+    },
+    {
+      "name": "JournalLine",
+      "truthLevel": "T2",
+      "ui": {
+        "label": "Journal line"
+      },
+      "fields": [
+        {
+          "name": "entry",
+          "type": "reference",
+          "required": true,
+          "reference": {
+            "target": "accounting-br::JournalEntry",
+            "displayField": "entryNumber",
+            "onDelete": "restrict"
+          },
+          "ui": {
+            "label": "Journal entry"
+          }
+        },
+        {
+          "name": "lineNumber",
+          "type": "integer",
+          "required": true,
+          "min": 1,
+          "ui": {
+            "label": "Line number"
+          }
+        },
+        {
+          "name": "debitAccount",
+          "type": "reference",
+          "required": true,
+          "reference": {
+            "target": "accounting-br::LedgerAccount",
+            "displayField": "name",
+            "onDelete": "restrict"
+          },
+          "ui": {
+            "label": "Debit account"
+          }
+        },
+        {
+          "name": "creditAccount",
+          "type": "reference",
+          "required": true,
+          "reference": {
+            "target": "accounting-br::LedgerAccount",
+            "displayField": "name",
+            "onDelete": "restrict"
+          },
+          "ui": {
+            "label": "Credit account"
+          }
+        },
+        {
+          "name": "amount",
+          "type": "decimal",
+          "required": true,
+          "precision": 16,
+          "scale": 2,
+          "min": 0.01,
+          "ui": {
+            "label": "Amount"
+          }
+        },
+        {
+          "name": "memo",
+          "type": "string",
+          "maxLength": 200,
+          "ui": {
+            "label": "Memo"
+          }
+        },
+        {
+          "name": "costCenterCode",
+          "type": "string",
+          "maxLength": 30,
+          "ui": {
+            "label": "Cost center code (typed)"
+          }
+        },
+        {
+          "name": "ownerId",
+          "type": "string",
+          "maxLength": 255,
+          "defaultExpression": "$user.id",
+          "ui": {
+            "label": "Owner"
+          }
+        }
+      ],
+      "invariants": [
+        {
+          "name": "DebitDiffersFromCredit",
+          "expr": "debitAccount != creditAccount"
+        },
+        {
+          "name": "UniqueLineNumber",
+          "type": "unique",
+          "fields": [
+            "entry",
+            "lineNumber"
+          ]
+        }
+      ],
+      "indexes": [
+        {
+          "name": "idx_accountingbr_journalline_entry",
+          "fields": [
+            "entry"
+          ]
+        },
+        {
+          "name": "idx_accountingbr_journalline_debitaccount",
+          "fields": [
+            "debitAccount"
+          ]
+        },
+        {
+          "name": "idx_accountingbr_journalline_creditaccount",
+          "fields": [
+            "creditAccount"
+          ]
+        },
+        {
+          "name": "idx_accountingbr_journalline_ownerid",
+          "fields": [
+            "ownerId"
+          ]
+        }
+      ],
+      "access": {
+        "read": "$user.roles.contains('ADMIN') || $user.roles.contains(role('accountingManager')) || $user.roles.contains(role('accountingAuditor')) || $user.roles.contains(role('accountingClerk')) && ownerId == $user.id",
+        "write": "$user.roles.contains('ADMIN') || $user.roles.contains(role('accountingManager')) && parentField('entry', 'status') == 'DRAFT' || $user.roles.contains(role('accountingClerk')) && ownerId == $user.id && parentField('entry', 'ownerId') == $user.id && parentField('entry', 'status') == 'DRAFT' || $user.roles.contains(role('accountingClerk')) && ownerId == null && parentField('entry', 'ownerId') == $user.id && parentField('entry', 'status') == 'DRAFT'"
+      }
+    }
+  ],
+  "events": [
+    {
+      "name": "EntryPosted",
+      "payload": [
+        "entryNumber",
+        "entryDate",
+        "postedOn"
+      ]
+    }
+  ],
+  "queries": [
+    {
+      "name": "JournalEntriesDraft",
+      "concept": "JournalEntry",
+      "where": "status == 'DRAFT'",
+      "orderBy": [
+        "entryDate"
+      ]
+    },
+    {
+      "name": "DebitsPerAccount",
+      "concept": "JournalLine",
+      "groupBy": [
+        "debitAccount"
+      ],
+      "aggregates": [
+        {
+          "name": "debitTotal",
+          "fn": "sum",
+          "field": "amount"
+        },
+        {
+          "name": "debitLines",
+          "fn": "count"
+        }
+      ]
+    },
+    {
+      "name": "CreditsPerAccount",
+      "concept": "JournalLine",
+      "groupBy": [
+        "creditAccount"
+      ],
+      "aggregates": [
+        {
+          "name": "creditTotal",
+          "fn": "sum",
+          "field": "amount"
+        },
+        {
+          "name": "creditLines",
+          "fn": "count"
+        }
+      ]
+    },
+    {
+      "name": "EntriesPerSource",
+      "concept": "JournalEntry",
+      "groupBy": [
+        "sourceKind"
+      ],
+      "aggregates": [
+        {
+          "name": "entries",
+          "fn": "count"
+        }
+      ]
+    }
+  ],
+  "screens": [
+    {
+      "name": "accounting-br-ledger-account-list",
+      "kind": "list",
+      "concept": "LedgerAccount",
+      "columns": [
+        "code",
+        "name",
+        "accountType",
+        "postable",
+        "referentialCode",
+        "active"
+      ]
+    },
+    {
+      "name": "accounting-br-journal-entry-list",
+      "kind": "list",
+      "concept": "JournalEntry",
+      "columns": [
+        "entryNumber",
+        "entryDate",
+        "description",
+        "sourceKind",
+        "totalAmount",
+        "status"
+      ]
+    },
+    {
+      "name": "accounting-br-journal-line-list",
+      "kind": "list",
+      "concept": "JournalLine",
+      "columns": [
+        "entry",
+        "lineNumber",
+        "debitAccount",
+        "creditAccount",
+        "amount",
+        "costCenterCode"
+      ]
+    }
+  ]
+}

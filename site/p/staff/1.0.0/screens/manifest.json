@@ -1,0 +1,356 @@
+[
+  {
+    "user": "admin",
+    "role": "ADMIN",
+    "screen": "home",
+    "file": "00-admin-home.png"
+  },
+  {
+    "user": "admin",
+    "role": "ADMIN",
+    "screen": "Person",
+    "file": "01-admin-Person.png",
+    "section": "concept-person--Person",
+    "panelVisible": true,
+    "rows": 2
+  },
+  {
+    "user": "admin",
+    "role": "ADMIN",
+    "screen": "Person profile",
+    "file": "02-admin-Person-profile.png",
+    "section": "concept-person--PersonProfile",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "admin",
+    "role": "ADMIN",
+    "screen": "Employee",
+    "file": "03-admin-Employee.png",
+    "section": "concept-staff--Employee",
+    "panelVisible": true,
+    "rows": 10
+  },
+  {
+    "user": "admin",
+    "role": "ADMIN",
+    "screen": "Shift",
+    "file": "04-admin-Shift.png",
+    "section": "concept-staff--Shift",
+    "panelVisible": true,
+    "rows": 17
+  },
+  {
+    "user": "admin",
+    "role": "ADMIN",
+    "screen": "Team",
+    "file": "05-admin-Team.png",
+    "section": "concept-staff--Team",
+    "panelVisible": true,
+    "rows": 9
+  },
+  {
+    "user": "admin",
+    "role": "ADMIN",
+    "navLinks": 5,
+    "consoleErrors": []
+  },
+  {
+    "user": "mgr",
+    "role": "HRMANAGER",
+    "screen": "home",
+    "file": "06-mgr-home.png"
+  },
+  {
+    "user": "mgr",
+    "role": "HRMANAGER",
+    "screen": "Person",
+    "file": "07-mgr-Person.png",
+    "section": "concept-person--Person",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "mgr",
+    "role": "HRMANAGER",
+    "screen": "Person profile",
+    "file": "08-mgr-Person-profile.png",
+    "section": "concept-person--PersonProfile",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "mgr",
+    "role": "HRMANAGER",
+    "screen": "Employee",
+    "file": "09-mgr-Employee.png",
+    "section": "concept-staff--Employee",
+    "panelVisible": true,
+    "rows": 10
+  },
+  {
+    "user": "mgr",
+    "role": "HRMANAGER",
+    "screen": "Shift",
+    "file": "10-mgr-Shift.png",
+    "section": "concept-staff--Shift",
+    "panelVisible": true,
+    "rows": 17
+  },
+  {
+    "user": "mgr",
+    "role": "HRMANAGER",
+    "screen": "Team",
+    "file": "11-mgr-Team.png",
+    "section": "concept-staff--Team",
+    "panelVisible": true,
+    "rows": 9
+  },
+  {
+    "user": "mgr",
+    "role": "HRMANAGER",
+    "navLinks": 5,
+    "consoleErrors": []
+  },
+  {
+    "user": "u1",
+    "role": "STAFFMEMBER",
+    "screen": "home",
+    "file": "12-u1-home.png"
+  },
+  {
+    "user": "u1",
+    "role": "STAFFMEMBER",
+    "screen": "Person",
+    "file": "13-u1-Person.png",
+    "section": "concept-person--Person",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "u1",
+    "role": "STAFFMEMBER",
+    "screen": "Person profile",
+    "file": "14-u1-Person-profile.png",
+    "section": "concept-person--PersonProfile",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "u1",
+    "role": "STAFFMEMBER",
+    "screen": "Employee",
+    "file": "15-u1-Employee.png",
+    "section": "concept-staff--Employee",
+    "panelVisible": true,
+    "rows": 2
+  },
+  {
+    "user": "u1",
+    "role": "STAFFMEMBER",
+    "screen": "Shift",
+    "file": "16-u1-Shift.png",
+    "section": "concept-staff--Shift",
+    "panelVisible": true,
+    "rows": 1
+  },
+  {
+    "user": "u1",
+    "role": "STAFFMEMBER",
+    "screen": "Team",
+    "file": "17-u1-Team.png",
+    "section": "concept-staff--Team",
+    "panelVisible": true,
+    "rows": 9
+  },
+  {
+    "user": "u1",
+    "role": "STAFFMEMBER",
+    "navLinks": 5,
+    "consoleErrors": []
+  },
+  {
+    "user": "u2",
+    "role": "STAFFMEMBER",
+    "screen": "home",
+    "file": "18-u2-home.png"
+  },
+  {
+    "user": "u2",
+    "role": "STAFFMEMBER",
+    "screen": "Person",
+    "file": "19-u2-Person.png",
+    "section": "concept-person--Person",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "u2",
+    "role": "STAFFMEMBER",
+    "screen": "Person profile",
+    "file": "20-u2-Person-profile.png",
+    "section": "concept-person--PersonProfile",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "u2",
+    "role": "STAFFMEMBER",
+    "screen": "Employee",
+    "file": "21-u2-Employee.png",
+    "section": "concept-staff--Employee",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "u2",
+    "role": "STAFFMEMBER",
+    "screen": "Shift",
+    "file": "22-u2-Shift.png",
+    "section": "concept-staff--Shift",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "u2",
+    "role": "STAFFMEMBER",
+    "screen": "Team",
+    "file": "23-u2-Team.png",
+    "section": "concept-staff--Team",
+    "panelVisible": true,
+    "rows": 9
+  },
+  {
+    "user": "u2",
+    "role": "STAFFMEMBER",
+    "navLinks": 5,
+    "consoleErrors": []
+  },
+  {
+    "user": "plain",
+    "role": "",
+    "screen": "home",
+    "file": "24-plain-home.png"
+  },
+  {
+    "user": "plain",
+    "role": "",
+    "navLinks": 0,
+    "consoleErrors": []
+  },
+  {
+    "user": "demo-admin",
+    "role": "ADMIN",
+    "screen": "home",
+    "file": "25-demo-admin-home.png"
+  },
+  {
+    "user": "demo-admin",
+    "role": "ADMIN",
+    "screen": "Person",
+    "file": "26-demo-admin-Person.png",
+    "section": "concept-person--Person",
+    "panelVisible": true,
+    "rows": 2
+  },
+  {
+    "user": "demo-admin",
+    "role": "ADMIN",
+    "screen": "Person profile",
+    "file": "27-demo-admin-Person-profile.png",
+    "section": "concept-person--PersonProfile",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "demo-admin",
+    "role": "ADMIN",
+    "screen": "Employee",
+    "file": "28-demo-admin-Employee.png",
+    "section": "concept-staff--Employee",
+    "panelVisible": true,
+    "rows": 10
+  },
+  {
+    "user": "demo-admin",
+    "role": "ADMIN",
+    "screen": "Shift",
+    "file": "29-demo-admin-Shift.png",
+    "section": "concept-staff--Shift",
+    "panelVisible": true,
+    "rows": 17
+  },
+  {
+    "user": "demo-admin",
+    "role": "ADMIN",
+    "screen": "Team",
+    "file": "30-demo-admin-Team.png",
+    "section": "concept-staff--Team",
+    "panelVisible": true,
+    "rows": 9
+  },
+  {
+    "user": "demo-admin",
+    "role": "ADMIN",
+    "navLinks": 5,
+    "consoleErrors": []
+  },
+  {
+    "user": "demo-hrmanager",
+    "role": "HRMANAGER",
+    "screen": "home",
+    "file": "31-demo-hrmanager-home.png"
+  },
+  {
+    "user": "demo-hrmanager",
+    "role": "HRMANAGER",
+    "screen": "Person",
+    "file": "32-demo-hrmanager-Person.png",
+    "section": "concept-person--Person",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "demo-hrmanager",
+    "role": "HRMANAGER",
+    "screen": "Person profile",
+    "file": "33-demo-hrmanager-Person-profile.png",
+    "section": "concept-person--PersonProfile",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "demo-hrmanager",
+    "role": "HRMANAGER",
+    "screen": "Employee",
+    "file": "34-demo-hrmanager-Employee.png",
+    "section": "concept-staff--Employee",
+    "panelVisible": true,
+    "rows": 10
+  },
+  {
+    "user": "demo-hrmanager",
+    "role": "HRMANAGER",
+    "screen": "Shift",
+    "file": "35-demo-hrmanager-Shift.png",
+    "section": "concept-staff--Shift",
+    "panelVisible": true,
+    "rows": 17
+  },
+  {
+    "user": "demo-hrmanager",
+    "role": "HRMANAGER",
+    "screen": "Team",
+    "file": "36-demo-hrmanager-Team.png",
+    "section": "concept-staff--Team",
+    "panelVisible": true,
+    "rows": 9
+  },
+  {
+    "user": "demo-hrmanager",
+    "role": "HRMANAGER",
+    "navLinks": 5,
+    "consoleErrors": []
+  }
+]

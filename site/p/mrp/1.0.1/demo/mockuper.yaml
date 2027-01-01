@@ -1,0 +1,114 @@
+# Demo data for mrp 1.0.1: DRAFT made by npdev_pack_demo_draft from the pack, its probes and the app's api-docs.
+# The author runs Mockuper once with the AI, adjusts what reads badly (hints, seed), and exports the answers to demo/cache.
+schema_version: 2
+schema: {openapi: api-docs.json}   # the workshop passes the app's saved /v3/api-docs with --openapi
+
+demand: "Demo data for the mrp pack: records planned make and buy orders, who firmed them and who released them to a production or purchase order. A small, believable set of records that shows each concept in use, some records at each stage of their life, texts in Brazilian Portuguese."
+seed: 7
+locale: pt_BR
+period: "2026-01-01/2026-11-15"
+cache_dir: cache
+
+openapi:
+  ref_extensions: [x-npdev-ref]
+  lifecycle_extensions: [x-npdev-lifecycle]
+  ref_description_patterns: ['^id of (\S+)$']
+  unique_extensions: [x-npdev-unique]
+  # the other packs' tables nothing here must point at: no entity, no rows
+  exclude_paths: ["/api/concepts/bom_bom_change_requests", "/api/concepts/bom_bom_lines", "/api/concepts/contacts_address", "/api/concepts/contacts_contacts", "/api/concepts/production_production_reports", "/api/concepts/purchasing_purchase_items", "/api/concepts/purchasing_purchase_order_lines", "/api/concepts/purchasing_supplier_bills"]
+
+tables:
+  products__Product:
+    rows: 5
+    unique: ["sku"]
+    columns:
+      sku: {strategy: local, faker: ean8}   # unique or very long text: made locally, never by the AI
+      description: {strategy: local, faker: sentence}   # unique or very long text: made locally, never by the AI
+  production__ProductionOrder:
+    rows: 1
+    unique: ["orderNumber"]
+    columns:
+      dueOn: {after: startsOn, gap_days: {min: 0, max: 30}}   # the pack's invariant: dueOn is not before startsOn
+      bom: {null_rate: 1}   # optional reference to another pack's table: left empty (see notes)
+      orderNumber: {strategy: local, faker: ean8}   # unique or very long text: made locally, never by the AI
+  purchasing__PurchaseOrder:
+    rows: 1
+    unique: ["orderNumber"]
+    columns:
+      orderNumber: {strategy: local, faker: ean8}   # unique or very long text: made locally, never by the AI
+      notes: {strategy: local, faker: sentence}   # unique or very long text: made locally, never by the AI
+  bom__Bom:
+    rows: 1
+    unique: ["code"]
+    columns:
+      validTo: {after: validFrom, gap_days: {min: 0, max: 30}}   # the pack's invariant: validTo is not before validFrom
+      product: {null_rate: 1}   # optional reference to another pack's table: left empty (see notes)
+      code: {strategy: local, faker: ean8}   # unique or very long text: made locally, never by the AI
+  production__WorkCenter:
+    rows: 1
+    unique: ["code"]
+    columns:
+      code: {strategy: local, faker: ean8}   # unique or very long text: made locally, never by the AI
+  purchasing__Supplier:
+    rows: 1
+    unique: ["organizationId", "code"]
+    columns:
+      code: {strategy: local, faker: ean8}   # unique or very long text: made locally, never by the AI
+  contacts__Organization:
+    rows: 1
+    columns:
+      notes: {strategy: local, faker: sentence}   # unique or very long text: made locally, never by the AI
+  mrp__MrpRun:
+    rows: 8
+    unique: ["runNumber"]
+    columns:
+      status: {weights: {OPEN: 1}}   # the children's write rule needs this state: the rows stay in it
+      horizonTo: {after: horizonFrom, gap_days: {min: 0, max: 30}}   # the pack's invariant: horizonTo is not before horizonFrom
+      runNumber: {strategy: local, faker: ean8}   # unique or very long text: made locally, never by the AI
+  mrp__PlannedOrder:
+    per_parent: {mrp__MrpRun: {min: 1, max: 3}}
+    columns:
+      status: {weights: {SUGGESTED: 0.4, FIRMED: 0.4, CANCELLED: 0.2}}   # author override
+      needBy: {after: releaseBy, gap_days: {min: 0, max: 30}}   # the pack's invariant: needBy is not before releaseBy
+
+output:
+  api:
+    base_url_env: TARGET_API_URL
+    rps: 20
+    identities:
+      admin: {type: header, header_name: X-Api-Key, value_env: DEMO_ADMIN_KEY, roles: [ADMIN]}
+      mrpplanner: {type: header, header_name: X-Api-Key, value_env: DEMO_MRPPLANNER_KEY, roles: [MRPPLANNER]}
+    tables:
+      products__Product: {path: /api/concepts/products_products, as: {admin: 5}}
+      production__ProductionOrder: {path: /api/concepts/production_production_orders, as: {admin: 1}}
+      purchasing__PurchaseOrder: {path: /api/concepts/purchasing_purchase_orders, as: {admin: 1}}
+      bom__Bom: {path: /api/concepts/bom_boms, as: {admin: 1}}
+      production__WorkCenter: {path: /api/concepts/production_work_centers, as: {admin: 1}}
+      purchasing__Supplier: {path: /api/concepts/purchasing_suppliers, as: {admin: 1}}
+      contacts__Organization: {path: /api/concepts/contacts_organizations, as: {admin: 1}}
+      mrp__MrpRun:
+        path: /api/concepts/mrp_mrp_runs
+        as: {mrpplanner: 8}
+        # `body` sends only the business fields, on the create AND on the lifecycle update: `omit` would re-send the
+        # server-owned values as the create answered them (stale rollups), which the app's invariants may refuse (REG-371).
+        body:
+          runNumber: "{runNumber}"
+          horizonFrom: "{horizonFrom}"
+          horizonTo: "{horizonTo}"
+          source: "{source}"
+          notes: "{notes}"
+          status: "{status}"
+      mrp__PlannedOrder:
+        path: /api/concepts/mrp_planned_orders
+        as: {mrpplanner: 10}
+        # `body` sends only the business fields, on the create AND on the lifecycle update: `omit` would re-send the
+        # server-owned values as the create answered them (stale rollups), which the app's invariants may refuse (REG-371).
+        body:
+          run: "{run}"
+          kind: "{kind}"
+          product: "{product}"
+          quantity: "{quantity}"
+          needBy: "{needBy}"
+          releaseBy: "{releaseBy}"
+          pegging: "{pegging}"
+          status: "{status}"

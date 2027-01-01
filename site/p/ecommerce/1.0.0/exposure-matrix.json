@@ -1,0 +1,1260 @@
+{
+  "matrix": {
+    "contacts_address": {
+      "admin": {
+        "read": 200,
+        "rows": 1
+      },
+      "mgr": {
+        "read": 200,
+        "rows": 1
+      },
+      "u1": {
+        "read": 200,
+        "rows": 1
+      },
+      "u2": {
+        "read": 200,
+        "rows": 1
+      },
+      "plain": {
+        "read": 403,
+        "rows": 0
+      },
+      "demo-admin": {
+        "read": 200,
+        "rows": 1
+      },
+      "demo-shopmanager": {
+        "read": 200,
+        "rows": 1
+      },
+      "demo-shopper": {
+        "read": 200,
+        "rows": 1
+      },
+      "demo-shopper2": {
+        "read": 200,
+        "rows": 1
+      }
+    },
+    "contacts_contacts": {
+      "admin": {
+        "read": 200,
+        "rows": 0
+      },
+      "mgr": {
+        "read": 200,
+        "rows": 0
+      },
+      "u1": {
+        "read": 200,
+        "rows": 0
+      },
+      "u2": {
+        "read": 200,
+        "rows": 0
+      },
+      "plain": {
+        "read": 403,
+        "rows": 0
+      },
+      "demo-admin": {
+        "read": 200,
+        "rows": 0
+      },
+      "demo-shopmanager": {
+        "read": 200,
+        "rows": 0
+      },
+      "demo-shopper": {
+        "read": 200,
+        "rows": 0
+      },
+      "demo-shopper2": {
+        "read": 200,
+        "rows": 0
+      }
+    },
+    "contacts_organizations": {
+      "admin": {
+        "read": 200,
+        "rows": 2
+      },
+      "mgr": {
+        "read": 200,
+        "rows": 2
+      },
+      "u1": {
+        "read": 200,
+        "rows": 2
+      },
+      "u2": {
+        "read": 200,
+        "rows": 2
+      },
+      "plain": {
+        "read": 403,
+        "rows": 0
+      },
+      "demo-admin": {
+        "read": 200,
+        "rows": 2
+      },
+      "demo-shopmanager": {
+        "read": 200,
+        "rows": 2
+      },
+      "demo-shopper": {
+        "read": 200,
+        "rows": 2
+      },
+      "demo-shopper2": {
+        "read": 200,
+        "rows": 2
+      }
+    },
+    "ecommerce_cart_items": {
+      "admin": {
+        "read": 200,
+        "rows": 19
+      },
+      "mgr": {
+        "read": 200,
+        "rows": 19
+      },
+      "u1": {
+        "read": 200,
+        "rows": 1
+      },
+      "u2": {
+        "read": 200,
+        "rows": 0
+      },
+      "plain": {
+        "read": 403,
+        "rows": 0
+      },
+      "demo-admin": {
+        "read": 200,
+        "rows": 19
+      },
+      "demo-shopmanager": {
+        "read": 200,
+        "rows": 19
+      },
+      "demo-shopper": {
+        "read": 200,
+        "rows": 16
+      },
+      "demo-shopper2": {
+        "read": 200,
+        "rows": 2
+      }
+    },
+    "ecommerce_carts": {
+      "admin": {
+        "read": 200,
+        "rows": 9
+      },
+      "mgr": {
+        "read": 200,
+        "rows": 9
+      },
+      "u1": {
+        "read": 200,
+        "rows": 1
+      },
+      "u2": {
+        "read": 200,
+        "rows": 0
+      },
+      "plain": {
+        "read": 403,
+        "rows": 0
+      },
+      "demo-admin": {
+        "read": 200,
+        "rows": 9
+      },
+      "demo-shopmanager": {
+        "read": 200,
+        "rows": 9
+      },
+      "demo-shopper": {
+        "read": 200,
+        "rows": 7
+      },
+      "demo-shopper2": {
+        "read": 200,
+        "rows": 1
+      }
+    },
+    "ecommerce_online_orders": {
+      "admin": {
+        "read": 200,
+        "rows": 12
+      },
+      "mgr": {
+        "read": 200,
+        "rows": 12
+      },
+      "u1": {
+        "read": 200,
+        "rows": 2
+      },
+      "u2": {
+        "read": 200,
+        "rows": 0
+      },
+      "plain": {
+        "read": 403,
+        "rows": 0
+      },
+      "demo-admin": {
+        "read": 200,
+        "rows": 12
+      },
+      "demo-shopmanager": {
+        "read": 200,
+        "rows": 12
+      },
+      "demo-shopper": {
+        "read": 200,
+        "rows": 0
+      },
+      "demo-shopper2": {
+        "read": 200,
+        "rows": 0
+      }
+    },
+    "ecommerce_store_listings": {
+      "admin": {
+        "read": 200,
+        "rows": 10
+      },
+      "mgr": {
+        "read": 200,
+        "rows": 10
+      },
+      "u1": {
+        "read": 200,
+        "rows": 10
+      },
+      "u2": {
+        "read": 200,
+        "rows": 10
+      },
+      "plain": {
+        "read": 403,
+        "rows": 0
+      },
+      "demo-admin": {
+        "read": 200,
+        "rows": 10
+      },
+      "demo-shopmanager": {
+        "read": 200,
+        "rows": 10
+      },
+      "demo-shopper": {
+        "read": 200,
+        "rows": 10
+      },
+      "demo-shopper2": {
+        "read": 200,
+        "rows": 10
+      }
+    },
+    "inventory_stock_items": {
+      "admin": {
+        "read": 200,
+        "rows": 0
+      },
+      "mgr": {
+        "read": 200,
+        "rows": 0
+      },
+      "u1": {
+        "read": 200,
+        "rows": 0
+      },
+      "u2": {
+        "read": 200,
+        "rows": 0
+      },
+      "plain": {
+        "read": 403,
+        "rows": 0
+      },
+      "demo-admin": {
+        "read": 200,
+        "rows": 0
+      },
+      "demo-shopmanager": {
+        "read": 200,
+        "rows": 0
+      },
+      "demo-shopper": {
+        "read": 200,
+        "rows": 0
+      },
+      "demo-shopper2": {
+        "read": 200,
+        "rows": 0
+      }
+    },
+    "inventory_stock_movements": {
+      "admin": {
+        "read": 200,
+        "rows": 0
+      },
+      "mgr": {
+        "read": 200,
+        "rows": 0
+      },
+      "u1": {
+        "read": 200,
+        "rows": 0
+      },
+      "u2": {
+        "read": 200,
+        "rows": 0
+      },
+      "plain": {
+        "read": 403,
+        "rows": 0
+      },
+      "demo-admin": {
+        "read": 200,
+        "rows": 0
+      },
+      "demo-shopmanager": {
+        "read": 200,
+        "rows": 0
+      },
+      "demo-shopper": {
+        "read": 200,
+        "rows": 0
+      },
+      "demo-shopper2": {
+        "read": 200,
+        "rows": 0
+      }
+    },
+    "inventory_storage_locations": {
+      "admin": {
+        "read": 200,
+        "rows": 0
+      },
+      "mgr": {
+        "read": 200,
+        "rows": 0
+      },
+      "u1": {
+        "read": 200,
+        "rows": 0
+      },
+      "u2": {
+        "read": 200,
+        "rows": 0
+      },
+      "plain": {
+        "read": 403,
+        "rows": 0
+      },
+      "demo-admin": {
+        "read": 200,
+        "rows": 0
+      },
+      "demo-shopmanager": {
+        "read": 200,
+        "rows": 0
+      },
+      "demo-shopper": {
+        "read": 200,
+        "rows": 0
+      },
+      "demo-shopper2": {
+        "read": 200,
+        "rows": 0
+      }
+    },
+    "inventory_warehouses": {
+      "admin": {
+        "read": 200,
+        "rows": 1
+      },
+      "mgr": {
+        "read": 200,
+        "rows": 0
+      },
+      "u1": {
+        "read": 200,
+        "rows": 0
+      },
+      "u2": {
+        "read": 200,
+        "rows": 0
+      },
+      "plain": {
+        "read": 403,
+        "rows": 0
+      },
+      "demo-admin": {
+        "read": 200,
+        "rows": 1
+      },
+      "demo-shopmanager": {
+        "read": 200,
+        "rows": 0
+      },
+      "demo-shopper": {
+        "read": 200,
+        "rows": 0
+      },
+      "demo-shopper2": {
+        "read": 200,
+        "rows": 0
+      }
+    },
+    "payments_payment_methods": {
+      "admin": {
+        "read": 200,
+        "rows": 2
+      },
+      "mgr": {
+        "read": 200,
+        "rows": 0
+      },
+      "u1": {
+        "read": 200,
+        "rows": 0
+      },
+      "u2": {
+        "read": 200,
+        "rows": 0
+      },
+      "plain": {
+        "read": 403,
+        "rows": 0
+      },
+      "demo-admin": {
+        "read": 200,
+        "rows": 2
+      },
+      "demo-shopmanager": {
+        "read": 200,
+        "rows": 0
+      },
+      "demo-shopper": {
+        "read": 200,
+        "rows": 0
+      },
+      "demo-shopper2": {
+        "read": 200,
+        "rows": 0
+      }
+    },
+    "payments_payments": {
+      "admin": {
+        "read": 200,
+        "rows": 2
+      },
+      "mgr": {
+        "read": 200,
+        "rows": 0
+      },
+      "u1": {
+        "read": 200,
+        "rows": 0
+      },
+      "u2": {
+        "read": 200,
+        "rows": 0
+      },
+      "plain": {
+        "read": 403,
+        "rows": 0
+      },
+      "demo-admin": {
+        "read": 200,
+        "rows": 2
+      },
+      "demo-shopmanager": {
+        "read": 200,
+        "rows": 0
+      },
+      "demo-shopper": {
+        "read": 200,
+        "rows": 0
+      },
+      "demo-shopper2": {
+        "read": 200,
+        "rows": 0
+      }
+    },
+    "payments_pix_charges": {
+      "admin": {
+        "read": 200,
+        "rows": 0
+      },
+      "mgr": {
+        "read": 200,
+        "rows": 0
+      },
+      "u1": {
+        "read": 200,
+        "rows": 0
+      },
+      "u2": {
+        "read": 200,
+        "rows": 0
+      },
+      "plain": {
+        "read": 403,
+        "rows": 0
+      },
+      "demo-admin": {
+        "read": 200,
+        "rows": 0
+      },
+      "demo-shopmanager": {
+        "read": 200,
+        "rows": 0
+      },
+      "demo-shopper": {
+        "read": 200,
+        "rows": 0
+      },
+      "demo-shopper2": {
+        "read": 200,
+        "rows": 0
+      }
+    },
+    "payments_refunds": {
+      "admin": {
+        "read": 200,
+        "rows": 0
+      },
+      "mgr": {
+        "read": 200,
+        "rows": 0
+      },
+      "u1": {
+        "read": 200,
+        "rows": 0
+      },
+      "u2": {
+        "read": 200,
+        "rows": 0
+      },
+      "plain": {
+        "read": 403,
+        "rows": 0
+      },
+      "demo-admin": {
+        "read": 200,
+        "rows": 0
+      },
+      "demo-shopmanager": {
+        "read": 200,
+        "rows": 0
+      },
+      "demo-shopper": {
+        "read": 200,
+        "rows": 0
+      },
+      "demo-shopper2": {
+        "read": 200,
+        "rows": 0
+      }
+    },
+    "products_products": {
+      "admin": {
+        "read": 200,
+        "rows": 2
+      },
+      "mgr": {
+        "read": 200,
+        "rows": 2
+      },
+      "u1": {
+        "read": 200,
+        "rows": 2
+      },
+      "u2": {
+        "read": 200,
+        "rows": 2
+      },
+      "plain": {
+        "read": 403,
+        "rows": 0
+      },
+      "demo-admin": {
+        "read": 200,
+        "rows": 2
+      },
+      "demo-shopmanager": {
+        "read": 200,
+        "rows": 2
+      },
+      "demo-shopper": {
+        "read": 200,
+        "rows": 2
+      },
+      "demo-shopper2": {
+        "read": 200,
+        "rows": 2
+      }
+    },
+    "sales_customers": {
+      "admin": {
+        "read": 200,
+        "rows": 2
+      },
+      "mgr": {
+        "read": 200,
+        "rows": 0
+      },
+      "u1": {
+        "read": 200,
+        "rows": 0
+      },
+      "u2": {
+        "read": 200,
+        "rows": 0
+      },
+      "plain": {
+        "read": 403,
+        "rows": 0
+      },
+      "demo-admin": {
+        "read": 200,
+        "rows": 2
+      },
+      "demo-shopmanager": {
+        "read": 200,
+        "rows": 0
+      },
+      "demo-shopper": {
+        "read": 200,
+        "rows": 0
+      },
+      "demo-shopper2": {
+        "read": 200,
+        "rows": 0
+      }
+    },
+    "sales_invoices": {
+      "admin": {
+        "read": 200,
+        "rows": 0
+      },
+      "mgr": {
+        "read": 200,
+        "rows": 0
+      },
+      "u1": {
+        "read": 200,
+        "rows": 0
+      },
+      "u2": {
+        "read": 200,
+        "rows": 0
+      },
+      "plain": {
+        "read": 403,
+        "rows": 0
+      },
+      "demo-admin": {
+        "read": 200,
+        "rows": 0
+      },
+      "demo-shopmanager": {
+        "read": 200,
+        "rows": 0
+      },
+      "demo-shopper": {
+        "read": 200,
+        "rows": 0
+      },
+      "demo-shopper2": {
+        "read": 200,
+        "rows": 0
+      }
+    },
+    "sales_sales_items": {
+      "admin": {
+        "read": 200,
+        "rows": 0
+      },
+      "mgr": {
+        "read": 200,
+        "rows": 0
+      },
+      "u1": {
+        "read": 200,
+        "rows": 0
+      },
+      "u2": {
+        "read": 200,
+        "rows": 0
+      },
+      "plain": {
+        "read": 403,
+        "rows": 0
+      },
+      "demo-admin": {
+        "read": 200,
+        "rows": 0
+      },
+      "demo-shopmanager": {
+        "read": 200,
+        "rows": 0
+      },
+      "demo-shopper": {
+        "read": 200,
+        "rows": 0
+      },
+      "demo-shopper2": {
+        "read": 200,
+        "rows": 0
+      }
+    },
+    "sales_sales_order_lines": {
+      "admin": {
+        "read": 200,
+        "rows": 0
+      },
+      "mgr": {
+        "read": 200,
+        "rows": 0
+      },
+      "u1": {
+        "read": 200,
+        "rows": 0
+      },
+      "u2": {
+        "read": 200,
+        "rows": 0
+      },
+      "plain": {
+        "read": 403,
+        "rows": 0
+      },
+      "demo-admin": {
+        "read": 200,
+        "rows": 0
+      },
+      "demo-shopmanager": {
+        "read": 200,
+        "rows": 0
+      },
+      "demo-shopper": {
+        "read": 200,
+        "rows": 0
+      },
+      "demo-shopper2": {
+        "read": 200,
+        "rows": 0
+      }
+    },
+    "sales_sales_orders": {
+      "admin": {
+        "read": 200,
+        "rows": 2
+      },
+      "mgr": {
+        "read": 200,
+        "rows": 0
+      },
+      "u1": {
+        "read": 200,
+        "rows": 0
+      },
+      "u2": {
+        "read": 200,
+        "rows": 0
+      },
+      "plain": {
+        "read": 403,
+        "rows": 0
+      },
+      "demo-admin": {
+        "read": 200,
+        "rows": 2
+      },
+      "demo-shopmanager": {
+        "read": 200,
+        "rows": 0
+      },
+      "demo-shopper": {
+        "read": 200,
+        "rows": 0
+      },
+      "demo-shopper2": {
+        "read": 200,
+        "rows": 0
+      }
+    },
+    "shipping_carriers": {
+      "admin": {
+        "read": 200,
+        "rows": 1
+      },
+      "mgr": {
+        "read": 200,
+        "rows": 0
+      },
+      "u1": {
+        "read": 200,
+        "rows": 0
+      },
+      "u2": {
+        "read": 200,
+        "rows": 0
+      },
+      "plain": {
+        "read": 403,
+        "rows": 0
+      },
+      "demo-admin": {
+        "read": 200,
+        "rows": 1
+      },
+      "demo-shopmanager": {
+        "read": 200,
+        "rows": 0
+      },
+      "demo-shopper": {
+        "read": 200,
+        "rows": 0
+      },
+      "demo-shopper2": {
+        "read": 200,
+        "rows": 0
+      }
+    },
+    "shipping_manifest_lines": {
+      "admin": {
+        "read": 200,
+        "rows": 0
+      },
+      "mgr": {
+        "read": 200,
+        "rows": 0
+      },
+      "u1": {
+        "read": 200,
+        "rows": 0
+      },
+      "u2": {
+        "read": 200,
+        "rows": 0
+      },
+      "plain": {
+        "read": 403,
+        "rows": 0
+      },
+      "demo-admin": {
+        "read": 200,
+        "rows": 0
+      },
+      "demo-shopmanager": {
+        "read": 200,
+        "rows": 0
+      },
+      "demo-shopper": {
+        "read": 200,
+        "rows": 0
+      },
+      "demo-shopper2": {
+        "read": 200,
+        "rows": 0
+      }
+    },
+    "shipping_manifests": {
+      "admin": {
+        "read": 200,
+        "rows": 0
+      },
+      "mgr": {
+        "read": 200,
+        "rows": 0
+      },
+      "u1": {
+        "read": 200,
+        "rows": 0
+      },
+      "u2": {
+        "read": 200,
+        "rows": 0
+      },
+      "plain": {
+        "read": 403,
+        "rows": 0
+      },
+      "demo-admin": {
+        "read": 200,
+        "rows": 0
+      },
+      "demo-shopmanager": {
+        "read": 200,
+        "rows": 0
+      },
+      "demo-shopper": {
+        "read": 200,
+        "rows": 0
+      },
+      "demo-shopper2": {
+        "read": 200,
+        "rows": 0
+      }
+    },
+    "shipping_shipments": {
+      "admin": {
+        "read": 200,
+        "rows": 2
+      },
+      "mgr": {
+        "read": 200,
+        "rows": 0
+      },
+      "u1": {
+        "read": 200,
+        "rows": 0
+      },
+      "u2": {
+        "read": 200,
+        "rows": 0
+      },
+      "plain": {
+        "read": 403,
+        "rows": 0
+      },
+      "demo-admin": {
+        "read": 200,
+        "rows": 2
+      },
+      "demo-shopmanager": {
+        "read": 200,
+        "rows": 0
+      },
+      "demo-shopper": {
+        "read": 200,
+        "rows": 0
+      },
+      "demo-shopper2": {
+        "read": 200,
+        "rows": 0
+      }
+    },
+    "credentials": {
+      "admin": {
+        "read": 400,
+        "rows": 0
+      },
+      "mgr": {
+        "read": 400,
+        "rows": 0
+      },
+      "u1": {
+        "read": 400,
+        "rows": 0
+      },
+      "u2": {
+        "read": 400,
+        "rows": 0
+      },
+      "plain": {
+        "read": 400,
+        "rows": 0
+      },
+      "demo-admin": {
+        "read": 400,
+        "rows": 0
+      },
+      "demo-shopmanager": {
+        "read": 400,
+        "rows": 0
+      },
+      "demo-shopper": {
+        "read": 400,
+        "rows": 0
+      },
+      "demo-shopper2": {
+        "read": 400,
+        "rows": 0
+      }
+    },
+    "password_reset_tokens": {
+      "admin": {
+        "read": 400,
+        "rows": 0
+      },
+      "mgr": {
+        "read": 400,
+        "rows": 0
+      },
+      "u1": {
+        "read": 400,
+        "rows": 0
+      },
+      "u2": {
+        "read": 400,
+        "rows": 0
+      },
+      "plain": {
+        "read": 400,
+        "rows": 0
+      },
+      "demo-admin": {
+        "read": 400,
+        "rows": 0
+      },
+      "demo-shopmanager": {
+        "read": 400,
+        "rows": 0
+      },
+      "demo-shopper": {
+        "read": 400,
+        "rows": 0
+      },
+      "demo-shopper2": {
+        "read": 400,
+        "rows": 0
+      }
+    },
+    "user_mfas": {
+      "admin": {
+        "read": 400,
+        "rows": 0
+      },
+      "mgr": {
+        "read": 400,
+        "rows": 0
+      },
+      "u1": {
+        "read": 400,
+        "rows": 0
+      },
+      "u2": {
+        "read": 400,
+        "rows": 0
+      },
+      "plain": {
+        "read": 400,
+        "rows": 0
+      },
+      "demo-admin": {
+        "read": 400,
+        "rows": 0
+      },
+      "demo-shopmanager": {
+        "read": 400,
+        "rows": 0
+      },
+      "demo-shopper": {
+        "read": 400,
+        "rows": 0
+      },
+      "demo-shopper2": {
+        "read": 400,
+        "rows": 0
+      }
+    },
+    "user_sessions": {
+      "admin": {
+        "read": 400,
+        "rows": 0
+      },
+      "mgr": {
+        "read": 400,
+        "rows": 0
+      },
+      "u1": {
+        "read": 400,
+        "rows": 0
+      },
+      "u2": {
+        "read": 400,
+        "rows": 0
+      },
+      "plain": {
+        "read": 400,
+        "rows": 0
+      },
+      "demo-admin": {
+        "read": 400,
+        "rows": 0
+      },
+      "demo-shopmanager": {
+        "read": 400,
+        "rows": 0
+      },
+      "demo-shopper": {
+        "read": 400,
+        "rows": 0
+      },
+      "demo-shopper2": {
+        "read": 400,
+        "rows": 0
+      }
+    },
+    "/api/identity_credentials": {
+      "admin": {
+        "read": 404,
+        "rows": 0
+      },
+      "mgr": {
+        "read": 404,
+        "rows": 0
+      },
+      "u1": {
+        "read": 404,
+        "rows": 0
+      },
+      "u2": {
+        "read": 404,
+        "rows": 0
+      },
+      "plain": {
+        "read": 404,
+        "rows": 0
+      },
+      "demo-admin": {
+        "read": 404,
+        "rows": 0
+      },
+      "demo-shopmanager": {
+        "read": 404,
+        "rows": 0
+      },
+      "demo-shopper": {
+        "read": 404,
+        "rows": 0
+      },
+      "demo-shopper2": {
+        "read": 404,
+        "rows": 0
+      }
+    },
+    "/api/identity_password_reset_tokens": {
+      "admin": {
+        "read": 404,
+        "rows": 0
+      },
+      "mgr": {
+        "read": 404,
+        "rows": 0
+      },
+      "u1": {
+        "read": 404,
+        "rows": 0
+      },
+      "u2": {
+        "read": 404,
+        "rows": 0
+      },
+      "plain": {
+        "read": 404,
+        "rows": 0
+      },
+      "demo-admin": {
+        "read": 404,
+        "rows": 0
+      },
+      "demo-shopmanager": {
+        "read": 404,
+        "rows": 0
+      },
+      "demo-shopper": {
+        "read": 404,
+        "rows": 0
+      },
+      "demo-shopper2": {
+        "read": 404,
+        "rows": 0
+      }
+    },
+    "/api/identity_user_mfas": {
+      "admin": {
+        "read": 404,
+        "rows": 0
+      },
+      "mgr": {
+        "read": 404,
+        "rows": 0
+      },
+      "u1": {
+        "read": 404,
+        "rows": 0
+      },
+      "u2": {
+        "read": 404,
+        "rows": 0
+      },
+      "plain": {
+        "read": 404,
+        "rows": 0
+      },
+      "demo-admin": {
+        "read": 404,
+        "rows": 0
+      },
+      "demo-shopmanager": {
+        "read": 404,
+        "rows": 0
+      },
+      "demo-shopper": {
+        "read": 404,
+        "rows": 0
+      },
+      "demo-shopper2": {
+        "read": 404,
+        "rows": 0
+      }
+    },
+    "/api/identity_user_sessions": {
+      "admin": {
+        "read": 404,
+        "rows": 0
+      },
+      "mgr": {
+        "read": 404,
+        "rows": 0
+      },
+      "u1": {
+        "read": 404,
+        "rows": 0
+      },
+      "u2": {
+        "read": 404,
+        "rows": 0
+      },
+      "plain": {
+        "read": 404,
+        "rows": 0
+      },
+      "demo-admin": {
+        "read": 404,
+        "rows": 0
+      },
+      "demo-shopmanager": {
+        "read": 404,
+        "rows": 0
+      },
+      "demo-shopper": {
+        "read": 404,
+        "rows": 0
+      },
+      "demo-shopper2": {
+        "read": 404,
+        "rows": 0
+      }
+    }
+  },
+  "violations": [],
+  "warnings": []
+}

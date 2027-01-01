@@ -1,0 +1,297 @@
+{
+  "$schema": "../../schemas/pack.schema.json",
+  "dslVersion": "3.0.0",
+  "pack": "staff",
+  "version": "1.0.0",
+  "namespace": "com.npdev.staff",
+  "description": "Employees, teams and shifts. An hrManager keeps teams, employee records and shifts; a staffMember reads every team and only their own employee record and shifts (matched by the login stored in userId on the employee and on the shift). Staff members change nothing here. A shift's end must be after its start. The employee may point at the person from the person pack. ADMIN reaches everything. Base for schedules, commissions and who serves the customer.",
+  "category": "other",
+  "author": "NPDev",
+  "metadata": {
+    "summary": "The company's employees, grouped in teams, and their work shifts. HR maintains everything; each employee sees their own record and their own shifts, nobody else's.",
+    "reviewNotes": [
+      "Say whether a team lead should see the shifts of their whole team (today only HR does).",
+      "The shift copies the employee's login (employeeUserId) so the row rule can see it; say whether HR must keep both in sync by hand (today yes).",
+      "A staff member cannot read the person record linked to their employee row unless the app also grants the person pack's role."
+    ]
+  },
+  "packs": [
+    {
+      "pack": "person",
+      "version": "^1.0"
+    }
+  ],
+  "concepts": [
+    {
+      "name": "Team",
+      "truthLevel": "T2",
+      "ui": {
+        "label": "Team"
+      },
+      "fields": [
+        {
+          "name": "name",
+          "type": "string",
+          "required": true,
+          "unique": true,
+          "maxLength": 100,
+          "ui": {
+            "label": "Name"
+          }
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "maxLength": 300,
+          "ui": {
+            "label": "Description"
+          }
+        },
+        {
+          "name": "active",
+          "type": "boolean",
+          "default": true,
+          "ui": {
+            "label": "Active"
+          }
+        }
+      ],
+      "access": {
+        "read": "$user.roles.contains('ADMIN') || $user.roles.contains(role('hrManager')) || $user.roles.contains(role('staffMember'))",
+        "write": "$user.roles.contains('ADMIN') || $user.roles.contains(role('hrManager'))"
+      }
+    },
+    {
+      "name": "Employee",
+      "truthLevel": "T2",
+      "ui": {
+        "label": "Employee"
+      },
+      "fields": [
+        {
+          "name": "employeeCode",
+          "type": "string",
+          "required": true,
+          "unique": true,
+          "maxLength": 30,
+          "ui": {
+            "label": "Employee code"
+          }
+        },
+        {
+          "name": "fullName",
+          "type": "string",
+          "required": true,
+          "maxLength": 160,
+          "ui": {
+            "label": "Full name"
+          }
+        },
+        {
+          "name": "team",
+          "type": "reference",
+          "reference": {
+            "target": "staff::Team",
+            "displayField": "name",
+            "onDelete": "restrict"
+          },
+          "ui": {
+            "label": "Team"
+          }
+        },
+        {
+          "name": "person",
+          "type": "reference",
+          "reference": {
+            "target": "person::Person",
+            "displayField": "fullName",
+            "onDelete": "restrict"
+          },
+          "ui": {
+            "label": "Person"
+          }
+        },
+        {
+          "name": "jobTitle",
+          "type": "string",
+          "maxLength": 100,
+          "ui": {
+            "label": "Job title"
+          }
+        },
+        {
+          "name": "hireDate",
+          "type": "date",
+          "ui": {
+            "label": "Hire date"
+          }
+        },
+        {
+          "name": "userId",
+          "type": "string",
+          "maxLength": 255,
+          "ui": {
+            "label": "Login"
+          }
+        },
+        {
+          "name": "status",
+          "type": "enum",
+          "required": true,
+          "enumValues": [
+            "ACTIVE",
+            "ON_LEAVE",
+            "TERMINATED"
+          ],
+          "default": "ACTIVE",
+          "ui": {
+            "label": "Status"
+          }
+        }
+      ],
+      "indexes": [
+        {
+          "name": "idx_staff_employee_team",
+          "fields": [
+            "team"
+          ]
+        },
+        {
+          "name": "idx_staff_employee_person",
+          "fields": [
+            "person"
+          ]
+        },
+        {
+          "name": "idx_staff_employee_userid",
+          "fields": [
+            "userId"
+          ]
+        },
+        {
+          "name": "idx_staff_employee_status",
+          "fields": [
+            "status"
+          ]
+        }
+      ],
+      "access": {
+        "read": "$user.roles.contains('ADMIN') || $user.roles.contains(role('hrManager')) || $user.roles.contains(role('staffMember')) && userId == $user.id",
+        "write": "$user.roles.contains('ADMIN') || $user.roles.contains(role('hrManager'))"
+      }
+    },
+    {
+      "name": "Shift",
+      "truthLevel": "T2",
+      "ui": {
+        "label": "Shift"
+      },
+      "fields": [
+        {
+          "name": "employee",
+          "type": "reference",
+          "required": true,
+          "reference": {
+            "target": "staff::Employee",
+            "displayField": "fullName",
+            "onDelete": "restrict"
+          },
+          "ui": {
+            "label": "Employee"
+          }
+        },
+        {
+          "name": "employeeUserId",
+          "type": "string",
+          "maxLength": 255,
+          "ui": {
+            "label": "Employee login"
+          }
+        },
+        {
+          "name": "startsAt",
+          "type": "datetime",
+          "required": true,
+          "ui": {
+            "label": "Starts at"
+          }
+        },
+        {
+          "name": "endsAt",
+          "type": "datetime",
+          "required": true,
+          "ui": {
+            "label": "Ends at"
+          }
+        },
+        {
+          "name": "note",
+          "type": "string",
+          "maxLength": 200,
+          "ui": {
+            "label": "Note"
+          }
+        }
+      ],
+      "invariants": [
+        {
+          "name": "ShiftEndAfterStart",
+          "expr": "endsAt > startsAt"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "idx_staff_shift_employee",
+          "fields": [
+            "employee"
+          ]
+        },
+        {
+          "name": "idx_staff_shift_employeeuserid",
+          "fields": [
+            "employeeUserId"
+          ]
+        }
+      ],
+      "access": {
+        "read": "$user.roles.contains('ADMIN') || $user.roles.contains(role('hrManager')) || $user.roles.contains(role('staffMember')) && employeeUserId == $user.id",
+        "write": "$user.roles.contains('ADMIN') || $user.roles.contains(role('hrManager'))"
+      }
+    }
+  ],
+  "screens": [
+    {
+      "name": "staff-team-list",
+      "kind": "list",
+      "concept": "Team",
+      "columns": [
+        "name",
+        "description",
+        "active"
+      ]
+    },
+    {
+      "name": "staff-employee-list",
+      "kind": "list",
+      "concept": "Employee",
+      "columns": [
+        "employeeCode",
+        "fullName",
+        "team",
+        "jobTitle",
+        "status"
+      ]
+    },
+    {
+      "name": "staff-shift-list",
+      "kind": "list",
+      "concept": "Shift",
+      "columns": [
+        "employee",
+        "startsAt",
+        "endsAt",
+        "note"
+      ]
+    }
+  ]
+}

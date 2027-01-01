@@ -1,0 +1,10 @@
+{
+  "schemaVersion": "npdev-pack-demo.v1",
+  "targetUrlEnv": "TARGET_API_URL",
+  "identities": [
+    { "name": "manager", "role": "ACCOUNTINGMANAGER", "keyEnv": "DEMO_ACCOUNTING_MANAGER_KEY" },
+    { "name": "clerk1", "role": "ACCOUNTINGCLERK", "keyEnv": "DEMO_ACCOUNTING_CLERK1_KEY" },
+    { "name": "clerk2", "role": "ACCOUNTINGCLERK", "keyEnv": "DEMO_ACCOUNTING_CLERK2_KEY" },
+    { "name": "auditor", "role": "ACCOUNTINGAUDITOR", "keyEnv": "DEMO_ACCOUNTING_AUDITOR_KEY" }
+  ]
+}

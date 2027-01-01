@@ -1,0 +1,326 @@
+[
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "setup: an admin registers the person the records point at",
+    "as": "admin",
+    "role": "ADMIN",
+    "method": "POST",
+    "path": "/api/person_persons",
+    "expected": 201,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the hrManager creates a team",
+    "as": "mgr",
+    "role": "HRMANAGER",
+    "method": "POST",
+    "path": "/api/staff_teams",
+    "expected": 201,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "a staffMember cannot create a team",
+    "as": "u1",
+    "role": "STAFFMEMBER",
+    "method": "POST",
+    "path": "/api/staff_teams",
+    "expected": [
+      403,
+      404
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "a staffMember reads the team",
+    "as": "u1",
+    "role": "STAFFMEMBER",
+    "method": "GET",
+    "path": "/api/staff_teams/${teamId}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "a staffMember cannot change the team",
+    "as": "u1",
+    "role": "STAFFMEMBER",
+    "method": "PUT",
+    "path": "/api/staff_teams/${teamId}",
+    "expected": [
+      403,
+      404
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "a user with no role cannot read the team",
+    "as": "plain",
+    "role": "",
+    "method": "GET",
+    "path": "/api/staff_teams/${teamId}",
+    "expected": [
+      403,
+      404
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "a team without a required field is refused",
+    "as": "mgr",
+    "role": "HRMANAGER",
+    "method": "POST",
+    "path": "/api/staff_teams",
+    "expected": [
+      400,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the hrManager creates a employee",
+    "as": "mgr",
+    "role": "HRMANAGER",
+    "method": "POST",
+    "path": "/api/staff_employees",
+    "expected": 201,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "u1 reads the employee that carries their login",
+    "as": "u1",
+    "role": "STAFFMEMBER",
+    "method": "GET",
+    "path": "/api/staff_employees/${employeeId}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "u2 cannot read u1's employee",
+    "as": "u2",
+    "role": "STAFFMEMBER",
+    "method": "GET",
+    "path": "/api/staff_employees/${employeeId}",
+    "expected": [
+      403,
+      404
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "u1 cannot change their own employee",
+    "as": "u1",
+    "role": "STAFFMEMBER",
+    "method": "PUT",
+    "path": "/api/staff_employees/${employeeId}",
+    "expected": [
+      403,
+      404
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "u2 lists employee rows and sees none of u1's",
+    "as": "u2",
+    "role": "STAFFMEMBER",
+    "method": "GET",
+    "path": "/api/staff_employees",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "u1 lists employee rows and sees theirs",
+    "as": "u1",
+    "role": "STAFFMEMBER",
+    "method": "GET",
+    "path": "/api/staff_employees",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "a user with no role cannot read the employee",
+    "as": "plain",
+    "role": "",
+    "method": "GET",
+    "path": "/api/staff_employees/${employeeId}",
+    "expected": [
+      403,
+      404
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the hrManager links a employee to the other pack's record",
+    "as": "admin",
+    "role": "ADMIN",
+    "method": "POST",
+    "path": "/api/staff_employees",
+    "expected": 201,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "a employee without a required field is refused",
+    "as": "mgr",
+    "role": "HRMANAGER",
+    "method": "POST",
+    "path": "/api/staff_employees",
+    "expected": [
+      400,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the hrManager creates a shift",
+    "as": "mgr",
+    "role": "HRMANAGER",
+    "method": "POST",
+    "path": "/api/staff_shifts",
+    "expected": 201,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "u1 reads the shift that carries their login",
+    "as": "u1",
+    "role": "STAFFMEMBER",
+    "method": "GET",
+    "path": "/api/staff_shifts/${shiftId}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "u2 cannot read u1's shift",
+    "as": "u2",
+    "role": "STAFFMEMBER",
+    "method": "GET",
+    "path": "/api/staff_shifts/${shiftId}",
+    "expected": [
+      403,
+      404
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "u1 cannot change their own shift",
+    "as": "u1",
+    "role": "STAFFMEMBER",
+    "method": "PUT",
+    "path": "/api/staff_shifts/${shiftId}",
+    "expected": [
+      403,
+      404
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "u2 lists shift rows and sees none of u1's",
+    "as": "u2",
+    "role": "STAFFMEMBER",
+    "method": "GET",
+    "path": "/api/staff_shifts",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "u1 lists shift rows and sees theirs",
+    "as": "u1",
+    "role": "STAFFMEMBER",
+    "method": "GET",
+    "path": "/api/staff_shifts",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "a user with no role cannot read the shift",
+    "as": "plain",
+    "role": "",
+    "method": "GET",
+    "path": "/api/staff_shifts/${shiftId}",
+    "expected": [
+      403,
+      404
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "a shift that breaks the rule 'ShiftEndAfterStart' is refused",
+    "as": "mgr",
+    "role": "HRMANAGER",
+    "method": "POST",
+    "path": "/api/staff_shifts",
+    "expected": [
+      400,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  }
+]

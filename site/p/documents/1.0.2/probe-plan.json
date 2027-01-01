@@ -1,0 +1,83 @@
+[
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "admin creates a public document",
+    "as": "admin",
+    "role": "DOCUMENTADMIN",
+    "method": "POST",
+    "path": "/api/documents_documents",
+    "expected": 201,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "admin creates a confidential document",
+    "as": "admin",
+    "role": "DOCUMENTADMIN",
+    "method": "POST",
+    "path": "/api/documents_documents",
+    "expected": 201,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "viewer reads the public document",
+    "as": "viewer",
+    "role": "DOCUMENTVIEWER",
+    "method": "GET",
+    "path": "/api/documents_documents/${docId}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "viewer cannot read the confidential document",
+    "as": "viewer",
+    "role": "DOCUMENTVIEWER",
+    "method": "GET",
+    "path": "/api/documents_documents/${confId}",
+    "expected": [
+      403,
+      404
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "a user without a role cannot read the public document",
+    "as": "plain",
+    "role": "",
+    "method": "GET",
+    "path": "/api/documents_documents/${docId}",
+    "expected": [
+      403,
+      404
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "viewer cannot create a document",
+    "as": "viewer",
+    "role": "DOCUMENTVIEWER",
+    "method": "POST",
+    "path": "/api/documents_documents",
+    "expected": [
+      403,
+      404
+    ],
+    "ok": true,
+    "detail": ""
+  }
+]

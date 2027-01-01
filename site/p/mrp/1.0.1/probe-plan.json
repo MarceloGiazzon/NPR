@@ -1,0 +1,1336 @@
+[
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "setup: admin creates the product",
+    "as": "admin",
+    "role": "ADMIN",
+    "method": "POST",
+    "path": "/api/products_products",
+    "expected": 201,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "setup: admin creates the work center",
+    "as": "admin",
+    "role": "ADMIN",
+    "method": "POST",
+    "path": "/api/production_work_centers",
+    "expected": 201,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "setup: admin creates production order MO-MRP-001 with a client id",
+    "as": "admin",
+    "role": "ADMIN",
+    "method": "POST",
+    "path": "/api/production_production_orders",
+    "expected": 201,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "setup: admin creates production order MO-MRP-002 with a client id",
+    "as": "admin",
+    "role": "ADMIN",
+    "method": "POST",
+    "path": "/api/production_production_orders",
+    "expected": 201,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "setup: admin creates the supplier organization",
+    "as": "admin",
+    "role": "ADMIN",
+    "method": "POST",
+    "path": "/api/contacts_organizations",
+    "expected": 201,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "setup: admin creates the supplier",
+    "as": "admin",
+    "role": "ADMIN",
+    "method": "POST",
+    "path": "/api/purchasing_suppliers",
+    "expected": 201,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "setup: admin creates purchase order PU-MRP-001 with a client id",
+    "as": "admin",
+    "role": "ADMIN",
+    "method": "POST",
+    "path": "/api/purchasing_purchase_orders",
+    "expected": 201,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "setup: admin creates purchase order PU-MRP-002 with a client id",
+    "as": "admin",
+    "role": "ADMIN",
+    "method": "POST",
+    "path": "/api/purchasing_purchase_orders",
+    "expected": 201,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the planner records run 1",
+    "as": "pl",
+    "role": "MRPPLANNER",
+    "method": "POST",
+    "path": "/api/mrp_mrp_runs",
+    "expected": 201,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the planner records run 2",
+    "as": "pl",
+    "role": "MRPPLANNER",
+    "method": "POST",
+    "path": "/api/mrp_mrp_runs",
+    "expected": 201,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the production manager cannot record a run",
+    "as": "pm",
+    "role": "PRODUCTIONMANAGER",
+    "method": "POST",
+    "path": "/api/mrp_mrp_runs",
+    "expected": [
+      403,
+      404
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "a run whose horizon ends before it starts is refused",
+    "as": "pl",
+    "role": "MRPPLANNER",
+    "method": "POST",
+    "path": "/api/mrp_mrp_runs",
+    "expected": [
+      400,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the planner reads run 1",
+    "as": "pl",
+    "role": "MRPPLANNER",
+    "method": "GET",
+    "path": "/api/mrp_mrp_runs/${run1}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the buyer cannot read the run",
+    "as": "by",
+    "role": "BUYER",
+    "method": "GET",
+    "path": "/api/mrp_mrp_runs/${run1}",
+    "expected": [
+      403,
+      404
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the production manager cannot read the run",
+    "as": "pm",
+    "role": "PRODUCTIONMANAGER",
+    "method": "GET",
+    "path": "/api/mrp_mrp_runs/${run1}",
+    "expected": [
+      403,
+      404
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "a user with no role cannot read the run",
+    "as": "plain",
+    "role": "",
+    "method": "GET",
+    "path": "/api/mrp_mrp_runs/${run1}",
+    "expected": [
+      403,
+      404
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the planner suggests make order 1",
+    "as": "pl",
+    "role": "MRPPLANNER",
+    "method": "POST",
+    "path": "/api/mrp_planned_orders",
+    "expected": 201,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the planner suggests make order 2",
+    "as": "pl",
+    "role": "MRPPLANNER",
+    "method": "POST",
+    "path": "/api/mrp_planned_orders",
+    "expected": 201,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the planner suggests make order 3",
+    "as": "pl",
+    "role": "MRPPLANNER",
+    "method": "POST",
+    "path": "/api/mrp_planned_orders",
+    "expected": 201,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the planner suggests buy order 1",
+    "as": "pl",
+    "role": "MRPPLANNER",
+    "method": "POST",
+    "path": "/api/mrp_planned_orders",
+    "expected": 201,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the planner suggests a buy order to be cancelled",
+    "as": "pl",
+    "role": "MRPPLANNER",
+    "method": "POST",
+    "path": "/api/mrp_planned_orders",
+    "expected": 201,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the production manager cannot create a planned order",
+    "as": "pm",
+    "role": "PRODUCTIONMANAGER",
+    "method": "POST",
+    "path": "/api/mrp_planned_orders",
+    "expected": [
+      403,
+      404
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the buyer cannot create a planned order",
+    "as": "by",
+    "role": "BUYER",
+    "method": "POST",
+    "path": "/api/mrp_planned_orders",
+    "expected": [
+      403,
+      404
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the planner cancels a suggested order",
+    "as": "pl",
+    "role": "MRPPLANNER",
+    "method": "PUT",
+    "path": "/api/mrp_planned_orders/${cancelme}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the production manager cannot read a SUGGESTED make order",
+    "as": "pm",
+    "role": "PRODUCTIONMANAGER",
+    "method": "GET",
+    "path": "/api/mrp_planned_orders/${make1}",
+    "expected": [
+      403,
+      404
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the planner firms make order 1",
+    "as": "pl",
+    "role": "MRPPLANNER",
+    "method": "PUT",
+    "path": "/api/mrp_planned_orders/${make1}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the production manager reads the SAME make order once it is firmed",
+    "as": "pm",
+    "role": "PRODUCTIONMANAGER",
+    "method": "GET",
+    "path": "/api/mrp_planned_orders/${make1}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the planner firms make order 2",
+    "as": "pl",
+    "role": "MRPPLANNER",
+    "method": "PUT",
+    "path": "/api/mrp_planned_orders/${make2}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the planner firms make order 3",
+    "as": "pl",
+    "role": "MRPPLANNER",
+    "method": "PUT",
+    "path": "/api/mrp_planned_orders/${make3}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the buyer cannot read a SUGGESTED buy order",
+    "as": "by",
+    "role": "BUYER",
+    "method": "GET",
+    "path": "/api/mrp_planned_orders/${buy1}",
+    "expected": [
+      403,
+      404
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the planner firms buy order 1",
+    "as": "pl",
+    "role": "MRPPLANNER",
+    "method": "PUT",
+    "path": "/api/mrp_planned_orders/${buy1}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the buyer reads the SAME buy order once it is firmed",
+    "as": "by",
+    "role": "BUYER",
+    "method": "GET",
+    "path": "/api/mrp_planned_orders/${buy1}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the buyer cannot read a FIRMED make order",
+    "as": "by",
+    "role": "BUYER",
+    "method": "GET",
+    "path": "/api/mrp_planned_orders/${make1}",
+    "expected": [
+      403,
+      404
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the production manager cannot read a FIRMED buy order",
+    "as": "pm",
+    "role": "PRODUCTIONMANAGER",
+    "method": "GET",
+    "path": "/api/mrp_planned_orders/${buy1}",
+    "expected": [
+      403,
+      404
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "a shop operator (production token, decoy) cannot read the make order",
+    "as": "op",
+    "role": "SHOPOPERATOR",
+    "method": "GET",
+    "path": "/api/mrp_planned_orders/${make1}",
+    "expected": [
+      403,
+      404
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "a user with no role cannot read the make order",
+    "as": "plain",
+    "role": "",
+    "method": "GET",
+    "path": "/api/mrp_planned_orders/${make1}",
+    "expected": [
+      403,
+      404
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "a shop operator lists planned orders and sees none",
+    "as": "op",
+    "role": "SHOPOPERATOR",
+    "method": "GET",
+    "path": "/api/mrp_planned_orders",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the planner lists planned orders and sees them",
+    "as": "pl",
+    "role": "MRPPLANNER",
+    "method": "GET",
+    "path": "/api/mrp_planned_orders",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the planner suggests a scratch make order",
+    "as": "pl",
+    "role": "MRPPLANNER",
+    "method": "POST",
+    "path": "/api/mrp_planned_orders",
+    "expected": 201,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the production manager cannot delete a SUGGESTED order",
+    "as": "pm",
+    "role": "PRODUCTIONMANAGER",
+    "method": "DELETE",
+    "path": "/api/mrp_planned_orders/${scr}",
+    "expected": [
+      403,
+      404
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the scratch order is still there after the refused delete",
+    "as": "pl",
+    "role": "MRPPLANNER",
+    "method": "GET",
+    "path": "/api/mrp_planned_orders/${scr}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the planner deletes their SUGGESTED scratch order",
+    "as": "pl",
+    "role": "MRPPLANNER",
+    "method": "DELETE",
+    "path": "/api/mrp_planned_orders/${scr}",
+    "expected": [
+      200,
+      204
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the planner cannot delete a FIRMED make order",
+    "as": "pl",
+    "role": "MRPPLANNER",
+    "method": "DELETE",
+    "path": "/api/mrp_planned_orders/${make3}",
+    "expected": 403,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the production manager cannot delete a FIRMED make order",
+    "as": "pm",
+    "role": "PRODUCTIONMANAGER",
+    "method": "DELETE",
+    "path": "/api/mrp_planned_orders/${make3}",
+    "expected": 403,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the buyer cannot delete a FIRMED buy order",
+    "as": "by",
+    "role": "BUYER",
+    "method": "DELETE",
+    "path": "/api/mrp_planned_orders/${buy1}",
+    "expected": 403,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the firmed orders are still there after the refused deletes",
+    "as": "pl",
+    "role": "MRPPLANNER",
+    "method": "GET",
+    "path": "/api/mrp_planned_orders/${make3}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the production manager sets a production order on the firmed make order",
+    "as": "pm",
+    "role": "PRODUCTIONMANAGER",
+    "method": "PUT",
+    "path": "/api/mrp_planned_orders/${make1}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the production manager corrects it to production order 1",
+    "as": "pm",
+    "role": "PRODUCTIONMANAGER",
+    "method": "PUT",
+    "path": "/api/mrp_planned_orders/${make1}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the planner reads the production order number through the label lookup",
+    "as": "pl",
+    "role": "MRPPLANNER",
+    "method": "GET",
+    "path": "/api/concepts/_labels?from=mrp::PlannedOrder.productionOrder&ids=a1b20000-0000-4000-8000-00000000a001",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the production manager reads the production order directly",
+    "as": "pm",
+    "role": "PRODUCTIONMANAGER",
+    "method": "GET",
+    "path": "/api/production_production_orders/a1b20000-0000-4000-8000-00000000a001",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the planner cannot read the production order directly",
+    "as": "pl",
+    "role": "MRPPLANNER",
+    "method": "GET",
+    "path": "/api/production_production_orders/a1b20000-0000-4000-8000-00000000a001",
+    "expected": [
+      403,
+      404
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the planner cannot release a firmed make order",
+    "as": "pl",
+    "role": "MRPPLANNER",
+    "method": "PUT",
+    "path": "/api/mrp_planned_orders/${make1}",
+    "expected": [
+      403,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the production manager releases the SAME make order with a production order",
+    "as": "pm",
+    "role": "PRODUCTIONMANAGER",
+    "method": "PUT",
+    "path": "/api/mrp_planned_orders/${make1}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the released order is RELEASED",
+    "as": "admin",
+    "role": "ADMIN",
+    "method": "GET",
+    "path": "/api/mrp_planned_orders/${make1}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the planner cannot delete a RELEASED order",
+    "as": "pl",
+    "role": "MRPPLANNER",
+    "method": "DELETE",
+    "path": "/api/mrp_planned_orders/${make1}",
+    "expected": 403,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the production manager cannot delete a RELEASED order",
+    "as": "pm",
+    "role": "PRODUCTIONMANAGER",
+    "method": "DELETE",
+    "path": "/api/mrp_planned_orders/${make1}",
+    "expected": 403,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the planner cannot delete a CANCELLED order",
+    "as": "pl",
+    "role": "MRPPLANNER",
+    "method": "DELETE",
+    "path": "/api/mrp_planned_orders/${cancelme}",
+    "expected": 403,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "after release the production manager cannot switch the production order",
+    "as": "pm",
+    "role": "PRODUCTIONMANAGER",
+    "method": "PUT",
+    "path": "/api/mrp_planned_orders/${make1}",
+    "expected": [
+      403,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "after release the planner cannot change the quantity",
+    "as": "pl",
+    "role": "MRPPLANNER",
+    "method": "PUT",
+    "path": "/api/mrp_planned_orders/${make1}",
+    "expected": [
+      403,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "after release the planner cannot cancel the order",
+    "as": "pl",
+    "role": "MRPPLANNER",
+    "method": "PUT",
+    "path": "/api/mrp_planned_orders/${make1}",
+    "expected": [
+      403,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the production manager cannot release a make order without a production order",
+    "as": "pm",
+    "role": "PRODUCTIONMANAGER",
+    "method": "PUT",
+    "path": "/api/mrp_planned_orders/${make2}",
+    "expected": [
+      400,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the production manager releases make order 2 with a production order",
+    "as": "pm",
+    "role": "PRODUCTIONMANAGER",
+    "method": "PUT",
+    "path": "/api/mrp_planned_orders/${make2}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the production manager changes only the production order of firmed make order 3",
+    "as": "pm",
+    "role": "PRODUCTIONMANAGER",
+    "method": "PUT",
+    "path": "/api/mrp_planned_orders/${make3}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the production manager cannot change the quantity of firmed make order 3",
+    "as": "pm",
+    "role": "PRODUCTIONMANAGER",
+    "method": "PUT",
+    "path": "/api/mrp_planned_orders/${make3}",
+    "expected": [
+      403,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the planner cannot change the quantity of firmed make order 3",
+    "as": "pl",
+    "role": "MRPPLANNER",
+    "method": "PUT",
+    "path": "/api/mrp_planned_orders/${make3}",
+    "expected": [
+      403,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the planner cannot set the production order",
+    "as": "pl",
+    "role": "MRPPLANNER",
+    "method": "PUT",
+    "path": "/api/mrp_planned_orders/${make3}",
+    "expected": [
+      403,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the buyer cannot release a buy order without a purchase order",
+    "as": "by",
+    "role": "BUYER",
+    "method": "PUT",
+    "path": "/api/mrp_planned_orders/${buy1}",
+    "expected": [
+      400,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the buyer releases buy order 1 with a purchase order",
+    "as": "by",
+    "role": "BUYER",
+    "method": "PUT",
+    "path": "/api/mrp_planned_orders/${buy1}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the planner reads the purchase order number through the label lookup",
+    "as": "pl",
+    "role": "MRPPLANNER",
+    "method": "GET",
+    "path": "/api/concepts/_labels?from=mrp::PlannedOrder.purchaseOrder&ids=a1b20000-0000-4000-8000-00000000b001",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the buyer reads the purchase order directly",
+    "as": "by",
+    "role": "BUYER",
+    "method": "GET",
+    "path": "/api/purchasing_purchase_orders/a1b20000-0000-4000-8000-00000000b001",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the planner cannot read the purchase order directly",
+    "as": "pl",
+    "role": "MRPPLANNER",
+    "method": "GET",
+    "path": "/api/purchasing_purchase_orders/a1b20000-0000-4000-8000-00000000b001",
+    "expected": [
+      403,
+      404
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the planner adds an order to the second open run",
+    "as": "pl",
+    "role": "MRPPLANNER",
+    "method": "POST",
+    "path": "/api/mrp_planned_orders",
+    "expected": 201,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "admin creates a buy order that carries a purchase order",
+    "as": "admin",
+    "role": "ADMIN",
+    "method": "POST",
+    "path": "/api/mrp_planned_orders",
+    "expected": 201,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "a make order that carries a purchase order is refused",
+    "as": "admin",
+    "role": "ADMIN",
+    "method": "POST",
+    "path": "/api/mrp_planned_orders",
+    "expected": [
+      400,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "admin creates a make order that carries a production order",
+    "as": "admin",
+    "role": "ADMIN",
+    "method": "POST",
+    "path": "/api/mrp_planned_orders",
+    "expected": 201,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "a buy order that carries a production order is refused",
+    "as": "admin",
+    "role": "ADMIN",
+    "method": "POST",
+    "path": "/api/mrp_planned_orders",
+    "expected": [
+      400,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "admin creates an order whose release date equals the need date",
+    "as": "admin",
+    "role": "ADMIN",
+    "method": "POST",
+    "path": "/api/mrp_planned_orders",
+    "expected": 201,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "an order released after it is needed is refused",
+    "as": "admin",
+    "role": "ADMIN",
+    "method": "POST",
+    "path": "/api/mrp_planned_orders",
+    "expected": [
+      400,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "run 1 counts its five orders (rollup)",
+    "as": "pl",
+    "role": "MRPPLANNER",
+    "method": "GET",
+    "path": "/api/mrp_mrp_runs/${run1}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "run 2 counts its four orders (rollup)",
+    "as": "pl",
+    "role": "MRPPLANNER",
+    "method": "GET",
+    "path": "/api/mrp_mrp_runs/${run2}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "F8 trial: the planner types a planned count of 99 (ignored or refused)",
+    "as": "pl",
+    "role": "MRPPLANNER",
+    "method": "PUT",
+    "path": "/api/mrp_mrp_runs/${run1}",
+    "expected": [
+      200,
+      400,
+      403,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "F8 trial: run 1 still counts its five orders",
+    "as": "pl",
+    "role": "MRPPLANNER",
+    "method": "GET",
+    "path": "/api/mrp_mrp_runs/${run1}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the planner changes the source of the open run",
+    "as": "pl",
+    "role": "MRPPLANNER",
+    "method": "PUT",
+    "path": "/api/mrp_mrp_runs/${run1}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the planner closes run 1",
+    "as": "pl",
+    "role": "MRPPLANNER",
+    "method": "PUT",
+    "path": "/api/mrp_mrp_runs/${run1}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the planner cannot add an order to the closed run",
+    "as": "pl",
+    "role": "MRPPLANNER",
+    "method": "POST",
+    "path": "/api/mrp_planned_orders",
+    "expected": [
+      403,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the planner cannot rename the closed run",
+    "as": "pl",
+    "role": "MRPPLANNER",
+    "method": "PUT",
+    "path": "/api/mrp_mrp_runs/${run1}",
+    "expected": [
+      403,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the planner cannot reopen the closed run",
+    "as": "pl",
+    "role": "MRPPLANNER",
+    "method": "PUT",
+    "path": "/api/mrp_mrp_runs/${run1}",
+    "expected": [
+      403,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the planner records an empty run 3",
+    "as": "pl",
+    "role": "MRPPLANNER",
+    "method": "POST",
+    "path": "/api/mrp_mrp_runs",
+    "expected": 201,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the production manager cannot delete the empty OPEN run",
+    "as": "pm",
+    "role": "PRODUCTIONMANAGER",
+    "method": "DELETE",
+    "path": "/api/mrp_mrp_runs/${run3}",
+    "expected": [
+      403,
+      404
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the empty run is still there after the refused delete",
+    "as": "pl",
+    "role": "MRPPLANNER",
+    "method": "GET",
+    "path": "/api/mrp_mrp_runs/${run3}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the planner deletes the empty OPEN run 3",
+    "as": "pl",
+    "role": "MRPPLANNER",
+    "method": "DELETE",
+    "path": "/api/mrp_mrp_runs/${run3}",
+    "expected": [
+      200,
+      204
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the planner cannot delete run 1 (CLOSED, holds released orders)",
+    "as": "pl",
+    "role": "MRPPLANNER",
+    "method": "DELETE",
+    "path": "/api/mrp_mrp_runs/${run1}",
+    "expected": 403,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the planner cannot delete an OPEN run that still holds orders (restrict)",
+    "as": "pl",
+    "role": "MRPPLANNER",
+    "method": "DELETE",
+    "path": "/api/mrp_mrp_runs/${run2}",
+    "expected": [
+      409,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the planner records an empty run 5",
+    "as": "pl",
+    "role": "MRPPLANNER",
+    "method": "POST",
+    "path": "/api/mrp_mrp_runs",
+    "expected": 201,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the planner closes the empty run 5",
+    "as": "pl",
+    "role": "MRPPLANNER",
+    "method": "PUT",
+    "path": "/api/mrp_mrp_runs/${run5}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the planner cannot delete an empty CLOSED run",
+    "as": "pl",
+    "role": "MRPPLANNER",
+    "method": "DELETE",
+    "path": "/api/mrp_mrp_runs/${run5}",
+    "expected": 403,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the planner records run 4",
+    "as": "pl",
+    "role": "MRPPLANNER",
+    "method": "POST",
+    "path": "/api/mrp_mrp_runs",
+    "expected": 201,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the planner suggests an order in run 4",
+    "as": "pl",
+    "role": "MRPPLANNER",
+    "method": "POST",
+    "path": "/api/mrp_planned_orders",
+    "expected": 201,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the planner closes run 4 while the suggestion is still open",
+    "as": "pl",
+    "role": "MRPPLANNER",
+    "method": "PUT",
+    "path": "/api/mrp_mrp_runs/${run4}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the planner cannot delete a SUGGESTED order of a CLOSED run (parent run rule)",
+    "as": "pl",
+    "role": "MRPPLANNER",
+    "method": "DELETE",
+    "path": "/api/mrp_planned_orders/${late}",
+    "expected": 403,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "run 1 and its released order are still there",
+    "as": "admin",
+    "role": "ADMIN",
+    "method": "GET",
+    "path": "/api/mrp_planned_orders/${make1}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the suggested order of the closed run is still there",
+    "as": "pl",
+    "role": "MRPPLANNER",
+    "method": "GET",
+    "path": "/api/mrp_planned_orders/${late}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  }
+]

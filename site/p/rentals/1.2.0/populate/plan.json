@@ -1,0 +1,4469 @@
+{
+
+  "demand": "Demo data for the rentals pack: the lease book of a rental agency: each lease with its rent and dates, its single guarantee and the monthly rent invoices. The manager keeps everything; each tenant sees only their own lease and invoices. A small, believable set of records that shows each concept in use, some records at each stage of their life, texts in Brazilian Portuguese.",
+
+  "seed": 7,
+
+  "locale": "pt_BR",
+
+  "as_of": "2025-12-31",
+
+  "period": [
+
+    "2026-01-01",
+
+    "2026-11-15"
+
+  ],
+
+  "tier": "complexo",
+
+  "domain": "Imobiliaria",
+
+  "order": [
+
+    "contacts__Organization",
+
+    "documents__Document",
+
+    "documents__DocumentVersion",
+
+    "e-signature__SignatureRequest",
+
+    "properties__Property",
+
+    "properties__PropertyUnit",
+
+    "receivables__Receivable",
+
+    "rentals__Lease",
+
+    "rentals__LeaseGuarantee",
+
+    "rentals__RentInvoice"
+
+  ],
+
+  "tables": [
+
+    {
+
+      "name": "contacts__Organization",
+
+      "rows": 1,
+
+      "per_parent": null,
+
+      "columns": [
+
+        {
+
+          "name": "id",
+
+          "strategy": "key",
+
+          "faker": null,
+
+          "hint": null,
+
+          "values": null,
+
+          "weights": null,
+
+          "on_overflow": "error",
+
+          "source": "schema",
+
+          "unique": false,
+
+          "after": null,
+
+          "gap_days": null,
+
+          "null_rate": null,
+
+          "only_when": null,
+
+          "values_by": null,
+
+          "digits_only": false,
+
+          "date_order": "after_parent"
+
+        },
+
+        {
+
+          "name": "name",
+
+          "strategy": "local",
+
+          "faker": "name",
+
+          "hint": "Nome de empresas ou proprietarios",
+
+          "values": null,
+
+          "weights": null,
+
+          "on_overflow": "error",
+
+          "source": "e2",
+
+          "unique": false,
+
+          "after": null,
+
+          "gap_days": null,
+
+          "null_rate": null,
+
+          "only_when": null,
+
+          "values_by": null,
+
+          "digits_only": false,
+
+          "date_order": "after_parent"
+
+        },
+
+        {
+
+          "name": "legalName",
+
+          "strategy": "llm_pool",
+
+          "faker": null,
+
+          "hint": null,
+
+          "values": null,
+
+          "weights": null,
+
+          "on_overflow": "error",
+
+          "source": "rule",
+
+          "unique": false,
+
+          "after": null,
+
+          "gap_days": null,
+
+          "null_rate": null,
+
+          "only_when": null,
+
+          "values_by": null,
+
+          "digits_only": false,
+
+          "date_order": "after_parent"
+
+        },
+
+        {
+
+          "name": "taxId",
+
+          "strategy": "llm_pool",
+
+          "faker": null,
+
+          "hint": null,
+
+          "values": null,
+
+          "weights": null,
+
+          "on_overflow": "error",
+
+          "source": "rule",
+
+          "unique": false,
+
+          "after": null,
+
+          "gap_days": null,
+
+          "null_rate": null,
+
+          "only_when": null,
+
+          "values_by": null,
+
+          "digits_only": false,
+
+          "date_order": "after_parent"
+
+        },
+
+        {
+
+          "name": "kind",
+
+          "strategy": "local",
+
+          "faker": null,
+
+          "hint": null,
+
+          "values": null,
+
+          "weights": null,
+
+          "on_overflow": "error",
+
+          "source": "schema",
+
+          "unique": false,
+
+          "after": null,
+
+          "gap_days": null,
+
+          "null_rate": null,
+
+          "only_when": null,
+
+          "values_by": null,
+
+          "digits_only": false,
+
+          "date_order": "after_parent"
+
+        },
+
+        {
+
+          "name": "email",
+
+          "strategy": "local",
+
+          "faker": "email",
+
+          "hint": null,
+
+          "values": null,
+
+          "weights": null,
+
+          "on_overflow": "error",
+
+          "source": "rule",
+
+          "unique": false,
+
+          "after": null,
+
+          "gap_days": null,
+
+          "null_rate": null,
+
+          "only_when": null,
+
+          "values_by": null,
+
+          "digits_only": false,
+
+          "date_order": "after_parent"
+
+        },
+
+        {
+
+          "name": "phone",
+
+          "strategy": "local",
+
+          "faker": "phone_number",
+
+          "hint": null,
+
+          "values": null,
+
+          "weights": null,
+
+          "on_overflow": "error",
+
+          "source": "rule",
+
+          "unique": false,
+
+          "after": null,
+
+          "gap_days": null,
+
+          "null_rate": null,
+
+          "only_when": null,
+
+          "values_by": null,
+
+          "digits_only": false,
+
+          "date_order": "after_parent"
+
+        },
+
+        {
+
+          "name": "website",
+
+          "strategy": "local",
+
+          "faker": "url",
+
+          "hint": null,
+
+          "values": null,
+
+          "weights": null,
+
+          "on_overflow": "error",
+
+          "source": "rule",
+
+          "unique": false,
+
+          "after": null,
+
+          "gap_days": null,
+
+          "null_rate": null,
+
+          "only_when": null,
+
+          "values_by": null,
+
+          "digits_only": false,
+
+          "date_order": "after_parent"
+
+        },
+
+        {
+
+          "name": "notes",
+
+          "strategy": "local",
+
+          "faker": "sentence",
+
+          "hint": null,
+
+          "values": null,
+
+          "weights": null,
+
+          "on_overflow": "error",
+
+          "source": "config",
+
+          "unique": false,
+
+          "after": null,
+
+          "gap_days": null,
+
+          "null_rate": null,
+
+          "only_when": null,
+
+          "values_by": null,
+
+          "digits_only": false,
+
+          "date_order": "after_parent"
+
+        },
+
+        {
+
+          "name": "active",
+
+          "strategy": "local",
+
+          "faker": null,
+
+          "hint": null,
+
+          "values": null,
+
+          "weights": null,
+
+          "on_overflow": "error",
+
+          "source": "rule",
+
+          "unique": false,
+
+          "after": null,
+
+          "gap_days": null,
+
+          "null_rate": null,
+
+          "only_when": null,
+
+          "values_by": null,
+
+          "digits_only": false,
+
+          "date_order": "after_parent"
+
+        }
+
+      ],
+
+      "parent_filters": []
+
+    },
+
+    {
+
+      "name": "documents__Document",
+
+      "rows": 1,
+
+      "per_parent": null,
+
+      "columns": [
+
+        {
+
+          "name": "id",
+
+          "strategy": "key",
+
+          "faker": null,
+
+          "hint": null,
+
+          "values": null,
+
+          "weights": null,
+
+          "on_overflow": "error",
+
+          "source": "schema",
+
+          "unique": false,
+
+          "after": null,
+
+          "gap_days": null,
+
+          "null_rate": null,
+
+          "only_when": null,
+
+          "values_by": null,
+
+          "digits_only": false,
+
+          "date_order": "after_parent"
+
+        },
+
+        {
+
+          "name": "documentNumber",
+
+          "strategy": "local",
+
+          "faker": "ean8",
+
+          "hint": null,
+
+          "values": null,
+
+          "weights": null,
+
+          "on_overflow": "error",
+
+          "source": "config",
+
+          "unique": true,
+
+          "after": null,
+
+          "gap_days": null,
+
+          "null_rate": null,
+
+          "only_when": null,
+
+          "values_by": null,
+
+          "digits_only": false,
+
+          "date_order": "after_parent"
+
+        },
+
+        {
+
+          "name": "title",
+
+          "strategy": "llm_pool",
+
+          "faker": null,
+
+          "hint": null,
+
+          "values": null,
+
+          "weights": null,
+
+          "on_overflow": "error",
+
+          "source": "rule",
+
+          "unique": false,
+
+          "after": null,
+
+          "gap_days": null,
+
+          "null_rate": null,
+
+          "only_when": null,
+
+          "values_by": null,
+
+          "digits_only": false,
+
+          "date_order": "after_parent"
+
+        },
+
+        {
+
+          "name": "description",
+
+          "strategy": "local",
+
+          "faker": "sentence",
+
+          "hint": null,
+
+          "values": null,
+
+          "weights": null,
+
+          "on_overflow": "error",
+
+          "source": "config",
+
+          "unique": false,
+
+          "after": null,
+
+          "gap_days": null,
+
+          "null_rate": null,
+
+          "only_when": null,
+
+          "values_by": null,
+
+          "digits_only": false,
+
+          "date_order": "after_parent"
+
+        },
+
+        {
+
+          "name": "category",
+
+          "strategy": "local",
+
+          "faker": null,
+
+          "hint": null,
+
+          "values": null,
+
+          "weights": null,
+
+          "on_overflow": "error",
+
+          "source": "schema",
+
+          "unique": false,
+
+          "after": null,
+
+          "gap_days": null,
+
+          "null_rate": null,
+
+          "only_when": null,
+
+          "values_by": null,
+
+          "digits_only": false,
+
+          "date_order": "after_parent"
+
+        },
+
+        {
+
+          "name": "status",
+
+          "strategy": "local",
+
+          "faker": null,
+
+          "hint": null,
+
+          "values": null,
+
+          "weights": null,
+
+          "on_overflow": "error",
+
+          "source": "schema",
+
+          "unique": false,
+
+          "after": null,
+
+          "gap_days": null,
+
+          "null_rate": null,
+
+          "only_when": null,
+
+          "values_by": null,
+
+          "digits_only": false,
+
+          "date_order": "after_parent"
+
+        },
+
+        {
+
+          "name": "ownerId",
+
+          "strategy": "server",
+
+          "faker": null,
+
+          "hint": null,
+
+          "values": null,
+
+          "weights": null,
+
+          "on_overflow": "error",
+
+          "source": "config",
+
+          "unique": false,
+
+          "after": null,
+
+          "gap_days": null,
+
+          "null_rate": null,
+
+          "only_when": null,
+
+          "values_by": null,
+
+          "digits_only": false,
+
+          "date_order": "after_parent"
+
+        },
+
+        {
+
+          "name": "confidential",
+
+          "strategy": "local",
+
+          "faker": null,
+
+          "hint": null,
+
+          "values": null,
+
+          "weights": null,
+
+          "on_overflow": "error",
+
+          "source": "rule",
+
+          "unique": false,
+
+          "after": null,
+
+          "gap_days": null,
+
+          "null_rate": null,
+
+          "only_when": null,
+
+          "values_by": null,
+
+          "digits_only": false,
+
+          "date_order": "after_parent"
+
+        }
+
+      ],
+
+      "parent_filters": []
+
+    },
+
+    {
+
+      "name": "documents__DocumentVersion",
+
+      "rows": 1,
+
+      "per_parent": null,
+
+      "columns": [
+
+        {
+
+          "name": "id",
+
+          "strategy": "key",
+
+          "faker": null,
+
+          "hint": null,
+
+          "values": null,
+
+          "weights": null,
+
+          "on_overflow": "error",
+
+          "source": "schema",
+
+          "unique": false,
+
+          "after": null,
+
+          "gap_days": null,
+
+          "null_rate": null,
+
+          "only_when": null,
+
+          "values_by": null,
+
+          "digits_only": false,
+
+          "date_order": "after_parent"
+
+        },
+
+        {
+
+          "name": "documentId",
+
+          "strategy": "fk",
+
+          "faker": null,
+
+          "hint": null,
+
+          "values": null,
+
+          "weights": null,
+
+          "on_overflow": "error",
+
+          "source": "schema",
+
+          "unique": false,
+
+          "after": null,
+
+          "gap_days": null,
+
+          "null_rate": null,
+
+          "only_when": null,
+
+          "values_by": null,
+
+          "digits_only": false,
+
+          "date_order": "after_parent"
+
+        },
+
+        {
+
+          "name": "versionNumber",
+
+          "strategy": "local",
+
+          "faker": null,
+
+          "hint": null,
+
+          "values": null,
+
+          "weights": null,
+
+          "on_overflow": "error",
+
+          "source": "rule",
+
+          "unique": false,
+
+          "after": null,
+
+          "gap_days": null,
+
+          "null_rate": null,
+
+          "only_when": null,
+
+          "values_by": null,
+
+          "digits_only": false,
+
+          "date_order": "after_parent"
+
+        },
+
+        {
+
+          "name": "file",
+
+          "strategy": "local",
+
+          "faker": null,
+
+          "hint": null,
+
+          "values": null,
+
+          "weights": null,
+
+          "on_overflow": "error",
+
+          "source": "rule",
+
+          "unique": false,
+
+          "after": null,
+
+          "gap_days": null,
+
+          "null_rate": null,
+
+          "only_when": null,
+
+          "values_by": null,
+
+          "digits_only": false,
+
+          "date_order": "after_parent"
+
+        },
+
+        {
+
+          "name": "fileName",
+
+          "strategy": "llm_rows",
+
+          "faker": null,
+
+          "hint": null,
+
+          "values": null,
+
+          "weights": null,
+
+          "on_overflow": "error",
+
+          "source": "rule",
+
+          "unique": false,
+
+          "after": null,
+
+          "gap_days": null,
+
+          "null_rate": null,
+
+          "only_when": null,
+
+          "values_by": null,
+
+          "digits_only": false,
+
+          "date_order": "after_parent"
+
+        },
+
+        {
+
+          "name": "mimeType",
+
+          "strategy": "llm_pool",
+
+          "faker": null,
+
+          "hint": null,
+
+          "values": null,
+
+          "weights": null,
+
+          "on_overflow": "error",
+
+          "source": "rule",
+
+          "unique": false,
+
+          "after": null,
+
+          "gap_days": null,
+
+          "null_rate": null,
+
+          "only_when": null,
+
+          "values_by": null,
+
+          "digits_only": false,
+
+          "date_order": "after_parent"
+
+        },
+
+        {
+
+          "name": "checksumSha256",
+
+          "strategy": "local",
+
+          "faker": "sha256",
+
+          "hint": null,
+
+          "values": null,
+
+          "weights": null,
+
+          "on_overflow": "error",
+
+          "source": "config",
+
+          "unique": false,
+
+          "after": null,
+
+          "gap_days": null,
+
+          "null_rate": null,
+
+          "only_when": null,
+
+          "values_by": null,
+
+          "digits_only": false,
+
+          "date_order": "after_parent"
+
+        },
+
+        {
+
+          "name": "confidential",
+
+          "strategy": "local",
+
+          "faker": null,
+
+          "hint": null,
+
+          "values": null,
+
+          "weights": null,
+
+          "on_overflow": "error",
+
+          "source": "rule",
+
+          "unique": false,
+
+          "after": null,
+
+          "gap_days": null,
+
+          "null_rate": null,
+
+          "only_when": null,
+
+          "values_by": null,
+
+          "digits_only": false,
+
+          "date_order": "after_parent"
+
+        },
+
+        {
+
+          "name": "changeNotes",
+
+          "strategy": "local",
+
+          "faker": "sentence",
+
+          "hint": null,
+
+          "values": null,
+
+          "weights": null,
+
+          "on_overflow": "error",
+
+          "source": "config",
+
+          "unique": false,
+
+          "after": null,
+
+          "gap_days": null,
+
+          "null_rate": null,
+
+          "only_when": null,
+
+          "values_by": null,
+
+          "digits_only": false,
+
+          "date_order": "after_parent"
+
+        },
+
+        {
+
+          "name": "uploadedBy",
+
+          "strategy": "server",
+
+          "faker": null,
+
+          "hint": null,
+
+          "values": null,
+
+          "weights": null,
+
+          "on_overflow": "error",
+
+          "source": "config",
+
+          "unique": false,
+
+          "after": null,
+
+          "gap_days": null,
+
+          "null_rate": null,
+
+          "only_when": null,
+
+          "values_by": null,
+
+          "digits_only": false,
+
+          "date_order": "after_parent"
+
+        },
+
+        {
+
+          "name": "uploadedAt",
+
+          "strategy": "local",
+
+          "faker": null,
+
+          "hint": null,
+
+          "values": null,
+
+          "weights": null,
+
+          "on_overflow": "error",
+
+          "source": "rule",
+
+          "unique": false,
+
+          "after": null,
+
+          "gap_days": null,
+
+          "null_rate": null,
+
+          "only_when": null,
+
+          "values_by": null,
+
+          "digits_only": false,
+
+          "date_order": "after_parent"
+
+        }
+
+      ],
+
+      "parent_filters": []
+
+    },
+
+    {
+
+      "name": "e-signature__SignatureRequest",
+
+      "rows": 1,
+
+      "per_parent": null,
+
+      "columns": [
+
+        {
+
+          "name": "id",
+
+          "strategy": "key",
+
+          "faker": null,
+
+          "hint": null,
+
+          "values": null,
+
+          "weights": null,
+
+          "on_overflow": "error",
+
+          "source": "schema",
+
+          "unique": false,
+
+          "after": null,
+
+          "gap_days": null,
+
+          "null_rate": null,
+
+          "only_when": null,
+
+          "values_by": null,
+
+          "digits_only": false,
+
+          "date_order": "after_parent"
+
+        },
+
+        {
+
+          "name": "requestNumber",
+
+          "strategy": "local",
+
+          "faker": "ean8",
+
+          "hint": null,
+
+          "values": null,
+
+          "weights": null,
+
+          "on_overflow": "error",
+
+          "source": "config",
+
+          "unique": true,
+
+          "after": null,
+
+          "gap_days": null,
+
+          "null_rate": null,
+
+          "only_when": null,
+
+          "values_by": null,
+
+          "digits_only": false,
+
+          "date_order": "after_parent"
+
+        },
+
+        {
+
+          "name": "document",
+
+          "strategy": "fk",
+
+          "faker": null,
+
+          "hint": null,
+
+          "values": null,
+
+          "weights": null,
+
+          "on_overflow": "error",
+
+          "source": "schema",
+
+          "unique": false,
+
+          "after": null,
+
+          "gap_days": null,
+
+          "null_rate": null,
+
+          "only_when": null,
+
+          "values_by": null,
+
+          "digits_only": false,
+
+          "date_order": "after_parent"
+
+        },
+
+        {
+
+          "name": "documentVersion",
+
+          "strategy": "fk",
+
+          "faker": null,
+
+          "hint": null,
+
+          "values": null,
+
+          "weights": null,
+
+          "on_overflow": "error",
+
+          "source": "schema",
+
+          "unique": false,
+
+          "after": null,
+
+          "gap_days": null,
+
+          "null_rate": 1.0,
+
+          "only_when": null,
+
+          "values_by": null,
+
+          "digits_only": false,
+
+          "date_order": "after_parent"
+
+        },
+
+        {
+
+          "name": "title",
+
+          "strategy": "llm_pool",
+
+          "faker": null,
+
+          "hint": null,
+
+          "values": null,
+
+          "weights": null,
+
+          "on_overflow": "error",
+
+          "source": "rule",
+
+          "unique": false,
+
+          "after": null,
+
+          "gap_days": null,
+
+          "null_rate": null,
+
+          "only_when": null,
+
+          "values_by": null,
+
+          "digits_only": false,
+
+          "date_order": "after_parent"
+
+        },
+
+        {
+
+          "name": "legalLevel",
+
+          "strategy": "local",
+
+          "faker": null,
+
+          "hint": null,
+
+          "values": null,
+
+          "weights": null,
+
+          "on_overflow": "error",
+
+          "source": "schema",
+
+          "unique": false,
+
+          "after": null,
+
+          "gap_days": null,
+
+          "null_rate": null,
+
+          "only_when": null,
+
+          "values_by": null,
+
+          "digits_only": false,
+
+          "date_order": "after_parent"
+
+        },
+
+        {
+
+          "name": "expiresInDays",
+
+          "strategy": "local",
+
+          "faker": null,
+
+          "hint": null,
+
+          "values": null,
+
+          "weights": null,
+
+          "on_overflow": "error",
+
+          "source": "rule",
+
+          "unique": false,
+
+          "after": null,
+
+          "gap_days": null,
+
+          "null_rate": null,
+
+          "only_when": null,
+
+          "values_by": null,
+
+          "digits_only": false,
+
+          "date_order": "after_parent"
+
+        },
+
+        {
+
+          "name": "envelopeId",
+
+          "strategy": "llm_pool",
+
+          "faker": null,
+
+          "hint": null,
+
+          "values": null,
+
+          "weights": null,
+
+          "on_overflow": "error",
+
+          "source": "rule",
+
+          "unique": false,
+
+          "after": null,
+
+          "gap_days": null,
+
+          "null_rate": null,
+
+          "only_when": null,
+
+          "values_by": null,
+
+          "digits_only": false,
+
+          "date_order": "after_parent"
+
+        },
+
+        {
+
+          "name": "sentAt",
+
+          "strategy": "local",
+
+          "faker": null,
+
+          "hint": null,
+
+          "values": null,
+
+          "weights": null,
+
+          "on_overflow": "error",
+
+          "source": "rule",
+
+          "unique": false,
+
+          "after": null,
+
+          "gap_days": null,
+
+          "null_rate": null,
+
+          "only_when": null,
+
+          "values_by": null,
+
+          "digits_only": false,
+
+          "date_order": "after_parent"
+
+        },
+
+        {
+
+          "name": "expiresAt",
+
+          "strategy": "local",
+
+          "faker": null,
+
+          "hint": null,
+
+          "values": null,
+
+          "weights": null,
+
+          "on_overflow": "error",
+
+          "source": "rule",
+
+          "unique": false,
+
+          "after": null,
+
+          "gap_days": null,
+
+          "null_rate": null,
+
+          "only_when": null,
+
+          "values_by": null,
+
+          "digits_only": false,
+
+          "date_order": "after_parent"
+
+        },
+
+        {
+
+          "name": "completedAt",
+
+          "strategy": "local",
+
+          "faker": null,
+
+          "hint": null,
+
+          "values": null,
+
+          "weights": null,
+
+          "on_overflow": "error",
+
+          "source": "rule",
+
+          "unique": false,
+
+          "after": "sentAt",
+
+          "gap_days": {
+
+            "min": 0,
+
+            "max": 30
+
+          },
+
+          "null_rate": null,
+
+          "only_when": null,
+
+          "values_by": null,
+
+          "digits_only": false,
+
+          "date_order": "after_parent"
+
+        },
+
+        {
+
+          "name": "providerErrorCode",
+
+          "strategy": "llm_pool",
+
+          "faker": null,
+
+          "hint": null,
+
+          "values": null,
+
+          "weights": null,
+
+          "on_overflow": "error",
+
+          "source": "rule",
+
+          "unique": false,
+
+          "after": null,
+
+          "gap_days": null,
+
+          "null_rate": null,
+
+          "only_when": null,
+
+          "values_by": null,
+
+          "digits_only": false,
+
+          "date_order": "after_parent"
+
+        },
+
+        {
+
+          "name": "requestedBy",
+
+          "strategy": "server",
+
+          "faker": null,
+
+          "hint": null,
+
+          "values": null,
+
+          "weights": null,
+
+          "on_overflow": "error",
+
+          "source": "config",
+
+          "unique": false,
+
+          "after": null,
+
+          "gap_days": null,
+
+          "null_rate": null,
+
+          "only_when": null,
+
+          "values_by": null,
+
+          "digits_only": false,
+
+          "date_order": "after_parent"
+
+        },
+
+        {
+
+          "name": "status",
+
+          "strategy": "local",
+
+          "faker": null,
+
+          "hint": null,
+
+          "values": null,
+
+          "weights": null,
+
+          "on_overflow": "error",
+
+          "source": "schema",
+
+          "unique": false,
+
+          "after": null,
+
+          "gap_days": null,
+
+          "null_rate": null,
+
+          "only_when": null,
+
+          "values_by": null,
+
+          "digits_only": false,
+
+          "date_order": "after_parent"
+
+        }
+
+      ],
+
+      "parent_filters": []
+
+    },
+
+    {
+
+      "name": "properties__Property",
+
+      "rows": 1,
+
+      "per_parent": null,
+
+      "columns": [
+
+        {
+
+          "name": "id",
+
+          "strategy": "key",
+
+          "faker": null,
+
+          "hint": null,
+
+          "values": null,
+
+          "weights": null,
+
+          "on_overflow": "error",
+
+          "source": "schema",
+
+          "unique": false,
+
+          "after": null,
+
+          "gap_days": null,
+
+          "null_rate": null,
+
+          "only_when": null,
+
+          "values_by": null,
+
+          "digits_only": false,
+
+          "date_order": "after_parent"
+
+        },
+
+        {
+
+          "name": "code",
+
+          "strategy": "local",
+
+          "faker": "ean8",
+
+          "hint": null,
+
+          "values": null,
+
+          "weights": null,
+
+          "on_overflow": "error",
+
+          "source": "config",
+
+          "unique": true,
+
+          "after": null,
+
+          "gap_days": null,
+
+          "null_rate": null,
+
+          "only_when": null,
+
+          "values_by": null,
+
+          "digits_only": false,
+
+          "date_order": "after_parent"
+
+        },
+
+        {
+
+          "name": "name",
+
+          "strategy": "local",
+
+          "faker": "name",
+
+          "hint": null,
+
+          "values": null,
+
+          "weights": null,
+
+          "on_overflow": "error",
+
+          "source": "rule",
+
+          "unique": false,
+
+          "after": null,
+
+          "gap_days": null,
+
+          "null_rate": null,
+
+          "only_when": null,
+
+          "values_by": null,
+
+          "digits_only": false,
+
+          "date_order": "after_parent"
+
+        },
+
+        {
+
+          "name": "kind",
+
+          "strategy": "local",
+
+          "faker": null,
+
+          "hint": null,
+
+          "values": null,
+
+          "weights": null,
+
+          "on_overflow": "error",
+
+          "source": "schema",
+
+          "unique": false,
+
+          "after": null,
+
+          "gap_days": null,
+
+          "null_rate": null,
+
+          "only_when": null,
+
+          "values_by": null,
+
+          "digits_only": false,
+
+          "date_order": "after_parent"
+
+        },
+
+        {
+
+          "name": "street",
+
+          "strategy": "llm_pool",
+
+          "faker": null,
+
+          "hint": null,
+
+          "values": null,
+
+          "weights": null,
+
+          "on_overflow": "error",
+
+          "source": "rule",
+
+          "unique": false,
+
+          "after": null,
+
+          "gap_days": null,
+
+          "null_rate": null,
+
+          "only_when": null,
+
+          "values_by": null,
+
+          "digits_only": false,
+
+          "date_order": "after_parent"
+
+        },
+
+        {
+
+          "name": "number",
+
+          "strategy": "llm_pool",
+
+          "faker": null,
+
+          "hint": null,
+
+          "values": null,
+
+          "weights": null,
+
+          "on_overflow": "error",
+
+          "source": "rule",
+
+          "unique": false,
+
+          "after": null,
+
+          "gap_days": null,
+
+          "null_rate": null,
+
+          "only_when": null,
+
+          "values_by": null,
+
+          "digits_only": false,
+
+          "date_order": "after_parent"
+
+        },
+
+        {
+
+          "name": "city",
+
+          "strategy": "local",
+
+          "faker": "city",
+
+          "hint": null,
+
+          "values": null,
+
+          "weights": null,
+
+          "on_overflow": "error",
+
+          "source": "rule",
+
+          "unique": false,
+
+          "after": null,
+
+          "gap_days": null,
+
+          "null_rate": null,
+
+          "only_when": null,
+
+          "values_by": null,
+
+          "digits_only": false,
+
+          "date_order": "after_parent"
+
+        },
+
+        {
+
+          "name": "uf",
+
+          "strategy": "local",
+
+          "faker": null,
+
+          "hint": null,
+
+          "values": null,
+
+          "weights": null,
+
+          "on_overflow": "error",
+
+          "source": "schema",
+
+          "unique": false,
+
+          "after": null,
+
+          "gap_days": null,
+
+          "null_rate": null,
+
+          "only_when": null,
+
+          "values_by": null,
+
+          "digits_only": false,
+
+          "date_order": "after_parent"
+
+        },
+
+        {
+
+          "name": "cep",
+
+          "strategy": "local",
+
+          "faker": null,
+
+          "hint": null,
+
+          "values": [
+
+            "95010000",
+
+            "01310100"
+
+          ],
+
+          "weights": null,
+
+          "on_overflow": "error",
+
+          "source": "config",
+
+          "unique": false,
+
+          "after": null,
+
+          "gap_days": null,
+
+          "null_rate": null,
+
+          "only_when": null,
+
+          "values_by": null,
+
+          "digits_only": false,
+
+          "date_order": "after_parent"
+
+        },
+
+        {
+
+          "name": "owner",
+
+          "strategy": "fk",
+
+          "faker": null,
+
+          "hint": null,
+
+          "values": null,
+
+          "weights": null,
+
+          "on_overflow": "error",
+
+          "source": "schema",
+
+          "unique": false,
+
+          "after": null,
+
+          "gap_days": null,
+
+          "null_rate": 1.0,
+
+          "only_when": null,
+
+          "values_by": null,
+
+          "digits_only": false,
+
+          "date_order": "after_parent"
+
+        }
+
+      ],
+
+      "parent_filters": []
+
+    },
+
+    {
+
+      "name": "properties__PropertyUnit",
+
+      "rows": 1,
+
+      "per_parent": null,
+
+      "columns": [
+
+        {
+
+          "name": "id",
+
+          "strategy": "key",
+
+          "faker": null,
+
+          "hint": null,
+
+          "values": null,
+
+          "weights": null,
+
+          "on_overflow": "error",
+
+          "source": "schema",
+
+          "unique": false,
+
+          "after": null,
+
+          "gap_days": null,
+
+          "null_rate": null,
+
+          "only_when": null,
+
+          "values_by": null,
+
+          "digits_only": false,
+
+          "date_order": "after_parent"
+
+        },
+
+        {
+
+          "name": "property",
+
+          "strategy": "fk",
+
+          "faker": null,
+
+          "hint": null,
+
+          "values": null,
+
+          "weights": null,
+
+          "on_overflow": "error",
+
+          "source": "schema",
+
+          "unique": false,
+
+          "after": null,
+
+          "gap_days": null,
+
+          "null_rate": null,
+
+          "only_when": null,
+
+          "values_by": null,
+
+          "digits_only": false,
+
+          "date_order": "after_parent"
+
+        },
+
+        {
+
+          "name": "code",
+
+          "strategy": "llm_pool",
+
+          "faker": null,
+
+          "hint": null,
+
+          "values": null,
+
+          "weights": null,
+
+          "on_overflow": "error",
+
+          "source": "rule",
+
+          "unique": false,
+
+          "after": null,
+
+          "gap_days": null,
+
+          "null_rate": null,
+
+          "only_when": null,
+
+          "values_by": null,
+
+          "digits_only": false,
+
+          "date_order": "after_parent"
+
+        },
+
+        {
+
+          "name": "floor",
+
+          "strategy": "local",
+
+          "faker": null,
+
+          "hint": null,
+
+          "values": null,
+
+          "weights": null,
+
+          "on_overflow": "error",
+
+          "source": "rule",
+
+          "unique": false,
+
+          "after": null,
+
+          "gap_days": null,
+
+          "null_rate": null,
+
+          "only_when": null,
+
+          "values_by": null,
+
+          "digits_only": false,
+
+          "date_order": "after_parent"
+
+        },
+
+        {
+
+          "name": "areaM2",
+
+          "strategy": "local",
+
+          "faker": null,
+
+          "hint": null,
+
+          "values": null,
+
+          "weights": null,
+
+          "on_overflow": "error",
+
+          "source": "rule",
+
+          "unique": false,
+
+          "after": null,
+
+          "gap_days": null,
+
+          "null_rate": null,
+
+          "only_when": null,
+
+          "values_by": null,
+
+          "digits_only": false,
+
+          "date_order": "after_parent"
+
+        },
+
+        {
+
+          "name": "bedrooms",
+
+          "strategy": "local",
+
+          "faker": null,
+
+          "hint": null,
+
+          "values": null,
+
+          "weights": null,
+
+          "on_overflow": "error",
+
+          "source": "rule",
+
+          "unique": false,
+
+          "after": null,
+
+          "gap_days": null,
+
+          "null_rate": null,
+
+          "only_when": null,
+
+          "values_by": null,
+
+          "digits_only": false,
+
+          "date_order": "after_parent"
+
+        },
+
+        {
+
+          "name": "status",
+
+          "strategy": "local",
+
+          "faker": null,
+
+          "hint": null,
+
+          "values": null,
+
+          "weights": null,
+
+          "on_overflow": "error",
+
+          "source": "schema",
+
+          "unique": false,
+
+          "after": null,
+
+          "gap_days": null,
+
+          "null_rate": null,
+
+          "only_when": null,
+
+          "values_by": null,
+
+          "digits_only": false,
+
+          "date_order": "after_parent"
+
+        }
+
+      ],
+
+      "parent_filters": []
+
+    },
+
+    {
+
+      "name": "receivables__Receivable",
+
+      "rows": 1,
+
+      "per_parent": null,
+
+      "columns": [
+
+        {
+
+          "name": "id",
+
+          "strategy": "key",
+
+          "faker": null,
+
+          "hint": null,
+
+          "values": null,
+
+          "weights": null,
+
+          "on_overflow": "error",
+
+          "source": "schema",
+
+          "unique": false,
+
+          "after": null,
+
+          "gap_days": null,
+
+          "null_rate": null,
+
+          "only_when": null,
+
+          "values_by": null,
+
+          "digits_only": false,
+
+          "date_order": "after_parent"
+
+        },
+
+        {
+
+          "name": "documentNumber",
+
+          "strategy": "local",
+
+          "faker": "ean8",
+
+          "hint": null,
+
+          "values": null,
+
+          "weights": null,
+
+          "on_overflow": "error",
+
+          "source": "config",
+
+          "unique": true,
+
+          "after": null,
+
+          "gap_days": null,
+
+          "null_rate": null,
+
+          "only_when": null,
+
+          "values_by": null,
+
+          "digits_only": false,
+
+          "date_order": "after_parent"
+
+        },
+
+        {
+
+          "name": "customer",
+
+          "strategy": "fk",
+
+          "faker": null,
+
+          "hint": null,
+
+          "values": null,
+
+          "weights": null,
+
+          "on_overflow": "error",
+
+          "source": "schema",
+
+          "unique": false,
+
+          "after": null,
+
+          "gap_days": null,
+
+          "null_rate": 1.0,
+
+          "only_when": null,
+
+          "values_by": null,
+
+          "digits_only": false,
+
+          "date_order": "after_parent"
+
+        },
+
+        {
+
+          "name": "description",
+
+          "strategy": "llm_rows",
+
+          "faker": null,
+
+          "hint": null,
+
+          "values": null,
+
+          "weights": null,
+
+          "on_overflow": "error",
+
+          "source": "rule",
+
+          "unique": false,
+
+          "after": null,
+
+          "gap_days": null,
+
+          "null_rate": null,
+
+          "only_when": null,
+
+          "values_by": null,
+
+          "digits_only": false,
+
+          "date_order": "after_parent"
+
+        },
+
+        {
+
+          "name": "totalAmount",
+
+          "strategy": "local",
+
+          "faker": null,
+
+          "hint": null,
+
+          "values": null,
+
+          "weights": null,
+
+          "on_overflow": "error",
+
+          "source": "rule",
+
+          "unique": false,
+
+          "after": null,
+
+          "gap_days": null,
+
+          "null_rate": null,
+
+          "only_when": null,
+
+          "values_by": null,
+
+          "digits_only": false,
+
+          "date_order": "after_parent"
+
+        },
+
+        {
+
+          "name": "issueDate",
+
+          "strategy": "local",
+
+          "faker": null,
+
+          "hint": null,
+
+          "values": null,
+
+          "weights": null,
+
+          "on_overflow": "error",
+
+          "source": "rule",
+
+          "unique": false,
+
+          "after": null,
+
+          "gap_days": null,
+
+          "null_rate": null,
+
+          "only_when": null,
+
+          "values_by": null,
+
+          "digits_only": false,
+
+          "date_order": "after_parent"
+
+        },
+
+        {
+
+          "name": "dueDate",
+
+          "strategy": "local",
+
+          "faker": null,
+
+          "hint": null,
+
+          "values": null,
+
+          "weights": null,
+
+          "on_overflow": "error",
+
+          "source": "rule",
+
+          "unique": false,
+
+          "after": "issueDate",
+
+          "gap_days": {
+
+            "min": 0,
+
+            "max": 30
+
+          },
+
+          "null_rate": null,
+
+          "only_when": null,
+
+          "values_by": null,
+
+          "digits_only": false,
+
+          "date_order": "after_parent"
+
+        },
+
+        {
+
+          "name": "ownerId",
+
+          "strategy": "server",
+
+          "faker": null,
+
+          "hint": null,
+
+          "values": null,
+
+          "weights": null,
+
+          "on_overflow": "error",
+
+          "source": "config",
+
+          "unique": false,
+
+          "after": null,
+
+          "gap_days": null,
+
+          "null_rate": null,
+
+          "only_when": null,
+
+          "values_by": null,
+
+          "digits_only": false,
+
+          "date_order": "after_parent"
+
+        },
+
+        {
+
+          "name": "status",
+
+          "strategy": "local",
+
+          "faker": null,
+
+          "hint": null,
+
+          "values": null,
+
+          "weights": null,
+
+          "on_overflow": "error",
+
+          "source": "schema",
+
+          "unique": false,
+
+          "after": null,
+
+          "gap_days": null,
+
+          "null_rate": null,
+
+          "only_when": null,
+
+          "values_by": null,
+
+          "digits_only": false,
+
+          "date_order": "after_parent"
+
+        }
+
+      ],
+
+      "parent_filters": []
+
+    },
+
+    {
+
+      "name": "rentals__Lease",
+
+      "rows": 8,
+
+      "per_parent": null,
+
+      "columns": [
+
+        {
+
+          "name": "id",
+
+          "strategy": "key",
+
+          "faker": null,
+
+          "hint": null,
+
+          "values": null,
+
+          "weights": null,
+
+          "on_overflow": "error",
+
+          "source": "schema",
+
+          "unique": false,
+
+          "after": null,
+
+          "gap_days": null,
+
+          "null_rate": null,
+
+          "only_when": null,
+
+          "values_by": null,
+
+          "digits_only": false,
+
+          "date_order": "after_parent"
+
+        },
+
+        {
+
+          "name": "leaseNumber",
+
+          "strategy": "local",
+
+          "faker": "ean8",
+
+          "hint": null,
+
+          "values": null,
+
+          "weights": null,
+
+          "on_overflow": "error",
+
+          "source": "config",
+
+          "unique": true,
+
+          "after": null,
+
+          "gap_days": null,
+
+          "null_rate": null,
+
+          "only_when": null,
+
+          "values_by": null,
+
+          "digits_only": false,
+
+          "date_order": "after_parent"
+
+        },
+
+        {
+
+          "name": "property",
+
+          "strategy": "fk",
+
+          "faker": null,
+
+          "hint": null,
+
+          "values": null,
+
+          "weights": null,
+
+          "on_overflow": "error",
+
+          "source": "schema",
+
+          "unique": false,
+
+          "after": null,
+
+          "gap_days": null,
+
+          "null_rate": 1.0,
+
+          "only_when": null,
+
+          "values_by": null,
+
+          "digits_only": false,
+
+          "date_order": "after_parent"
+
+        },
+
+        {
+
+          "name": "unit",
+
+          "strategy": "fk",
+
+          "faker": null,
+
+          "hint": null,
+
+          "values": null,
+
+          "weights": null,
+
+          "on_overflow": "error",
+
+          "source": "schema",
+
+          "unique": false,
+
+          "after": null,
+
+          "gap_days": null,
+
+          "null_rate": 1.0,
+
+          "only_when": null,
+
+          "values_by": null,
+
+          "digits_only": false,
+
+          "date_order": "after_parent"
+
+        },
+
+        {
+
+          "name": "propertyAddress",
+
+          "strategy": "local",
+
+          "faker": "street_address",
+
+          "hint": null,
+
+          "values": null,
+
+          "weights": null,
+
+          "on_overflow": "error",
+
+          "source": "rule",
+
+          "unique": false,
+
+          "after": null,
+
+          "gap_days": null,
+
+          "null_rate": null,
+
+          "only_when": null,
+
+          "values_by": null,
+
+          "digits_only": false,
+
+          "date_order": "after_parent"
+
+        },
+
+        {
+
+          "name": "landlord",
+
+          "strategy": "fk",
+
+          "faker": null,
+
+          "hint": null,
+
+          "values": null,
+
+          "weights": null,
+
+          "on_overflow": "error",
+
+          "source": "schema",
+
+          "unique": false,
+
+          "after": null,
+
+          "gap_days": null,
+
+          "null_rate": 1.0,
+
+          "only_when": null,
+
+          "values_by": null,
+
+          "digits_only": false,
+
+          "date_order": "after_parent"
+
+        },
+
+        {
+
+          "name": "tenantName",
+
+          "strategy": "llm_pool",
+
+          "faker": null,
+
+          "hint": "Nome completo de pessoas fisicas",
+
+          "values": null,
+
+          "weights": null,
+
+          "on_overflow": "error",
+
+          "source": "rule",
+
+          "unique": false,
+
+          "after": null,
+
+          "gap_days": null,
+
+          "null_rate": null,
+
+          "only_when": null,
+
+          "values_by": null,
+
+          "digits_only": false,
+
+          "date_order": "after_parent"
+
+        },
+
+        {
+
+          "name": "tenantTaxId",
+
+          "strategy": "local",
+
+          "faker": null,
+
+          "hint": null,
+
+          "values": [
+
+            "12345678909",
+
+            "11222333000181"
+
+          ],
+
+          "weights": null,
+
+          "on_overflow": "error",
+
+          "source": "config",
+
+          "unique": false,
+
+          "after": null,
+
+          "gap_days": null,
+
+          "null_rate": null,
+
+          "only_when": null,
+
+          "values_by": null,
+
+          "digits_only": false,
+
+          "date_order": "after_parent"
+
+        },
+
+        {
+
+          "name": "tenantUserId",
+
+          "strategy": "llm_pool",
+
+          "faker": null,
+
+          "hint": null,
+
+          "values": null,
+
+          "weights": null,
+
+          "on_overflow": "error",
+
+          "source": "rule",
+
+          "unique": false,
+
+          "after": null,
+
+          "gap_days": null,
+
+          "null_rate": null,
+
+          "only_when": null,
+
+          "values_by": null,
+
+          "digits_only": false,
+
+          "date_order": "after_parent"
+
+        },
+
+        {
+
+          "name": "startsOn",
+
+          "strategy": "local",
+
+          "faker": null,
+
+          "hint": null,
+
+          "values": null,
+
+          "weights": null,
+
+          "on_overflow": "error",
+
+          "source": "rule",
+
+          "unique": false,
+
+          "after": null,
+
+          "gap_days": null,
+
+          "null_rate": null,
+
+          "only_when": null,
+
+          "values_by": null,
+
+          "digits_only": false,
+
+          "date_order": "after_parent"
+
+        },
+
+        {
+
+          "name": "endsOn",
+
+          "strategy": "local",
+
+          "faker": null,
+
+          "hint": null,
+
+          "values": null,
+
+          "weights": null,
+
+          "on_overflow": "error",
+
+          "source": "rule",
+
+          "unique": false,
+
+          "after": "startsOn",
+
+          "gap_days": {
+
+            "min": 1,
+
+            "max": 30
+
+          },
+
+          "null_rate": null,
+
+          "only_when": null,
+
+          "values_by": null,
+
+          "digits_only": false,
+
+          "date_order": "after_parent"
+
+        },
+
+        {
+
+          "name": "monthlyRent",
+
+          "strategy": "local",
+
+          "faker": null,
+
+          "hint": null,
+
+          "values": null,
+
+          "weights": null,
+
+          "on_overflow": "error",
+
+          "source": "rule",
+
+          "unique": false,
+
+          "after": null,
+
+          "gap_days": null,
+
+          "null_rate": null,
+
+          "only_when": null,
+
+          "values_by": null,
+
+          "digits_only": false,
+
+          "date_order": "after_parent"
+
+        },
+
+        {
+
+          "name": "dueDay",
+
+          "strategy": "local",
+
+          "faker": null,
+
+          "hint": null,
+
+          "values": null,
+
+          "weights": null,
+
+          "on_overflow": "error",
+
+          "source": "rule",
+
+          "unique": false,
+
+          "after": null,
+
+          "gap_days": null,
+
+          "null_rate": null,
+
+          "only_when": null,
+
+          "values_by": null,
+
+          "digits_only": false,
+
+          "date_order": "after_parent"
+
+        },
+
+        {
+
+          "name": "adjustmentIndex",
+
+          "strategy": "local",
+
+          "faker": null,
+
+          "hint": null,
+
+          "values": null,
+
+          "weights": null,
+
+          "on_overflow": "error",
+
+          "source": "schema",
+
+          "unique": false,
+
+          "after": null,
+
+          "gap_days": null,
+
+          "null_rate": null,
+
+          "only_when": null,
+
+          "values_by": null,
+
+          "digits_only": false,
+
+          "date_order": "after_parent"
+
+        },
+
+        {
+
+          "name": "adjustmentMonth",
+
+          "strategy": "local",
+
+          "faker": null,
+
+          "hint": null,
+
+          "values": null,
+
+          "weights": null,
+
+          "on_overflow": "error",
+
+          "source": "rule",
+
+          "unique": false,
+
+          "after": null,
+
+          "gap_days": null,
+
+          "null_rate": null,
+
+          "only_when": null,
+
+          "values_by": null,
+
+          "digits_only": false,
+
+          "date_order": "after_parent"
+
+        },
+
+        {
+
+          "name": "adminFeePercent",
+
+          "strategy": "local",
+
+          "faker": null,
+
+          "hint": null,
+
+          "values": null,
+
+          "weights": null,
+
+          "on_overflow": "error",
+
+          "source": "rule",
+
+          "unique": false,
+
+          "after": null,
+
+          "gap_days": null,
+
+          "null_rate": null,
+
+          "only_when": null,
+
+          "values_by": null,
+
+          "digits_only": false,
+
+          "date_order": "after_parent"
+
+        },
+
+        {
+
+          "name": "document",
+
+          "strategy": "fk",
+
+          "faker": null,
+
+          "hint": null,
+
+          "values": null,
+
+          "weights": null,
+
+          "on_overflow": "error",
+
+          "source": "schema",
+
+          "unique": false,
+
+          "after": null,
+
+          "gap_days": null,
+
+          "null_rate": 1.0,
+
+          "only_when": null,
+
+          "values_by": null,
+
+          "digits_only": false,
+
+          "date_order": "after_parent"
+
+        },
+
+        {
+
+          "name": "signatureRequest",
+
+          "strategy": "fk",
+
+          "faker": null,
+
+          "hint": null,
+
+          "values": null,
+
+          "weights": null,
+
+          "on_overflow": "error",
+
+          "source": "schema",
+
+          "unique": false,
+
+          "after": null,
+
+          "gap_days": null,
+
+          "null_rate": 1.0,
+
+          "only_when": null,
+
+          "values_by": null,
+
+          "digits_only": false,
+
+          "date_order": "after_parent"
+
+        },
+
+        {
+
+          "name": "signedOn",
+
+          "strategy": "local",
+
+          "faker": null,
+
+          "hint": null,
+
+          "values": null,
+
+          "weights": null,
+
+          "on_overflow": "error",
+
+          "source": "rule",
+
+          "unique": false,
+
+          "after": null,
+
+          "gap_days": null,
+
+          "null_rate": null,
+
+          "only_when": null,
+
+          "values_by": null,
+
+          "digits_only": false,
+
+          "date_order": "after_parent"
+
+        },
+
+        {
+
+          "name": "status",
+
+          "strategy": "local",
+
+          "faker": null,
+
+          "hint": null,
+
+          "values": [
+
+            "DRAFT",
+
+            "AWAITING_SIGNATURE",
+
+            "ACTIVE",
+
+            "ENDED",
+
+            "TERMINATED"
+
+          ],
+
+          "weights": [
+
+            0.0,
+
+            0.3,
+
+            0.5,
+
+            0.2,
+
+            0.0
+
+          ],
+
+          "on_overflow": "error",
+
+          "source": "schema",
+
+          "unique": false,
+
+          "after": null,
+
+          "gap_days": null,
+
+          "null_rate": null,
+
+          "only_when": null,
+
+          "values_by": null,
+
+          "digits_only": false,
+
+          "date_order": "after_parent"
+
+        }
+
+      ],
+
+      "parent_filters": []
+
+    },
+
+    {
+
+      "name": "rentals__LeaseGuarantee",
+
+      "rows": 8,
+
+      "per_parent": null,
+
+      "columns": [
+
+        {
+
+          "name": "id",
+
+          "strategy": "key",
+
+          "faker": null,
+
+          "hint": null,
+
+          "values": null,
+
+          "weights": null,
+
+          "on_overflow": "error",
+
+          "source": "schema",
+
+          "unique": false,
+
+          "after": null,
+
+          "gap_days": null,
+
+          "null_rate": null,
+
+          "only_when": null,
+
+          "values_by": null,
+
+          "digits_only": false,
+
+          "date_order": "after_parent"
+
+        },
+
+        {
+
+          "name": "guaranteeCode",
+
+          "strategy": "local",
+
+          "faker": "ean8",
+
+          "hint": null,
+
+          "values": null,
+
+          "weights": null,
+
+          "on_overflow": "error",
+
+          "source": "config",
+
+          "unique": true,
+
+          "after": null,
+
+          "gap_days": null,
+
+          "null_rate": null,
+
+          "only_when": null,
+
+          "values_by": null,
+
+          "digits_only": false,
+
+          "date_order": "after_parent"
+
+        },
+
+        {
+
+          "name": "lease",
+
+          "strategy": "fk",
+
+          "faker": null,
+
+          "hint": null,
+
+          "values": null,
+
+          "weights": null,
+
+          "on_overflow": "error",
+
+          "source": "schema",
+
+          "unique": true,
+
+          "after": null,
+
+          "gap_days": null,
+
+          "null_rate": null,
+
+          "only_when": null,
+
+          "values_by": null,
+
+          "digits_only": false,
+
+          "date_order": "after_parent"
+
+        },
+
+        {
+
+          "name": "kind",
+
+          "strategy": "local",
+
+          "faker": null,
+
+          "hint": null,
+
+          "values": null,
+
+          "weights": null,
+
+          "on_overflow": "error",
+
+          "source": "schema",
+
+          "unique": false,
+
+          "after": null,
+
+          "gap_days": null,
+
+          "null_rate": null,
+
+          "only_when": null,
+
+          "values_by": null,
+
+          "digits_only": false,
+
+          "date_order": "after_parent"
+
+        },
+
+        {
+
+          "name": "amount",
+
+          "strategy": "local",
+
+          "faker": null,
+
+          "hint": null,
+
+          "values": null,
+
+          "weights": null,
+
+          "on_overflow": "error",
+
+          "source": "rule",
+
+          "unique": false,
+
+          "after": null,
+
+          "gap_days": null,
+
+          "null_rate": null,
+
+          "only_when": null,
+
+          "values_by": null,
+
+          "digits_only": false,
+
+          "date_order": "after_parent"
+
+        },
+
+        {
+
+          "name": "guarantorName",
+
+          "strategy": "llm_pool",
+
+          "faker": null,
+
+          "hint": null,
+
+          "values": null,
+
+          "weights": null,
+
+          "on_overflow": "error",
+
+          "source": "rule",
+
+          "unique": false,
+
+          "after": null,
+
+          "gap_days": null,
+
+          "null_rate": null,
+
+          "only_when": null,
+
+          "values_by": null,
+
+          "digits_only": false,
+
+          "date_order": "after_parent"
+
+        },
+
+        {
+
+          "name": "guarantorTaxId",
+
+          "strategy": "local",
+
+          "faker": null,
+
+          "hint": null,
+
+          "values": [
+
+            "12345678909",
+
+            "11222333000181"
+
+          ],
+
+          "weights": null,
+
+          "on_overflow": "error",
+
+          "source": "config",
+
+          "unique": false,
+
+          "after": null,
+
+          "gap_days": null,
+
+          "null_rate": null,
+
+          "only_when": null,
+
+          "values_by": null,
+
+          "digits_only": false,
+
+          "date_order": "after_parent"
+
+        },
+
+        {
+
+          "name": "policyNumber",
+
+          "strategy": "llm_pool",
+
+          "faker": null,
+
+          "hint": null,
+
+          "values": null,
+
+          "weights": null,
+
+          "on_overflow": "error",
+
+          "source": "rule",
+
+          "unique": false,
+
+          "after": null,
+
+          "gap_days": null,
+
+          "null_rate": null,
+
+          "only_when": null,
+
+          "values_by": null,
+
+          "digits_only": false,
+
+          "date_order": "after_parent"
+
+        },
+
+        {
+
+          "name": "validUntil",
+
+          "strategy": "local",
+
+          "faker": null,
+
+          "hint": null,
+
+          "values": null,
+
+          "weights": null,
+
+          "on_overflow": "error",
+
+          "source": "rule",
+
+          "unique": false,
+
+          "after": null,
+
+          "gap_days": null,
+
+          "null_rate": null,
+
+          "only_when": null,
+
+          "values_by": null,
+
+          "digits_only": false,
+
+          "date_order": "after_parent"
+
+        },
+
+        {
+
+          "name": "status",
+
+          "strategy": "local",
+
+          "faker": null,
+
+          "hint": null,
+
+          "values": null,
+
+          "weights": null,
+
+          "on_overflow": "error",
+
+          "source": "schema",
+
+          "unique": false,
+
+          "after": null,
+
+          "gap_days": null,
+
+          "null_rate": null,
+
+          "only_when": null,
+
+          "values_by": null,
+
+          "digits_only": false,
+
+          "date_order": "after_parent"
+
+        }
+
+      ],
+
+      "parent_filters": []
+
+    },
+
+    {
+
+      "name": "rentals__RentInvoice",
+
+      "rows": 16,
+
+      "per_parent": [
+
+        "rentals__Lease",
+
+        {
+
+          "min": 1,
+
+          "max": 3
+
+        }
+
+      ],
+
+      "columns": [
+
+        {
+
+          "name": "id",
+
+          "strategy": "key",
+
+          "faker": null,
+
+          "hint": null,
+
+          "values": null,
+
+          "weights": null,
+
+          "on_overflow": "error",
+
+          "source": "schema",
+
+          "unique": false,
+
+          "after": null,
+
+          "gap_days": null,
+
+          "null_rate": null,
+
+          "only_when": null,
+
+          "values_by": null,
+
+          "digits_only": false,
+
+          "date_order": "after_parent"
+
+        },
+
+        {
+
+          "name": "invoiceNumber",
+
+          "strategy": "local",
+
+          "faker": "ean8",
+
+          "hint": null,
+
+          "values": null,
+
+          "weights": null,
+
+          "on_overflow": "error",
+
+          "source": "config",
+
+          "unique": true,
+
+          "after": null,
+
+          "gap_days": null,
+
+          "null_rate": null,
+
+          "only_when": null,
+
+          "values_by": null,
+
+          "digits_only": false,
+
+          "date_order": "after_parent"
+
+        },
+
+        {
+
+          "name": "lease",
+
+          "strategy": "fk",
+
+          "faker": null,
+
+          "hint": null,
+
+          "values": null,
+
+          "weights": null,
+
+          "on_overflow": "error",
+
+          "source": "schema",
+
+          "unique": false,
+
+          "after": null,
+
+          "gap_days": null,
+
+          "null_rate": null,
+
+          "only_when": null,
+
+          "values_by": null,
+
+          "digits_only": false,
+
+          "date_order": "after_parent"
+
+        },
+
+        {
+
+          "name": "referenceMonth",
+
+          "strategy": "llm_pool",
+
+          "faker": null,
+
+          "hint": "Formato AAAA-MM",
+
+          "values": null,
+
+          "weights": null,
+
+          "on_overflow": "error",
+
+          "source": "rule",
+
+          "unique": false,
+
+          "after": null,
+
+          "gap_days": null,
+
+          "null_rate": null,
+
+          "only_when": null,
+
+          "values_by": null,
+
+          "digits_only": false,
+
+          "date_order": "after_parent"
+
+        },
+
+        {
+
+          "name": "tenantUserId",
+
+          "strategy": "llm_pool",
+
+          "faker": null,
+
+          "hint": null,
+
+          "values": null,
+
+          "weights": null,
+
+          "on_overflow": "error",
+
+          "source": "rule",
+
+          "unique": false,
+
+          "after": null,
+
+          "gap_days": null,
+
+          "null_rate": null,
+
+          "only_when": null,
+
+          "values_by": null,
+
+          "digits_only": false,
+
+          "date_order": "after_parent"
+
+        },
+
+        {
+
+          "name": "rentAmount",
+
+          "strategy": "local",
+
+          "faker": null,
+
+          "hint": null,
+
+          "values": null,
+
+          "weights": null,
+
+          "on_overflow": "error",
+
+          "source": "rule",
+
+          "unique": false,
+
+          "after": null,
+
+          "gap_days": null,
+
+          "null_rate": null,
+
+          "only_when": null,
+
+          "values_by": null,
+
+          "digits_only": false,
+
+          "date_order": "after_parent"
+
+        },
+
+        {
+
+          "name": "condoFee",
+
+          "strategy": "local",
+
+          "faker": null,
+
+          "hint": null,
+
+          "values": null,
+
+          "weights": null,
+
+          "on_overflow": "error",
+
+          "source": "rule",
+
+          "unique": false,
+
+          "after": null,
+
+          "gap_days": null,
+
+          "null_rate": null,
+
+          "only_when": null,
+
+          "values_by": null,
+
+          "digits_only": false,
+
+          "date_order": "after_parent"
+
+        },
+
+        {
+
+          "name": "propertyTax",
+
+          "strategy": "local",
+
+          "faker": null,
+
+          "hint": null,
+
+          "values": null,
+
+          "weights": null,
+
+          "on_overflow": "error",
+
+          "source": "rule",
+
+          "unique": false,
+
+          "after": null,
+
+          "gap_days": null,
+
+          "null_rate": null,
+
+          "only_when": null,
+
+          "values_by": null,
+
+          "digits_only": false,
+
+          "date_order": "after_parent"
+
+        },
+
+        {
+
+          "name": "otherCharges",
+
+          "strategy": "local",
+
+          "faker": null,
+
+          "hint": null,
+
+          "values": null,
+
+          "weights": null,
+
+          "on_overflow": "error",
+
+          "source": "rule",
+
+          "unique": false,
+
+          "after": null,
+
+          "gap_days": null,
+
+          "null_rate": null,
+
+          "only_when": null,
+
+          "values_by": null,
+
+          "digits_only": false,
+
+          "date_order": "after_parent"
+
+        },
+
+        {
+
+          "name": "discountAmount",
+
+          "strategy": "local",
+
+          "faker": null,
+
+          "hint": null,
+
+          "values": null,
+
+          "weights": null,
+
+          "on_overflow": "error",
+
+          "source": "rule",
+
+          "unique": false,
+
+          "after": null,
+
+          "gap_days": null,
+
+          "null_rate": 1.0,
+
+          "only_when": null,
+
+          "values_by": null,
+
+          "digits_only": false,
+
+          "date_order": "after_parent"
+
+        },
+
+        {
+
+          "name": "totalAmount",
+
+          "strategy": "local",
+
+          "faker": null,
+
+          "hint": null,
+
+          "values": null,
+
+          "weights": null,
+
+          "on_overflow": "error",
+
+          "source": "rule",
+
+          "unique": false,
+
+          "after": null,
+
+          "gap_days": null,
+
+          "null_rate": null,
+
+          "only_when": null,
+
+          "values_by": null,
+
+          "digits_only": false,
+
+          "date_order": "after_parent"
+
+        },
+
+        {
+
+          "name": "dueDate",
+
+          "strategy": "local",
+
+          "faker": null,
+
+          "hint": null,
+
+          "values": null,
+
+          "weights": null,
+
+          "on_overflow": "error",
+
+          "source": "rule",
+
+          "unique": false,
+
+          "after": null,
+
+          "gap_days": null,
+
+          "null_rate": null,
+
+          "only_when": null,
+
+          "values_by": null,
+
+          "digits_only": false,
+
+          "date_order": "after_parent"
+
+        },
+
+        {
+
+          "name": "paidOn",
+
+          "strategy": "local",
+
+          "faker": null,
+
+          "hint": null,
+
+          "values": null,
+
+          "weights": null,
+
+          "on_overflow": "error",
+
+          "source": "rule",
+
+          "unique": false,
+
+          "after": null,
+
+          "gap_days": null,
+
+          "null_rate": null,
+
+          "only_when": null,
+
+          "values_by": null,
+
+          "digits_only": false,
+
+          "date_order": "after_parent"
+
+        },
+
+        {
+
+          "name": "boletoRef",
+
+          "strategy": "llm_pool",
+
+          "faker": null,
+
+          "hint": null,
+
+          "values": null,
+
+          "weights": null,
+
+          "on_overflow": "error",
+
+          "source": "rule",
+
+          "unique": false,
+
+          "after": null,
+
+          "gap_days": null,
+
+          "null_rate": null,
+
+          "only_when": null,
+
+          "values_by": null,
+
+          "digits_only": false,
+
+          "date_order": "after_parent"
+
+        },
+
+        {
+
+          "name": "receivable",
+
+          "strategy": "fk",
+
+          "faker": null,
+
+          "hint": null,
+
+          "values": null,
+
+          "weights": null,
+
+          "on_overflow": "error",
+
+          "source": "schema",
+
+          "unique": false,
+
+          "after": null,
+
+          "gap_days": null,
+
+          "null_rate": 1.0,
+
+          "only_when": null,
+
+          "values_by": null,
+
+          "digits_only": false,
+
+          "date_order": "after_parent"
+
+        },
+
+        {
+
+          "name": "status",
+
+          "strategy": "local",
+
+          "faker": null,
+
+          "hint": null,
+
+          "values": null,
+
+          "weights": null,
+
+          "on_overflow": "error",
+
+          "source": "schema",
+
+          "unique": false,
+
+          "after": null,
+
+          "gap_days": null,
+
+          "null_rate": null,
+
+          "only_when": null,
+
+          "values_by": null,
+
+          "digits_only": false,
+
+          "date_order": "after_parent"
+
+        }
+
+      ],
+
+      "parent_filters": []
+
+    }
+
+  ],
+
+  "coherence_rules": [
+
+    "As faturas mensais de aluguel devem respeitar o valor do aluguel definido no contrato.",
+
+    "As datas de inicio e fim dos contratos devem ser logicamente coerentes com o periodo de 2024.",
+
+    "Cada contrato possui obrigatoriamente uma unica garantia associada."
+
+  ],
+
+  "estimate": {
+
+    "llm_calls": 36,
+
+    "tokens": 15400,
+
+    "minutes": 0.0,
+
+    "per_table": {
+
+      "contacts__Organization": 2,
+
+      "documents__Document": 1,
+
+      "documents__DocumentVersion": 2,
+
+      "e-signature__SignatureRequest": 3,
+
+      "properties__Property": 2,
+
+      "properties__PropertyUnit": 1,
+
+      "receivables__Receivable": 1,
+
+      "rentals__Lease": 4,
+
+      "rentals__LeaseGuarantee": 8,
+
+      "rentals__RentInvoice": 12
+
+    }
+
+  },
+
+  "warnings": []
+
+}

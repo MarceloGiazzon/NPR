@@ -1,0 +1,845 @@
+{
+  "$schema": "../../schemas/pack.schema.json",
+  "dslVersion": "3.0.0",
+  "pack": "shipping",
+  "version": "1.0.1",
+  "namespace": "com.npdev.shipping",
+  "description": "NPDev shipping pack: carriers (satellites of contacts::Organization), shipments with dispatch and delivery lifecycle, cargo manifests and manifest lines. Line weight is derived from package count times unit weight and manifest totals are derived by query, never typed in. Once a manifest reaches COMPLETED or CANCELLED, its lines are locked against edits via parentField(). 'shippingManager' maintains carriers, shipments and manifests; 'dispatcher' manages shipments, manifests and lines; 'carrierAgent' reads shipping records and updates shipment status. Bind logical roles via provides.roleBindings { \"shippingManager\": ..., \"dispatcher\": ..., \"carrierAgent\": ... } and grant concept permissions in the importing app's roles[]. Depends on inventory@^3.0 and contacts@^2.0.",
+  "category": "other",
+  "author": "NPDev",
+  "packs": [
+    {
+      "pack": "inventory",
+      "version": "^3.0"
+    },
+    {
+      "pack": "contacts",
+      "version": "^2.0"
+    }
+  ],
+  "metadata": {
+    "summary": "Manages outbound shipping. A shipment moves from draft to ready, dispatched, in transit and delivered (or returned/cancelled) using a registered carrier, and shipments are grouped onto cargo manifests with line weights calculated automatically. Manifest totals and shipment counts by status are always derived by queries.",
+    "reviewNotes": [
+      "Carrier is a satellite of contacts::Organization; references to Carrier display its code rather than the organization name (known displayField limit). Say whether code is enough on shipment lists.",
+      "Dispatching a shipment does not automatically deduct stock from inventory::Warehouse. Say whether stock movements should be coupled to ShipmentDispatched.",
+      "A carrierAgent currently sees all shipments and manifests, not only those belonging to their own carrier organization. Say whether per-carrier tenant or login scoping is needed.",
+      "Assumes inventory major version ^3.0 and Warehouse.name as displayField; verify during composition.",
+      "Freight pricing, label generation and external carrier tracking webhooks are not modelled."
+    ]
+  },
+  "concepts": [
+    {
+      "name": "Carrier",
+      "satelliteOf": "contacts::Organization",
+      "truthLevel": "T2",
+      "ui": {
+        "label": "Carrier"
+      },
+      "fields": [
+        {
+          "name": "organizationId",
+          "type": "reference",
+          "required": true,
+          "unique": true,
+          "ui": {
+            "label": "Organization"
+          },
+          "reference": {
+            "target": "contacts::Organization",
+            "displayField": "name",
+            "onDelete": "restrict"
+          }
+        },
+        {
+          "name": "code",
+          "type": "string",
+          "required": true,
+          "unique": true,
+          "maxLength": 30,
+          "ui": {
+            "label": "Carrier code"
+          }
+        },
+        {
+          "name": "serviceType",
+          "type": "enum",
+          "required": true,
+          "default": "ROAD",
+          "enumValues": [
+            "ROAD",
+            "EXPRESS",
+            "AIR",
+            "LOCAL_COURIER"
+          ],
+          "ui": {
+            "label": "Service type"
+          }
+        },
+        {
+          "name": "trackingUrlTemplate",
+          "type": "string",
+          "required": false,
+          "maxLength": 400,
+          "ui": {
+            "label": "Tracking URL template"
+          }
+        },
+        {
+          "name": "active",
+          "type": "boolean",
+          "required": true,
+          "default": true,
+          "ui": {
+            "label": "Active"
+          }
+        }
+      ],
+      "indexes": [
+        {
+          "name": "idx_shipping_carrier_active",
+          "fields": [
+            "active"
+          ]
+        }
+      ],
+      "access": {
+        "read": "$user.roles.contains('ADMIN') || $user.roles.contains(role('shippingManager')) || $user.roles.contains(role('dispatcher')) || $user.roles.contains(role('carrierAgent'))",
+        "write": "$user.roles.contains('ADMIN') || $user.roles.contains(role('shippingManager'))"
+      }
+    },
+    {
+      "name": "Shipment",
+      "truthLevel": "T2",
+      "ui": {
+        "label": "Shipment"
+      },
+      "fields": [
+        {
+          "name": "shipmentNumber",
+          "type": "string",
+          "required": true,
+          "unique": true,
+          "maxLength": 40,
+          "ui": {
+            "label": "Shipment number"
+          }
+        },
+        {
+          "name": "trackingCode",
+          "type": "string",
+          "required": false,
+          "unique": true,
+          "maxLength": 60,
+          "ui": {
+            "label": "Tracking code"
+          }
+        },
+        {
+          "name": "carrierId",
+          "type": "reference",
+          "required": false,
+          "ui": {
+            "label": "Carrier"
+          },
+          "reference": {
+            "target": "Carrier",
+            "displayField": "code",
+            "onDelete": "restrict"
+          }
+        },
+        {
+          "name": "originWarehouseId",
+          "type": "reference",
+          "required": false,
+          "ui": {
+            "label": "Origin warehouse"
+          },
+          "reference": {
+            "target": "inventory::Warehouse",
+            "displayField": "name",
+            "onDelete": "restrict"
+          }
+        },
+        {
+          "name": "recipientOrgId",
+          "type": "reference",
+          "required": true,
+          "ui": {
+            "label": "Recipient organization"
+          },
+          "reference": {
+            "target": "contacts::Organization",
+            "displayField": "name",
+            "onDelete": "restrict"
+          }
+        },
+        {
+          "name": "destinationAddressId",
+          "type": "reference",
+          "required": false,
+          "ui": {
+            "label": "Destination address"
+          },
+          "reference": {
+            "target": "contacts::Address",
+            "displayField": "line1",
+            "onDelete": "restrict"
+          }
+        },
+        {
+          "name": "dispatcherId",
+          "type": "string",
+          "required": false,
+          "maxLength": 254,
+          "defaultExpression": "$user.id",
+          "ui": {
+            "label": "Dispatcher login"
+          }
+        },
+        {
+          "name": "packageCount",
+          "type": "integer",
+          "required": true,
+          "default": 1,
+          "min": 1,
+          "ui": {
+            "label": "Packages"
+          }
+        },
+        {
+          "name": "totalWeightKg",
+          "type": "decimal",
+          "required": true,
+          "default": 0,
+          "precision": 12,
+          "scale": 3,
+          "min": 0,
+          "ui": {
+            "label": "Total weight (kg)"
+          }
+        },
+        {
+          "name": "declaredValue",
+          "type": "decimal",
+          "required": true,
+          "default": 0,
+          "precision": 14,
+          "scale": 2,
+          "min": 0,
+          "ui": {
+            "label": "Declared value"
+          }
+        },
+        {
+          "name": "status",
+          "type": "enum",
+          "required": true,
+          "default": "DRAFT",
+          "enumValues": [
+            "DRAFT",
+            "READY",
+            "DISPATCHED",
+            "IN_TRANSIT",
+            "DELIVERED",
+            "RETURNED",
+            "CANCELLED"
+          ],
+          "ui": {
+            "label": "Status"
+          }
+        },
+        {
+          "name": "dispatchedAt",
+          "type": "datetime",
+          "required": false,
+          "ui": {
+            "label": "Dispatched at"
+          }
+        },
+        {
+          "name": "deliveredAt",
+          "type": "datetime",
+          "required": false,
+          "ui": {
+            "label": "Delivered at"
+          }
+        },
+        {
+          "name": "notes",
+          "type": "string",
+          "required": false,
+          "maxLength": 1000,
+          "ui": {
+            "label": "Notes"
+          }
+        }
+      ],
+      "invariants": [
+        {
+          "name": "PackageCountPositive",
+          "type": "expression",
+          "expr": "packageCount >= 1"
+        },
+        {
+          "name": "WeightNotNegative",
+          "type": "expression",
+          "expr": "totalWeightKg >= 0"
+        },
+        {
+          "name": "DeclaredValueNotNegative",
+          "type": "expression",
+          "expr": "declaredValue >= 0"
+        },
+        {
+          "name": "CarrierRequiredOnceDispatched",
+          "type": "expression",
+          "expr": "status == 'DRAFT' || status == 'READY' || status == 'CANCELLED' || carrierId != null"
+        }
+      ],
+      "lifecycle": {
+        "statusField": "status",
+        "states": [
+          {
+            "value": "DRAFT",
+            "label": "Draft",
+            "initial": true
+          },
+          {
+            "value": "READY",
+            "label": "Ready for pickup"
+          },
+          {
+            "value": "DISPATCHED",
+            "label": "Dispatched"
+          },
+          {
+            "value": "IN_TRANSIT",
+            "label": "In transit"
+          },
+          {
+            "value": "DELIVERED",
+            "label": "Delivered",
+            "terminal": true
+          },
+          {
+            "value": "RETURNED",
+            "label": "Returned",
+            "terminal": true
+          },
+          {
+            "value": "CANCELLED",
+            "label": "Cancelled",
+            "terminal": true
+          }
+        ],
+        "transitions": [
+          {
+            "from": "DRAFT",
+            "to": "READY",
+            "event": "ShipmentPrepared",
+            "actionLabel": "Mark ready"
+          },
+          {
+            "from": "DRAFT",
+            "to": "CANCELLED",
+            "event": "ShipmentCancelled",
+            "actionLabel": "Cancel"
+          },
+          {
+            "from": "READY",
+            "to": "DISPATCHED",
+            "event": "ShipmentDispatched",
+            "actionLabel": "Dispatch"
+          },
+          {
+            "from": "READY",
+            "to": "CANCELLED",
+            "event": "ShipmentCancelled",
+            "actionLabel": "Cancel"
+          },
+          {
+            "from": "DISPATCHED",
+            "to": "IN_TRANSIT",
+            "event": "ShipmentInTransit",
+            "actionLabel": "Mark in transit"
+          },
+          {
+            "from": "DISPATCHED",
+            "to": "DELIVERED",
+            "event": "ShipmentDelivered",
+            "actionLabel": "Mark delivered"
+          },
+          {
+            "from": "IN_TRANSIT",
+            "to": "DELIVERED",
+            "event": "ShipmentDelivered",
+            "actionLabel": "Mark delivered"
+          },
+          {
+            "from": "IN_TRANSIT",
+            "to": "RETURNED",
+            "event": "ShipmentReturned",
+            "actionLabel": "Mark returned"
+          }
+        ]
+      },
+      "indexes": [
+        {
+          "name": "idx_shipping_shipment_status",
+          "fields": [
+            "status"
+          ]
+        },
+        {
+          "name": "idx_shipping_shipment_carrier",
+          "fields": [
+            "carrierId",
+            "status"
+          ]
+        }
+      ],
+      "access": {
+        "read": "$user.roles.contains('ADMIN') || $user.roles.contains(role('shippingManager')) || $user.roles.contains(role('dispatcher')) || $user.roles.contains(role('carrierAgent'))",
+        "write": "$user.roles.contains('ADMIN') || $user.roles.contains(role('shippingManager')) || $user.roles.contains(role('dispatcher')) || $user.roles.contains(role('carrierAgent'))"
+      }
+    },
+    {
+      "name": "Manifest",
+      "truthLevel": "T2",
+      "ui": {
+        "label": "Cargo manifest"
+      },
+      "fields": [
+        {
+          "name": "manifestNumber",
+          "type": "string",
+          "required": true,
+          "unique": true,
+          "maxLength": 40,
+          "ui": {
+            "label": "Manifest number"
+          }
+        },
+        {
+          "name": "carrierId",
+          "type": "reference",
+          "required": true,
+          "ui": {
+            "label": "Carrier"
+          },
+          "reference": {
+            "target": "Carrier",
+            "displayField": "code",
+            "onDelete": "restrict"
+          }
+        },
+        {
+          "name": "originWarehouseId",
+          "type": "reference",
+          "required": false,
+          "ui": {
+            "label": "Origin warehouse"
+          },
+          "reference": {
+            "target": "inventory::Warehouse",
+            "displayField": "name",
+            "onDelete": "restrict"
+          }
+        },
+        {
+          "name": "scheduledDepartureAt",
+          "type": "datetime",
+          "required": false,
+          "ui": {
+            "label": "Scheduled departure"
+          }
+        },
+        {
+          "name": "status",
+          "type": "enum",
+          "required": true,
+          "default": "OPEN",
+          "enumValues": [
+            "OPEN",
+            "DISPATCHED",
+            "COMPLETED",
+            "CANCELLED"
+          ],
+          "ui": {
+            "label": "Status"
+          }
+        },
+        {
+          "name": "notes",
+          "type": "string",
+          "required": false,
+          "maxLength": 1000,
+          "ui": {
+            "label": "Notes"
+          }
+        }
+      ],
+      "lifecycle": {
+        "statusField": "status",
+        "states": [
+          {
+            "value": "OPEN",
+            "label": "Open",
+            "initial": true
+          },
+          {
+            "value": "DISPATCHED",
+            "label": "Dispatched"
+          },
+          {
+            "value": "COMPLETED",
+            "label": "Completed",
+            "terminal": true
+          },
+          {
+            "value": "CANCELLED",
+            "label": "Cancelled",
+            "terminal": true
+          }
+        ],
+        "transitions": [
+          {
+            "from": "OPEN",
+            "to": "DISPATCHED",
+            "event": "ManifestDispatched",
+            "actionLabel": "Dispatch manifest"
+          },
+          {
+            "from": "OPEN",
+            "to": "CANCELLED",
+            "event": "ManifestCancelled",
+            "actionLabel": "Cancel manifest"
+          },
+          {
+            "from": "DISPATCHED",
+            "to": "COMPLETED",
+            "event": "ManifestCompleted",
+            "actionLabel": "Complete manifest"
+          }
+        ]
+      },
+      "indexes": [
+        {
+          "name": "idx_shipping_manifest_carrier",
+          "fields": [
+            "carrierId",
+            "status"
+          ]
+        }
+      ],
+      "access": {
+        "read": "$user.roles.contains('ADMIN') || $user.roles.contains(role('shippingManager')) || $user.roles.contains(role('dispatcher')) || $user.roles.contains(role('carrierAgent'))",
+        "write": "$user.roles.contains('ADMIN') || $user.roles.contains(role('shippingManager')) || $user.roles.contains(role('dispatcher'))"
+      }
+    },
+    {
+      "name": "ManifestLine",
+      "truthLevel": "T2",
+      "ui": {
+        "label": "Manifest line"
+      },
+      "fields": [
+        {
+          "name": "manifestId",
+          "type": "reference",
+          "required": true,
+          "ui": {
+            "label": "Manifest"
+          },
+          "reference": {
+            "target": "Manifest",
+            "displayField": "manifestNumber",
+            "onDelete": "cascade"
+          }
+        },
+        {
+          "name": "shipmentId",
+          "type": "reference",
+          "required": true,
+          "ui": {
+            "label": "Shipment"
+          },
+          "reference": {
+            "target": "Shipment",
+            "displayField": "shipmentNumber",
+            "onDelete": "restrict"
+          }
+        },
+        {
+          "name": "packageCount",
+          "type": "integer",
+          "required": true,
+          "default": 1,
+          "min": 1,
+          "ui": {
+            "label": "Packages"
+          }
+        },
+        {
+          "name": "unitWeightKg",
+          "type": "decimal",
+          "required": true,
+          "default": 0,
+          "precision": 10,
+          "scale": 3,
+          "min": 0,
+          "ui": {
+            "label": "Unit weight (kg)"
+          }
+        },
+        {
+          "name": "lineWeightKg",
+          "type": "decimal",
+          "required": false,
+          "precision": 12,
+          "scale": 3,
+          "derivedExpression": "packageCount * unitWeightKg",
+          "ui": {
+            "label": "Line weight (kg)"
+          }
+        }
+      ],
+      "invariants": [
+        {
+          "name": "LinePackageCountPositive",
+          "type": "expression",
+          "expr": "packageCount >= 1"
+        },
+        {
+          "name": "UnitWeightNotNegative",
+          "type": "expression",
+          "expr": "unitWeightKg >= 0"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "idx_shipping_manifestline_manifest",
+          "fields": [
+            "manifestId"
+          ]
+        },
+        {
+          "name": "idx_shipping_manifestline_shipment",
+          "fields": [
+            "shipmentId"
+          ]
+        }
+      ],
+      "access": {
+        "read": "$user.roles.contains('ADMIN') || $user.roles.contains(role('shippingManager')) || $user.roles.contains(role('dispatcher')) || $user.roles.contains(role('carrierAgent'))",
+        "write": "$user.roles.contains('ADMIN') && parentField('manifestId', 'status') != 'COMPLETED' && parentField('manifestId', 'status') != 'CANCELLED' || $user.roles.contains(role('shippingManager')) && parentField('manifestId', 'status') != 'COMPLETED' && parentField('manifestId', 'status') != 'CANCELLED' || $user.roles.contains(role('dispatcher')) && parentField('manifestId', 'status') != 'COMPLETED' && parentField('manifestId', 'status') != 'CANCELLED'"
+      }
+    }
+  ],
+  "events": [
+    {
+      "name": "ShipmentPrepared",
+      "payload": [
+        "shipmentNumber"
+      ]
+    },
+    {
+      "name": "ShipmentDispatched",
+      "payload": [
+        "shipmentNumber",
+        "carrierId"
+      ]
+    },
+    {
+      "name": "ShipmentInTransit",
+      "payload": [
+        "shipmentNumber",
+        "carrierId"
+      ]
+    },
+    {
+      "name": "ShipmentDelivered",
+      "payload": [
+        "shipmentNumber"
+      ]
+    },
+    {
+      "name": "ShipmentReturned",
+      "payload": [
+        "shipmentNumber"
+      ]
+    },
+    {
+      "name": "ShipmentCancelled",
+      "payload": [
+        "shipmentNumber"
+      ]
+    },
+    {
+      "name": "ManifestDispatched",
+      "payload": [
+        "manifestNumber",
+        "carrierId"
+      ]
+    },
+    {
+      "name": "ManifestCompleted",
+      "payload": [
+        "manifestNumber"
+      ]
+    },
+    {
+      "name": "ManifestCancelled",
+      "payload": [
+        "manifestNumber"
+      ]
+    }
+  ],
+  "queries": [
+    {
+      "name": "ActiveCarriers",
+      "concept": "Carrier",
+      "where": "active == true",
+      "orderBy": [
+        "code"
+      ]
+    },
+    {
+      "name": "OpenShipments",
+      "concept": "Shipment",
+      "where": "status == 'DRAFT' || status == 'READY'",
+      "orderBy": [
+        "shipmentNumber"
+      ]
+    },
+    {
+      "name": "ShipmentsByStatus",
+      "concept": "Shipment",
+      "groupBy": [
+        "status"
+      ],
+      "aggregates": [
+        {
+          "name": "shipments",
+          "fn": "count"
+        },
+        {
+          "name": "totalWeight",
+          "fn": "sum",
+          "field": "totalWeightKg"
+        }
+      ]
+    },
+    {
+      "name": "ManifestWeights",
+      "concept": "ManifestLine",
+      "groupBy": [
+        "manifestId"
+      ],
+      "aggregates": [
+        {
+          "name": "totalWeightKg",
+          "fn": "sum",
+          "field": "lineWeightKg"
+        },
+        {
+          "name": "totalPackages",
+          "fn": "sum",
+          "field": "packageCount"
+        },
+        {
+          "name": "lines",
+          "fn": "count"
+        }
+      ]
+    }
+  ],
+  "screens": [
+    {
+      "name": "Carriers",
+      "kind": "list",
+      "concept": "Carrier",
+      "admin": {
+        "route": "/shipping-carriers",
+        "surfaces": [
+          "selection",
+          "detail",
+          "transaction"
+        ],
+        "selection": {
+          "columns": [
+            "code",
+            "organizationId",
+            "serviceType",
+            "active"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Shipments",
+      "kind": "list",
+      "concept": "Shipment",
+      "admin": {
+        "route": "/shipments",
+        "surfaces": [
+          "selection",
+          "detail",
+          "transaction"
+        ],
+        "selection": {
+          "columns": [
+            "shipmentNumber",
+            "carrierId",
+            "recipientOrgId",
+            "packageCount",
+            "status"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Manifests",
+      "kind": "list",
+      "concept": "Manifest",
+      "admin": {
+        "route": "/shipping-manifests",
+        "surfaces": [
+          "selection",
+          "detail",
+          "transaction"
+        ],
+        "selection": {
+          "columns": [
+            "manifestNumber",
+            "carrierId",
+            "scheduledDepartureAt",
+            "status"
+          ]
+        }
+      }
+    },
+    {
+      "name": "ManifestLines",
+      "kind": "list",
+      "concept": "ManifestLine",
+      "admin": {
+        "route": "/shipping-manifest-lines",
+        "surfaces": [
+          "selection",
+          "detail",
+          "transaction"
+        ],
+        "selection": {
+          "columns": [
+            "manifestId",
+            "shipmentId",
+            "packageCount",
+            "unitWeightKg",
+            "lineWeightKg"
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "rows": 61,
+  "tables": {
+    "accounting-br__JournalEntry": 12,
+    "accounting-br__LedgerAccount": 12,
+    "accounting-br__JournalLine": 37
+  },
+  "byIdentity": {
+    "manager": 23,
+    "clerk2": 21,
+    "clerk1": 17
+  },
+  "requests": 69,
+  "refusals": 0,
+  "countsChecked": {
+    "/api/concepts/accounting_br_journal_entries": {
+      "table": "accounting-br__JournalEntry",
+      "before": 4,
+      "after": 16,
+      "created": 12
+    },
+    "/api/concepts/accounting_br_journal_lines": {
+      "table": "accounting-br__JournalLine",
+      "before": 6,
+      "after": 43,
+      "created": 37
+    },
+    "/api/concepts/accounting_br_ledger_accounts": {
+      "table": "accounting-br__LedgerAccount",
+      "before": 4,
+      "after": 16,
+      "created": 12
+    }
+  },
+  "countsUnchecked": [],
+  "countsConfirmed": 3,
+  "notes": [],
+  "problems": [],
+  "line": "61 row(s) in 3 table(s) by 3 identities, 0 refusals",
+  "seconds": 6.3
+}

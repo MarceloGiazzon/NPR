@@ -1,0 +1,53 @@
+# Demo data for person 1.0.2: DRAFT made by npdev_pack_demo_draft from the pack, its probes and the app's api-docs.
+# The author runs Mockuper once with the AI, adjusts what reads badly (hints, seed), and exports the answers to demo/cache.
+schema_version: 2
+schema: {openapi: api-docs.json}   # the workshop passes the app's saved /v3/api-docs with --openapi
+
+demand: "Demo data for the person pack: keeps one canonical record per person and lets the same person hold multiple sector profiles (such as driver, courier, customer or employee) without duplicating personal details. Persons can be active, inactive or blocked, and self-service users see only their own records. A small, believable set of records that shows each concept in use, some records at each stage of their life."
+seed: 7
+locale: en_US
+period: "2026-01-01/2026-11-15"
+cache_dir: cache
+
+openapi:
+  ref_extensions: [x-npdev-ref]
+  lifecycle_extensions: [x-npdev-lifecycle]
+  ref_description_patterns: ['^id of (\S+)$']
+
+tables:
+  person__Person:
+    rows: 8
+    unique: ["taxId"]
+    columns:
+      userId: {strategy: local, null_rate: 1}   # stamped by the server with the caller (never sent)
+      taxId: {strategy: local, faker: ean8}   # unique or very long text: made locally, never by the AI
+  person__PersonProfile:
+    per_parent: {person__Person: {min: 1, max: 3}}
+    unique: ["profileCode"]
+    columns:
+      ownerUserId: {strategy: local, null_rate: 1}   # stamped by the server with the caller (never sent)
+      profileCode: {strategy: local, faker: ean8}   # unique or very long text: made locally, never by the AI
+      notes: {strategy: local, faker: sentence}   # unique or very long text: made locally, never by the AI
+
+output:
+  api:
+    base_url_env: TARGET_API_URL
+    rps: 20
+    identities:
+      selfperson: {type: header, header_name: X-Api-Key, value_env: DEMO_SELFPERSON_KEY, roles: [SELFPERSON]}
+      selfperson2: {type: header, header_name: X-Api-Key, value_env: DEMO_SELFPERSON_2_KEY, roles: [SELFPERSON]}
+    tables:
+      person__Person:
+        path: /api/concepts/person_persons
+        as: {selfperson: 4, selfperson2: 4}
+        # `body` sends only the business fields, on the create AND on the lifecycle update: `omit` would re-send the
+        # server-owned values as the create answered them (stale rollups), which the app's invariants may refuse (REG-371).
+        body:
+          fullName: "{fullName}"
+          preferredName: "{preferredName}"
+          taxId: "{taxId}"
+          email: "{email}"
+          phone: "{phone}"
+          birthDate: "{birthDate}"
+          status: "{status}"
+      person__PersonProfile: {path: /api/concepts/person_person_profiles, as_parent: person__Person, omit: ["ownerUserId"]}

@@ -1,0 +1,1054 @@
+{
+  "$schema": "../../schemas/pack.schema.json",
+  "dslVersion": "3.0.0",
+  "pack": "marketplace",
+  "version": "1.0.0",
+  "namespace": "com.npdev.marketplace",
+  "description": "NPDev marketplace pack: an online store that sells for several shopkeepers. It records who the sellers are (one organization each), which store listings of the ecommerce pack belong to which seller, the per-seller part of each online order with the commission and the net owed to the seller derived from a percent copied at the sale, and the payouts that total what a seller is owed and are marked paid by a person. The shopManager (the store and marketplace operator, a token the ecommerce pack already uses) keeps everything; a marketplaceSeller reads and works only their own seller record, listings and orders, accepts and ships their orders, and reads their payouts once approved. A shopper is never given any of it. Commission, net, order count and payout totals are derived, never typed in. A paid payout and a delivered order are locked for everyone but ADMIN. The pack records only: it never moves, holds or splits money, verifies no seller identity or bank data, settles no refund, chargeback or return, decides no fiscal document issuer, publishes no listing and checks no stock.",
+  "category": "other",
+  "author": "NPDev",
+  "metadata": {
+    "summary": "Sellers, their store listings, the per-seller part of each online order with derived commission and net, and payouts totalled and paid by a person (records only).",
+    "reviewNotes": [
+      "Records only: the pack never moves, holds or splits money (a licensed payment institution with split support is needed and no such capability exists), verifies no seller identity or bank data, settles no refund, chargeback or return, decides who issues which fiscal document, publishes no listing and checks no stock.",
+      "Roles: shopManager is reused from ecommerce (the marketplace operator is the store operator), marketplaceSeller is new; shopper (ecommerce) is deliberately given nothing here. The app binds marketplaceSeller to each seller's login and the operator's role; the roadmap dependency on providers is replaced by ecommerce and contacts.",
+      "Seller scoping is by login match: sellerUserId is typed by the operator on the seller, the seller order and the payout (a typed copy where a read rule needs it), so a wrong login shows a record to the wrong seller. SellerListing carries a typed copy of the seller's login too, because a read rule cannot use parentField (the validator refuses it).",
+      "Seller extends a contacts Organization through a required unique reference (the extension-row pattern); a second seller on the same organization is refused. A listing can belong to one seller only (required unique reference).",
+      "Commission percent is copied onto each seller order by the operator's app at the sale and the commission and net are derived from it; the seller can set the tracking code and accept and ship the order but cannot change any amount, and cannot mark it delivered.",
+      "Cross-row gaps a rule cannot see: an order can be put in a payout of another seller or before it is delivered, and a paid payout's orders can still be re-linked by the operator. The payout totals are rollups over the orders linked to it.",
+      "ADMIN passes every lock (resumed flows act as a trusted principal): keep ADMIN for a technical account. Soft delete ignores onDelete restrict and the operator's row rule cannot refuse a delete: grant DELETE on all four concepts to nobody but ADMIN.",
+      "Importing marketplace also imports ecommerce (with products, sales, payments, pix-key, pix-charge, shipping, inventory) and contacts: the app binds the roles of those packs too. The seller reads the online order number only as a label of their seller order."
+    ]
+  },
+  "packs": [
+    {
+      "pack": "ecommerce",
+      "version": "^1.0"
+    },
+    {
+      "pack": "contacts",
+      "version": "^2.0"
+    }
+  ],
+  "concepts": [
+    {
+      "name": "Seller",
+      "truthLevel": "T2",
+      "ui": {
+        "label": "Seller"
+      },
+      "fields": [
+        {
+          "name": "organization",
+          "type": "reference",
+          "required": true,
+          "unique": true,
+          "reference": {
+            "target": "contacts::Organization",
+            "displayField": "name",
+            "onDelete": "restrict"
+          },
+          "ui": {
+            "label": "Organization"
+          }
+        },
+        {
+          "name": "code",
+          "type": "string",
+          "required": true,
+          "unique": true,
+          "maxLength": 30,
+          "ui": {
+            "label": "Seller code"
+          }
+        },
+        {
+          "name": "storeName",
+          "type": "string",
+          "required": true,
+          "maxLength": 120,
+          "ui": {
+            "label": "Store name"
+          }
+        },
+        {
+          "name": "commissionPercent",
+          "type": "decimal",
+          "required": true,
+          "precision": 16,
+          "scale": 2,
+          "min": 0,
+          "max": 100,
+          "ui": {
+            "label": "Commission (percent)"
+          }
+        },
+        {
+          "name": "payoutPixKey",
+          "type": "string",
+          "maxLength": 80,
+          "ui": {
+            "label": "Payout Pix key (typed)"
+          }
+        },
+        {
+          "name": "sellerUserId",
+          "type": "string",
+          "required": true,
+          "maxLength": 255,
+          "ui": {
+            "label": "Seller login"
+          }
+        },
+        {
+          "name": "approvedOn",
+          "type": "date",
+          "ui": {
+            "label": "Approved on"
+          }
+        },
+        {
+          "name": "status",
+          "type": "enum",
+          "required": true,
+          "enumValues": [
+            "PENDING",
+            "ACTIVE",
+            "SUSPENDED",
+            "CLOSED"
+          ],
+          "default": "PENDING",
+          "ui": {
+            "label": "Status"
+          }
+        }
+      ],
+      "invariants": [
+        {
+          "name": "ActiveHasApprovalDate",
+          "expr": "status != 'ACTIVE' || approvedOn != null"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "idx_marketplace_seller_organization",
+          "fields": [
+            "organization"
+          ]
+        },
+        {
+          "name": "idx_marketplace_seller_status",
+          "fields": [
+            "status"
+          ]
+        }
+      ],
+      "access": {
+        "read": "$user.roles.contains('ADMIN') || $user.roles.contains(role('shopManager')) || $user.roles.contains(role('marketplaceSeller')) && sellerUserId == $user.id",
+        "write": "$user.roles.contains('ADMIN') || $user.roles.contains(role('shopManager'))"
+      },
+      "lifecycle": {
+        "statusField": "status",
+        "states": [
+          {
+            "value": "PENDING",
+            "label": "Pending",
+            "initial": true
+          },
+          {
+            "value": "ACTIVE",
+            "label": "Active"
+          },
+          {
+            "value": "SUSPENDED",
+            "label": "Suspended"
+          },
+          {
+            "value": "CLOSED",
+            "label": "Closed",
+            "terminal": true
+          }
+        ],
+        "transitions": [
+          {
+            "from": "PENDING",
+            "to": "ACTIVE",
+            "event": "SellerActivated",
+            "actionLabel": "Activate the seller",
+            "guard": "$user.roles.contains('ADMIN') || $user.roles.contains(role('shopManager'))"
+          },
+          {
+            "from": "ACTIVE",
+            "to": "SUSPENDED",
+            "event": "SellerSuspended",
+            "actionLabel": "Suspend the seller",
+            "guard": "$user.roles.contains('ADMIN') || $user.roles.contains(role('shopManager'))"
+          },
+          {
+            "from": "SUSPENDED",
+            "to": "ACTIVE",
+            "event": "SellerActivated",
+            "actionLabel": "Reactivate the seller",
+            "guard": "$user.roles.contains('ADMIN') || $user.roles.contains(role('shopManager'))"
+          },
+          {
+            "from": "PENDING",
+            "to": "CLOSED",
+            "event": "SellerClosed",
+            "actionLabel": "Close the seller",
+            "guard": "$user.roles.contains('ADMIN') || $user.roles.contains(role('shopManager'))"
+          },
+          {
+            "from": "ACTIVE",
+            "to": "CLOSED",
+            "event": "SellerClosed",
+            "actionLabel": "Close the seller",
+            "guard": "$user.roles.contains('ADMIN') || $user.roles.contains(role('shopManager'))"
+          },
+          {
+            "from": "SUSPENDED",
+            "to": "CLOSED",
+            "event": "SellerClosed",
+            "actionLabel": "Close the seller",
+            "guard": "$user.roles.contains('ADMIN') || $user.roles.contains(role('shopManager'))"
+          }
+        ]
+      }
+    },
+    {
+      "name": "SellerListing",
+      "truthLevel": "T2",
+      "ui": {
+        "label": "Seller listing"
+      },
+      "fields": [
+        {
+          "name": "listing",
+          "type": "reference",
+          "required": true,
+          "unique": true,
+          "reference": {
+            "target": "ecommerce::StoreListing",
+            "displayField": "title",
+            "onDelete": "restrict"
+          },
+          "ui": {
+            "label": "Store listing"
+          }
+        },
+        {
+          "name": "seller",
+          "type": "reference",
+          "required": true,
+          "reference": {
+            "target": "marketplace::Seller",
+            "displayField": "storeName",
+            "onDelete": "restrict"
+          },
+          "ui": {
+            "label": "Seller"
+          }
+        },
+        {
+          "name": "sellerSku",
+          "type": "string",
+          "maxLength": 60,
+          "ui": {
+            "label": "Seller SKU (typed)"
+          }
+        },
+        {
+          "name": "handlingDays",
+          "type": "integer",
+          "required": true,
+          "default": 2,
+          "min": 0,
+          "max": 60,
+          "ui": {
+            "label": "Handling days"
+          }
+        },
+        {
+          "name": "sellerUserId",
+          "type": "string",
+          "required": true,
+          "maxLength": 255,
+          "ui": {
+            "label": "Seller login (typed copy)"
+          }
+        },
+        {
+          "name": "status",
+          "type": "enum",
+          "required": true,
+          "enumValues": [
+            "PENDING",
+            "APPROVED",
+            "PAUSED",
+            "REJECTED"
+          ],
+          "default": "PENDING",
+          "ui": {
+            "label": "Status"
+          }
+        }
+      ],
+      "indexes": [
+        {
+          "name": "idx_marketplace_sellerlisting_listing",
+          "fields": [
+            "listing"
+          ]
+        },
+        {
+          "name": "idx_marketplace_sellerlisting_seller",
+          "fields": [
+            "seller"
+          ]
+        },
+        {
+          "name": "idx_marketplace_sellerlisting_status",
+          "fields": [
+            "status"
+          ]
+        }
+      ],
+      "access": {
+        "read": "$user.roles.contains('ADMIN') || $user.roles.contains(role('shopManager')) || $user.roles.contains(role('marketplaceSeller')) && sellerUserId == $user.id",
+        "write": "$user.roles.contains('ADMIN') || $user.roles.contains(role('shopManager'))"
+      },
+      "lifecycle": {
+        "statusField": "status",
+        "states": [
+          {
+            "value": "PENDING",
+            "label": "Pending",
+            "initial": true
+          },
+          {
+            "value": "APPROVED",
+            "label": "Approved"
+          },
+          {
+            "value": "PAUSED",
+            "label": "Paused"
+          },
+          {
+            "value": "REJECTED",
+            "label": "Rejected",
+            "terminal": true
+          }
+        ],
+        "transitions": [
+          {
+            "from": "PENDING",
+            "to": "APPROVED",
+            "event": "ListingApproved",
+            "actionLabel": "Approve the listing",
+            "guard": "$user.roles.contains('ADMIN') || $user.roles.contains(role('shopManager'))"
+          },
+          {
+            "from": "PENDING",
+            "to": "REJECTED",
+            "event": "ListingRejected",
+            "actionLabel": "Reject the listing",
+            "guard": "$user.roles.contains('ADMIN') || $user.roles.contains(role('shopManager'))"
+          },
+          {
+            "from": "APPROVED",
+            "to": "PAUSED",
+            "event": "ListingPaused",
+            "actionLabel": "Pause the listing",
+            "guard": "$user.roles.contains('ADMIN') || $user.roles.contains(role('shopManager'))"
+          },
+          {
+            "from": "PAUSED",
+            "to": "APPROVED",
+            "event": "ListingApproved",
+            "actionLabel": "Resume the listing",
+            "guard": "$user.roles.contains('ADMIN') || $user.roles.contains(role('shopManager'))"
+          }
+        ]
+      }
+    },
+    {
+      "name": "SellerOrder",
+      "truthLevel": "T2",
+      "ui": {
+        "label": "Seller order"
+      },
+      "fields": [
+        {
+          "name": "onlineOrder",
+          "type": "reference",
+          "required": true,
+          "reference": {
+            "target": "ecommerce::OnlineOrder",
+            "displayField": "orderNumber",
+            "onDelete": "restrict"
+          },
+          "ui": {
+            "label": "Online order"
+          },
+          "access": {
+            "write": "$user.roles.contains('ADMIN') || $user.roles.contains(role('shopManager'))"
+          }
+        },
+        {
+          "name": "seller",
+          "type": "reference",
+          "required": true,
+          "reference": {
+            "target": "marketplace::Seller",
+            "displayField": "storeName",
+            "onDelete": "restrict"
+          },
+          "ui": {
+            "label": "Seller"
+          },
+          "access": {
+            "write": "$user.roles.contains('ADMIN') || $user.roles.contains(role('shopManager'))"
+          }
+        },
+        {
+          "name": "itemsTotal",
+          "type": "decimal",
+          "required": true,
+          "precision": 16,
+          "scale": 2,
+          "min": 0,
+          "ui": {
+            "label": "Items total of this seller"
+          },
+          "access": {
+            "write": "$user.roles.contains('ADMIN') || $user.roles.contains(role('shopManager'))"
+          }
+        },
+        {
+          "name": "commissionPercent",
+          "type": "decimal",
+          "required": true,
+          "precision": 16,
+          "scale": 2,
+          "min": 0,
+          "max": 100,
+          "ui": {
+            "label": "Commission percent (copied at sale)"
+          },
+          "access": {
+            "write": "$user.roles.contains('ADMIN') || $user.roles.contains(role('shopManager'))"
+          }
+        },
+        {
+          "name": "commissionAmount",
+          "type": "decimal",
+          "precision": 16,
+          "scale": 2,
+          "ui": {
+            "label": "Commission"
+          },
+          "derivedExpression": "round(itemsTotal * commissionPercent / 100, 2)"
+        },
+        {
+          "name": "netToSeller",
+          "type": "decimal",
+          "precision": 16,
+          "scale": 2,
+          "ui": {
+            "label": "Net to the seller"
+          },
+          "derivedExpression": "round(itemsTotal - itemsTotal * commissionPercent / 100, 2)"
+        },
+        {
+          "name": "trackingCode",
+          "type": "string",
+          "maxLength": 60,
+          "ui": {
+            "label": "Tracking code"
+          },
+          "access": {
+            "write": "$user.roles.contains('ADMIN') || $user.roles.contains(role('shopManager')) || $user.roles.contains(role('marketplaceSeller')) && status != 'DELIVERED' && status != 'CANCELLED'"
+          }
+        },
+        {
+          "name": "payout",
+          "type": "reference",
+          "reference": {
+            "target": "marketplace::Payout",
+            "displayField": "payoutNumber",
+            "onDelete": "restrict"
+          },
+          "ui": {
+            "label": "Payout"
+          },
+          "access": {
+            "write": "$user.roles.contains('ADMIN') || $user.roles.contains(role('shopManager'))"
+          }
+        },
+        {
+          "name": "sellerUserId",
+          "type": "string",
+          "required": true,
+          "maxLength": 255,
+          "ui": {
+            "label": "Seller login (typed copy)"
+          },
+          "access": {
+            "write": "$user.roles.contains('ADMIN') || $user.roles.contains(role('shopManager'))"
+          }
+        },
+        {
+          "name": "status",
+          "type": "enum",
+          "required": true,
+          "enumValues": [
+            "NEW",
+            "ACCEPTED",
+            "SHIPPED",
+            "DELIVERED",
+            "CANCELLED"
+          ],
+          "default": "NEW",
+          "ui": {
+            "label": "Status"
+          }
+        }
+      ],
+      "invariants": [
+        {
+          "name": "ShippedHasTracking",
+          "expr": "status != 'SHIPPED' && status != 'DELIVERED' || trackingCode != null"
+        },
+        {
+          "name": "OneSellerPartPerOrder",
+          "type": "unique",
+          "fields": [
+            "onlineOrder",
+            "seller"
+          ]
+        }
+      ],
+      "indexes": [
+        {
+          "name": "idx_marketplace_sellerorder_onlineorder",
+          "fields": [
+            "onlineOrder"
+          ]
+        },
+        {
+          "name": "idx_marketplace_sellerorder_seller",
+          "fields": [
+            "seller"
+          ]
+        },
+        {
+          "name": "idx_marketplace_sellerorder_payout",
+          "fields": [
+            "payout"
+          ]
+        },
+        {
+          "name": "idx_marketplace_sellerorder_status",
+          "fields": [
+            "status"
+          ]
+        }
+      ],
+      "access": {
+        "read": "$user.roles.contains('ADMIN') || $user.roles.contains(role('shopManager')) || $user.roles.contains(role('marketplaceSeller')) && sellerUserId == $user.id",
+        "write": "$user.roles.contains('ADMIN') || $user.roles.contains(role('shopManager')) || $user.roles.contains(role('marketplaceSeller')) && sellerUserId == $user.id && status == 'NEW' || $user.roles.contains(role('marketplaceSeller')) && sellerUserId == $user.id && status == 'ACCEPTED' || $user.roles.contains(role('marketplaceSeller')) && sellerUserId == $user.id && status == 'SHIPPED' || $user.roles.contains(role('marketplaceSeller')) && sellerUserId == null && status == 'NEW'"
+      },
+      "lifecycle": {
+        "statusField": "status",
+        "states": [
+          {
+            "value": "NEW",
+            "label": "New",
+            "initial": true
+          },
+          {
+            "value": "ACCEPTED",
+            "label": "Accepted"
+          },
+          {
+            "value": "SHIPPED",
+            "label": "Shipped"
+          },
+          {
+            "value": "DELIVERED",
+            "label": "Delivered",
+            "terminal": true
+          },
+          {
+            "value": "CANCELLED",
+            "label": "Cancelled",
+            "terminal": true
+          }
+        ],
+        "transitions": [
+          {
+            "from": "NEW",
+            "to": "ACCEPTED",
+            "event": "SellerOrderAccepted",
+            "actionLabel": "Accept the order",
+            "guard": "$user.roles.contains('ADMIN') || $user.roles.contains(role('shopManager')) || $user.roles.contains(role('marketplaceSeller'))"
+          },
+          {
+            "from": "ACCEPTED",
+            "to": "SHIPPED",
+            "event": "SellerOrderShipped",
+            "actionLabel": "Mark as shipped",
+            "guard": "$user.roles.contains('ADMIN') || $user.roles.contains(role('shopManager')) || $user.roles.contains(role('marketplaceSeller'))"
+          },
+          {
+            "from": "SHIPPED",
+            "to": "DELIVERED",
+            "event": "SellerOrderDelivered",
+            "actionLabel": "Mark as delivered",
+            "guard": "$user.roles.contains('ADMIN') || $user.roles.contains(role('shopManager'))"
+          },
+          {
+            "from": "NEW",
+            "to": "CANCELLED",
+            "event": "SellerOrderCancelled",
+            "actionLabel": "Cancel the order",
+            "guard": "$user.roles.contains('ADMIN') || $user.roles.contains(role('shopManager'))"
+          },
+          {
+            "from": "ACCEPTED",
+            "to": "CANCELLED",
+            "event": "SellerOrderCancelled",
+            "actionLabel": "Cancel the order",
+            "guard": "$user.roles.contains('ADMIN') || $user.roles.contains(role('shopManager'))"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Payout",
+      "truthLevel": "T2",
+      "ui": {
+        "label": "Payout"
+      },
+      "fields": [
+        {
+          "name": "payoutNumber",
+          "type": "string",
+          "required": true,
+          "unique": true,
+          "maxLength": 30,
+          "ui": {
+            "label": "Payout number"
+          },
+          "access": {
+            "write": "$user.roles.contains('ADMIN') || $user.roles.contains(role('shopManager')) && status != 'APPROVED' && status != 'PAID' && status != 'CANCELLED'"
+          }
+        },
+        {
+          "name": "seller",
+          "type": "reference",
+          "required": true,
+          "reference": {
+            "target": "marketplace::Seller",
+            "displayField": "storeName",
+            "onDelete": "restrict"
+          },
+          "ui": {
+            "label": "Seller"
+          },
+          "access": {
+            "write": "$user.roles.contains('ADMIN') || $user.roles.contains(role('shopManager')) && status != 'APPROVED' && status != 'PAID' && status != 'CANCELLED'"
+          }
+        },
+        {
+          "name": "periodFrom",
+          "type": "date",
+          "required": true,
+          "ui": {
+            "label": "Period from"
+          },
+          "access": {
+            "write": "$user.roles.contains('ADMIN') || $user.roles.contains(role('shopManager')) && status != 'APPROVED' && status != 'PAID' && status != 'CANCELLED'"
+          }
+        },
+        {
+          "name": "periodTo",
+          "type": "date",
+          "required": true,
+          "ui": {
+            "label": "Period to"
+          },
+          "access": {
+            "write": "$user.roles.contains('ADMIN') || $user.roles.contains(role('shopManager')) && status != 'APPROVED' && status != 'PAID' && status != 'CANCELLED'"
+          }
+        },
+        {
+          "name": "orderCount",
+          "type": "integer",
+          "default": 0,
+          "ui": {
+            "label": "Orders"
+          }
+        },
+        {
+          "name": "grossAmount",
+          "type": "decimal",
+          "precision": 16,
+          "scale": 2,
+          "default": 0,
+          "ui": {
+            "label": "Gross amount"
+          }
+        },
+        {
+          "name": "netAmount",
+          "type": "decimal",
+          "precision": 16,
+          "scale": 2,
+          "default": 0,
+          "ui": {
+            "label": "Net owed to the seller"
+          }
+        },
+        {
+          "name": "paymentReference",
+          "type": "string",
+          "maxLength": 80,
+          "ui": {
+            "label": "Payment reference (typed)"
+          },
+          "access": {
+            "write": "$user.roles.contains('ADMIN') || $user.roles.contains(role('shopManager')) && status != 'PAID'"
+          }
+        },
+        {
+          "name": "paidOn",
+          "type": "date",
+          "ui": {
+            "label": "Paid on"
+          },
+          "access": {
+            "write": "$user.roles.contains('ADMIN') || $user.roles.contains(role('shopManager')) && status != 'PAID'"
+          }
+        },
+        {
+          "name": "sellerUserId",
+          "type": "string",
+          "required": true,
+          "maxLength": 255,
+          "ui": {
+            "label": "Seller login (typed copy)"
+          },
+          "access": {
+            "write": "$user.roles.contains('ADMIN') || $user.roles.contains(role('shopManager')) && status != 'APPROVED' && status != 'PAID' && status != 'CANCELLED'"
+          }
+        },
+        {
+          "name": "status",
+          "type": "enum",
+          "required": true,
+          "enumValues": [
+            "DRAFT",
+            "APPROVED",
+            "PAID",
+            "CANCELLED"
+          ],
+          "default": "DRAFT",
+          "ui": {
+            "label": "Status"
+          }
+        }
+      ],
+      "rollups": [
+        {
+          "field": "orderCount",
+          "from": "marketplace::SellerOrder",
+          "via": "payout",
+          "fn": "count"
+        },
+        {
+          "field": "grossAmount",
+          "from": "marketplace::SellerOrder",
+          "via": "payout",
+          "fn": "sum",
+          "of": "itemsTotal"
+        },
+        {
+          "field": "netAmount",
+          "from": "marketplace::SellerOrder",
+          "via": "payout",
+          "fn": "sum",
+          "of": "netToSeller"
+        }
+      ],
+      "invariants": [
+        {
+          "name": "PeriodEndsAfterStart",
+          "expr": "periodTo >= periodFrom"
+        },
+        {
+          "name": "PaidHasReference",
+          "expr": "status != 'PAID' || paymentReference != null && paidOn != null"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "idx_marketplace_payout_seller",
+          "fields": [
+            "seller"
+          ]
+        },
+        {
+          "name": "idx_marketplace_payout_status",
+          "fields": [
+            "status"
+          ]
+        }
+      ],
+      "access": {
+        "read": "$user.roles.contains('ADMIN') || $user.roles.contains(role('shopManager')) || $user.roles.contains(role('marketplaceSeller')) && sellerUserId == $user.id && status != 'DRAFT'",
+        "write": "$user.roles.contains('ADMIN') || $user.roles.contains(role('shopManager'))"
+      },
+      "lifecycle": {
+        "statusField": "status",
+        "states": [
+          {
+            "value": "DRAFT",
+            "label": "Draft",
+            "initial": true
+          },
+          {
+            "value": "APPROVED",
+            "label": "Approved"
+          },
+          {
+            "value": "PAID",
+            "label": "Paid",
+            "terminal": true
+          },
+          {
+            "value": "CANCELLED",
+            "label": "Cancelled",
+            "terminal": true
+          }
+        ],
+        "transitions": [
+          {
+            "from": "DRAFT",
+            "to": "APPROVED",
+            "event": "PayoutApproved",
+            "actionLabel": "Approve the payout",
+            "guard": "$user.roles.contains('ADMIN') || $user.roles.contains(role('shopManager'))"
+          },
+          {
+            "from": "APPROVED",
+            "to": "PAID",
+            "event": "PayoutPaid",
+            "actionLabel": "Mark as paid",
+            "guard": "$user.roles.contains('ADMIN') || $user.roles.contains(role('shopManager'))"
+          },
+          {
+            "from": "DRAFT",
+            "to": "CANCELLED",
+            "event": "PayoutCancelled",
+            "actionLabel": "Cancel the payout",
+            "guard": "$user.roles.contains('ADMIN') || $user.roles.contains(role('shopManager'))"
+          },
+          {
+            "from": "APPROVED",
+            "to": "CANCELLED",
+            "event": "PayoutCancelled",
+            "actionLabel": "Cancel the payout",
+            "guard": "$user.roles.contains('ADMIN') || $user.roles.contains(role('shopManager'))"
+          }
+        ]
+      }
+    }
+  ],
+  "events": [
+    {
+      "name": "SellerActivated",
+      "payload": [
+        "code",
+        "storeName"
+      ]
+    },
+    {
+      "name": "SellerSuspended",
+      "payload": [
+        "code",
+        "storeName"
+      ]
+    },
+    {
+      "name": "SellerClosed",
+      "payload": [
+        "code",
+        "storeName"
+      ]
+    },
+    {
+      "name": "ListingApproved",
+      "payload": [
+        "listing",
+        "seller"
+      ]
+    },
+    {
+      "name": "ListingRejected",
+      "payload": [
+        "listing",
+        "seller"
+      ]
+    },
+    {
+      "name": "ListingPaused",
+      "payload": [
+        "listing",
+        "seller"
+      ]
+    },
+    {
+      "name": "SellerOrderAccepted",
+      "payload": [
+        "onlineOrder",
+        "seller",
+        "itemsTotal"
+      ]
+    },
+    {
+      "name": "SellerOrderShipped",
+      "payload": [
+        "onlineOrder",
+        "seller",
+        "itemsTotal"
+      ]
+    },
+    {
+      "name": "SellerOrderDelivered",
+      "payload": [
+        "onlineOrder",
+        "seller",
+        "itemsTotal"
+      ]
+    },
+    {
+      "name": "SellerOrderCancelled",
+      "payload": [
+        "onlineOrder",
+        "seller",
+        "itemsTotal"
+      ]
+    },
+    {
+      "name": "PayoutApproved",
+      "payload": [
+        "payoutNumber",
+        "seller",
+        "periodTo"
+      ]
+    },
+    {
+      "name": "PayoutPaid",
+      "payload": [
+        "payoutNumber",
+        "seller",
+        "periodTo"
+      ]
+    },
+    {
+      "name": "PayoutCancelled",
+      "payload": [
+        "payoutNumber",
+        "seller",
+        "periodTo"
+      ]
+    }
+  ],
+  "queries": [
+    {
+      "name": "SellersPending",
+      "concept": "Seller",
+      "where": "status == 'PENDING'",
+      "orderBy": [
+        "code"
+      ]
+    },
+    {
+      "name": "OrdersToAccept",
+      "concept": "SellerOrder",
+      "where": "status == 'NEW'"
+    },
+    {
+      "name": "OwedPerSeller",
+      "concept": "SellerOrder",
+      "where": "status == 'DELIVERED'",
+      "groupBy": [
+        "seller"
+      ],
+      "aggregates": [
+        {
+          "name": "owed",
+          "fn": "sum",
+          "field": "netToSeller"
+        },
+        {
+          "name": "orders",
+          "fn": "count"
+        }
+      ]
+    }
+  ],
+  "screens": [
+    {
+      "name": "marketplace-seller-list",
+      "kind": "list",
+      "concept": "Seller",
+      "columns": [
+        "code",
+        "storeName",
+        "organization",
+        "commissionPercent",
+        "status"
+      ]
+    },
+    {
+      "name": "marketplace-seller-listing-list",
+      "kind": "list",
+      "concept": "SellerListing",
+      "columns": [
+        "listing",
+        "seller",
+        "sellerSku",
+        "handlingDays",
+        "status"
+      ]
+    },
+    {
+      "name": "marketplace-seller-order-list",
+      "kind": "list",
+      "concept": "SellerOrder",
+      "columns": [
+        "onlineOrder",
+        "seller",
+        "itemsTotal",
+        "commissionAmount",
+        "netToSeller",
+        "status"
+      ]
+    },
+    {
+      "name": "marketplace-payout-list",
+      "kind": "list",
+      "concept": "Payout",
+      "columns": [
+        "payoutNumber",
+        "seller",
+        "periodFrom",
+        "periodTo",
+        "netAmount",
+        "status"
+      ]
+    }
+  ]
+}

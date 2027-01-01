@@ -1,0 +1,195 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'>
+<title>receivables@1.0.0 — promotion evidence</title><style>
+:root{color-scheme:light dark;--fg:#1d1d1f;--muted:#6e6e73;--line:#d2d2d7;--bg:#fff;--card:#f5f5f7;--ok:#1a7f37;--bad:#c62828;--refuse:#8250df}
+@media (prefers-color-scheme:dark){:root{--fg:#f5f5f7;--muted:#a1a1a6;--line:#3a3a3c;--bg:#161618;--card:#1f1f22;--ok:#3fb950;--bad:#ff7b72;--refuse:#bc8cff}}
+body{font:14px/1.5 system-ui,sans-serif;margin:0;background:var(--bg);color:var(--fg)}
+main{max-width:1200px;margin:0 auto;padding:2rem 1.5rem 4rem}
+h1{font-size:1.6rem;margin:0 0 .25rem}h2{font-size:1.15rem;margin:2.5rem 0 .75rem;border-bottom:1px solid var(--line);padding-bottom:.3rem}
+.muted{color:var(--muted)}.lead{font-size:1.05rem;background:var(--card);border-radius:10px;padding:.9rem 1.1rem;margin:1rem 0}
+table{border-collapse:collapse;width:100%;font-size:13px}th,td{text-align:left;padding:.35rem .5rem;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600}code{font:12px ui-monospace,monospace}
+.ok{color:var(--ok);font-weight:600}.bad{color:var(--bad);font-weight:600}.refuse{color:var(--refuse)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1rem}
+figure{margin:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--card)}
+img{width:100%;display:block}figcaption{padding:.4rem .7rem;font-size:12px}
+</style><main>
+<h1>receivables@1.0.0</h1>
+<div class=muted>rung <b>browsed</b> · test run 20261204-014037</div>
+<p class=muted><a href='../../../index.html'>All packs</a> · versions: <b>1.0.0</b></p><p>Depends on: contacts <span class=muted>^2.0</span> <span class=muted>(not on this site)</span>, <a href='../../payments/1.0.0/index.html'>payments <span class=muted>^1.0</span></a>.</p>
+<p>Receivables, their installments and collection. A billingClerk issues receivables and their installments, seeing and changing only the ones they issued, until they are paid or cancelled; a receivablesManager sees every receivable and marks it paid, overdue or cancelled. A paid or cancelled receivable is locked for the clerk. Amounts are positive, the due date is not before the issue date, and an installment can only be added to a receivable the same clerk issued. The customer is the organization of the contacts pack; an installment may point at the payment of the payments pack that settled it. ADMIN reaches everything.</p>
+<div class=lead>36/36 probe steps passed · 15/15 expected refusals held · demo data: 27 row(s) in 5 table(s) by 3 identities, 0 refusals · 17 route(s) read as 8 identities, 0 violation(s) · 71 screenshot(s) for 8 identities</div>
+<p class=muted>Each probe step below declared, before the run, who acts and what status the app must answer; the result column is what the running app answered. A step expecting 4xx is a refusal the pack's rules must hold.</p>
+<h2>Ladder</h2><table><tr><th>step</th><th>result</th><th>seconds</th><th>detail</th></tr>
+<tr><td>static</td><td class=ok>pass</td><td>0.02</td><td></td></tr>
+<tr><td>compose</td><td class=ok>pass</td><td>4.8</td><td>with contacts, pix-key, pix-charge, payments</td></tr>
+<tr><td>access-lint</td><td class=ok>pass</td><td>0.02</td><td>1 warning(s)</td></tr>
+<tr><td>model-map</td><td class=ok>pass</td><td>0.22</td><td>9 concept(s) drawn</td></tr>
+<tr><td>behavior-probes</td><td class=ok>pass</td><td>176.88</td><td>1 probe file(s), 36 step(s)</td></tr>
+<tr><td>populate</td><td class=ok>pass</td><td>111.53</td><td>27 row(s) in 5 table(s) by 3 identities, 0 refusals</td></tr>
+<tr><td>exposure-matrix</td><td class=ok>pass</td><td>106.44</td><td>9 concept route(s) read as 8 identities, no role reads a system concept</td></tr>
+<tr><td>screens</td><td class=ok>pass</td><td>113.38</td><td>71 screenshot(s) for 8 identities</td></tr>
+</table>
+<p class=muted>Warnings (not blocking):</p><ul><li>Installment.access.delete - the parentField rule in access.write is not consulted when receivables::Receivable is deleted (onDelete cascade: the database deletes the Installment rows) - guard receivables::Receivable with access.delete, or use onDelete restrict</li></ul>
+<h2>Probes: expected before, observed during the run</h2>
+<table><tr><th>#</th><th>step</th><th>as</th><th>request</th><th>expected</th><th>result</th></tr>
+<tr><td>1</td><td>setup: an admin registers the customer organization</td><td>admin <span class=muted>(ADMIN)</span></td><td><code>POST /api/contacts_organizations</code></td><td class=>201</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>2</td><td>setup: an admin registers a payment method</td><td>admin <span class=muted>(ADMIN)</span></td><td><code>POST /api/payments_payment_methods</code></td><td class=>201</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>3</td><td>setup: an admin registers the payment that settles an installment</td><td>admin <span class=muted>(ADMIN)</span></td><td><code>POST /api/payments_payments</code></td><td class=>201</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>4</td><td>u1 creates a receivable and the owner is stamped with their login</td><td>u1 <span class=muted>(BILLINGCLERK)</span></td><td><code>POST /api/receivables_receivables</code></td><td class=>201</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>5</td><td>u1 reads their receivable</td><td>u1 <span class=muted>(BILLINGCLERK)</span></td><td><code>GET /api/receivables_receivables/${receivableId}</code></td><td class=>200</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>6</td><td>u2 cannot read u1&#x27;s receivable</td><td>u2 <span class=muted>(BILLINGCLERK)</span></td><td><code>GET /api/receivables_receivables/${receivableId}</code></td><td class=refuse>403 or 404 refusal</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>7</td><td>a user with no role cannot read it</td><td>plain</td><td><code>GET /api/receivables_receivables/${receivableId}</code></td><td class=refuse>403 or 404 refusal</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>8</td><td>the receivablesManager reads it</td><td>mgr <span class=muted>(RECEIVABLESMANAGER)</span></td><td><code>GET /api/receivables_receivables/${receivableId}</code></td><td class=>200</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>9</td><td>u1 changes their own receivable</td><td>u1 <span class=muted>(BILLINGCLERK)</span></td><td><code>PUT /api/receivables_receivables/${receivableId}</code></td><td class=>200</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>10</td><td>u2 cannot change u1&#x27;s receivable</td><td>u2 <span class=muted>(BILLINGCLERK)</span></td><td><code>PUT /api/receivables_receivables/${receivableId}</code></td><td class=refuse>400 or 403 or 404 or 409 or 422 refusal</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>11</td><td>u2 cannot file a receivable under u1&#x27;s login</td><td>u2 <span class=muted>(BILLINGCLERK)</span></td><td><code>POST /api/receivables_receivables</code></td><td class=refuse>403 or 422 refusal</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>12</td><td>u2 lists receivable rows and sees none of u1&#x27;s</td><td>u2 <span class=muted>(BILLINGCLERK)</span></td><td><code>GET /api/receivables_receivables</code></td><td class=>200</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>13</td><td>the receivablesManager lists receivable rows and sees u1&#x27;s</td><td>mgr <span class=muted>(RECEIVABLESMANAGER)</span></td><td><code>GET /api/receivables_receivables</code></td><td class=>200</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>14</td><td>a user with no role cannot create a receivable</td><td>plain</td><td><code>POST /api/receivables_receivables</code></td><td class=refuse>403 or 404 refusal</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>15</td><td>an admin links a receivable to the other pack&#x27;s record</td><td>admin <span class=muted>(ADMIN)</span></td><td><code>POST /api/receivables_receivables</code></td><td class=>201</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>16</td><td>a receivable that breaks the rule &#x27;ReceivableDueNotBeforeIssue&#x27; is refused</td><td>u1 <span class=muted>(BILLINGCLERK)</span></td><td><code>POST /api/receivables_receivables</code></td><td class=refuse>400 or 422 refusal</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>17</td><td>u1 creates a installment and the owner is stamped with their login</td><td>u1 <span class=muted>(BILLINGCLERK)</span></td><td><code>POST /api/receivables_installments</code></td><td class=>201</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>18</td><td>u1 reads their installment</td><td>u1 <span class=muted>(BILLINGCLERK)</span></td><td><code>GET /api/receivables_installments/${installmentId}</code></td><td class=>200</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>19</td><td>u2 cannot read u1&#x27;s installment</td><td>u2 <span class=muted>(BILLINGCLERK)</span></td><td><code>GET /api/receivables_installments/${installmentId}</code></td><td class=refuse>403 or 404 refusal</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>20</td><td>a user with no role cannot read it</td><td>plain</td><td><code>GET /api/receivables_installments/${installmentId}</code></td><td class=refuse>403 or 404 refusal</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>21</td><td>the receivablesManager reads it</td><td>mgr <span class=muted>(RECEIVABLESMANAGER)</span></td><td><code>GET /api/receivables_installments/${installmentId}</code></td><td class=>200</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>22</td><td>u1 changes their own installment</td><td>u1 <span class=muted>(BILLINGCLERK)</span></td><td><code>PUT /api/receivables_installments/${installmentId}</code></td><td class=>200</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>23</td><td>u2 cannot change u1&#x27;s installment</td><td>u2 <span class=muted>(BILLINGCLERK)</span></td><td><code>PUT /api/receivables_installments/${installmentId}</code></td><td class=refuse>400 or 403 or 404 or 409 or 422 refusal</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>24</td><td>u2 cannot file a installment under u1&#x27;s login</td><td>u2 <span class=muted>(BILLINGCLERK)</span></td><td><code>POST /api/receivables_installments</code></td><td class=refuse>403 or 422 refusal</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>25</td><td>u2 lists installment rows and sees none of u1&#x27;s</td><td>u2 <span class=muted>(BILLINGCLERK)</span></td><td><code>GET /api/receivables_installments</code></td><td class=>200</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>26</td><td>the receivablesManager lists installment rows and sees u1&#x27;s</td><td>mgr <span class=muted>(RECEIVABLESMANAGER)</span></td><td><code>GET /api/receivables_installments</code></td><td class=>200</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>27</td><td>u2 cannot add a installment to u1&#x27;s receivable</td><td>u2 <span class=muted>(BILLINGCLERK)</span></td><td><code>POST /api/receivables_installments</code></td><td class=refuse>400 or 403 or 404 or 409 or 422 refusal</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>28</td><td>a user with no role cannot create a installment</td><td>plain</td><td><code>POST /api/receivables_installments</code></td><td class=refuse>403 or 404 refusal</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>29</td><td>an admin links a installment to the other pack&#x27;s record</td><td>admin <span class=muted>(ADMIN)</span></td><td><code>POST /api/receivables_installments</code></td><td class=>201</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>30</td><td>a installment that breaks the rule &#x27;InstallmentAmountPositive&#x27; is refused</td><td>u1 <span class=muted>(BILLINGCLERK)</span></td><td><code>POST /api/receivables_installments</code></td><td class=refuse>400 or 422 refusal</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>31</td><td>u1 cannot move the receivable to PAID (only the receivablesManager can)</td><td>u1 <span class=muted>(BILLINGCLERK)</span></td><td><code>PUT /api/receivables_receivables/${receivableId}</code></td><td class=refuse>400 or 403 or 404 or 409 or 422 refusal</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>32</td><td>the receivablesManager moves the receivable to OVERDUE</td><td>mgr <span class=muted>(RECEIVABLESMANAGER)</span></td><td><code>PUT /api/receivables_receivables/${receivableId}</code></td><td class=>200</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>33</td><td>the receivable is now OVERDUE</td><td>admin <span class=muted>(ADMIN)</span></td><td><code>GET /api/receivables_receivables/${receivableId}</code></td><td class=>200</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>34</td><td>the receivablesManager moves the receivable to PAID</td><td>mgr <span class=muted>(RECEIVABLESMANAGER)</span></td><td><code>PUT /api/receivables_receivables/${receivableId}</code></td><td class=>200</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>35</td><td>the receivable is now PAID</td><td>admin <span class=muted>(ADMIN)</span></td><td><code>GET /api/receivables_receivables/${receivableId}</code></td><td class=>200</td><td><span class=ok>as expected</span></td></tr>
+<tr><td>36</td><td>u1 can no longer change the receivable once it is PAID</td><td>u1 <span class=muted>(BILLINGCLERK)</span></td><td><code>PUT /api/receivables_receivables/${receivableId}</code></td><td class=refuse>400 or 403 or 404 or 409 or 422 refusal</td><td><span class=ok>as expected</span></td></tr>
+</table>
+<h2>Demo data: what Mockuper loaded, and what the app counted back</h2>
+<p>27 row(s) in 5 table(s) by 3 identities, 0 refusals. Files: <a href='populate/summary.json'>summary.json</a>, <a href='populate/plan.json'>plan.json</a>, <a href='populate/requests.jsonl'>requests.jsonl</a>, <a href='populate/created.jsonl'>created.jsonl</a>.</p>
+<table><tr><th>route</th><th>table</th><th>created</th><th>count before</th><th>count after</th></tr>
+<tr><td><code>/api/concepts/contacts_organizations</code></td><td>contacts__Organization</td><td>1</td><td>1</td><td class=ok>2</td></tr>
+<tr><td><code>/api/concepts/payments_payment_methods</code></td><td>payments__PaymentMethod</td><td>1</td><td>1</td><td class=ok>2</td></tr>
+<tr><td><code>/api/concepts/payments_payments</code></td><td>payments__Payment</td><td>1</td><td>1</td><td class=ok>2</td></tr>
+<tr><td><code>/api/concepts/receivables_installments</code></td><td>receivables__Installment</td><td>16</td><td>2</td><td class=ok>18</td></tr>
+<tr><td><code>/api/concepts/receivables_receivables</code></td><td>receivables__Receivable</td><td>8</td><td>2</td><td class=ok>10</td></tr>
+</table>
+<p class=muted>Rows created per identity: admin 3, billingclerk 16, billingclerk2 8</p>
+<h2>Exposure matrix: what each identity could read</h2><table><tr><th>route</th><th>admin</th><th>demo-admin</th><th>demo-billingclerk</th><th>demo-billingclerk2</th><th>mgr</th><th>plain</th><th>u1</th><th>u2</th></tr>
+<tr><td><code>/api/identity_credentials</code></td><td class=refuse>404</td><td class=refuse>404</td><td class=refuse>404</td><td class=refuse>404</td><td class=refuse>404</td><td class=refuse>404</td><td class=refuse>404</td><td class=refuse>404</td></tr>
+<tr><td><code>/api/identity_password_reset_tokens</code></td><td class=refuse>404</td><td class=refuse>404</td><td class=refuse>404</td><td class=refuse>404</td><td class=refuse>404</td><td class=refuse>404</td><td class=refuse>404</td><td class=refuse>404</td></tr>
+<tr><td><code>/api/identity_user_mfas</code></td><td class=refuse>404</td><td class=refuse>404</td><td class=refuse>404</td><td class=refuse>404</td><td class=refuse>404</td><td class=refuse>404</td><td class=refuse>404</td><td class=refuse>404</td></tr>
+<tr><td><code>/api/identity_user_sessions</code></td><td class=refuse>404</td><td class=refuse>404</td><td class=refuse>404</td><td class=refuse>404</td><td class=refuse>404</td><td class=refuse>404</td><td class=refuse>404</td><td class=refuse>404</td></tr>
+<tr><td><code>contacts_address</code></td><td class=ok>200 · 0 row(s)</td><td class=ok>200 · 0 row(s)</td><td class=ok>200 · 0 row(s)</td><td class=ok>200 · 0 row(s)</td><td class=ok>200 · 0 row(s)</td><td class=refuse>403</td><td class=ok>200 · 0 row(s)</td><td class=ok>200 · 0 row(s)</td></tr>
+<tr><td><code>contacts_contacts</code></td><td class=ok>200 · 0 row(s)</td><td class=ok>200 · 0 row(s)</td><td class=ok>200 · 0 row(s)</td><td class=ok>200 · 0 row(s)</td><td class=ok>200 · 0 row(s)</td><td class=refuse>403</td><td class=ok>200 · 0 row(s)</td><td class=ok>200 · 0 row(s)</td></tr>
+<tr><td><code>contacts_organizations</code></td><td class=ok>200 · 2 row(s)</td><td class=ok>200 · 2 row(s)</td><td class=ok>200 · 2 row(s)</td><td class=ok>200 · 2 row(s)</td><td class=ok>200 · 2 row(s)</td><td class=refuse>403</td><td class=ok>200 · 2 row(s)</td><td class=ok>200 · 2 row(s)</td></tr>
+<tr><td><code>credentials</code></td><td class=refuse>400</td><td class=refuse>400</td><td class=refuse>400</td><td class=refuse>400</td><td class=refuse>400</td><td class=refuse>400</td><td class=refuse>400</td><td class=refuse>400</td></tr>
+<tr><td><code>password_reset_tokens</code></td><td class=refuse>400</td><td class=refuse>400</td><td class=refuse>400</td><td class=refuse>400</td><td class=refuse>400</td><td class=refuse>400</td><td class=refuse>400</td><td class=refuse>400</td></tr>
+<tr><td><code>payments_payment_methods</code></td><td class=ok>200 · 2 row(s)</td><td class=ok>200 · 2 row(s)</td><td class=ok>200 · 0 row(s)</td><td class=ok>200 · 0 row(s)</td><td class=ok>200 · 0 row(s)</td><td class=refuse>403</td><td class=ok>200 · 0 row(s)</td><td class=ok>200 · 0 row(s)</td></tr>
+<tr><td><code>payments_payments</code></td><td class=ok>200 · 2 row(s)</td><td class=ok>200 · 2 row(s)</td><td class=ok>200 · 0 row(s)</td><td class=ok>200 · 0 row(s)</td><td class=ok>200 · 0 row(s)</td><td class=refuse>403</td><td class=ok>200 · 0 row(s)</td><td class=ok>200 · 0 row(s)</td></tr>
+<tr><td><code>payments_pix_charges</code></td><td class=ok>200 · 0 row(s)</td><td class=ok>200 · 0 row(s)</td><td class=ok>200 · 0 row(s)</td><td class=ok>200 · 0 row(s)</td><td class=ok>200 · 0 row(s)</td><td class=refuse>403</td><td class=ok>200 · 0 row(s)</td><td class=ok>200 · 0 row(s)</td></tr>
+<tr><td><code>payments_refunds</code></td><td class=ok>200 · 0 row(s)</td><td class=ok>200 · 0 row(s)</td><td class=ok>200 · 0 row(s)</td><td class=ok>200 · 0 row(s)</td><td class=ok>200 · 0 row(s)</td><td class=refuse>403</td><td class=ok>200 · 0 row(s)</td><td class=ok>200 · 0 row(s)</td></tr>
+<tr><td><code>receivables_installments</code></td><td class=ok>200 · 18 row(s)</td><td class=ok>200 · 18 row(s)</td><td class=ok>200 · 11 row(s)</td><td class=ok>200 · 5 row(s)</td><td class=ok>200 · 18 row(s)</td><td class=refuse>403</td><td class=ok>200 · 1 row(s)</td><td class=ok>200 · 0 row(s)</td></tr>
+<tr><td><code>receivables_receivables</code></td><td class=ok>200 · 10 row(s)</td><td class=ok>200 · 10 row(s)</td><td class=ok>200 · 5 row(s)</td><td class=ok>200 · 3 row(s)</td><td class=ok>200 · 10 row(s)</td><td class=refuse>403</td><td class=ok>200 · 1 row(s)</td><td class=ok>200 · 0 row(s)</td></tr>
+<tr><td><code>user_mfas</code></td><td class=refuse>400</td><td class=refuse>400</td><td class=refuse>400</td><td class=refuse>400</td><td class=refuse>400</td><td class=refuse>400</td><td class=refuse>400</td><td class=refuse>400</td></tr>
+<tr><td><code>user_sessions</code></td><td class=refuse>400</td><td class=refuse>400</td><td class=refuse>400</td><td class=refuse>400</td><td class=refuse>400</td><td class=refuse>400</td><td class=refuse>400</td><td class=refuse>400</td></tr>
+</table>
+<h2>Model map</h2>
+<p><a href="../../../viewer.html?graph=p%2Freceivables%2F1.0.0%2Fmodel-graph.json&amp;pack=receivables">Open the model map</a>: this pack's concepts, references, lifecycles and processes, drawn from its own definition (the pack under test is in focus, its dependencies are grey). The comparison lists what a consumer of the older version would break on, and suggests the version increment.</p>
+<h2>Screens per identity</h2>
+<h3>admin <small class=muted>role ADMIN</small></h3><div class=grid>
+<figure><a href='screens/00-admin-home.png'><img loading=lazy src='screens/00-admin-home.png' alt='home'></a><figcaption>home</figcaption></figure>
+<figure><a href='screens/01-admin-Address.png'><img loading=lazy src='screens/01-admin-Address.png' alt='Address'></a><figcaption>Address · 0 row(s)</figcaption></figure>
+<figure><a href='screens/02-admin-Contact.png'><img loading=lazy src='screens/02-admin-Contact.png' alt='Contact'></a><figcaption>Contact · 0 row(s)</figcaption></figure>
+<figure><a href='screens/03-admin-Organization.png'><img loading=lazy src='screens/03-admin-Organization.png' alt='Organization'></a><figcaption>Organization · 2 row(s)</figcaption></figure>
+<figure><a href='screens/04-admin-Payment.png'><img loading=lazy src='screens/04-admin-Payment.png' alt='Payment'></a><figcaption>Payment · 2 row(s)</figcaption></figure>
+<figure><a href='screens/05-admin-Payment-method.png'><img loading=lazy src='screens/05-admin-Payment-method.png' alt='Payment method'></a><figcaption>Payment method · 2 row(s)</figcaption></figure>
+<figure><a href='screens/06-admin-Pix-charge.png'><img loading=lazy src='screens/06-admin-Pix-charge.png' alt='Pix charge'></a><figcaption>Pix charge · 0 row(s)</figcaption></figure>
+<figure><a href='screens/07-admin-Refund.png'><img loading=lazy src='screens/07-admin-Refund.png' alt='Refund'></a><figcaption>Refund · 0 row(s)</figcaption></figure>
+<figure><a href='screens/08-admin-Installment.png'><img loading=lazy src='screens/08-admin-Installment.png' alt='Installment'></a><figcaption>Installment · 18 row(s)</figcaption></figure>
+<figure><a href='screens/09-admin-Receivable.png'><img loading=lazy src='screens/09-admin-Receivable.png' alt='Receivable'></a><figcaption>Receivable · 10 row(s)</figcaption></figure>
+</div>
+<h3>mgr <small class=muted>role RECEIVABLESMANAGER</small></h3><div class=grid>
+<figure><a href='screens/10-mgr-home.png'><img loading=lazy src='screens/10-mgr-home.png' alt='home'></a><figcaption>home</figcaption></figure>
+<figure><a href='screens/11-mgr-Address.png'><img loading=lazy src='screens/11-mgr-Address.png' alt='Address'></a><figcaption>Address · 0 row(s)</figcaption></figure>
+<figure><a href='screens/12-mgr-Contact.png'><img loading=lazy src='screens/12-mgr-Contact.png' alt='Contact'></a><figcaption>Contact · 0 row(s)</figcaption></figure>
+<figure><a href='screens/13-mgr-Organization.png'><img loading=lazy src='screens/13-mgr-Organization.png' alt='Organization'></a><figcaption>Organization · 2 row(s)</figcaption></figure>
+<figure><a href='screens/14-mgr-Payment.png'><img loading=lazy src='screens/14-mgr-Payment.png' alt='Payment'></a><figcaption>Payment · 0 row(s)</figcaption></figure>
+<figure><a href='screens/15-mgr-Payment-method.png'><img loading=lazy src='screens/15-mgr-Payment-method.png' alt='Payment method'></a><figcaption>Payment method · 0 row(s)</figcaption></figure>
+<figure><a href='screens/16-mgr-Pix-charge.png'><img loading=lazy src='screens/16-mgr-Pix-charge.png' alt='Pix charge'></a><figcaption>Pix charge · 0 row(s)</figcaption></figure>
+<figure><a href='screens/17-mgr-Refund.png'><img loading=lazy src='screens/17-mgr-Refund.png' alt='Refund'></a><figcaption>Refund · 0 row(s)</figcaption></figure>
+<figure><a href='screens/18-mgr-Installment.png'><img loading=lazy src='screens/18-mgr-Installment.png' alt='Installment'></a><figcaption>Installment · 18 row(s)</figcaption></figure>
+<figure><a href='screens/19-mgr-Receivable.png'><img loading=lazy src='screens/19-mgr-Receivable.png' alt='Receivable'></a><figcaption>Receivable · 10 row(s)</figcaption></figure>
+</div>
+<h3>u1 <small class=muted>role BILLINGCLERK</small></h3><div class=grid>
+<figure><a href='screens/20-u1-home.png'><img loading=lazy src='screens/20-u1-home.png' alt='home'></a><figcaption>home</figcaption></figure>
+<figure><a href='screens/21-u1-Address.png'><img loading=lazy src='screens/21-u1-Address.png' alt='Address'></a><figcaption>Address · 0 row(s)</figcaption></figure>
+<figure><a href='screens/22-u1-Contact.png'><img loading=lazy src='screens/22-u1-Contact.png' alt='Contact'></a><figcaption>Contact · 0 row(s)</figcaption></figure>
+<figure><a href='screens/23-u1-Organization.png'><img loading=lazy src='screens/23-u1-Organization.png' alt='Organization'></a><figcaption>Organization · 2 row(s)</figcaption></figure>
+<figure><a href='screens/24-u1-Payment.png'><img loading=lazy src='screens/24-u1-Payment.png' alt='Payment'></a><figcaption>Payment · 0 row(s)</figcaption></figure>
+<figure><a href='screens/25-u1-Payment-method.png'><img loading=lazy src='screens/25-u1-Payment-method.png' alt='Payment method'></a><figcaption>Payment method · 0 row(s)</figcaption></figure>
+<figure><a href='screens/26-u1-Pix-charge.png'><img loading=lazy src='screens/26-u1-Pix-charge.png' alt='Pix charge'></a><figcaption>Pix charge · 0 row(s)</figcaption></figure>
+<figure><a href='screens/27-u1-Refund.png'><img loading=lazy src='screens/27-u1-Refund.png' alt='Refund'></a><figcaption>Refund · 0 row(s)</figcaption></figure>
+<figure><a href='screens/28-u1-Installment.png'><img loading=lazy src='screens/28-u1-Installment.png' alt='Installment'></a><figcaption>Installment · 1 row(s)</figcaption></figure>
+<figure><a href='screens/29-u1-Receivable.png'><img loading=lazy src='screens/29-u1-Receivable.png' alt='Receivable'></a><figcaption>Receivable · 1 row(s)</figcaption></figure>
+</div>
+<h3>u2 <small class=muted>role BILLINGCLERK</small></h3><div class=grid>
+<figure><a href='screens/30-u2-home.png'><img loading=lazy src='screens/30-u2-home.png' alt='home'></a><figcaption>home</figcaption></figure>
+<figure><a href='screens/31-u2-Address.png'><img loading=lazy src='screens/31-u2-Address.png' alt='Address'></a><figcaption>Address · 0 row(s)</figcaption></figure>
+<figure><a href='screens/32-u2-Contact.png'><img loading=lazy src='screens/32-u2-Contact.png' alt='Contact'></a><figcaption>Contact · 0 row(s)</figcaption></figure>
+<figure><a href='screens/33-u2-Organization.png'><img loading=lazy src='screens/33-u2-Organization.png' alt='Organization'></a><figcaption>Organization · 2 row(s)</figcaption></figure>
+<figure><a href='screens/34-u2-Payment.png'><img loading=lazy src='screens/34-u2-Payment.png' alt='Payment'></a><figcaption>Payment · 0 row(s)</figcaption></figure>
+<figure><a href='screens/35-u2-Payment-method.png'><img loading=lazy src='screens/35-u2-Payment-method.png' alt='Payment method'></a><figcaption>Payment method · 0 row(s)</figcaption></figure>
+<figure><a href='screens/36-u2-Pix-charge.png'><img loading=lazy src='screens/36-u2-Pix-charge.png' alt='Pix charge'></a><figcaption>Pix charge · 0 row(s)</figcaption></figure>
+<figure><a href='screens/37-u2-Refund.png'><img loading=lazy src='screens/37-u2-Refund.png' alt='Refund'></a><figcaption>Refund · 0 row(s)</figcaption></figure>
+<figure><a href='screens/38-u2-Installment.png'><img loading=lazy src='screens/38-u2-Installment.png' alt='Installment'></a><figcaption>Installment · 0 row(s)</figcaption></figure>
+<figure><a href='screens/39-u2-Receivable.png'><img loading=lazy src='screens/39-u2-Receivable.png' alt='Receivable'></a><figcaption>Receivable · 0 row(s)</figcaption></figure>
+</div>
+<h3>plain <small class=muted>role </small></h3><div class=grid>
+<figure><a href='screens/40-plain-home.png'><img loading=lazy src='screens/40-plain-home.png' alt='home'></a><figcaption>home</figcaption></figure>
+</div>
+<h3>demo-admin <small class=muted>role ADMIN</small></h3><div class=grid>
+<figure><a href='screens/41-demo-admin-home.png'><img loading=lazy src='screens/41-demo-admin-home.png' alt='home'></a><figcaption>home</figcaption></figure>
+<figure><a href='screens/42-demo-admin-Address.png'><img loading=lazy src='screens/42-demo-admin-Address.png' alt='Address'></a><figcaption>Address · 0 row(s)</figcaption></figure>
+<figure><a href='screens/43-demo-admin-Contact.png'><img loading=lazy src='screens/43-demo-admin-Contact.png' alt='Contact'></a><figcaption>Contact · 0 row(s)</figcaption></figure>
+<figure><a href='screens/44-demo-admin-Organization.png'><img loading=lazy src='screens/44-demo-admin-Organization.png' alt='Organization'></a><figcaption>Organization · 2 row(s)</figcaption></figure>
+<figure><a href='screens/45-demo-admin-Payment.png'><img loading=lazy src='screens/45-demo-admin-Payment.png' alt='Payment'></a><figcaption>Payment · 2 row(s)</figcaption></figure>
+<figure><a href='screens/46-demo-admin-Payment-method.png'><img loading=lazy src='screens/46-demo-admin-Payment-method.png' alt='Payment method'></a><figcaption>Payment method · 2 row(s)</figcaption></figure>
+<figure><a href='screens/47-demo-admin-Pix-charge.png'><img loading=lazy src='screens/47-demo-admin-Pix-charge.png' alt='Pix charge'></a><figcaption>Pix charge · 0 row(s)</figcaption></figure>
+<figure><a href='screens/48-demo-admin-Refund.png'><img loading=lazy src='screens/48-demo-admin-Refund.png' alt='Refund'></a><figcaption>Refund · 0 row(s)</figcaption></figure>
+<figure><a href='screens/49-demo-admin-Installment.png'><img loading=lazy src='screens/49-demo-admin-Installment.png' alt='Installment'></a><figcaption>Installment · 18 row(s)</figcaption></figure>
+<figure><a href='screens/50-demo-admin-Receivable.png'><img loading=lazy src='screens/50-demo-admin-Receivable.png' alt='Receivable'></a><figcaption>Receivable · 10 row(s)</figcaption></figure>
+</div>
+<h3>demo-billingclerk <small class=muted>role BILLINGCLERK</small></h3><div class=grid>
+<figure><a href='screens/51-demo-billingclerk-home.png'><img loading=lazy src='screens/51-demo-billingclerk-home.png' alt='home'></a><figcaption>home</figcaption></figure>
+<figure><a href='screens/52-demo-billingclerk-Address.png'><img loading=lazy src='screens/52-demo-billingclerk-Address.png' alt='Address'></a><figcaption>Address · 0 row(s)</figcaption></figure>
+<figure><a href='screens/53-demo-billingclerk-Contact.png'><img loading=lazy src='screens/53-demo-billingclerk-Contact.png' alt='Contact'></a><figcaption>Contact · 0 row(s)</figcaption></figure>
+<figure><a href='screens/54-demo-billingclerk-Organization.png'><img loading=lazy src='screens/54-demo-billingclerk-Organization.png' alt='Organization'></a><figcaption>Organization · 2 row(s)</figcaption></figure>
+<figure><a href='screens/55-demo-billingclerk-Payment.png'><img loading=lazy src='screens/55-demo-billingclerk-Payment.png' alt='Payment'></a><figcaption>Payment · 0 row(s)</figcaption></figure>
+<figure><a href='screens/56-demo-billingclerk-Payment-method.png'><img loading=lazy src='screens/56-demo-billingclerk-Payment-method.png' alt='Payment method'></a><figcaption>Payment method · 0 row(s)</figcaption></figure>
+<figure><a href='screens/57-demo-billingclerk-Pix-charge.png'><img loading=lazy src='screens/57-demo-billingclerk-Pix-charge.png' alt='Pix charge'></a><figcaption>Pix charge · 0 row(s)</figcaption></figure>
+<figure><a href='screens/58-demo-billingclerk-Refund.png'><img loading=lazy src='screens/58-demo-billingclerk-Refund.png' alt='Refund'></a><figcaption>Refund · 0 row(s)</figcaption></figure>
+<figure><a href='screens/59-demo-billingclerk-Installment.png'><img loading=lazy src='screens/59-demo-billingclerk-Installment.png' alt='Installment'></a><figcaption>Installment · 11 row(s)</figcaption></figure>
+<figure><a href='screens/60-demo-billingclerk-Receivable.png'><img loading=lazy src='screens/60-demo-billingclerk-Receivable.png' alt='Receivable'></a><figcaption>Receivable · 5 row(s)</figcaption></figure>
+</div>
+<h3>demo-billingclerk2 <small class=muted>role BILLINGCLERK</small></h3><div class=grid>
+<figure><a href='screens/61-demo-billingclerk2-home.png'><img loading=lazy src='screens/61-demo-billingclerk2-home.png' alt='home'></a><figcaption>home</figcaption></figure>
+<figure><a href='screens/62-demo-billingclerk2-Address.png'><img loading=lazy src='screens/62-demo-billingclerk2-Address.png' alt='Address'></a><figcaption>Address · 0 row(s)</figcaption></figure>
+<figure><a href='screens/63-demo-billingclerk2-Contact.png'><img loading=lazy src='screens/63-demo-billingclerk2-Contact.png' alt='Contact'></a><figcaption>Contact · 0 row(s)</figcaption></figure>
+<figure><a href='screens/64-demo-billingclerk2-Organization.png'><img loading=lazy src='screens/64-demo-billingclerk2-Organization.png' alt='Organization'></a><figcaption>Organization · 2 row(s)</figcaption></figure>
+<figure><a href='screens/65-demo-billingclerk2-Payment.png'><img loading=lazy src='screens/65-demo-billingclerk2-Payment.png' alt='Payment'></a><figcaption>Payment · 0 row(s)</figcaption></figure>
+<figure><a href='screens/66-demo-billingclerk2-Payment-method.png'><img loading=lazy src='screens/66-demo-billingclerk2-Payment-method.png' alt='Payment method'></a><figcaption>Payment method · 0 row(s)</figcaption></figure>
+<figure><a href='screens/67-demo-billingclerk2-Pix-charge.png'><img loading=lazy src='screens/67-demo-billingclerk2-Pix-charge.png' alt='Pix charge'></a><figcaption>Pix charge · 0 row(s)</figcaption></figure>
+<figure><a href='screens/68-demo-billingclerk2-Refund.png'><img loading=lazy src='screens/68-demo-billingclerk2-Refund.png' alt='Refund'></a><figcaption>Refund · 0 row(s)</figcaption></figure>
+<figure><a href='screens/69-demo-billingclerk2-Installment.png'><img loading=lazy src='screens/69-demo-billingclerk2-Installment.png' alt='Installment'></a><figcaption>Installment · 5 row(s)</figcaption></figure>
+<figure><a href='screens/70-demo-billingclerk2-Receivable.png'><img loading=lazy src='screens/70-demo-billingclerk2-Receivable.png' alt='Receivable'></a><figcaption>Receivable · 3 row(s)</figcaption></figure>
+</div>
+<h2>Raw files</h2><ul><li><a href='pack.json'>pack.json</a></li><li><a href='evidence.json'>evidence.json</a></li><li><a href='probe-plan.json'>probe-plan.json</a></li><li><a href='exposure-matrix.json'>exposure-matrix.json</a></li><li><a href='test-verdict.json'>test-verdict.json</a></li><li><a href='model-graph.json'>model-graph.json</a></li><li><a href='seeds.json'>seeds.json</a></li></ul>
+<h2>Seeds</h2>
+<p>Demo data the pack ships for Mockuper: <a href='demo/identities.json'>identities.json</a>, <a href='demo/mockuper.yaml'>mockuper.yaml</a> (and 12 cached answer file(s), not published).</p>
+<p class=muted>The list of demo files is in <a href='seeds.json'>seeds.json</a>.</p>
+</main></html>

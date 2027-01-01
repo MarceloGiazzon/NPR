@@ -1,0 +1,11 @@
+exit code 0
+--- stdout
+enviando para http://127.0.0.1:53079 …
+linhas: contacts__Organization=1, payments__PaymentMethod=1, payments__Payment=1, receivables__Receivable=8, receivables__Installment=16
+IA: 10 chamada(s), 6100 tokens, 10 do cache
+transições de estado: 4
+aviso: cota diária desconhecida em algum modelo (tpd: null): conferência parcial
+enviado: 31 requisição(ões); criados em .mockuper\runs\20261204-014150-7/created.jsonl
+
+--- stderr
+

@@ -1,0 +1,584 @@
+[
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "setup: an admin registers the bill of materials the orders follow",
+    "as": "admin",
+    "role": "ADMIN",
+    "method": "POST",
+    "path": "/api/bom_boms",
+    "expected": 201,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the productionManager creates a work center",
+    "as": "mgr",
+    "role": "PRODUCTIONMANAGER",
+    "method": "POST",
+    "path": "/api/production_work_centers",
+    "expected": 201,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "a shopOperator cannot create a work center",
+    "as": "u1",
+    "role": "SHOPOPERATOR",
+    "method": "POST",
+    "path": "/api/production_work_centers",
+    "expected": [
+      403,
+      404
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "a shopOperator reads the work center",
+    "as": "u1",
+    "role": "SHOPOPERATOR",
+    "method": "GET",
+    "path": "/api/production_work_centers/${workcenterId}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "a shopOperator cannot change the work center",
+    "as": "u1",
+    "role": "SHOPOPERATOR",
+    "method": "PUT",
+    "path": "/api/production_work_centers/${workcenterId}",
+    "expected": [
+      403,
+      404
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "a user with no role cannot read the work center",
+    "as": "plain",
+    "role": "",
+    "method": "GET",
+    "path": "/api/production_work_centers/${workcenterId}",
+    "expected": [
+      403,
+      404
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "a work center without a required field is refused",
+    "as": "mgr",
+    "role": "PRODUCTIONMANAGER",
+    "method": "POST",
+    "path": "/api/production_work_centers",
+    "expected": [
+      400,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "a work center with more than 24 hours a day is refused",
+    "as": "mgr",
+    "role": "PRODUCTIONMANAGER",
+    "method": "POST",
+    "path": "/api/production_work_centers",
+    "expected": [
+      400,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the productionManager creates a production order",
+    "as": "mgr",
+    "role": "PRODUCTIONMANAGER",
+    "method": "POST",
+    "path": "/api/production_production_orders",
+    "expected": 201,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "a shopOperator cannot create a production order",
+    "as": "u1",
+    "role": "SHOPOPERATOR",
+    "method": "POST",
+    "path": "/api/production_production_orders",
+    "expected": [
+      403,
+      404
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "a shopOperator reads the production order",
+    "as": "u1",
+    "role": "SHOPOPERATOR",
+    "method": "GET",
+    "path": "/api/production_production_orders/${productionorderId}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "a shopOperator cannot change the production order",
+    "as": "u1",
+    "role": "SHOPOPERATOR",
+    "method": "PUT",
+    "path": "/api/production_production_orders/${productionorderId}",
+    "expected": [
+      403,
+      404
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "a user with no role cannot read the production order",
+    "as": "plain",
+    "role": "",
+    "method": "GET",
+    "path": "/api/production_production_orders/${productionorderId}",
+    "expected": [
+      403,
+      404
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the productionManager links a production order to the other pack's record",
+    "as": "admin",
+    "role": "ADMIN",
+    "method": "POST",
+    "path": "/api/production_production_orders",
+    "expected": 201,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "a production order without a required field is refused",
+    "as": "mgr",
+    "role": "PRODUCTIONMANAGER",
+    "method": "POST",
+    "path": "/api/production_production_orders",
+    "expected": [
+      400,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "a production order that breaks the rule 'OrderDueNotBeforeStart' is refused",
+    "as": "mgr",
+    "role": "PRODUCTIONMANAGER",
+    "method": "POST",
+    "path": "/api/production_production_orders",
+    "expected": [
+      400,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "a production order with a planned quantity of zero is refused",
+    "as": "mgr",
+    "role": "PRODUCTIONMANAGER",
+    "method": "POST",
+    "path": "/api/production_production_orders",
+    "expected": [
+      400,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "u1 creates a production report and the owner is stamped with their login",
+    "as": "u1",
+    "role": "SHOPOPERATOR",
+    "method": "POST",
+    "path": "/api/production_production_reports",
+    "expected": 201,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "u1 reads their production report",
+    "as": "u1",
+    "role": "SHOPOPERATOR",
+    "method": "GET",
+    "path": "/api/production_production_reports/${productionreportId}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "u2 cannot read u1's production report",
+    "as": "u2",
+    "role": "SHOPOPERATOR",
+    "method": "GET",
+    "path": "/api/production_production_reports/${productionreportId}",
+    "expected": [
+      403,
+      404
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "a user with no role cannot read it",
+    "as": "plain",
+    "role": "",
+    "method": "GET",
+    "path": "/api/production_production_reports/${productionreportId}",
+    "expected": [
+      403,
+      404
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the productionManager reads it",
+    "as": "mgr",
+    "role": "PRODUCTIONMANAGER",
+    "method": "GET",
+    "path": "/api/production_production_reports/${productionreportId}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "u1 changes their own production report",
+    "as": "u1",
+    "role": "SHOPOPERATOR",
+    "method": "PUT",
+    "path": "/api/production_production_reports/${productionreportId}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "u2 cannot change u1's production report",
+    "as": "u2",
+    "role": "SHOPOPERATOR",
+    "method": "PUT",
+    "path": "/api/production_production_reports/${productionreportId}",
+    "expected": [
+      400,
+      403,
+      404,
+      409,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "u2 cannot file a production report under u1's login",
+    "as": "u2",
+    "role": "SHOPOPERATOR",
+    "method": "POST",
+    "path": "/api/production_production_reports",
+    "expected": [
+      403,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "u2 lists production report rows and sees none of u1's",
+    "as": "u2",
+    "role": "SHOPOPERATOR",
+    "method": "GET",
+    "path": "/api/production_production_reports",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the productionManager lists production report rows and sees u1's",
+    "as": "mgr",
+    "role": "PRODUCTIONMANAGER",
+    "method": "GET",
+    "path": "/api/production_production_reports",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "a user with no role cannot create a production report",
+    "as": "plain",
+    "role": "",
+    "method": "POST",
+    "path": "/api/production_production_reports",
+    "expected": [
+      403,
+      404
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "a production report without a required field is refused",
+    "as": "u1",
+    "role": "SHOPOPERATOR",
+    "method": "POST",
+    "path": "/api/production_production_reports",
+    "expected": [
+      400,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "a production report that breaks the rule 'ReportShowsSomething' is refused",
+    "as": "u1",
+    "role": "SHOPOPERATOR",
+    "method": "POST",
+    "path": "/api/production_production_reports",
+    "expected": [
+      400,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "a production report with a negative scrapped quantity is refused",
+    "as": "u1",
+    "role": "SHOPOPERATOR",
+    "method": "POST",
+    "path": "/api/production_production_reports",
+    "expected": [
+      400,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "u1 cannot move the production order to RELEASED (only the productionManager can)",
+    "as": "u1",
+    "role": "SHOPOPERATOR",
+    "method": "PUT",
+    "path": "/api/production_production_orders/${productionorderId}",
+    "expected": [
+      400,
+      403,
+      404,
+      409,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the productionManager moves the production order to RELEASED",
+    "as": "mgr",
+    "role": "PRODUCTIONMANAGER",
+    "method": "PUT",
+    "path": "/api/production_production_orders/${productionorderId}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the production order is now RELEASED",
+    "as": "admin",
+    "role": "ADMIN",
+    "method": "GET",
+    "path": "/api/production_production_orders/${productionorderId}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the productionManager moves the production order to IN_PROGRESS",
+    "as": "mgr",
+    "role": "PRODUCTIONMANAGER",
+    "method": "PUT",
+    "path": "/api/production_production_orders/${productionorderId}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the production order is now IN_PROGRESS",
+    "as": "admin",
+    "role": "ADMIN",
+    "method": "GET",
+    "path": "/api/production_production_orders/${productionorderId}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the productionManager moves the production order to COMPLETED",
+    "as": "mgr",
+    "role": "PRODUCTIONMANAGER",
+    "method": "PUT",
+    "path": "/api/production_production_orders/${productionorderId}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the production order is now COMPLETED",
+    "as": "admin",
+    "role": "ADMIN",
+    "method": "GET",
+    "path": "/api/production_production_orders/${productionorderId}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "u1 cannot move the production report to ACCEPTED (only the productionManager can)",
+    "as": "u1",
+    "role": "SHOPOPERATOR",
+    "method": "PUT",
+    "path": "/api/production_production_reports/${productionreportId}",
+    "expected": [
+      400,
+      403,
+      404,
+      409,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the productionManager moves the production report to ACCEPTED",
+    "as": "mgr",
+    "role": "PRODUCTIONMANAGER",
+    "method": "PUT",
+    "path": "/api/production_production_reports/${productionreportId}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the production report is now ACCEPTED",
+    "as": "admin",
+    "role": "ADMIN",
+    "method": "GET",
+    "path": "/api/production_production_reports/${productionreportId}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "u1 can no longer change the production report once it is ACCEPTED",
+    "as": "u1",
+    "role": "SHOPOPERATOR",
+    "method": "PUT",
+    "path": "/api/production_production_reports/${productionreportId}",
+    "expected": [
+      400,
+      403,
+      404,
+      409,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  }
+]

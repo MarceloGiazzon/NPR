@@ -1,0 +1,181 @@
+{
+  "$schema": "../../schemas/pack.schema.json",
+  "dslVersion": "3.0.0",
+  "pack": "pix-charge",
+  "version": "1.0.1",
+  "namespace": "com.npdev.pixcharge",
+  "description": "NPDev capability contract pack for Brazilian Pix instant-payment charges: declares the pluggable `pixProvider` custom capability contract (`createImmediateCharge`, `getChargeStatus`, `refundCharge`) with no bindings, no secrets, and no concepts. Consuming apps bind `pixProvider` to a Payment Service Provider (PSP) adapter (`http-connector` or custom plugin) and wire inbound payment webhooks.",
+  "category": "finance",
+  "author": "NPDev",
+  "requires": {
+    "capabilities": [
+      "pixProvider"
+    ]
+  },
+  "metadata": {
+    "summary": "Pluggable capability contract to create immediate Pix charges (BR Code / QR payload), check settlement status, and issue Pix refunds (MED, the special refund mechanism).",
+    "reviewNotes": [
+      "This pack defines the PSP capability contract only; QR code image rendering and inbound webhook signature verification are configured in the importing app. Say which Pix PSP or bank API you will bind.",
+      "Scheduled Pix charges with due date and fine/interest (CobV) are not modelled here; only immediate charges (Cob) are included. Say whether you need due-date Pix (CobV).",
+      "Automatic Pix (Pix Automatico recurring mandates) is out of scope for v1.0.0. Say whether recurring Pix mandates are needed."
+    ]
+  },
+  "capabilities": [
+    {
+      "name": "pixProvider",
+      "operations": [
+        {
+          "name": "createImmediateCharge",
+          "input": {
+            "type": "object",
+            "required": [
+              "txid",
+              "pixKey",
+              "amount"
+            ],
+            "properties": {
+              "txid": {
+                "type": "string"
+              },
+              "pixKey": {
+                "type": "string"
+              },
+              "amount": {
+                "type": "decimal"
+              },
+              "expirationSeconds": {
+                "type": "integer"
+              },
+              "payerName": {
+                "type": "string"
+              },
+              "payerDocument": {
+                "type": "string"
+              },
+              "description": {
+                "type": "string"
+              }
+            }
+          },
+          "output": {
+            "type": "object",
+            "required": [
+              "txid",
+              "status"
+            ],
+            "properties": {
+              "txid": {
+                "type": "string"
+              },
+              "status": {
+                "type": "enum",
+                "enumValues": [
+                  "ACTIVE",
+                  "REJECTED"
+                ]
+              },
+              "brCode": {
+                "type": "string"
+              },
+              "locationUrl": {
+                "type": "string"
+              },
+              "expiresAt": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        {
+          "name": "getChargeStatus",
+          "input": {
+            "type": "object",
+            "required": [
+              "txid"
+            ],
+            "properties": {
+              "txid": {
+                "type": "string"
+              }
+            }
+          },
+          "output": {
+            "type": "object",
+            "required": [
+              "txid",
+              "status"
+            ],
+            "properties": {
+              "txid": {
+                "type": "string"
+              },
+              "status": {
+                "type": "enum",
+                "enumValues": [
+                  "ACTIVE",
+                  "COMPLETED",
+                  "REMOVED_BY_USER_RECEIVER",
+                  "REMOVED_BY_PSP"
+                ]
+              },
+              "endToEndId": {
+                "type": "string"
+              },
+              "paidAmount": {
+                "type": "decimal"
+              },
+              "paidAt": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        {
+          "name": "refundCharge",
+          "input": {
+            "type": "object",
+            "required": [
+              "endToEndId",
+              "refundId",
+              "amount"
+            ],
+            "properties": {
+              "endToEndId": {
+                "type": "string"
+              },
+              "refundId": {
+                "type": "string"
+              },
+              "amount": {
+                "type": "decimal"
+              },
+              "reason": {
+                "type": "string"
+              }
+            }
+          },
+          "output": {
+            "type": "object",
+            "required": [
+              "refundId",
+              "status"
+            ],
+            "properties": {
+              "refundId": {
+                "type": "string"
+              },
+              "status": {
+                "type": "enum",
+                "enumValues": [
+                  "PROCESSING",
+                  "REFUNDED",
+                  "REJECTED"
+                ]
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

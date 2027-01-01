@@ -1,0 +1,518 @@
+[
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "setup: an admin registers the product the records point at",
+    "as": "admin",
+    "role": "ADMIN",
+    "method": "POST",
+    "path": "/api/products_products",
+    "expected": 201,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the bomManager creates a bill of materials",
+    "as": "mgr",
+    "role": "BOMMANAGER",
+    "method": "POST",
+    "path": "/api/bom_boms",
+    "expected": 201,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "a bomUser cannot create a bill of materials",
+    "as": "u1",
+    "role": "BOMUSER",
+    "method": "POST",
+    "path": "/api/bom_boms",
+    "expected": [
+      403,
+      404
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "a bomUser reads the bill of materials",
+    "as": "u1",
+    "role": "BOMUSER",
+    "method": "GET",
+    "path": "/api/bom_boms/${bomId}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "a bomUser cannot change the bill of materials",
+    "as": "u1",
+    "role": "BOMUSER",
+    "method": "PUT",
+    "path": "/api/bom_boms/${bomId}",
+    "expected": [
+      403,
+      404
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "a user with no role cannot read the bill of materials",
+    "as": "plain",
+    "role": "",
+    "method": "GET",
+    "path": "/api/bom_boms/${bomId}",
+    "expected": [
+      403,
+      404
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the bomManager links a bill of materials to the other pack's record",
+    "as": "admin",
+    "role": "ADMIN",
+    "method": "POST",
+    "path": "/api/bom_boms",
+    "expected": 201,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "a bill of materials without a required field is refused",
+    "as": "mgr",
+    "role": "BOMMANAGER",
+    "method": "POST",
+    "path": "/api/bom_boms",
+    "expected": [
+      400,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "a bill of materials that breaks the rule 'BomValidToNotBeforeFrom' is refused",
+    "as": "mgr",
+    "role": "BOMMANAGER",
+    "method": "POST",
+    "path": "/api/bom_boms",
+    "expected": [
+      400,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the bomManager creates a bill line",
+    "as": "mgr",
+    "role": "BOMMANAGER",
+    "method": "POST",
+    "path": "/api/bom_bom_lines",
+    "expected": 201,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "a bomUser cannot create a bill line",
+    "as": "u1",
+    "role": "BOMUSER",
+    "method": "POST",
+    "path": "/api/bom_bom_lines",
+    "expected": [
+      403,
+      404
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "a bomUser reads the bill line",
+    "as": "u1",
+    "role": "BOMUSER",
+    "method": "GET",
+    "path": "/api/bom_bom_lines/${bomlineId}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "a bomUser cannot change the bill line",
+    "as": "u1",
+    "role": "BOMUSER",
+    "method": "PUT",
+    "path": "/api/bom_bom_lines/${bomlineId}",
+    "expected": [
+      403,
+      404
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "a user with no role cannot read the bill line",
+    "as": "plain",
+    "role": "",
+    "method": "GET",
+    "path": "/api/bom_bom_lines/${bomlineId}",
+    "expected": [
+      403,
+      404
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the bomManager links a bill line to the other pack's record",
+    "as": "admin",
+    "role": "ADMIN",
+    "method": "POST",
+    "path": "/api/bom_bom_lines",
+    "expected": 201,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "a bill line without a required field is refused",
+    "as": "mgr",
+    "role": "BOMMANAGER",
+    "method": "POST",
+    "path": "/api/bom_bom_lines",
+    "expected": [
+      400,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "a bill line with a scrap above 100 percent is refused",
+    "as": "mgr",
+    "role": "BOMMANAGER",
+    "method": "POST",
+    "path": "/api/bom_bom_lines",
+    "expected": [
+      400,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "a bill line with a quantity of zero is refused",
+    "as": "mgr",
+    "role": "BOMMANAGER",
+    "method": "POST",
+    "path": "/api/bom_bom_lines",
+    "expected": [
+      400,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "u1 creates a change request and the owner is stamped with their login",
+    "as": "u1",
+    "role": "BOMUSER",
+    "method": "POST",
+    "path": "/api/bom_bom_change_requests",
+    "expected": 201,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "u1 reads their change request",
+    "as": "u1",
+    "role": "BOMUSER",
+    "method": "GET",
+    "path": "/api/bom_bom_change_requests/${bomchangerequestId}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "u2 cannot read u1's change request",
+    "as": "u2",
+    "role": "BOMUSER",
+    "method": "GET",
+    "path": "/api/bom_bom_change_requests/${bomchangerequestId}",
+    "expected": [
+      403,
+      404
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "a user with no role cannot read it",
+    "as": "plain",
+    "role": "",
+    "method": "GET",
+    "path": "/api/bom_bom_change_requests/${bomchangerequestId}",
+    "expected": [
+      403,
+      404
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the bomManager reads it",
+    "as": "mgr",
+    "role": "BOMMANAGER",
+    "method": "GET",
+    "path": "/api/bom_bom_change_requests/${bomchangerequestId}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "u1 changes their own change request",
+    "as": "u1",
+    "role": "BOMUSER",
+    "method": "PUT",
+    "path": "/api/bom_bom_change_requests/${bomchangerequestId}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "u2 cannot change u1's change request",
+    "as": "u2",
+    "role": "BOMUSER",
+    "method": "PUT",
+    "path": "/api/bom_bom_change_requests/${bomchangerequestId}",
+    "expected": [
+      400,
+      403,
+      404,
+      409,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "u2 cannot file a change request under u1's login",
+    "as": "u2",
+    "role": "BOMUSER",
+    "method": "POST",
+    "path": "/api/bom_bom_change_requests",
+    "expected": [
+      403,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "u2 lists change request rows and sees none of u1's",
+    "as": "u2",
+    "role": "BOMUSER",
+    "method": "GET",
+    "path": "/api/bom_bom_change_requests",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the bomManager lists change request rows and sees u1's",
+    "as": "mgr",
+    "role": "BOMMANAGER",
+    "method": "GET",
+    "path": "/api/bom_bom_change_requests",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "a user with no role cannot create a change request",
+    "as": "plain",
+    "role": "",
+    "method": "POST",
+    "path": "/api/bom_bom_change_requests",
+    "expected": [
+      403,
+      404
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "a change request without a required field is refused",
+    "as": "u1",
+    "role": "BOMUSER",
+    "method": "POST",
+    "path": "/api/bom_bom_change_requests",
+    "expected": [
+      400,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "u1 cannot move the bill of materials to ACTIVE (only the bomManager can)",
+    "as": "u1",
+    "role": "BOMUSER",
+    "method": "PUT",
+    "path": "/api/bom_boms/${bomId}",
+    "expected": [
+      400,
+      403,
+      404,
+      409,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the bomManager moves the bill of materials to ACTIVE",
+    "as": "mgr",
+    "role": "BOMMANAGER",
+    "method": "PUT",
+    "path": "/api/bom_boms/${bomId}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the bill of materials is now ACTIVE",
+    "as": "admin",
+    "role": "ADMIN",
+    "method": "GET",
+    "path": "/api/bom_boms/${bomId}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "u1 cannot move the change request to ACCEPTED (only the bomManager can)",
+    "as": "u1",
+    "role": "BOMUSER",
+    "method": "PUT",
+    "path": "/api/bom_bom_change_requests/${bomchangerequestId}",
+    "expected": [
+      400,
+      403,
+      404,
+      409,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the bomManager moves the change request to ACCEPTED",
+    "as": "mgr",
+    "role": "BOMMANAGER",
+    "method": "PUT",
+    "path": "/api/bom_bom_change_requests/${bomchangerequestId}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the change request is now ACCEPTED",
+    "as": "admin",
+    "role": "ADMIN",
+    "method": "GET",
+    "path": "/api/bom_bom_change_requests/${bomchangerequestId}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "u1 can no longer change the change request once it is ACCEPTED",
+    "as": "u1",
+    "role": "BOMUSER",
+    "method": "PUT",
+    "path": "/api/bom_bom_change_requests/${bomchangerequestId}",
+    "expected": [
+      400,
+      403,
+      404,
+      409,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  }
+]

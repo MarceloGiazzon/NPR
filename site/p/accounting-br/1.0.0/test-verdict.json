@@ -1,0 +1,45 @@
+{
+  "schemaVersion": "npdev-pack-verdict.v1",
+  "pack": "accounting-br",
+  "version": "1.0.0",
+  "status": "browsed",
+  "steps": [
+    {
+      "step": "static",
+      "result": "pass",
+      "seconds": 0.03
+    },
+    {
+      "step": "compose",
+      "result": "pass",
+      "seconds": 1.72,
+      "detail": "with no dependencies"
+    },
+    {
+      "step": "access-lint",
+      "result": "pass",
+      "seconds": 0.0
+    },
+    {
+      "step": "behavior-probes",
+      "result": "pass",
+      "seconds": 140.92,
+      "detail": "1 probe file(s), 64 step(s)",
+      "evidence": "probes.json"
+    },
+    {
+      "step": "exposure-matrix",
+      "result": "pass",
+      "seconds": 48.81,
+      "detail": "3 concept route(s) read as 6 identities, no role reads a system concept",
+      "evidence": "exposure-matrix.json"
+    },
+    {
+      "step": "screens",
+      "result": "pass",
+      "seconds": 54.95,
+      "detail": "21 screenshot(s) for 6 identities",
+      "evidence": "screens/gallery.html"
+    }
+  ]
+}

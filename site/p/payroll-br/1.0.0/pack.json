@@ -1,0 +1,717 @@
+{
+  "$schema": "../../schemas/pack.schema.json",
+  "dslVersion": "3.0.0",
+  "pack": "payroll-br",
+  "version": "1.0.0",
+  "namespace": "com.npdev.payrollbr",
+  "description": "NPDev payroll-br pack: a register of payroll results produced elsewhere (an accountant's system, a payroll engine or a spreadsheet): runs, payslips and pay items with the rubric code typed in. A payrollClerk drafts payslips and items; a payrollManager approves, marks the run paid and may keep a payslip confidential, which then only the manager reads; an employee (staffMember of the staff pack) reads only their own payslip, and only once it is approved. Earnings and deductions are rollups of the pay items and net is derived, never typed in. An approved payslip and its items are locked for everyone but ADMIN. The run keeps the eSocial status and receipt that the importing app writes back. hrManager and accounting roles read nothing of payroll. The pack is NOT a payroll engine: it calculates no tax, contribution, FGTS, overtime, vacation, 13th salary or termination pay, embeds no rate or table, builds, signs and sends no eSocial event, pays nobody and guarantees no legal payslip layout. Records only, not certified.",
+  "category": "finance",
+  "author": "NPDev",
+  "metadata": {
+    "summary": "A register of payroll runs, payslips and pay items, approved by a manager and then locked; employees read only their own approved payslip (records only, not certified).",
+    "reviewNotes": [
+      "Records only, not certified: it calculates no tax, contribution, FGTS, overtime, vacation, 13th salary or termination pay, embeds no rate or table, builds, signs or sends no eSocial event, pays nobody and guarantees no legal payslip layout. The roadmap dependency on the esocial capability is dropped: nothing here calls it.",
+      "Who reads salaries: payrollManager and payrollClerk (the clerk not the confidential payslips) and each employee their own payslip once approved. hrManager and accountingAuditor read nothing of payroll: an app that wants HR to see payslips binds the payroll role to that person on purpose.",
+      "Own-payslip access is by login match: employeeUserId is typed by the clerk, so a wrong login shows a payslip to the wrong person. employeeName and employeeTaxId are typed copies, not read from staff.",
+      "The link to the staff Employee is optional because payrollManager and payrollClerk cannot read Employee: a payroll role that links it gets 422 bond_target_not_found, so linking needs ADMIN or an app role that also holds hrManager. The manager still sees the employee's name as the label of the link.",
+      "Locks: an approved payslip, its items and the run's identity fields are locked for every role except ADMIN; ADMIN passes every lock because resumed flows act as a trusted principal: keep ADMIN for a technical account. Only the manager writes the pay date and the eSocial fields (the eSocial status has no default: a default would count as a change by the clerk who creates the run; empty means not sent), and they stay writable after payment because the app writes the answer back.",
+      "Confidential payslips (and their items) are hidden from the clerk; a clerk cannot set or clear the flag, and nobody can change it once the payslip has items. An item of a confidential payslip is refused unless it carries confidential = true (its write rule checks the parent through parentField), so a forgotten flag never fails open. A read rule cannot use parentField (the validator refuses it), so each pay item carries typed copies of the payslip's login and confidential flag, and an employeeVisible flag that the manager sets before approving: an employee reads an item only when the login matches and the flag is on, so items stay hidden by default; note that once the manager flags an item of a still-DRAFT payslip the employee can read that item, so flag only when approving. A wrong copy shows an item to the wrong person. The clerk can neither set the confidential copy nor the flag.",
+      "Deleting: PayItem.payslip is onDelete restrict, so a payslip that has items (an approved one always does) cannot be deleted, while a draft payslip with no items can. ADMIN passes every rule, and items of a draft payslip can still be deleted by the manager and the clerk: grant DELETE on runs and items to nobody but ADMIN and the manager.",
+      "Importing payroll-br also imports staff (with person) and cpf-cnpj: the app binds payrollManager, payrollClerk, staffMember and the roles of those packs. The employee CPF is checked by the cpf-cnpj type (check digits), nothing else."
+    ]
+  },
+  "packs": [
+    {
+      "pack": "staff",
+      "version": "^1.0"
+    },
+    {
+      "pack": "cpf-cnpj",
+      "version": "^1.0"
+    }
+  ],
+  "concepts": [
+    {
+      "name": "PayrollRun",
+      "truthLevel": "T2",
+      "ui": {
+        "label": "Payroll run"
+      },
+      "fields": [
+        {
+          "name": "runNumber",
+          "type": "string",
+          "required": true,
+          "unique": true,
+          "maxLength": 30,
+          "ui": {
+            "label": "Run number"
+          },
+          "access": {
+            "write": "$user.roles.contains('ADMIN') || ($user.roles.contains(role('payrollManager')) || $user.roles.contains(role('payrollClerk'))) && status != 'APPROVED' && status != 'PAID' && status != 'CANCELLED'"
+          }
+        },
+        {
+          "name": "referenceMonth",
+          "type": "date",
+          "required": true,
+          "ui": {
+            "label": "Reference month (first day)"
+          },
+          "access": {
+            "write": "$user.roles.contains('ADMIN') || ($user.roles.contains(role('payrollManager')) || $user.roles.contains(role('payrollClerk'))) && status != 'APPROVED' && status != 'PAID' && status != 'CANCELLED'"
+          }
+        },
+        {
+          "name": "runType",
+          "type": "enum",
+          "required": true,
+          "enumValues": [
+            "MONTHLY",
+            "ADVANCE",
+            "THIRTEENTH_FIRST",
+            "THIRTEENTH_SECOND",
+            "VACATION",
+            "TERMINATION"
+          ],
+          "ui": {
+            "label": "Run type"
+          },
+          "access": {
+            "write": "$user.roles.contains('ADMIN') || ($user.roles.contains(role('payrollManager')) || $user.roles.contains(role('payrollClerk'))) && status != 'APPROVED' && status != 'PAID' && status != 'CANCELLED'"
+          }
+        },
+        {
+          "name": "payDate",
+          "type": "date",
+          "ui": {
+            "label": "Pay date"
+          },
+          "access": {
+            "write": "$user.roles.contains('ADMIN') || $user.roles.contains(role('payrollManager')) && status != 'PAID'"
+          }
+        },
+        {
+          "name": "payslipCount",
+          "type": "integer",
+          "default": 0,
+          "ui": {
+            "label": "Payslips"
+          }
+        },
+        {
+          "name": "esocialStatus",
+          "type": "enum",
+          "enumValues": [
+            "NOT_SENT",
+            "SENT",
+            "ACCEPTED",
+            "REJECTED"
+          ],
+          "ui": {
+            "label": "eSocial status (empty = not sent; written back by the app)"
+          },
+          "access": {
+            "write": "$user.roles.contains('ADMIN') || $user.roles.contains(role('payrollManager'))"
+          }
+        },
+        {
+          "name": "esocialReceipt",
+          "type": "string",
+          "maxLength": 60,
+          "ui": {
+            "label": "eSocial receipt (typed)"
+          },
+          "access": {
+            "write": "$user.roles.contains('ADMIN') || $user.roles.contains(role('payrollManager'))"
+          }
+        },
+        {
+          "name": "status",
+          "type": "enum",
+          "required": true,
+          "enumValues": [
+            "OPEN",
+            "APPROVED",
+            "PAID",
+            "CANCELLED"
+          ],
+          "default": "OPEN",
+          "ui": {
+            "label": "Status"
+          }
+        }
+      ],
+      "rollups": [
+        {
+          "field": "payslipCount",
+          "from": "payroll-br::Payslip",
+          "via": "run",
+          "fn": "count"
+        }
+      ],
+      "invariants": [
+        {
+          "name": "PaidHasPayDate",
+          "expr": "status != 'PAID' || payDate != null"
+        },
+        {
+          "name": "AcceptedHasReceipt",
+          "expr": "esocialStatus != 'ACCEPTED' || esocialReceipt != null"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "idx_payrollbr_payrollrun_status",
+          "fields": [
+            "status"
+          ]
+        }
+      ],
+      "access": {
+        "read": "$user.roles.contains('ADMIN') || $user.roles.contains(role('payrollManager')) || $user.roles.contains(role('payrollClerk'))",
+        "write": "$user.roles.contains('ADMIN') || $user.roles.contains(role('payrollManager')) || $user.roles.contains(role('payrollClerk')) && status != 'APPROVED' && status != 'PAID' && status != 'CANCELLED'"
+      },
+      "lifecycle": {
+        "statusField": "status",
+        "states": [
+          {
+            "value": "OPEN",
+            "label": "Open",
+            "initial": true
+          },
+          {
+            "value": "APPROVED",
+            "label": "Approved"
+          },
+          {
+            "value": "PAID",
+            "label": "Paid",
+            "terminal": true
+          },
+          {
+            "value": "CANCELLED",
+            "label": "Cancelled",
+            "terminal": true
+          }
+        ],
+        "transitions": [
+          {
+            "from": "OPEN",
+            "to": "APPROVED",
+            "event": "RunApproved",
+            "actionLabel": "Approve the run",
+            "guard": "$user.roles.contains('ADMIN') || $user.roles.contains(role('payrollManager'))"
+          },
+          {
+            "from": "APPROVED",
+            "to": "PAID",
+            "event": "RunPaid",
+            "actionLabel": "Mark as paid",
+            "guard": "$user.roles.contains('ADMIN') || $user.roles.contains(role('payrollManager'))"
+          },
+          {
+            "from": "OPEN",
+            "to": "CANCELLED",
+            "event": "RunCancelled",
+            "actionLabel": "Cancel the run",
+            "guard": "$user.roles.contains('ADMIN') || $user.roles.contains(role('payrollManager'))"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Payslip",
+      "truthLevel": "T2",
+      "ui": {
+        "label": "Payslip"
+      },
+      "fields": [
+        {
+          "name": "run",
+          "type": "reference",
+          "required": true,
+          "reference": {
+            "target": "payroll-br::PayrollRun",
+            "displayField": "runNumber",
+            "onDelete": "restrict"
+          },
+          "ui": {
+            "label": "Payroll run"
+          },
+          "access": {
+            "write": "$user.roles.contains('ADMIN') || ($user.roles.contains(role('payrollManager')) || $user.roles.contains(role('payrollClerk'))) && status != 'APPROVED' && status != 'CANCELLED'"
+          }
+        },
+        {
+          "name": "employee",
+          "type": "reference",
+          "reference": {
+            "target": "staff::Employee",
+            "displayField": "fullName",
+            "onDelete": "restrict"
+          },
+          "ui": {
+            "label": "Employee record (optional link)"
+          },
+          "access": {
+            "write": "$user.roles.contains('ADMIN') || ($user.roles.contains(role('payrollManager')) || $user.roles.contains(role('payrollClerk'))) && status != 'APPROVED' && status != 'CANCELLED'"
+          }
+        },
+        {
+          "name": "employeeName",
+          "type": "string",
+          "required": true,
+          "maxLength": 120,
+          "ui": {
+            "label": "Employee name (typed)"
+          },
+          "access": {
+            "write": "$user.roles.contains('ADMIN') || ($user.roles.contains(role('payrollManager')) || $user.roles.contains(role('payrollClerk'))) && status != 'APPROVED' && status != 'CANCELLED'"
+          }
+        },
+        {
+          "name": "employeeTaxId",
+          "type": "string",
+          "domainType": "cpf-cnpj::Cpf",
+          "required": true,
+          "maxLength": 14,
+          "ui": {
+            "label": "Employee CPF (typed)"
+          },
+          "access": {
+            "write": "$user.roles.contains('ADMIN') || ($user.roles.contains(role('payrollManager')) || $user.roles.contains(role('payrollClerk'))) && status != 'APPROVED' && status != 'CANCELLED'"
+          }
+        },
+        {
+          "name": "employeeUserId",
+          "type": "string",
+          "required": true,
+          "maxLength": 255,
+          "ui": {
+            "label": "Employee login"
+          },
+          "access": {
+            "write": "$user.roles.contains('ADMIN') || ($user.roles.contains(role('payrollManager')) || $user.roles.contains(role('payrollClerk'))) && status != 'APPROVED' && status != 'CANCELLED'"
+          }
+        },
+        {
+          "name": "confidential",
+          "type": "boolean",
+          "default": false,
+          "ui": {
+            "label": "Confidential (manager only; fixed once items exist)"
+          },
+          "access": {
+            "write": "$user.roles.contains('ADMIN') || ($user.roles.contains(role('payrollManager')) || $user.roles.contains(role('payrollClerk'))) && status != 'APPROVED' && status != 'CANCELLED' && (itemCount == null || itemCount == 0)"
+          }
+        },
+        {
+          "name": "earnings",
+          "type": "decimal",
+          "precision": 16,
+          "scale": 2,
+          "required": true,
+          "default": 0,
+          "ui": {
+            "label": "Earnings"
+          }
+        },
+        {
+          "name": "deductions",
+          "type": "decimal",
+          "precision": 16,
+          "scale": 2,
+          "required": true,
+          "default": 0,
+          "ui": {
+            "label": "Deductions"
+          }
+        },
+        {
+          "name": "itemCount",
+          "type": "integer",
+          "required": true,
+          "default": 0,
+          "ui": {
+            "label": "Pay items"
+          }
+        },
+        {
+          "name": "net",
+          "type": "decimal",
+          "precision": 16,
+          "scale": 2,
+          "ui": {
+            "label": "Net pay"
+          },
+          "derivedExpression": "earnings - deductions"
+        },
+        {
+          "name": "status",
+          "type": "enum",
+          "required": true,
+          "enumValues": [
+            "DRAFT",
+            "APPROVED",
+            "CANCELLED"
+          ],
+          "default": "DRAFT",
+          "ui": {
+            "label": "Status"
+          }
+        }
+      ],
+      "rollups": [
+        {
+          "field": "earnings",
+          "from": "payroll-br::PayItem",
+          "via": "payslip",
+          "fn": "sum",
+          "of": "earningAmount"
+        },
+        {
+          "field": "deductions",
+          "from": "payroll-br::PayItem",
+          "via": "payslip",
+          "fn": "sum",
+          "of": "deductionAmount"
+        },
+        {
+          "field": "itemCount",
+          "from": "payroll-br::PayItem",
+          "via": "payslip",
+          "fn": "count"
+        }
+      ],
+      "invariants": [
+        {
+          "name": "OnePayslipPerEmployeePerRun",
+          "type": "unique",
+          "fields": [
+            "run",
+            "employeeUserId"
+          ]
+        }
+      ],
+      "indexes": [
+        {
+          "name": "idx_payrollbr_payslip_run",
+          "fields": [
+            "run"
+          ]
+        },
+        {
+          "name": "idx_payrollbr_payslip_employee",
+          "fields": [
+            "employee"
+          ]
+        },
+        {
+          "name": "idx_payrollbr_payslip_status",
+          "fields": [
+            "status"
+          ]
+        }
+      ],
+      "access": {
+        "read": "$user.roles.contains('ADMIN') || $user.roles.contains(role('payrollManager')) || $user.roles.contains(role('payrollClerk')) && confidential == false || $user.roles.contains(role('staffMember')) && employeeUserId == $user.id && status == 'APPROVED'",
+        "write": "$user.roles.contains('ADMIN') || $user.roles.contains(role('payrollManager')) || $user.roles.contains(role('payrollClerk')) && confidential != true && status != 'APPROVED' && status != 'CANCELLED' && parentField('run', 'status') == 'OPEN'"
+      },
+      "lifecycle": {
+        "statusField": "status",
+        "states": [
+          {
+            "value": "DRAFT",
+            "label": "Draft",
+            "initial": true
+          },
+          {
+            "value": "APPROVED",
+            "label": "Approved",
+            "terminal": true
+          },
+          {
+            "value": "CANCELLED",
+            "label": "Cancelled",
+            "terminal": true
+          }
+        ],
+        "transitions": [
+          {
+            "from": "DRAFT",
+            "to": "APPROVED",
+            "event": "PayslipApproved",
+            "actionLabel": "Approve the payslip",
+            "guard": "$user.roles.contains('ADMIN') || $user.roles.contains(role('payrollManager'))"
+          },
+          {
+            "from": "DRAFT",
+            "to": "CANCELLED",
+            "event": "PayslipCancelled",
+            "actionLabel": "Cancel the payslip",
+            "guard": "$user.roles.contains('ADMIN') || $user.roles.contains(role('payrollManager'))"
+          }
+        ]
+      }
+    },
+    {
+      "name": "PayItem",
+      "truthLevel": "T2",
+      "ui": {
+        "label": "Pay item"
+      },
+      "fields": [
+        {
+          "name": "payslip",
+          "type": "reference",
+          "required": true,
+          "reference": {
+            "target": "payroll-br::Payslip",
+            "displayField": "employeeName",
+            "onDelete": "restrict"
+          },
+          "ui": {
+            "label": "Payslip"
+          }
+        },
+        {
+          "name": "rubricCode",
+          "type": "string",
+          "required": true,
+          "maxLength": 20,
+          "ui": {
+            "label": "Rubric code (typed)"
+          }
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": true,
+          "maxLength": 120,
+          "ui": {
+            "label": "Description"
+          }
+        },
+        {
+          "name": "earningAmount",
+          "type": "decimal",
+          "required": true,
+          "precision": 16,
+          "scale": 2,
+          "default": 0,
+          "min": 0,
+          "ui": {
+            "label": "Earning"
+          }
+        },
+        {
+          "name": "deductionAmount",
+          "type": "decimal",
+          "required": true,
+          "precision": 16,
+          "scale": 2,
+          "default": 0,
+          "min": 0,
+          "ui": {
+            "label": "Deduction"
+          }
+        },
+        {
+          "name": "referenceQuantity",
+          "type": "decimal",
+          "precision": 16,
+          "scale": 2,
+          "ui": {
+            "label": "Hours, days or percent shown on the slip"
+          }
+        },
+        {
+          "name": "employeeUserId",
+          "type": "string",
+          "required": true,
+          "maxLength": 255,
+          "ui": {
+            "label": "Employee login (typed copy of the payslip)"
+          },
+          "access": {
+            "write": "$user.roles.contains('ADMIN') || $user.roles.contains(role('payrollManager')) || $user.roles.contains(role('payrollClerk'))"
+          }
+        },
+        {
+          "name": "confidential",
+          "type": "boolean",
+          "default": false,
+          "ui": {
+            "label": "Confidential (typed copy of the payslip)"
+          },
+          "access": {
+            "write": "$user.roles.contains('ADMIN') || $user.roles.contains(role('payrollManager')) || $user.roles.contains(role('payrollClerk')) && confidential != true"
+          }
+        },
+        {
+          "name": "employeeVisible",
+          "type": "boolean",
+          "ui": {
+            "label": "Shown to the employee (set by the manager before approval)"
+          },
+          "access": {
+            "write": "$user.roles.contains('ADMIN') || $user.roles.contains(role('payrollManager'))"
+          }
+        }
+      ],
+      "invariants": [
+        {
+          "name": "OneSideOnly",
+          "expr": "earningAmount == 0 || deductionAmount == 0"
+        },
+        {
+          "name": "NotEmpty",
+          "expr": "earningAmount + deductionAmount > 0"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "idx_payrollbr_payitem_payslip",
+          "fields": [
+            "payslip"
+          ]
+        }
+      ],
+      "access": {
+        "read": "$user.roles.contains('ADMIN') || $user.roles.contains(role('payrollManager')) || $user.roles.contains(role('payrollClerk')) && confidential == false || $user.roles.contains(role('staffMember')) && employeeUserId == $user.id && employeeVisible == true",
+        "write": "$user.roles.contains('ADMIN') || $user.roles.contains(role('payrollManager')) && parentField('payslip', 'status') == 'DRAFT' && parentField('payslip', 'confidential') != true || $user.roles.contains(role('payrollManager')) && parentField('payslip', 'status') == 'DRAFT' && parentField('payslip', 'confidential') == true && confidential == true || $user.roles.contains(role('payrollClerk')) && parentField('payslip', 'status') == 'DRAFT' && parentField('payslip', 'confidential') != true && confidential != true"
+      }
+    }
+  ],
+  "events": [
+    {
+      "name": "RunApproved",
+      "payload": [
+        "runNumber",
+        "referenceMonth",
+        "runType"
+      ]
+    },
+    {
+      "name": "RunPaid",
+      "payload": [
+        "runNumber",
+        "referenceMonth",
+        "runType"
+      ]
+    },
+    {
+      "name": "RunCancelled",
+      "payload": [
+        "runNumber",
+        "referenceMonth",
+        "runType"
+      ]
+    },
+    {
+      "name": "PayslipApproved",
+      "payload": [
+        "run",
+        "employeeName",
+        "net"
+      ]
+    },
+    {
+      "name": "PayslipCancelled",
+      "payload": [
+        "run",
+        "employeeName",
+        "net"
+      ]
+    }
+  ],
+  "queries": [
+    {
+      "name": "PayslipsDraft",
+      "concept": "Payslip",
+      "where": "status == 'DRAFT'",
+      "orderBy": [
+        "employeeName"
+      ]
+    },
+    {
+      "name": "PayslipTotalsPerRun",
+      "concept": "Payslip",
+      "groupBy": [
+        "run"
+      ],
+      "aggregates": [
+        {
+          "name": "totalEarnings",
+          "fn": "sum",
+          "field": "earnings"
+        },
+        {
+          "name": "totalDeductions",
+          "fn": "sum",
+          "field": "deductions"
+        },
+        {
+          "name": "totalNet",
+          "fn": "sum",
+          "field": "net"
+        },
+        {
+          "name": "payslips",
+          "fn": "count"
+        }
+      ]
+    },
+    {
+      "name": "RunsAwaitingEsocial",
+      "concept": "PayrollRun",
+      "where": "status == 'PAID' && esocialStatus != 'ACCEPTED' || status == 'PAID' && esocialStatus == null",
+      "orderBy": [
+        "referenceMonth"
+      ]
+    }
+  ],
+  "screens": [
+    {
+      "name": "payroll-br-payroll-run-list",
+      "kind": "list",
+      "concept": "PayrollRun",
+      "columns": [
+        "runNumber",
+        "referenceMonth",
+        "runType",
+        "payDate",
+        "payslipCount",
+        "esocialStatus",
+        "status"
+      ]
+    },
+    {
+      "name": "payroll-br-payslip-list",
+      "kind": "list",
+      "concept": "Payslip",
+      "columns": [
+        "run",
+        "employeeName",
+        "earnings",
+        "deductions",
+        "net",
+        "status"
+      ]
+    },
+    {
+      "name": "payroll-br-pay-item-list",
+      "kind": "list",
+      "concept": "PayItem",
+      "columns": [
+        "payslip",
+        "rubricCode",
+        "description",
+        "earningAmount",
+        "deductionAmount",
+        "referenceQuantity"
+      ]
+    }
+  ]
+}

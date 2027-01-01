@@ -1,0 +1,209 @@
+[
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "setup: an admin registers the customer organization",
+    "as": "admin",
+    "role": "ADMIN",
+    "method": "POST",
+    "path": "/api/contacts_organizations",
+    "expected": 201,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the propertyManager creates a property",
+    "as": "mgr",
+    "role": "PROPERTYMANAGER",
+    "method": "POST",
+    "path": "/api/properties_properties",
+    "expected": 201,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "a propertyViewer cannot create a property",
+    "as": "u1",
+    "role": "PROPERTYVIEWER",
+    "method": "POST",
+    "path": "/api/properties_properties",
+    "expected": [
+      403,
+      404
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "a propertyViewer reads the property",
+    "as": "u1",
+    "role": "PROPERTYVIEWER",
+    "method": "GET",
+    "path": "/api/properties_properties/${propertyId}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "a propertyViewer cannot change the property",
+    "as": "u1",
+    "role": "PROPERTYVIEWER",
+    "method": "PUT",
+    "path": "/api/properties_properties/${propertyId}",
+    "expected": [
+      403,
+      404
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "a user with no role cannot read the property",
+    "as": "plain",
+    "role": "",
+    "method": "GET",
+    "path": "/api/properties_properties/${propertyId}",
+    "expected": [
+      403,
+      404
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the propertyManager links a property to the other pack's record",
+    "as": "admin",
+    "role": "ADMIN",
+    "method": "POST",
+    "path": "/api/properties_properties",
+    "expected": 201,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "a property without a required field is refused",
+    "as": "mgr",
+    "role": "PROPERTYMANAGER",
+    "method": "POST",
+    "path": "/api/properties_properties",
+    "expected": [
+      400,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "a property with a CEP that is not 8 digits is refused",
+    "as": "mgr",
+    "role": "PROPERTYMANAGER",
+    "method": "POST",
+    "path": "/api/properties_properties",
+    "expected": [
+      400,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "the propertyManager creates a unit",
+    "as": "mgr",
+    "role": "PROPERTYMANAGER",
+    "method": "POST",
+    "path": "/api/properties_property_units",
+    "expected": 201,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "a propertyViewer cannot create a unit",
+    "as": "u1",
+    "role": "PROPERTYVIEWER",
+    "method": "POST",
+    "path": "/api/properties_property_units",
+    "expected": [
+      403,
+      404
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "a propertyViewer reads the unit",
+    "as": "u1",
+    "role": "PROPERTYVIEWER",
+    "method": "GET",
+    "path": "/api/properties_property_units/${propertyunitId}",
+    "expected": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "a propertyViewer cannot change the unit",
+    "as": "u1",
+    "role": "PROPERTYVIEWER",
+    "method": "PUT",
+    "path": "/api/properties_property_units/${propertyunitId}",
+    "expected": [
+      403,
+      404
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "a user with no role cannot read the unit",
+    "as": "plain",
+    "role": "",
+    "method": "GET",
+    "path": "/api/properties_property_units/${propertyunitId}",
+    "expected": [
+      403,
+      404
+    ],
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "file": "basic.json",
+    "derived": false,
+    "name": "a unit that breaks the rule 'UnitAreaPositive' is refused",
+    "as": "mgr",
+    "role": "PROPERTYMANAGER",
+    "method": "POST",
+    "path": "/api/properties_property_units",
+    "expected": [
+      400,
+      422
+    ],
+    "ok": true,
+    "detail": ""
+  }
+]

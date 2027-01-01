@@ -1,0 +1,770 @@
+[
+  {
+    "user": "admin",
+    "role": "ADMIN",
+    "screen": "home",
+    "file": "00-admin-home.png"
+  },
+  {
+    "user": "admin",
+    "role": "ADMIN",
+    "screen": "Pay item",
+    "file": "01-admin-Pay-item.png",
+    "section": "concept-payroll-br--PayItem",
+    "panelVisible": true,
+    "rows": 20
+  },
+  {
+    "user": "admin",
+    "role": "ADMIN",
+    "screen": "Payroll run",
+    "file": "02-admin-Payroll-run.png",
+    "section": "concept-payroll-br--PayrollRun",
+    "panelVisible": true,
+    "rows": 10
+  },
+  {
+    "user": "admin",
+    "role": "ADMIN",
+    "screen": "Payslip",
+    "file": "03-admin-Payslip.png",
+    "section": "concept-payroll-br--Payslip",
+    "panelVisible": true,
+    "rows": 20
+  },
+  {
+    "user": "admin",
+    "role": "ADMIN",
+    "screen": "Person",
+    "file": "04-admin-Person.png",
+    "section": "concept-person--Person",
+    "panelVisible": true,
+    "rows": 1
+  },
+  {
+    "user": "admin",
+    "role": "ADMIN",
+    "screen": "Person profile",
+    "file": "05-admin-Person-profile.png",
+    "section": "concept-person--PersonProfile",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "admin",
+    "role": "ADMIN",
+    "screen": "Employee",
+    "file": "06-admin-Employee.png",
+    "section": "concept-staff--Employee",
+    "panelVisible": true,
+    "rows": 3
+  },
+  {
+    "user": "admin",
+    "role": "ADMIN",
+    "screen": "Shift",
+    "file": "07-admin-Shift.png",
+    "section": "concept-staff--Shift",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "admin",
+    "role": "ADMIN",
+    "screen": "Team",
+    "file": "08-admin-Team.png",
+    "section": "concept-staff--Team",
+    "panelVisible": true,
+    "rows": 1
+  },
+  {
+    "user": "admin",
+    "role": "ADMIN",
+    "navLinks": 8,
+    "consoleErrors": []
+  },
+  {
+    "user": "pm",
+    "role": "PAYROLLMANAGER",
+    "screen": "home",
+    "file": "09-pm-home.png"
+  },
+  {
+    "user": "pm",
+    "role": "PAYROLLMANAGER",
+    "screen": "Pay item",
+    "file": "10-pm-Pay-item.png",
+    "section": "concept-payroll-br--PayItem",
+    "panelVisible": true,
+    "rows": 20
+  },
+  {
+    "user": "pm",
+    "role": "PAYROLLMANAGER",
+    "screen": "Payroll run",
+    "file": "11-pm-Payroll-run.png",
+    "section": "concept-payroll-br--PayrollRun",
+    "panelVisible": true,
+    "rows": 10
+  },
+  {
+    "user": "pm",
+    "role": "PAYROLLMANAGER",
+    "screen": "Payslip",
+    "file": "12-pm-Payslip.png",
+    "section": "concept-payroll-br--Payslip",
+    "panelVisible": true,
+    "rows": 20
+  },
+  {
+    "user": "pm",
+    "role": "PAYROLLMANAGER",
+    "screen": "Person",
+    "file": "13-pm-Person.png",
+    "section": "concept-person--Person",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "pm",
+    "role": "PAYROLLMANAGER",
+    "screen": "Person profile",
+    "file": "14-pm-Person-profile.png",
+    "section": "concept-person--PersonProfile",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "pm",
+    "role": "PAYROLLMANAGER",
+    "screen": "Employee",
+    "file": "15-pm-Employee.png",
+    "section": "concept-staff--Employee",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "pm",
+    "role": "PAYROLLMANAGER",
+    "screen": "Shift",
+    "file": "16-pm-Shift.png",
+    "section": "concept-staff--Shift",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "pm",
+    "role": "PAYROLLMANAGER",
+    "screen": "Team",
+    "file": "17-pm-Team.png",
+    "section": "concept-staff--Team",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "pm",
+    "role": "PAYROLLMANAGER",
+    "navLinks": 8,
+    "consoleErrors": []
+  },
+  {
+    "user": "pc",
+    "role": "PAYROLLCLERK",
+    "screen": "home",
+    "file": "18-pc-home.png"
+  },
+  {
+    "user": "pc",
+    "role": "PAYROLLCLERK",
+    "screen": "Pay item",
+    "file": "19-pc-Pay-item.png",
+    "section": "concept-payroll-br--PayItem",
+    "panelVisible": true,
+    "rows": 20
+  },
+  {
+    "user": "pc",
+    "role": "PAYROLLCLERK",
+    "screen": "Payroll run",
+    "file": "20-pc-Payroll-run.png",
+    "section": "concept-payroll-br--PayrollRun",
+    "panelVisible": true,
+    "rows": 10
+  },
+  {
+    "user": "pc",
+    "role": "PAYROLLCLERK",
+    "screen": "Payslip",
+    "file": "21-pc-Payslip.png",
+    "section": "concept-payroll-br--Payslip",
+    "panelVisible": true,
+    "rows": 19
+  },
+  {
+    "user": "pc",
+    "role": "PAYROLLCLERK",
+    "screen": "Person",
+    "file": "22-pc-Person.png",
+    "section": "concept-person--Person",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "pc",
+    "role": "PAYROLLCLERK",
+    "screen": "Person profile",
+    "file": "23-pc-Person-profile.png",
+    "section": "concept-person--PersonProfile",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "pc",
+    "role": "PAYROLLCLERK",
+    "screen": "Employee",
+    "file": "24-pc-Employee.png",
+    "section": "concept-staff--Employee",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "pc",
+    "role": "PAYROLLCLERK",
+    "screen": "Shift",
+    "file": "25-pc-Shift.png",
+    "section": "concept-staff--Shift",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "pc",
+    "role": "PAYROLLCLERK",
+    "screen": "Team",
+    "file": "26-pc-Team.png",
+    "section": "concept-staff--Team",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "pc",
+    "role": "PAYROLLCLERK",
+    "navLinks": 8,
+    "consoleErrors": []
+  },
+  {
+    "user": "e1",
+    "role": "STAFFMEMBER",
+    "screen": "home",
+    "file": "27-e1-home.png"
+  },
+  {
+    "user": "e1",
+    "role": "STAFFMEMBER",
+    "screen": "Pay item",
+    "file": "28-e1-Pay-item.png",
+    "section": "concept-payroll-br--PayItem",
+    "panelVisible": true,
+    "rows": 2
+  },
+  {
+    "user": "e1",
+    "role": "STAFFMEMBER",
+    "screen": "Payroll run",
+    "file": "29-e1-Payroll-run.png",
+    "section": "concept-payroll-br--PayrollRun",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "e1",
+    "role": "STAFFMEMBER",
+    "screen": "Payslip",
+    "file": "30-e1-Payslip.png",
+    "section": "concept-payroll-br--Payslip",
+    "panelVisible": true,
+    "rows": 1
+  },
+  {
+    "user": "e1",
+    "role": "STAFFMEMBER",
+    "screen": "Person",
+    "file": "31-e1-Person.png",
+    "section": "concept-person--Person",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "e1",
+    "role": "STAFFMEMBER",
+    "screen": "Person profile",
+    "file": "32-e1-Person-profile.png",
+    "section": "concept-person--PersonProfile",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "e1",
+    "role": "STAFFMEMBER",
+    "screen": "Employee",
+    "file": "33-e1-Employee.png",
+    "section": "concept-staff--Employee",
+    "panelVisible": true,
+    "rows": 1
+  },
+  {
+    "user": "e1",
+    "role": "STAFFMEMBER",
+    "screen": "Shift",
+    "file": "34-e1-Shift.png",
+    "section": "concept-staff--Shift",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "e1",
+    "role": "STAFFMEMBER",
+    "screen": "Team",
+    "file": "35-e1-Team.png",
+    "section": "concept-staff--Team",
+    "panelVisible": true,
+    "rows": 1
+  },
+  {
+    "user": "e1",
+    "role": "STAFFMEMBER",
+    "navLinks": 8,
+    "consoleErrors": []
+  },
+  {
+    "user": "e2",
+    "role": "STAFFMEMBER",
+    "screen": "home",
+    "file": "36-e2-home.png"
+  },
+  {
+    "user": "e2",
+    "role": "STAFFMEMBER",
+    "screen": "Pay item",
+    "file": "37-e2-Pay-item.png",
+    "section": "concept-payroll-br--PayItem",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "e2",
+    "role": "STAFFMEMBER",
+    "screen": "Payroll run",
+    "file": "38-e2-Payroll-run.png",
+    "section": "concept-payroll-br--PayrollRun",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "e2",
+    "role": "STAFFMEMBER",
+    "screen": "Payslip",
+    "file": "39-e2-Payslip.png",
+    "section": "concept-payroll-br--Payslip",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "e2",
+    "role": "STAFFMEMBER",
+    "screen": "Person",
+    "file": "40-e2-Person.png",
+    "section": "concept-person--Person",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "e2",
+    "role": "STAFFMEMBER",
+    "screen": "Person profile",
+    "file": "41-e2-Person-profile.png",
+    "section": "concept-person--PersonProfile",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "e2",
+    "role": "STAFFMEMBER",
+    "screen": "Employee",
+    "file": "42-e2-Employee.png",
+    "section": "concept-staff--Employee",
+    "panelVisible": true,
+    "rows": 1
+  },
+  {
+    "user": "e2",
+    "role": "STAFFMEMBER",
+    "screen": "Shift",
+    "file": "43-e2-Shift.png",
+    "section": "concept-staff--Shift",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "e2",
+    "role": "STAFFMEMBER",
+    "screen": "Team",
+    "file": "44-e2-Team.png",
+    "section": "concept-staff--Team",
+    "panelVisible": true,
+    "rows": 1
+  },
+  {
+    "user": "e2",
+    "role": "STAFFMEMBER",
+    "navLinks": 8,
+    "consoleErrors": []
+  },
+  {
+    "user": "hr",
+    "role": "HRMANAGER",
+    "screen": "home",
+    "file": "45-hr-home.png"
+  },
+  {
+    "user": "hr",
+    "role": "HRMANAGER",
+    "screen": "Pay item",
+    "file": "46-hr-Pay-item.png",
+    "section": "concept-payroll-br--PayItem",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "hr",
+    "role": "HRMANAGER",
+    "screen": "Payroll run",
+    "file": "47-hr-Payroll-run.png",
+    "section": "concept-payroll-br--PayrollRun",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "hr",
+    "role": "HRMANAGER",
+    "screen": "Payslip",
+    "file": "48-hr-Payslip.png",
+    "section": "concept-payroll-br--Payslip",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "hr",
+    "role": "HRMANAGER",
+    "screen": "Person",
+    "file": "49-hr-Person.png",
+    "section": "concept-person--Person",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "hr",
+    "role": "HRMANAGER",
+    "screen": "Person profile",
+    "file": "50-hr-Person-profile.png",
+    "section": "concept-person--PersonProfile",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "hr",
+    "role": "HRMANAGER",
+    "screen": "Employee",
+    "file": "51-hr-Employee.png",
+    "section": "concept-staff--Employee",
+    "panelVisible": true,
+    "rows": 3
+  },
+  {
+    "user": "hr",
+    "role": "HRMANAGER",
+    "screen": "Shift",
+    "file": "52-hr-Shift.png",
+    "section": "concept-staff--Shift",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "hr",
+    "role": "HRMANAGER",
+    "screen": "Team",
+    "file": "53-hr-Team.png",
+    "section": "concept-staff--Team",
+    "panelVisible": true,
+    "rows": 1
+  },
+  {
+    "user": "hr",
+    "role": "HRMANAGER",
+    "navLinks": 8,
+    "consoleErrors": []
+  },
+  {
+    "user": "plain",
+    "role": "",
+    "screen": "home",
+    "file": "54-plain-home.png"
+  },
+  {
+    "user": "plain",
+    "role": "",
+    "navLinks": 0,
+    "consoleErrors": []
+  },
+  {
+    "user": "demo-admin",
+    "role": "ADMIN",
+    "screen": "home",
+    "file": "55-demo-admin-home.png"
+  },
+  {
+    "user": "demo-admin",
+    "role": "ADMIN",
+    "screen": "Pay item",
+    "file": "56-demo-admin-Pay-item.png",
+    "section": "concept-payroll-br--PayItem",
+    "panelVisible": true,
+    "rows": 20
+  },
+  {
+    "user": "demo-admin",
+    "role": "ADMIN",
+    "screen": "Payroll run",
+    "file": "57-demo-admin-Payroll-run.png",
+    "section": "concept-payroll-br--PayrollRun",
+    "panelVisible": true,
+    "rows": 10
+  },
+  {
+    "user": "demo-admin",
+    "role": "ADMIN",
+    "screen": "Payslip",
+    "file": "58-demo-admin-Payslip.png",
+    "section": "concept-payroll-br--Payslip",
+    "panelVisible": true,
+    "rows": 20
+  },
+  {
+    "user": "demo-admin",
+    "role": "ADMIN",
+    "screen": "Person",
+    "file": "59-demo-admin-Person.png",
+    "section": "concept-person--Person",
+    "panelVisible": true,
+    "rows": 1
+  },
+  {
+    "user": "demo-admin",
+    "role": "ADMIN",
+    "screen": "Person profile",
+    "file": "60-demo-admin-Person-profile.png",
+    "section": "concept-person--PersonProfile",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "demo-admin",
+    "role": "ADMIN",
+    "screen": "Employee",
+    "file": "61-demo-admin-Employee.png",
+    "section": "concept-staff--Employee",
+    "panelVisible": true,
+    "rows": 3
+  },
+  {
+    "user": "demo-admin",
+    "role": "ADMIN",
+    "screen": "Shift",
+    "file": "62-demo-admin-Shift.png",
+    "section": "concept-staff--Shift",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "demo-admin",
+    "role": "ADMIN",
+    "screen": "Team",
+    "file": "63-demo-admin-Team.png",
+    "section": "concept-staff--Team",
+    "panelVisible": true,
+    "rows": 1
+  },
+  {
+    "user": "demo-admin",
+    "role": "ADMIN",
+    "navLinks": 8,
+    "consoleErrors": []
+  },
+  {
+    "user": "demo-payrollclerk",
+    "role": "PAYROLLCLERK",
+    "screen": "home",
+    "file": "64-demo-payrollclerk-home.png"
+  },
+  {
+    "user": "demo-payrollclerk",
+    "role": "PAYROLLCLERK",
+    "screen": "Pay item",
+    "file": "65-demo-payrollclerk-Pay-item.png",
+    "section": "concept-payroll-br--PayItem",
+    "panelVisible": true,
+    "rows": 20
+  },
+  {
+    "user": "demo-payrollclerk",
+    "role": "PAYROLLCLERK",
+    "screen": "Payroll run",
+    "file": "66-demo-payrollclerk-Payroll-run.png",
+    "section": "concept-payroll-br--PayrollRun",
+    "panelVisible": true,
+    "rows": 10
+  },
+  {
+    "user": "demo-payrollclerk",
+    "role": "PAYROLLCLERK",
+    "screen": "Payslip",
+    "file": "67-demo-payrollclerk-Payslip.png",
+    "section": "concept-payroll-br--Payslip",
+    "panelVisible": true,
+    "rows": 19
+  },
+  {
+    "user": "demo-payrollclerk",
+    "role": "PAYROLLCLERK",
+    "screen": "Person",
+    "file": "68-demo-payrollclerk-Person.png",
+    "section": "concept-person--Person",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "demo-payrollclerk",
+    "role": "PAYROLLCLERK",
+    "screen": "Person profile",
+    "file": "69-demo-payrollclerk-Person-profile.png",
+    "section": "concept-person--PersonProfile",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "demo-payrollclerk",
+    "role": "PAYROLLCLERK",
+    "screen": "Employee",
+    "file": "70-demo-payrollclerk-Employee.png",
+    "section": "concept-staff--Employee",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "demo-payrollclerk",
+    "role": "PAYROLLCLERK",
+    "screen": "Shift",
+    "file": "71-demo-payrollclerk-Shift.png",
+    "section": "concept-staff--Shift",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "demo-payrollclerk",
+    "role": "PAYROLLCLERK",
+    "screen": "Team",
+    "file": "72-demo-payrollclerk-Team.png",
+    "section": "concept-staff--Team",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "demo-payrollclerk",
+    "role": "PAYROLLCLERK",
+    "navLinks": 8,
+    "consoleErrors": []
+  },
+  {
+    "user": "demo-payrollmanager",
+    "role": "PAYROLLMANAGER",
+    "screen": "home",
+    "file": "73-demo-payrollmanager-home.png"
+  },
+  {
+    "user": "demo-payrollmanager",
+    "role": "PAYROLLMANAGER",
+    "screen": "Pay item",
+    "file": "74-demo-payrollmanager-Pay-item.png",
+    "section": "concept-payroll-br--PayItem",
+    "panelVisible": true,
+    "rows": 20
+  },
+  {
+    "user": "demo-payrollmanager",
+    "role": "PAYROLLMANAGER",
+    "screen": "Payroll run",
+    "file": "75-demo-payrollmanager-Payroll-run.png",
+    "section": "concept-payroll-br--PayrollRun",
+    "panelVisible": true,
+    "rows": 10
+  },
+  {
+    "user": "demo-payrollmanager",
+    "role": "PAYROLLMANAGER",
+    "screen": "Payslip",
+    "file": "76-demo-payrollmanager-Payslip.png",
+    "section": "concept-payroll-br--Payslip",
+    "panelVisible": true,
+    "rows": 20
+  },
+  {
+    "user": "demo-payrollmanager",
+    "role": "PAYROLLMANAGER",
+    "screen": "Person",
+    "file": "77-demo-payrollmanager-Person.png",
+    "section": "concept-person--Person",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "demo-payrollmanager",
+    "role": "PAYROLLMANAGER",
+    "screen": "Person profile",
+    "file": "78-demo-payrollmanager-Person-profile.png",
+    "section": "concept-person--PersonProfile",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "demo-payrollmanager",
+    "role": "PAYROLLMANAGER",
+    "screen": "Employee",
+    "file": "79-demo-payrollmanager-Employee.png",
+    "section": "concept-staff--Employee",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "demo-payrollmanager",
+    "role": "PAYROLLMANAGER",
+    "screen": "Shift",
+    "file": "80-demo-payrollmanager-Shift.png",
+    "section": "concept-staff--Shift",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "demo-payrollmanager",
+    "role": "PAYROLLMANAGER",
+    "screen": "Team",
+    "file": "81-demo-payrollmanager-Team.png",
+    "section": "concept-staff--Team",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "demo-payrollmanager",
+    "role": "PAYROLLMANAGER",
+    "navLinks": 8,
+    "consoleErrors": []
+  }
+]

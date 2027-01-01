@@ -1,0 +1,281 @@
+[
+  {
+    "user": "admin",
+    "role": "DOCUMENTADMIN",
+    "screen": "home",
+    "file": "00-admin-home.png"
+  },
+  {
+    "user": "admin",
+    "role": "DOCUMENTADMIN",
+    "screen": "Attachment",
+    "file": "01-admin-Attachment.png",
+    "section": "concept-documents--Attachment",
+    "panelVisible": true,
+    "rows": 17
+  },
+  {
+    "user": "admin",
+    "role": "DOCUMENTADMIN",
+    "screen": "Document",
+    "file": "02-admin-Document.png",
+    "section": "concept-documents--Document",
+    "panelVisible": true,
+    "rows": 10
+  },
+  {
+    "user": "admin",
+    "role": "DOCUMENTADMIN",
+    "screen": "Document version",
+    "file": "03-admin-Document-version.png",
+    "section": "concept-documents--DocumentVersion",
+    "panelVisible": true,
+    "rows": 18
+  },
+  {
+    "user": "admin",
+    "role": "DOCUMENTADMIN",
+    "navLinks": 3,
+    "consoleErrors": []
+  },
+  {
+    "user": "editor",
+    "role": "DOCUMENTEDITOR",
+    "screen": "home",
+    "file": "04-editor-home.png"
+  },
+  {
+    "user": "editor",
+    "role": "DOCUMENTEDITOR",
+    "screen": "Attachment",
+    "file": "05-editor-Attachment.png",
+    "section": "concept-documents--Attachment",
+    "panelVisible": true,
+    "rows": 17
+  },
+  {
+    "user": "editor",
+    "role": "DOCUMENTEDITOR",
+    "screen": "Document",
+    "file": "06-editor-Document.png",
+    "section": "concept-documents--Document",
+    "panelVisible": true,
+    "rows": 10
+  },
+  {
+    "user": "editor",
+    "role": "DOCUMENTEDITOR",
+    "screen": "Document version",
+    "file": "07-editor-Document-version.png",
+    "section": "concept-documents--DocumentVersion",
+    "panelVisible": true,
+    "rows": 18
+  },
+  {
+    "user": "editor",
+    "role": "DOCUMENTEDITOR",
+    "navLinks": 3,
+    "consoleErrors": []
+  },
+  {
+    "user": "viewer",
+    "role": "DOCUMENTVIEWER",
+    "screen": "home",
+    "file": "08-viewer-home.png"
+  },
+  {
+    "user": "viewer",
+    "role": "DOCUMENTVIEWER",
+    "screen": "Attachment",
+    "file": "09-viewer-Attachment.png",
+    "section": "concept-documents--Attachment",
+    "panelVisible": true,
+    "rows": 9
+  },
+  {
+    "user": "viewer",
+    "role": "DOCUMENTVIEWER",
+    "screen": "Document",
+    "file": "10-viewer-Document.png",
+    "section": "concept-documents--Document",
+    "panelVisible": true,
+    "rows": 5
+  },
+  {
+    "user": "viewer",
+    "role": "DOCUMENTVIEWER",
+    "screen": "Document version",
+    "file": "11-viewer-Document-version.png",
+    "section": "concept-documents--DocumentVersion",
+    "panelVisible": true,
+    "rows": 10
+  },
+  {
+    "user": "viewer",
+    "role": "DOCUMENTVIEWER",
+    "navLinks": 3,
+    "consoleErrors": []
+  },
+  {
+    "user": "plain",
+    "role": "",
+    "screen": "home",
+    "file": "12-plain-home.png"
+  },
+  {
+    "user": "plain",
+    "role": "",
+    "navLinks": 0,
+    "consoleErrors": []
+  },
+  {
+    "user": "demo-admin",
+    "role": "ADMIN",
+    "screen": "home",
+    "file": "13-demo-admin-home.png"
+  },
+  {
+    "user": "demo-admin",
+    "role": "ADMIN",
+    "screen": "Attachment",
+    "file": "14-demo-admin-Attachment.png",
+    "section": "concept-documents--Attachment",
+    "panelVisible": true,
+    "rows": 17
+  },
+  {
+    "user": "demo-admin",
+    "role": "ADMIN",
+    "screen": "Document",
+    "file": "15-demo-admin-Document.png",
+    "section": "concept-documents--Document",
+    "panelVisible": true,
+    "rows": 10
+  },
+  {
+    "user": "demo-admin",
+    "role": "ADMIN",
+    "screen": "Document version",
+    "file": "16-demo-admin-Document-version.png",
+    "section": "concept-documents--DocumentVersion",
+    "panelVisible": true,
+    "rows": 18
+  },
+  {
+    "user": "demo-admin",
+    "role": "ADMIN",
+    "screen": "Identity ExternalIdentities",
+    "file": "17-demo-admin-Identity-ExternalIdentities.png",
+    "section": "concept-identity--ExternalIdentity",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "demo-admin",
+    "role": "ADMIN",
+    "screen": "Identity Roles",
+    "file": "18-demo-admin-Identity-Roles.png",
+    "section": "concept-identity--Role",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "demo-admin",
+    "role": "ADMIN",
+    "screen": "Identity Users",
+    "file": "19-demo-admin-Identity-Users.png",
+    "section": "concept-identity--User",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "demo-admin",
+    "role": "ADMIN",
+    "screen": "Identity UserRoles",
+    "file": "20-demo-admin-Identity-UserRoles.png",
+    "section": "concept-identity--UserRole",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "demo-admin",
+    "role": "ADMIN",
+    "screen": "Identity UserRolePermissions",
+    "file": "21-demo-admin-Identity-UserRolePermissions.png",
+    "section": "concept-identity--UserRolePermission",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "demo-admin",
+    "role": "ADMIN",
+    "screen": "Store",
+    "file": "22-demo-admin-Store.png",
+    "section": "concept-__store__",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "demo-admin",
+    "role": "ADMIN",
+    "screen": "Box Inspector",
+    "file": "23-demo-admin-Box-Inspector.png",
+    "section": "concept-__boxview__",
+    "panelVisible": true,
+    "rows": 24
+  },
+  {
+    "user": "demo-admin",
+    "role": "ADMIN",
+    "screen": "Promotion",
+    "file": "24-demo-admin-Promotion.png",
+    "section": "concept-__promotion__",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "demo-admin",
+    "role": "ADMIN",
+    "navLinks": 11,
+    "consoleErrors": []
+  },
+  {
+    "user": "demo-documentadmin",
+    "role": "DOCUMENTADMIN",
+    "screen": "home",
+    "file": "25-demo-documentadmin-home.png"
+  },
+  {
+    "user": "demo-documentadmin",
+    "role": "DOCUMENTADMIN",
+    "screen": "Attachment",
+    "file": "26-demo-documentadmin-Attachment.png",
+    "section": "concept-documents--Attachment",
+    "panelVisible": true,
+    "rows": 17
+  },
+  {
+    "user": "demo-documentadmin",
+    "role": "DOCUMENTADMIN",
+    "screen": "Document",
+    "file": "27-demo-documentadmin-Document.png",
+    "section": "concept-documents--Document",
+    "panelVisible": true,
+    "rows": 10
+  },
+  {
+    "user": "demo-documentadmin",
+    "role": "DOCUMENTADMIN",
+    "screen": "Document version",
+    "file": "28-demo-documentadmin-Document-version.png",
+    "section": "concept-documents--DocumentVersion",
+    "panelVisible": true,
+    "rows": 18
+  },
+  {
+    "user": "demo-documentadmin",
+    "role": "DOCUMENTADMIN",
+    "navLinks": 3,
+    "consoleErrors": []
+  }
+]

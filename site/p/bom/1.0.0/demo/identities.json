@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "npdev-pack-demo.v1",
+  "targetUrlEnv": "TARGET_API_URL",
+  "identities": [
+    {
+      "name": "admin",
+      "role": "ADMIN",
+      "keyEnv": "DEMO_ADMIN_KEY"
+    },
+    {
+      "name": "bommanager",
+      "role": "BOMMANAGER",
+      "keyEnv": "DEMO_BOMMANAGER_KEY"
+    },
+    {
+      "name": "bomuser",
+      "role": "BOMUSER",
+      "keyEnv": "DEMO_BOMUSER_KEY"
+    },
+    {
+      "name": "bomuser2",
+      "role": "BOMUSER",
+      "keyEnv": "DEMO_BOMUSER_2_KEY"
+    }
+  ]
+}

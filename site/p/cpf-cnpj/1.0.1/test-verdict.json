@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "npdev-pack-verdict.v1",
+  "pack": "cpf-cnpj",
+  "version": "1.0.1",
+  "status": "secure",
+  "steps": [
+    {
+      "step": "static",
+      "result": "pass",
+      "seconds": 0.03
+    },
+    {
+      "step": "compose",
+      "result": "pass",
+      "seconds": 1.78,
+      "detail": "with no dependencies"
+    },
+    {
+      "step": "access-lint",
+      "result": "pass",
+      "seconds": 0.0
+    },
+    {
+      "step": "behavior-probes",
+      "result": "skipped",
+      "seconds": 0.0,
+      "detail": "the pack delivered no probes/*.json and none could be derived from its declarations"
+    }
+  ]
+}

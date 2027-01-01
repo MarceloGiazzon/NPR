@@ -1,0 +1,55 @@
+{
+  "rows": 27,
+  "tables": {
+    "contacts__Organization": 1,
+    "payments__PaymentMethod": 1,
+    "payments__Payment": 1,
+    "receivables__Receivable": 8,
+    "receivables__Installment": 16
+  },
+  "byIdentity": {
+    "admin": 3,
+    "billingclerk2": 8,
+    "billingclerk": 16
+  },
+  "requests": 31,
+  "refusals": 0,
+  "countsChecked": {
+    "/api/concepts/contacts_organizations": {
+      "table": "contacts__Organization",
+      "before": 1,
+      "after": 2,
+      "created": 1
+    },
+    "/api/concepts/payments_payment_methods": {
+      "table": "payments__PaymentMethod",
+      "before": 1,
+      "after": 2,
+      "created": 1
+    },
+    "/api/concepts/payments_payments": {
+      "table": "payments__Payment",
+      "before": 1,
+      "after": 2,
+      "created": 1
+    },
+    "/api/concepts/receivables_installments": {
+      "table": "receivables__Installment",
+      "before": 2,
+      "after": 18,
+      "created": 16
+    },
+    "/api/concepts/receivables_receivables": {
+      "table": "receivables__Receivable",
+      "before": 2,
+      "after": 10,
+      "created": 8
+    }
+  },
+  "countsUnchecked": [],
+  "countsConfirmed": 5,
+  "notes": [],
+  "problems": [],
+  "line": "27 row(s) in 5 table(s) by 3 identities, 0 refusals",
+  "seconds": 4.9
+}

@@ -1,0 +1,422 @@
+{
+  "matrix": {
+    "documents_attachments": {
+      "admin": {
+        "read": 200,
+        "rows": 17
+      },
+      "editor": {
+        "read": 200,
+        "rows": 17
+      },
+      "viewer": {
+        "read": 200,
+        "rows": 9
+      },
+      "plain": {
+        "read": 403,
+        "rows": 0
+      },
+      "demo-admin": {
+        "read": 200,
+        "rows": 17
+      },
+      "demo-documentadmin": {
+        "read": 200,
+        "rows": 17
+      }
+    },
+    "documents_document_versions": {
+      "admin": {
+        "read": 200,
+        "rows": 18
+      },
+      "editor": {
+        "read": 200,
+        "rows": 18
+      },
+      "viewer": {
+        "read": 200,
+        "rows": 10
+      },
+      "plain": {
+        "read": 403,
+        "rows": 0
+      },
+      "demo-admin": {
+        "read": 200,
+        "rows": 18
+      },
+      "demo-documentadmin": {
+        "read": 200,
+        "rows": 18
+      }
+    },
+    "documents_documents": {
+      "admin": {
+        "read": 200,
+        "rows": 10
+      },
+      "editor": {
+        "read": 200,
+        "rows": 10
+      },
+      "viewer": {
+        "read": 200,
+        "rows": 5
+      },
+      "plain": {
+        "read": 403,
+        "rows": 0
+      },
+      "demo-admin": {
+        "read": 200,
+        "rows": 10
+      },
+      "demo-documentadmin": {
+        "read": 200,
+        "rows": 10
+      }
+    },
+    "identity_external_identities": {
+      "admin": {
+        "read": 403,
+        "rows": 0
+      },
+      "editor": {
+        "read": 403,
+        "rows": 0
+      },
+      "viewer": {
+        "read": 403,
+        "rows": 0
+      },
+      "plain": {
+        "read": 403,
+        "rows": 0
+      },
+      "demo-admin": {
+        "read": 200,
+        "rows": 0
+      },
+      "demo-documentadmin": {
+        "read": 403,
+        "rows": 0
+      }
+    },
+    "identity_roles": {
+      "admin": {
+        "read": 403,
+        "rows": 0
+      },
+      "editor": {
+        "read": 403,
+        "rows": 0
+      },
+      "viewer": {
+        "read": 403,
+        "rows": 0
+      },
+      "plain": {
+        "read": 403,
+        "rows": 0
+      },
+      "demo-admin": {
+        "read": 200,
+        "rows": 0
+      },
+      "demo-documentadmin": {
+        "read": 403,
+        "rows": 0
+      }
+    },
+    "identity_user_role_permissions": {
+      "admin": {
+        "read": 403,
+        "rows": 0
+      },
+      "editor": {
+        "read": 403,
+        "rows": 0
+      },
+      "viewer": {
+        "read": 403,
+        "rows": 0
+      },
+      "plain": {
+        "read": 403,
+        "rows": 0
+      },
+      "demo-admin": {
+        "read": 200,
+        "rows": 0
+      },
+      "demo-documentadmin": {
+        "read": 403,
+        "rows": 0
+      }
+    },
+    "identity_user_roles": {
+      "admin": {
+        "read": 403,
+        "rows": 0
+      },
+      "editor": {
+        "read": 403,
+        "rows": 0
+      },
+      "viewer": {
+        "read": 403,
+        "rows": 0
+      },
+      "plain": {
+        "read": 403,
+        "rows": 0
+      },
+      "demo-admin": {
+        "read": 200,
+        "rows": 0
+      },
+      "demo-documentadmin": {
+        "read": 403,
+        "rows": 0
+      }
+    },
+    "identity_users": {
+      "admin": {
+        "read": 403,
+        "rows": 0
+      },
+      "editor": {
+        "read": 403,
+        "rows": 0
+      },
+      "viewer": {
+        "read": 403,
+        "rows": 0
+      },
+      "plain": {
+        "read": 403,
+        "rows": 0
+      },
+      "demo-admin": {
+        "read": 200,
+        "rows": 0
+      },
+      "demo-documentadmin": {
+        "read": 403,
+        "rows": 0
+      }
+    },
+    "credentials": {
+      "admin": {
+        "read": 400,
+        "rows": 0
+      },
+      "editor": {
+        "read": 400,
+        "rows": 0
+      },
+      "viewer": {
+        "read": 400,
+        "rows": 0
+      },
+      "plain": {
+        "read": 400,
+        "rows": 0
+      },
+      "demo-admin": {
+        "read": 400,
+        "rows": 0
+      },
+      "demo-documentadmin": {
+        "read": 400,
+        "rows": 0
+      }
+    },
+    "password_reset_tokens": {
+      "admin": {
+        "read": 400,
+        "rows": 0
+      },
+      "editor": {
+        "read": 400,
+        "rows": 0
+      },
+      "viewer": {
+        "read": 400,
+        "rows": 0
+      },
+      "plain": {
+        "read": 400,
+        "rows": 0
+      },
+      "demo-admin": {
+        "read": 400,
+        "rows": 0
+      },
+      "demo-documentadmin": {
+        "read": 400,
+        "rows": 0
+      }
+    },
+    "user_mfas": {
+      "admin": {
+        "read": 400,
+        "rows": 0
+      },
+      "editor": {
+        "read": 400,
+        "rows": 0
+      },
+      "viewer": {
+        "read": 400,
+        "rows": 0
+      },
+      "plain": {
+        "read": 400,
+        "rows": 0
+      },
+      "demo-admin": {
+        "read": 400,
+        "rows": 0
+      },
+      "demo-documentadmin": {
+        "read": 400,
+        "rows": 0
+      }
+    },
+    "user_sessions": {
+      "admin": {
+        "read": 400,
+        "rows": 0
+      },
+      "editor": {
+        "read": 400,
+        "rows": 0
+      },
+      "viewer": {
+        "read": 400,
+        "rows": 0
+      },
+      "plain": {
+        "read": 400,
+        "rows": 0
+      },
+      "demo-admin": {
+        "read": 400,
+        "rows": 0
+      },
+      "demo-documentadmin": {
+        "read": 400,
+        "rows": 0
+      }
+    },
+    "/api/identity_credentials": {
+      "admin": {
+        "read": 404,
+        "rows": 0
+      },
+      "editor": {
+        "read": 404,
+        "rows": 0
+      },
+      "viewer": {
+        "read": 404,
+        "rows": 0
+      },
+      "plain": {
+        "read": 404,
+        "rows": 0
+      },
+      "demo-admin": {
+        "read": 404,
+        "rows": 0
+      },
+      "demo-documentadmin": {
+        "read": 404,
+        "rows": 0
+      }
+    },
+    "/api/identity_password_reset_tokens": {
+      "admin": {
+        "read": 404,
+        "rows": 0
+      },
+      "editor": {
+        "read": 404,
+        "rows": 0
+      },
+      "viewer": {
+        "read": 404,
+        "rows": 0
+      },
+      "plain": {
+        "read": 404,
+        "rows": 0
+      },
+      "demo-admin": {
+        "read": 404,
+        "rows": 0
+      },
+      "demo-documentadmin": {
+        "read": 404,
+        "rows": 0
+      }
+    },
+    "/api/identity_user_mfas": {
+      "admin": {
+        "read": 404,
+        "rows": 0
+      },
+      "editor": {
+        "read": 404,
+        "rows": 0
+      },
+      "viewer": {
+        "read": 404,
+        "rows": 0
+      },
+      "plain": {
+        "read": 404,
+        "rows": 0
+      },
+      "demo-admin": {
+        "read": 404,
+        "rows": 0
+      },
+      "demo-documentadmin": {
+        "read": 404,
+        "rows": 0
+      }
+    },
+    "/api/identity_user_sessions": {
+      "admin": {
+        "read": 404,
+        "rows": 0
+      },
+      "editor": {
+        "read": 404,
+        "rows": 0
+      },
+      "viewer": {
+        "read": 404,
+        "rows": 0
+      },
+      "plain": {
+        "read": 404,
+        "rows": 0
+      },
+      "demo-admin": {
+        "read": 404,
+        "rows": 0
+      },
+      "demo-documentadmin": {
+        "read": 404,
+        "rows": 0
+      }
+    }
+  },
+  "violations": [],
+  "warnings": []
+}

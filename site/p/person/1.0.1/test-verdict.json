@@ -1,0 +1,45 @@
+{
+  "schemaVersion": "npdev-pack-verdict.v1",
+  "pack": "person",
+  "version": "1.0.1",
+  "status": "browsed",
+  "steps": [
+    {
+      "step": "static",
+      "result": "pass",
+      "seconds": 0.03
+    },
+    {
+      "step": "compose",
+      "result": "pass",
+      "seconds": 5.94,
+      "detail": "with cpf-cnpj, phone-br"
+    },
+    {
+      "step": "access-lint",
+      "result": "pass",
+      "seconds": 0.0
+    },
+    {
+      "step": "behavior-probes",
+      "result": "pass",
+      "seconds": 83.34,
+      "detail": "1 probe file(s), 11 step(s)",
+      "evidence": "probes.json"
+    },
+    {
+      "step": "exposure-matrix",
+      "result": "pass",
+      "seconds": 26.97,
+      "detail": "2 concept route(s) read as 5 identities, no role reads a system concept",
+      "evidence": "exposure-matrix.json"
+    },
+    {
+      "step": "screens",
+      "result": "pass",
+      "seconds": 28.17,
+      "detail": "13 screenshot(s) for 5 identities",
+      "evidence": "screens/gallery.html"
+    }
+  ]
+}

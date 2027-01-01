@@ -1,0 +1,21 @@
+{
+  "schemaVersion": "npdev-pack-demo.v1",
+  "targetUrlEnv": "TARGET_API_URL",
+  "identities": [
+    {
+      "name": "admin",
+      "role": "ADMIN",
+      "keyEnv": "DEMO_ADMIN_KEY"
+    },
+    {
+      "name": "dispatcher",
+      "role": "DISPATCHER",
+      "keyEnv": "DEMO_DISPATCHER_KEY"
+    },
+    {
+      "name": "shippingmanager",
+      "role": "SHIPPINGMANAGER",
+      "keyEnv": "DEMO_SHIPPINGMANAGER_KEY"
+    }
+  ]
+}

@@ -1,0 +1,656 @@
+{
+  "matrix": {
+    "bom_bom_change_requests": {
+      "admin": {
+        "read": 200,
+        "rows": 0
+      },
+      "pl": {
+        "read": 200,
+        "rows": 0
+      },
+      "pm": {
+        "read": 200,
+        "rows": 0
+      },
+      "by": {
+        "read": 200,
+        "rows": 0
+      },
+      "op": {
+        "read": 200,
+        "rows": 0
+      },
+      "plain": {
+        "read": 403,
+        "rows": 0
+      }
+    },
+    "bom_bom_lines": {
+      "admin": {
+        "read": 200,
+        "rows": 0
+      },
+      "pl": {
+        "read": 200,
+        "rows": 0
+      },
+      "pm": {
+        "read": 200,
+        "rows": 0
+      },
+      "by": {
+        "read": 200,
+        "rows": 0
+      },
+      "op": {
+        "read": 200,
+        "rows": 0
+      },
+      "plain": {
+        "read": 403,
+        "rows": 0
+      }
+    },
+    "bom_boms": {
+      "admin": {
+        "read": 200,
+        "rows": 0
+      },
+      "pl": {
+        "read": 200,
+        "rows": 0
+      },
+      "pm": {
+        "read": 200,
+        "rows": 0
+      },
+      "by": {
+        "read": 200,
+        "rows": 0
+      },
+      "op": {
+        "read": 200,
+        "rows": 0
+      },
+      "plain": {
+        "read": 403,
+        "rows": 0
+      }
+    },
+    "contacts_address": {
+      "admin": {
+        "read": 200,
+        "rows": 0
+      },
+      "pl": {
+        "read": 200,
+        "rows": 0
+      },
+      "pm": {
+        "read": 200,
+        "rows": 0
+      },
+      "by": {
+        "read": 200,
+        "rows": 0
+      },
+      "op": {
+        "read": 200,
+        "rows": 0
+      },
+      "plain": {
+        "read": 403,
+        "rows": 0
+      }
+    },
+    "contacts_contacts": {
+      "admin": {
+        "read": 200,
+        "rows": 0
+      },
+      "pl": {
+        "read": 200,
+        "rows": 0
+      },
+      "pm": {
+        "read": 200,
+        "rows": 0
+      },
+      "by": {
+        "read": 200,
+        "rows": 0
+      },
+      "op": {
+        "read": 200,
+        "rows": 0
+      },
+      "plain": {
+        "read": 403,
+        "rows": 0
+      }
+    },
+    "contacts_organizations": {
+      "admin": {
+        "read": 200,
+        "rows": 1
+      },
+      "pl": {
+        "read": 200,
+        "rows": 1
+      },
+      "pm": {
+        "read": 200,
+        "rows": 1
+      },
+      "by": {
+        "read": 200,
+        "rows": 1
+      },
+      "op": {
+        "read": 200,
+        "rows": 1
+      },
+      "plain": {
+        "read": 403,
+        "rows": 0
+      }
+    },
+    "mrp_mrp_runs": {
+      "admin": {
+        "read": 200,
+        "rows": 2
+      },
+      "pl": {
+        "read": 200,
+        "rows": 2
+      },
+      "pm": {
+        "read": 200,
+        "rows": 0
+      },
+      "by": {
+        "read": 200,
+        "rows": 0
+      },
+      "op": {
+        "read": 200,
+        "rows": 0
+      },
+      "plain": {
+        "read": 403,
+        "rows": 0
+      }
+    },
+    "mrp_planned_orders": {
+      "admin": {
+        "read": 200,
+        "rows": 9
+      },
+      "pl": {
+        "read": 200,
+        "rows": 9
+      },
+      "pm": {
+        "read": 200,
+        "rows": 3
+      },
+      "by": {
+        "read": 200,
+        "rows": 2
+      },
+      "op": {
+        "read": 200,
+        "rows": 0
+      },
+      "plain": {
+        "read": 403,
+        "rows": 0
+      }
+    },
+    "production_production_orders": {
+      "admin": {
+        "read": 200,
+        "rows": 2
+      },
+      "pl": {
+        "read": 200,
+        "rows": 0
+      },
+      "pm": {
+        "read": 200,
+        "rows": 2
+      },
+      "by": {
+        "read": 200,
+        "rows": 0
+      },
+      "op": {
+        "read": 200,
+        "rows": 2
+      },
+      "plain": {
+        "read": 403,
+        "rows": 0
+      }
+    },
+    "production_production_reports": {
+      "admin": {
+        "read": 200,
+        "rows": 0
+      },
+      "pl": {
+        "read": 200,
+        "rows": 0
+      },
+      "pm": {
+        "read": 200,
+        "rows": 0
+      },
+      "by": {
+        "read": 200,
+        "rows": 0
+      },
+      "op": {
+        "read": 200,
+        "rows": 0
+      },
+      "plain": {
+        "read": 403,
+        "rows": 0
+      }
+    },
+    "production_work_centers": {
+      "admin": {
+        "read": 200,
+        "rows": 1
+      },
+      "pl": {
+        "read": 200,
+        "rows": 0
+      },
+      "pm": {
+        "read": 200,
+        "rows": 1
+      },
+      "by": {
+        "read": 200,
+        "rows": 0
+      },
+      "op": {
+        "read": 200,
+        "rows": 1
+      },
+      "plain": {
+        "read": 403,
+        "rows": 0
+      }
+    },
+    "products_products": {
+      "admin": {
+        "read": 200,
+        "rows": 1
+      },
+      "pl": {
+        "read": 200,
+        "rows": 1
+      },
+      "pm": {
+        "read": 200,
+        "rows": 1
+      },
+      "by": {
+        "read": 200,
+        "rows": 1
+      },
+      "op": {
+        "read": 200,
+        "rows": 1
+      },
+      "plain": {
+        "read": 403,
+        "rows": 0
+      }
+    },
+    "purchasing_purchase_items": {
+      "admin": {
+        "read": 200,
+        "rows": 0
+      },
+      "pl": {
+        "read": 200,
+        "rows": 0
+      },
+      "pm": {
+        "read": 200,
+        "rows": 0
+      },
+      "by": {
+        "read": 200,
+        "rows": 0
+      },
+      "op": {
+        "read": 200,
+        "rows": 0
+      },
+      "plain": {
+        "read": 403,
+        "rows": 0
+      }
+    },
+    "purchasing_purchase_order_lines": {
+      "admin": {
+        "read": 200,
+        "rows": 0
+      },
+      "pl": {
+        "read": 200,
+        "rows": 0
+      },
+      "pm": {
+        "read": 200,
+        "rows": 0
+      },
+      "by": {
+        "read": 200,
+        "rows": 0
+      },
+      "op": {
+        "read": 200,
+        "rows": 0
+      },
+      "plain": {
+        "read": 403,
+        "rows": 0
+      }
+    },
+    "purchasing_purchase_orders": {
+      "admin": {
+        "read": 200,
+        "rows": 2
+      },
+      "pl": {
+        "read": 200,
+        "rows": 0
+      },
+      "pm": {
+        "read": 200,
+        "rows": 0
+      },
+      "by": {
+        "read": 200,
+        "rows": 2
+      },
+      "op": {
+        "read": 200,
+        "rows": 0
+      },
+      "plain": {
+        "read": 403,
+        "rows": 0
+      }
+    },
+    "purchasing_supplier_bills": {
+      "admin": {
+        "read": 200,
+        "rows": 0
+      },
+      "pl": {
+        "read": 200,
+        "rows": 0
+      },
+      "pm": {
+        "read": 200,
+        "rows": 0
+      },
+      "by": {
+        "read": 200,
+        "rows": 0
+      },
+      "op": {
+        "read": 200,
+        "rows": 0
+      },
+      "plain": {
+        "read": 403,
+        "rows": 0
+      }
+    },
+    "purchasing_suppliers": {
+      "admin": {
+        "read": 200,
+        "rows": 1
+      },
+      "pl": {
+        "read": 200,
+        "rows": 0
+      },
+      "pm": {
+        "read": 200,
+        "rows": 0
+      },
+      "by": {
+        "read": 200,
+        "rows": 1
+      },
+      "op": {
+        "read": 200,
+        "rows": 0
+      },
+      "plain": {
+        "read": 403,
+        "rows": 0
+      }
+    },
+    "credentials": {
+      "admin": {
+        "read": 400,
+        "rows": 0
+      },
+      "pl": {
+        "read": 400,
+        "rows": 0
+      },
+      "pm": {
+        "read": 400,
+        "rows": 0
+      },
+      "by": {
+        "read": 400,
+        "rows": 0
+      },
+      "op": {
+        "read": 400,
+        "rows": 0
+      },
+      "plain": {
+        "read": 400,
+        "rows": 0
+      }
+    },
+    "password_reset_tokens": {
+      "admin": {
+        "read": 400,
+        "rows": 0
+      },
+      "pl": {
+        "read": 400,
+        "rows": 0
+      },
+      "pm": {
+        "read": 400,
+        "rows": 0
+      },
+      "by": {
+        "read": 400,
+        "rows": 0
+      },
+      "op": {
+        "read": 400,
+        "rows": 0
+      },
+      "plain": {
+        "read": 400,
+        "rows": 0
+      }
+    },
+    "user_mfas": {
+      "admin": {
+        "read": 400,
+        "rows": 0
+      },
+      "pl": {
+        "read": 400,
+        "rows": 0
+      },
+      "pm": {
+        "read": 400,
+        "rows": 0
+      },
+      "by": {
+        "read": 400,
+        "rows": 0
+      },
+      "op": {
+        "read": 400,
+        "rows": 0
+      },
+      "plain": {
+        "read": 400,
+        "rows": 0
+      }
+    },
+    "user_sessions": {
+      "admin": {
+        "read": 400,
+        "rows": 0
+      },
+      "pl": {
+        "read": 400,
+        "rows": 0
+      },
+      "pm": {
+        "read": 400,
+        "rows": 0
+      },
+      "by": {
+        "read": 400,
+        "rows": 0
+      },
+      "op": {
+        "read": 400,
+        "rows": 0
+      },
+      "plain": {
+        "read": 400,
+        "rows": 0
+      }
+    },
+    "/api/identity_credentials": {
+      "admin": {
+        "read": 404,
+        "rows": 0
+      },
+      "pl": {
+        "read": 404,
+        "rows": 0
+      },
+      "pm": {
+        "read": 404,
+        "rows": 0
+      },
+      "by": {
+        "read": 404,
+        "rows": 0
+      },
+      "op": {
+        "read": 404,
+        "rows": 0
+      },
+      "plain": {
+        "read": 404,
+        "rows": 0
+      }
+    },
+    "/api/identity_password_reset_tokens": {
+      "admin": {
+        "read": 404,
+        "rows": 0
+      },
+      "pl": {
+        "read": 404,
+        "rows": 0
+      },
+      "pm": {
+        "read": 404,
+        "rows": 0
+      },
+      "by": {
+        "read": 404,
+        "rows": 0
+      },
+      "op": {
+        "read": 404,
+        "rows": 0
+      },
+      "plain": {
+        "read": 404,
+        "rows": 0
+      }
+    },
+    "/api/identity_user_mfas": {
+      "admin": {
+        "read": 404,
+        "rows": 0
+      },
+      "pl": {
+        "read": 404,
+        "rows": 0
+      },
+      "pm": {
+        "read": 404,
+        "rows": 0
+      },
+      "by": {
+        "read": 404,
+        "rows": 0
+      },
+      "op": {
+        "read": 404,
+        "rows": 0
+      },
+      "plain": {
+        "read": 404,
+        "rows": 0
+      }
+    },
+    "/api/identity_user_sessions": {
+      "admin": {
+        "read": 404,
+        "rows": 0
+      },
+      "pl": {
+        "read": 404,
+        "rows": 0
+      },
+      "pm": {
+        "read": 404,
+        "rows": 0
+      },
+      "by": {
+        "read": 404,
+        "rows": 0
+      },
+      "op": {
+        "read": 404,
+        "rows": 0
+      },
+      "plain": {
+        "read": 404,
+        "rows": 0
+      }
+    }
+  },
+  "violations": [],
+  "warnings": []
+}

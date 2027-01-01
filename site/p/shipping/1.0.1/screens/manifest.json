@@ -1,0 +1,854 @@
+[
+  {
+    "user": "admin",
+    "role": "ADMIN",
+    "screen": "home",
+    "file": "00-admin-home.png"
+  },
+  {
+    "user": "admin",
+    "role": "ADMIN",
+    "screen": "Address",
+    "file": "01-admin-Address.png",
+    "section": "concept-contacts--Address",
+    "panelVisible": true,
+    "rows": 1
+  },
+  {
+    "user": "admin",
+    "role": "ADMIN",
+    "screen": "Contact",
+    "file": "02-admin-Contact.png",
+    "section": "concept-contacts--Contact",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "admin",
+    "role": "ADMIN",
+    "screen": "Organization",
+    "file": "03-admin-Organization.png",
+    "section": "concept-contacts--Organization",
+    "panelVisible": true,
+    "rows": 7
+  },
+  {
+    "user": "admin",
+    "role": "ADMIN",
+    "screen": "Stock item",
+    "file": "04-admin-Stock-item.png",
+    "section": "concept-inventory--StockItem",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "admin",
+    "role": "ADMIN",
+    "screen": "Stock movement",
+    "file": "05-admin-Stock-movement.png",
+    "section": "concept-inventory--StockMovement",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "admin",
+    "role": "ADMIN",
+    "screen": "Storage location",
+    "file": "06-admin-Storage-location.png",
+    "section": "concept-inventory--StorageLocation",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "admin",
+    "role": "ADMIN",
+    "screen": "Warehouse",
+    "file": "07-admin-Warehouse.png",
+    "section": "concept-inventory--Warehouse",
+    "panelVisible": true,
+    "rows": 1
+  },
+  {
+    "user": "admin",
+    "role": "ADMIN",
+    "screen": "Product",
+    "file": "08-admin-Product.png",
+    "section": "concept-products--Product",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "admin",
+    "role": "ADMIN",
+    "screen": "Carrier",
+    "file": "09-admin-Carrier.png",
+    "section": "concept-shipping--Carrier",
+    "panelVisible": true,
+    "rows": 6
+  },
+  {
+    "user": "admin",
+    "role": "ADMIN",
+    "screen": "Cargo manifest",
+    "file": "10-admin-Cargo-manifest.png",
+    "section": "concept-shipping--Manifest",
+    "panelVisible": true,
+    "rows": 8
+  },
+  {
+    "user": "admin",
+    "role": "ADMIN",
+    "screen": "Manifest line",
+    "file": "11-admin-Manifest-line.png",
+    "section": "concept-shipping--ManifestLine",
+    "panelVisible": true,
+    "rows": 16
+  },
+  {
+    "user": "admin",
+    "role": "ADMIN",
+    "screen": "Shipment",
+    "file": "12-admin-Shipment.png",
+    "section": "concept-shipping--Shipment",
+    "panelVisible": true,
+    "rows": 9
+  },
+  {
+    "user": "admin",
+    "role": "ADMIN",
+    "navLinks": 12,
+    "consoleErrors": []
+  },
+  {
+    "user": "mgr",
+    "role": "SHIPPINGMANAGER",
+    "screen": "home",
+    "file": "13-mgr-home.png"
+  },
+  {
+    "user": "mgr",
+    "role": "SHIPPINGMANAGER",
+    "screen": "Address",
+    "file": "14-mgr-Address.png",
+    "section": "concept-contacts--Address",
+    "panelVisible": true,
+    "rows": 1
+  },
+  {
+    "user": "mgr",
+    "role": "SHIPPINGMANAGER",
+    "screen": "Contact",
+    "file": "15-mgr-Contact.png",
+    "section": "concept-contacts--Contact",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "mgr",
+    "role": "SHIPPINGMANAGER",
+    "screen": "Organization",
+    "file": "16-mgr-Organization.png",
+    "section": "concept-contacts--Organization",
+    "panelVisible": true,
+    "rows": 7
+  },
+  {
+    "user": "mgr",
+    "role": "SHIPPINGMANAGER",
+    "screen": "Stock item",
+    "file": "17-mgr-Stock-item.png",
+    "section": "concept-inventory--StockItem",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "mgr",
+    "role": "SHIPPINGMANAGER",
+    "screen": "Stock movement",
+    "file": "18-mgr-Stock-movement.png",
+    "section": "concept-inventory--StockMovement",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "mgr",
+    "role": "SHIPPINGMANAGER",
+    "screen": "Storage location",
+    "file": "19-mgr-Storage-location.png",
+    "section": "concept-inventory--StorageLocation",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "mgr",
+    "role": "SHIPPINGMANAGER",
+    "screen": "Warehouse",
+    "file": "20-mgr-Warehouse.png",
+    "section": "concept-inventory--Warehouse",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "mgr",
+    "role": "SHIPPINGMANAGER",
+    "screen": "Product",
+    "file": "21-mgr-Product.png",
+    "section": "concept-products--Product",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "mgr",
+    "role": "SHIPPINGMANAGER",
+    "screen": "Carrier",
+    "file": "22-mgr-Carrier.png",
+    "section": "concept-shipping--Carrier",
+    "panelVisible": true,
+    "rows": 6
+  },
+  {
+    "user": "mgr",
+    "role": "SHIPPINGMANAGER",
+    "screen": "Cargo manifest",
+    "file": "23-mgr-Cargo-manifest.png",
+    "section": "concept-shipping--Manifest",
+    "panelVisible": true,
+    "rows": 8
+  },
+  {
+    "user": "mgr",
+    "role": "SHIPPINGMANAGER",
+    "screen": "Manifest line",
+    "file": "24-mgr-Manifest-line.png",
+    "section": "concept-shipping--ManifestLine",
+    "panelVisible": true,
+    "rows": 16
+  },
+  {
+    "user": "mgr",
+    "role": "SHIPPINGMANAGER",
+    "screen": "Shipment",
+    "file": "25-mgr-Shipment.png",
+    "section": "concept-shipping--Shipment",
+    "panelVisible": true,
+    "rows": 9
+  },
+  {
+    "user": "mgr",
+    "role": "SHIPPINGMANAGER",
+    "navLinks": 12,
+    "consoleErrors": []
+  },
+  {
+    "user": "disp",
+    "role": "DISPATCHER",
+    "screen": "home",
+    "file": "26-disp-home.png"
+  },
+  {
+    "user": "disp",
+    "role": "DISPATCHER",
+    "screen": "Address",
+    "file": "27-disp-Address.png",
+    "section": "concept-contacts--Address",
+    "panelVisible": true,
+    "rows": 1
+  },
+  {
+    "user": "disp",
+    "role": "DISPATCHER",
+    "screen": "Contact",
+    "file": "28-disp-Contact.png",
+    "section": "concept-contacts--Contact",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "disp",
+    "role": "DISPATCHER",
+    "screen": "Organization",
+    "file": "29-disp-Organization.png",
+    "section": "concept-contacts--Organization",
+    "panelVisible": true,
+    "rows": 7
+  },
+  {
+    "user": "disp",
+    "role": "DISPATCHER",
+    "screen": "Stock item",
+    "file": "30-disp-Stock-item.png",
+    "section": "concept-inventory--StockItem",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "disp",
+    "role": "DISPATCHER",
+    "screen": "Stock movement",
+    "file": "31-disp-Stock-movement.png",
+    "section": "concept-inventory--StockMovement",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "disp",
+    "role": "DISPATCHER",
+    "screen": "Storage location",
+    "file": "32-disp-Storage-location.png",
+    "section": "concept-inventory--StorageLocation",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "disp",
+    "role": "DISPATCHER",
+    "screen": "Warehouse",
+    "file": "33-disp-Warehouse.png",
+    "section": "concept-inventory--Warehouse",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "disp",
+    "role": "DISPATCHER",
+    "screen": "Product",
+    "file": "34-disp-Product.png",
+    "section": "concept-products--Product",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "disp",
+    "role": "DISPATCHER",
+    "screen": "Carrier",
+    "file": "35-disp-Carrier.png",
+    "section": "concept-shipping--Carrier",
+    "panelVisible": true,
+    "rows": 6
+  },
+  {
+    "user": "disp",
+    "role": "DISPATCHER",
+    "screen": "Cargo manifest",
+    "file": "36-disp-Cargo-manifest.png",
+    "section": "concept-shipping--Manifest",
+    "panelVisible": true,
+    "rows": 8
+  },
+  {
+    "user": "disp",
+    "role": "DISPATCHER",
+    "screen": "Manifest line",
+    "file": "37-disp-Manifest-line.png",
+    "section": "concept-shipping--ManifestLine",
+    "panelVisible": true,
+    "rows": 16
+  },
+  {
+    "user": "disp",
+    "role": "DISPATCHER",
+    "screen": "Shipment",
+    "file": "38-disp-Shipment.png",
+    "section": "concept-shipping--Shipment",
+    "panelVisible": true,
+    "rows": 9
+  },
+  {
+    "user": "disp",
+    "role": "DISPATCHER",
+    "navLinks": 12,
+    "consoleErrors": []
+  },
+  {
+    "user": "agent",
+    "role": "CARRIERAGENT",
+    "screen": "home",
+    "file": "39-agent-home.png"
+  },
+  {
+    "user": "agent",
+    "role": "CARRIERAGENT",
+    "screen": "Address",
+    "file": "40-agent-Address.png",
+    "section": "concept-contacts--Address",
+    "panelVisible": true,
+    "rows": 1
+  },
+  {
+    "user": "agent",
+    "role": "CARRIERAGENT",
+    "screen": "Contact",
+    "file": "41-agent-Contact.png",
+    "section": "concept-contacts--Contact",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "agent",
+    "role": "CARRIERAGENT",
+    "screen": "Organization",
+    "file": "42-agent-Organization.png",
+    "section": "concept-contacts--Organization",
+    "panelVisible": true,
+    "rows": 7
+  },
+  {
+    "user": "agent",
+    "role": "CARRIERAGENT",
+    "screen": "Stock item",
+    "file": "43-agent-Stock-item.png",
+    "section": "concept-inventory--StockItem",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "agent",
+    "role": "CARRIERAGENT",
+    "screen": "Stock movement",
+    "file": "44-agent-Stock-movement.png",
+    "section": "concept-inventory--StockMovement",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "agent",
+    "role": "CARRIERAGENT",
+    "screen": "Storage location",
+    "file": "45-agent-Storage-location.png",
+    "section": "concept-inventory--StorageLocation",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "agent",
+    "role": "CARRIERAGENT",
+    "screen": "Warehouse",
+    "file": "46-agent-Warehouse.png",
+    "section": "concept-inventory--Warehouse",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "agent",
+    "role": "CARRIERAGENT",
+    "screen": "Product",
+    "file": "47-agent-Product.png",
+    "section": "concept-products--Product",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "agent",
+    "role": "CARRIERAGENT",
+    "screen": "Carrier",
+    "file": "48-agent-Carrier.png",
+    "section": "concept-shipping--Carrier",
+    "panelVisible": true,
+    "rows": 6
+  },
+  {
+    "user": "agent",
+    "role": "CARRIERAGENT",
+    "screen": "Cargo manifest",
+    "file": "49-agent-Cargo-manifest.png",
+    "section": "concept-shipping--Manifest",
+    "panelVisible": true,
+    "rows": 8
+  },
+  {
+    "user": "agent",
+    "role": "CARRIERAGENT",
+    "screen": "Manifest line",
+    "file": "50-agent-Manifest-line.png",
+    "section": "concept-shipping--ManifestLine",
+    "panelVisible": true,
+    "rows": 16
+  },
+  {
+    "user": "agent",
+    "role": "CARRIERAGENT",
+    "screen": "Shipment",
+    "file": "51-agent-Shipment.png",
+    "section": "concept-shipping--Shipment",
+    "panelVisible": true,
+    "rows": 9
+  },
+  {
+    "user": "agent",
+    "role": "CARRIERAGENT",
+    "navLinks": 12,
+    "consoleErrors": []
+  },
+  {
+    "user": "plain",
+    "role": "",
+    "screen": "home",
+    "file": "52-plain-home.png"
+  },
+  {
+    "user": "plain",
+    "role": "",
+    "navLinks": 0,
+    "consoleErrors": []
+  },
+  {
+    "user": "demo-admin",
+    "role": "ADMIN",
+    "screen": "home",
+    "file": "53-demo-admin-home.png"
+  },
+  {
+    "user": "demo-admin",
+    "role": "ADMIN",
+    "screen": "Address",
+    "file": "54-demo-admin-Address.png",
+    "section": "concept-contacts--Address",
+    "panelVisible": true,
+    "rows": 1
+  },
+  {
+    "user": "demo-admin",
+    "role": "ADMIN",
+    "screen": "Contact",
+    "file": "55-demo-admin-Contact.png",
+    "section": "concept-contacts--Contact",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "demo-admin",
+    "role": "ADMIN",
+    "screen": "Organization",
+    "file": "56-demo-admin-Organization.png",
+    "section": "concept-contacts--Organization",
+    "panelVisible": true,
+    "rows": 7
+  },
+  {
+    "user": "demo-admin",
+    "role": "ADMIN",
+    "screen": "Stock item",
+    "file": "57-demo-admin-Stock-item.png",
+    "section": "concept-inventory--StockItem",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "demo-admin",
+    "role": "ADMIN",
+    "screen": "Stock movement",
+    "file": "58-demo-admin-Stock-movement.png",
+    "section": "concept-inventory--StockMovement",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "demo-admin",
+    "role": "ADMIN",
+    "screen": "Storage location",
+    "file": "59-demo-admin-Storage-location.png",
+    "section": "concept-inventory--StorageLocation",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "demo-admin",
+    "role": "ADMIN",
+    "screen": "Warehouse",
+    "file": "60-demo-admin-Warehouse.png",
+    "section": "concept-inventory--Warehouse",
+    "panelVisible": true,
+    "rows": 1
+  },
+  {
+    "user": "demo-admin",
+    "role": "ADMIN",
+    "screen": "Product",
+    "file": "61-demo-admin-Product.png",
+    "section": "concept-products--Product",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "demo-admin",
+    "role": "ADMIN",
+    "screen": "Carrier",
+    "file": "62-demo-admin-Carrier.png",
+    "section": "concept-shipping--Carrier",
+    "panelVisible": true,
+    "rows": 6
+  },
+  {
+    "user": "demo-admin",
+    "role": "ADMIN",
+    "screen": "Cargo manifest",
+    "file": "63-demo-admin-Cargo-manifest.png",
+    "section": "concept-shipping--Manifest",
+    "panelVisible": true,
+    "rows": 8
+  },
+  {
+    "user": "demo-admin",
+    "role": "ADMIN",
+    "screen": "Manifest line",
+    "file": "64-demo-admin-Manifest-line.png",
+    "section": "concept-shipping--ManifestLine",
+    "panelVisible": true,
+    "rows": 16
+  },
+  {
+    "user": "demo-admin",
+    "role": "ADMIN",
+    "screen": "Shipment",
+    "file": "65-demo-admin-Shipment.png",
+    "section": "concept-shipping--Shipment",
+    "panelVisible": true,
+    "rows": 9
+  },
+  {
+    "user": "demo-admin",
+    "role": "ADMIN",
+    "navLinks": 12,
+    "consoleErrors": []
+  },
+  {
+    "user": "demo-dispatcher",
+    "role": "DISPATCHER",
+    "screen": "home",
+    "file": "66-demo-dispatcher-home.png"
+  },
+  {
+    "user": "demo-dispatcher",
+    "role": "DISPATCHER",
+    "screen": "Address",
+    "file": "67-demo-dispatcher-Address.png",
+    "section": "concept-contacts--Address",
+    "panelVisible": true,
+    "rows": 1
+  },
+  {
+    "user": "demo-dispatcher",
+    "role": "DISPATCHER",
+    "screen": "Contact",
+    "file": "68-demo-dispatcher-Contact.png",
+    "section": "concept-contacts--Contact",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "demo-dispatcher",
+    "role": "DISPATCHER",
+    "screen": "Organization",
+    "file": "69-demo-dispatcher-Organization.png",
+    "section": "concept-contacts--Organization",
+    "panelVisible": true,
+    "rows": 7
+  },
+  {
+    "user": "demo-dispatcher",
+    "role": "DISPATCHER",
+    "screen": "Stock item",
+    "file": "70-demo-dispatcher-Stock-item.png",
+    "section": "concept-inventory--StockItem",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "demo-dispatcher",
+    "role": "DISPATCHER",
+    "screen": "Stock movement",
+    "file": "71-demo-dispatcher-Stock-movement.png",
+    "section": "concept-inventory--StockMovement",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "demo-dispatcher",
+    "role": "DISPATCHER",
+    "screen": "Storage location",
+    "file": "72-demo-dispatcher-Storage-location.png",
+    "section": "concept-inventory--StorageLocation",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "demo-dispatcher",
+    "role": "DISPATCHER",
+    "screen": "Warehouse",
+    "file": "73-demo-dispatcher-Warehouse.png",
+    "section": "concept-inventory--Warehouse",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "demo-dispatcher",
+    "role": "DISPATCHER",
+    "screen": "Product",
+    "file": "74-demo-dispatcher-Product.png",
+    "section": "concept-products--Product",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "demo-dispatcher",
+    "role": "DISPATCHER",
+    "screen": "Carrier",
+    "file": "75-demo-dispatcher-Carrier.png",
+    "section": "concept-shipping--Carrier",
+    "panelVisible": true,
+    "rows": 6
+  },
+  {
+    "user": "demo-dispatcher",
+    "role": "DISPATCHER",
+    "screen": "Cargo manifest",
+    "file": "76-demo-dispatcher-Cargo-manifest.png",
+    "section": "concept-shipping--Manifest",
+    "panelVisible": true,
+    "rows": 8
+  },
+  {
+    "user": "demo-dispatcher",
+    "role": "DISPATCHER",
+    "screen": "Manifest line",
+    "file": "77-demo-dispatcher-Manifest-line.png",
+    "section": "concept-shipping--ManifestLine",
+    "panelVisible": true,
+    "rows": 16
+  },
+  {
+    "user": "demo-dispatcher",
+    "role": "DISPATCHER",
+    "screen": "Shipment",
+    "file": "78-demo-dispatcher-Shipment.png",
+    "section": "concept-shipping--Shipment",
+    "panelVisible": true,
+    "rows": 9
+  },
+  {
+    "user": "demo-dispatcher",
+    "role": "DISPATCHER",
+    "navLinks": 12,
+    "consoleErrors": []
+  },
+  {
+    "user": "demo-shippingmanager",
+    "role": "SHIPPINGMANAGER",
+    "screen": "home",
+    "file": "79-demo-shippingmanager-home.png"
+  },
+  {
+    "user": "demo-shippingmanager",
+    "role": "SHIPPINGMANAGER",
+    "screen": "Address",
+    "file": "80-demo-shippingmanager-Address.png",
+    "section": "concept-contacts--Address",
+    "panelVisible": true,
+    "rows": 1
+  },
+  {
+    "user": "demo-shippingmanager",
+    "role": "SHIPPINGMANAGER",
+    "screen": "Contact",
+    "file": "81-demo-shippingmanager-Contact.png",
+    "section": "concept-contacts--Contact",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "demo-shippingmanager",
+    "role": "SHIPPINGMANAGER",
+    "screen": "Organization",
+    "file": "82-demo-shippingmanager-Organization.png",
+    "section": "concept-contacts--Organization",
+    "panelVisible": true,
+    "rows": 7
+  },
+  {
+    "user": "demo-shippingmanager",
+    "role": "SHIPPINGMANAGER",
+    "screen": "Stock item",
+    "file": "83-demo-shippingmanager-Stock-item.png",
+    "section": "concept-inventory--StockItem",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "demo-shippingmanager",
+    "role": "SHIPPINGMANAGER",
+    "screen": "Stock movement",
+    "file": "84-demo-shippingmanager-Stock-movement.png",
+    "section": "concept-inventory--StockMovement",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "demo-shippingmanager",
+    "role": "SHIPPINGMANAGER",
+    "screen": "Storage location",
+    "file": "85-demo-shippingmanager-Storage-location.png",
+    "section": "concept-inventory--StorageLocation",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "demo-shippingmanager",
+    "role": "SHIPPINGMANAGER",
+    "screen": "Warehouse",
+    "file": "86-demo-shippingmanager-Warehouse.png",
+    "section": "concept-inventory--Warehouse",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "demo-shippingmanager",
+    "role": "SHIPPINGMANAGER",
+    "screen": "Product",
+    "file": "87-demo-shippingmanager-Product.png",
+    "section": "concept-products--Product",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "demo-shippingmanager",
+    "role": "SHIPPINGMANAGER",
+    "screen": "Carrier",
+    "file": "88-demo-shippingmanager-Carrier.png",
+    "section": "concept-shipping--Carrier",
+    "panelVisible": true,
+    "rows": 6
+  },
+  {
+    "user": "demo-shippingmanager",
+    "role": "SHIPPINGMANAGER",
+    "screen": "Cargo manifest",
+    "file": "89-demo-shippingmanager-Cargo-manifest.png",
+    "section": "concept-shipping--Manifest",
+    "panelVisible": true,
+    "rows": 8
+  },
+  {
+    "user": "demo-shippingmanager",
+    "role": "SHIPPINGMANAGER",
+    "screen": "Manifest line",
+    "file": "90-demo-shippingmanager-Manifest-line.png",
+    "section": "concept-shipping--ManifestLine",
+    "panelVisible": true,
+    "rows": 16
+  },
+  {
+    "user": "demo-shippingmanager",
+    "role": "SHIPPINGMANAGER",
+    "screen": "Shipment",
+    "file": "91-demo-shippingmanager-Shipment.png",
+    "section": "concept-shipping--Shipment",
+    "panelVisible": true,
+    "rows": 9
+  },
+  {
+    "user": "demo-shippingmanager",
+    "role": "SHIPPINGMANAGER",
+    "navLinks": 12,
+    "consoleErrors": []
+  }
+]

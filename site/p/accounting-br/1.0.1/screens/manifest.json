@@ -1,0 +1,365 @@
+[
+  {
+    "user": "admin",
+    "role": "ADMIN",
+    "screen": "home",
+    "file": "00-admin-home.png"
+  },
+  {
+    "user": "admin",
+    "role": "ADMIN",
+    "screen": "Journal entry",
+    "file": "01-admin-Journal-entry.png",
+    "section": "concept-accounting-br--JournalEntry",
+    "panelVisible": true,
+    "rows": 16
+  },
+  {
+    "user": "admin",
+    "role": "ADMIN",
+    "screen": "Journal line",
+    "file": "02-admin-Journal-line.png",
+    "section": "concept-accounting-br--JournalLine",
+    "panelVisible": true,
+    "rows": 20
+  },
+  {
+    "user": "admin",
+    "role": "ADMIN",
+    "screen": "Ledger account",
+    "file": "03-admin-Ledger-account.png",
+    "section": "concept-accounting-br--LedgerAccount",
+    "panelVisible": true,
+    "rows": 16
+  },
+  {
+    "user": "admin",
+    "role": "ADMIN",
+    "navLinks": 3,
+    "consoleErrors": []
+  },
+  {
+    "user": "am",
+    "role": "ACCOUNTINGMANAGER",
+    "screen": "home",
+    "file": "04-am-home.png"
+  },
+  {
+    "user": "am",
+    "role": "ACCOUNTINGMANAGER",
+    "screen": "Journal entry",
+    "file": "05-am-Journal-entry.png",
+    "section": "concept-accounting-br--JournalEntry",
+    "panelVisible": true,
+    "rows": 16
+  },
+  {
+    "user": "am",
+    "role": "ACCOUNTINGMANAGER",
+    "screen": "Journal line",
+    "file": "06-am-Journal-line.png",
+    "section": "concept-accounting-br--JournalLine",
+    "panelVisible": true,
+    "rows": 20
+  },
+  {
+    "user": "am",
+    "role": "ACCOUNTINGMANAGER",
+    "screen": "Ledger account",
+    "file": "07-am-Ledger-account.png",
+    "section": "concept-accounting-br--LedgerAccount",
+    "panelVisible": true,
+    "rows": 16
+  },
+  {
+    "user": "am",
+    "role": "ACCOUNTINGMANAGER",
+    "navLinks": 3,
+    "consoleErrors": []
+  },
+  {
+    "user": "c1",
+    "role": "ACCOUNTINGCLERK",
+    "screen": "home",
+    "file": "08-c1-home.png"
+  },
+  {
+    "user": "c1",
+    "role": "ACCOUNTINGCLERK",
+    "screen": "Journal entry",
+    "file": "09-c1-Journal-entry.png",
+    "section": "concept-accounting-br--JournalEntry",
+    "panelVisible": true,
+    "rows": 2
+  },
+  {
+    "user": "c1",
+    "role": "ACCOUNTINGCLERK",
+    "screen": "Journal line",
+    "file": "10-c1-Journal-line.png",
+    "section": "concept-accounting-br--JournalLine",
+    "panelVisible": true,
+    "rows": 2
+  },
+  {
+    "user": "c1",
+    "role": "ACCOUNTINGCLERK",
+    "screen": "Ledger account",
+    "file": "11-c1-Ledger-account.png",
+    "section": "concept-accounting-br--LedgerAccount",
+    "panelVisible": true,
+    "rows": 16
+  },
+  {
+    "user": "c1",
+    "role": "ACCOUNTINGCLERK",
+    "navLinks": 3,
+    "consoleErrors": []
+  },
+  {
+    "user": "c2",
+    "role": "ACCOUNTINGCLERK",
+    "screen": "home",
+    "file": "12-c2-home.png"
+  },
+  {
+    "user": "c2",
+    "role": "ACCOUNTINGCLERK",
+    "screen": "Journal entry",
+    "file": "13-c2-Journal-entry.png",
+    "section": "concept-accounting-br--JournalEntry",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "c2",
+    "role": "ACCOUNTINGCLERK",
+    "screen": "Journal line",
+    "file": "14-c2-Journal-line.png",
+    "section": "concept-accounting-br--JournalLine",
+    "panelVisible": true,
+    "rows": 0
+  },
+  {
+    "user": "c2",
+    "role": "ACCOUNTINGCLERK",
+    "screen": "Ledger account",
+    "file": "15-c2-Ledger-account.png",
+    "section": "concept-accounting-br--LedgerAccount",
+    "panelVisible": true,
+    "rows": 16
+  },
+  {
+    "user": "c2",
+    "role": "ACCOUNTINGCLERK",
+    "navLinks": 3,
+    "consoleErrors": []
+  },
+  {
+    "user": "aud",
+    "role": "ACCOUNTINGAUDITOR",
+    "screen": "home",
+    "file": "16-aud-home.png"
+  },
+  {
+    "user": "aud",
+    "role": "ACCOUNTINGAUDITOR",
+    "screen": "Journal entry",
+    "file": "17-aud-Journal-entry.png",
+    "section": "concept-accounting-br--JournalEntry",
+    "panelVisible": true,
+    "rows": 16
+  },
+  {
+    "user": "aud",
+    "role": "ACCOUNTINGAUDITOR",
+    "screen": "Journal line",
+    "file": "18-aud-Journal-line.png",
+    "section": "concept-accounting-br--JournalLine",
+    "panelVisible": true,
+    "rows": 20
+  },
+  {
+    "user": "aud",
+    "role": "ACCOUNTINGAUDITOR",
+    "screen": "Ledger account",
+    "file": "19-aud-Ledger-account.png",
+    "section": "concept-accounting-br--LedgerAccount",
+    "panelVisible": true,
+    "rows": 16
+  },
+  {
+    "user": "aud",
+    "role": "ACCOUNTINGAUDITOR",
+    "navLinks": 3,
+    "consoleErrors": []
+  },
+  {
+    "user": "plain",
+    "role": "",
+    "screen": "home",
+    "file": "20-plain-home.png"
+  },
+  {
+    "user": "plain",
+    "role": "",
+    "navLinks": 0,
+    "consoleErrors": []
+  },
+  {
+    "user": "demo-manager",
+    "role": "ACCOUNTINGMANAGER",
+    "screen": "home",
+    "file": "21-demo-manager-home.png"
+  },
+  {
+    "user": "demo-manager",
+    "role": "ACCOUNTINGMANAGER",
+    "screen": "Journal entry",
+    "file": "22-demo-manager-Journal-entry.png",
+    "section": "concept-accounting-br--JournalEntry",
+    "panelVisible": true,
+    "rows": 16
+  },
+  {
+    "user": "demo-manager",
+    "role": "ACCOUNTINGMANAGER",
+    "screen": "Journal line",
+    "file": "23-demo-manager-Journal-line.png",
+    "section": "concept-accounting-br--JournalLine",
+    "panelVisible": true,
+    "rows": 20
+  },
+  {
+    "user": "demo-manager",
+    "role": "ACCOUNTINGMANAGER",
+    "screen": "Ledger account",
+    "file": "24-demo-manager-Ledger-account.png",
+    "section": "concept-accounting-br--LedgerAccount",
+    "panelVisible": true,
+    "rows": 16
+  },
+  {
+    "user": "demo-manager",
+    "role": "ACCOUNTINGMANAGER",
+    "navLinks": 3,
+    "consoleErrors": []
+  },
+  {
+    "user": "demo-clerk1",
+    "role": "ACCOUNTINGCLERK",
+    "screen": "home",
+    "file": "25-demo-clerk1-home.png"
+  },
+  {
+    "user": "demo-clerk1",
+    "role": "ACCOUNTINGCLERK",
+    "screen": "Journal entry",
+    "file": "26-demo-clerk1-Journal-entry.png",
+    "section": "concept-accounting-br--JournalEntry",
+    "panelVisible": true,
+    "rows": 4
+  },
+  {
+    "user": "demo-clerk1",
+    "role": "ACCOUNTINGCLERK",
+    "screen": "Journal line",
+    "file": "27-demo-clerk1-Journal-line.png",
+    "section": "concept-accounting-br--JournalLine",
+    "panelVisible": true,
+    "rows": 4
+  },
+  {
+    "user": "demo-clerk1",
+    "role": "ACCOUNTINGCLERK",
+    "screen": "Ledger account",
+    "file": "28-demo-clerk1-Ledger-account.png",
+    "section": "concept-accounting-br--LedgerAccount",
+    "panelVisible": true,
+    "rows": 16
+  },
+  {
+    "user": "demo-clerk1",
+    "role": "ACCOUNTINGCLERK",
+    "navLinks": 3,
+    "consoleErrors": []
+  },
+  {
+    "user": "demo-clerk2",
+    "role": "ACCOUNTINGCLERK",
+    "screen": "home",
+    "file": "29-demo-clerk2-home.png"
+  },
+  {
+    "user": "demo-clerk2",
+    "role": "ACCOUNTINGCLERK",
+    "screen": "Journal entry",
+    "file": "30-demo-clerk2-Journal-entry.png",
+    "section": "concept-accounting-br--JournalEntry",
+    "panelVisible": true,
+    "rows": 5
+  },
+  {
+    "user": "demo-clerk2",
+    "role": "ACCOUNTINGCLERK",
+    "screen": "Journal line",
+    "file": "31-demo-clerk2-Journal-line.png",
+    "section": "concept-accounting-br--JournalLine",
+    "panelVisible": true,
+    "rows": 7
+  },
+  {
+    "user": "demo-clerk2",
+    "role": "ACCOUNTINGCLERK",
+    "screen": "Ledger account",
+    "file": "32-demo-clerk2-Ledger-account.png",
+    "section": "concept-accounting-br--LedgerAccount",
+    "panelVisible": true,
+    "rows": 16
+  },
+  {
+    "user": "demo-clerk2",
+    "role": "ACCOUNTINGCLERK",
+    "navLinks": 3,
+    "consoleErrors": []
+  },
+  {
+    "user": "demo-auditor",
+    "role": "ACCOUNTINGAUDITOR",
+    "screen": "home",
+    "file": "33-demo-auditor-home.png"
+  },
+  {
+    "user": "demo-auditor",
+    "role": "ACCOUNTINGAUDITOR",
+    "screen": "Journal entry",
+    "file": "34-demo-auditor-Journal-entry.png",
+    "section": "concept-accounting-br--JournalEntry",
+    "panelVisible": true,
+    "rows": 16
+  },
+  {
+    "user": "demo-auditor",
+    "role": "ACCOUNTINGAUDITOR",
+    "screen": "Journal line",
+    "file": "35-demo-auditor-Journal-line.png",
+    "section": "concept-accounting-br--JournalLine",
+    "panelVisible": true,
+    "rows": 20
+  },
+  {
+    "user": "demo-auditor",
+    "role": "ACCOUNTINGAUDITOR",
+    "screen": "Ledger account",
+    "file": "36-demo-auditor-Ledger-account.png",
+    "section": "concept-accounting-br--LedgerAccount",
+    "panelVisible": true,
+    "rows": 16
+  },
+  {
+    "user": "demo-auditor",
+    "role": "ACCOUNTINGAUDITOR",
+    "navLinks": 3,
+    "consoleErrors": []
+  }
+]

@@ -1,0 +1,985 @@
+{
+  "$schema": "../../schemas/pack.schema.json",
+  "dslVersion": "3.0.0",
+  "pack": "e-signature",
+  "version": "1.1.0",
+  "namespace": "com.npdev.esignature",
+  "description": "NPDev e-signature pack: records signature requests on documents of the documents pack. A request names one Document (and optionally one DocumentVersion), lists its signers, follows the provider's answer through a lifecycle and keeps one evidence record per completed request. A documentEditor drafts requests and signers and sees only their own; a documentAdmin records the provider's answers and the evidence and sees all; ADMIN reaches everything. Nothing in the pack calls `eSignProvider`: the importing app binds it to a signature service and records the answers here. Tokens are logical: map documentAdmin and documentEditor in provides.roleBindings (the documents pack already needs them). The `eSignProvider` custom capability contract (`sendForSignature`, `status`, `downloadEvidence`) carries a caller-chosen `requestId` declared as the idempotency key and lists its error codes; it has no bindings and no secrets.",
+  "category": "other",
+  "author": "NPDev",
+  "requires": {
+    "capabilities": [
+      "eSignProvider"
+    ]
+  },
+  "metadata": {
+    "summary": "Electronic signature requests on stored documents: who must sign, where each request stands, and the evidence the signature service returned.",
+    "reviewNotes": [
+      "Say which legal level each kind of document needs: simple, advanced or qualified (ICP-Brasil certificate). The pack records the level and keeps the provider's evidence (hash, links, evidence package); it does not check certificates, time stamps or the signature policy - the provider's evidence package is the proof.",
+      "Say how long signature evidence must be kept and whether anyone may delete it. Today documentAdmin and ADMIN can edit or delete an evidence row; the pack does not make evidence append-only, and a COMPLETED request is only locked for its requester.",
+      "Signer names and e-mail addresses are personal data: only the requester and documentAdmin read them. Say whether signers must have a consent record (consent-lgpd pack) before a request is sent.",
+      "Requests, signers and evidence are scoped by the requester's login copied onto each row. A row typed by someone else for another requester is invisible to that requester; the evidence recorder must type the requester's login. Say whether a requester may cancel their own request (today only documentAdmin and ADMIN).",
+      "Moving a request on (partially signed, completed, declined, expired) is recorded by documentAdmin or ADMIN, so the provider callback or status poll must run as one of them. Nothing in this pack calls eSignProvider; the app does and writes the answer here.",
+      "Signing order, reminders and the limit of 20 signers per request are not row rules. Evidence for a request that is not COMPLETED is not refused by a rule. Say whether signers must sign one after another.",
+      "Saving the signed file as a new document version is the importing app's step; point SignatureEvidence.signedDocumentVersion at it afterwards. Say whether the signed copy replaces or sits beside the original.",
+      "documentViewer reads no request, signer or evidence. Say whether a viewer should see at least the status of a request."
+    ]
+  },
+  "packs": [
+    {
+      "pack": "documents",
+      "version": "^1.0"
+    }
+  ],
+  "capabilities": [
+    {
+      "name": "eSignProvider",
+      "operations": [
+        {
+          "name": "sendForSignature",
+          "policy": {
+            "idempotencyKeyField": "requestId"
+          },
+          "errors": [
+            {
+              "name": "DOCUMENT_NOT_FOUND",
+              "classification": "PERMANENT",
+              "description": "The document id does not exist or has no readable file."
+            },
+            {
+              "name": "INVALID_SIGNER",
+              "classification": "CONTRACT",
+              "description": "A signer has no usable e-mail address or name."
+            },
+            {
+              "name": "PROVIDER_UNAVAILABLE",
+              "classification": "TRANSIENT",
+              "description": "The signature service did not answer; the same requestId can be sent again."
+            }
+          ],
+          "input": {
+            "type": "object",
+            "required": [
+              "requestId",
+              "documentId",
+              "signers"
+            ],
+            "properties": {
+              "requestId": {
+                "type": "string",
+                "maxLength": 80
+              },
+              "documentId": {
+                "type": "string",
+                "description": "Id of the document to sign, as known to the importing app."
+              },
+              "title": {
+                "type": "string",
+                "maxLength": 200
+              },
+              "signers": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 20,
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "name",
+                    "email"
+                  ],
+                  "properties": {
+                    "name": {
+                      "type": "string",
+                      "maxLength": 120
+                    },
+                    "email": {
+                      "type": "string",
+                      "maxLength": 254
+                    }
+                  }
+                }
+              },
+              "expiresInDays": {
+                "type": "integer",
+                "min": 1,
+                "max": 120
+              }
+            }
+          },
+          "output": {
+            "type": "object",
+            "required": [
+              "status"
+            ],
+            "properties": {
+              "status": {
+                "type": "enum",
+                "enumValues": [
+                  "SENT",
+                  "REJECTED"
+                ]
+              },
+              "envelopeId": {
+                "type": "string"
+              },
+              "expiresAt": {
+                "type": "string",
+                "description": "ISO-8601 UTC timestamp."
+              },
+              "errorCode": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        {
+          "name": "status",
+          "errors": [
+            {
+              "name": "ENVELOPE_NOT_FOUND",
+              "classification": "PERMANENT",
+              "description": "No signature request has this id."
+            },
+            {
+              "name": "PROVIDER_UNAVAILABLE",
+              "classification": "TRANSIENT",
+              "description": "The signature service did not answer; the question can be asked again."
+            }
+          ],
+          "input": {
+            "type": "object",
+            "required": [
+              "envelopeId"
+            ],
+            "properties": {
+              "envelopeId": {
+                "type": "string"
+              }
+            }
+          },
+          "output": {
+            "type": "object",
+            "required": [
+              "status"
+            ],
+            "properties": {
+              "status": {
+                "type": "enum",
+                "enumValues": [
+                  "SENT",
+                  "PARTIALLY_SIGNED",
+                  "COMPLETED",
+                  "DECLINED",
+                  "EXPIRED",
+                  "CANCELLED",
+                  "NOT_FOUND"
+                ]
+              },
+              "completedAt": {
+                "type": "string",
+                "description": "ISO-8601 UTC timestamp; present only when the status is COMPLETED."
+              },
+              "signers": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "email": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "enum",
+                      "enumValues": [
+                        "PENDING",
+                        "VIEWED",
+                        "SIGNED",
+                        "DECLINED"
+                      ]
+                    },
+                    "signedAt": {
+                      "type": "string",
+                      "description": "ISO-8601 UTC timestamp."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "downloadEvidence",
+          "errors": [
+            {
+              "name": "ENVELOPE_NOT_FOUND",
+              "classification": "PERMANENT",
+              "description": "No signature request has this id."
+            },
+            {
+              "name": "EVIDENCE_NOT_READY",
+              "classification": "TRANSIENT",
+              "description": "The signature request is not completed yet."
+            }
+          ],
+          "input": {
+            "type": "object",
+            "required": [
+              "envelopeId"
+            ],
+            "properties": {
+              "envelopeId": {
+                "type": "string"
+              }
+            }
+          },
+          "output": {
+            "type": "object",
+            "required": [
+              "status"
+            ],
+            "properties": {
+              "status": {
+                "type": "enum",
+                "enumValues": [
+                  "READY",
+                  "NOT_READY",
+                  "NOT_FOUND"
+                ]
+              },
+              "signedDocumentUrl": {
+                "type": "string"
+              },
+              "evidenceUrl": {
+                "type": "string"
+              },
+              "signedDocumentSha256": {
+                "type": "string",
+                "maxLength": 64
+              },
+              "generatedAt": {
+                "type": "string",
+                "description": "ISO-8601 UTC timestamp."
+              }
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "concepts": [
+    {
+      "name": "SignatureRequest",
+      "truthLevel": "T2",
+      "ui": {
+        "label": "Signature request"
+      },
+      "fields": [
+        {
+          "name": "requestNumber",
+          "type": "string",
+          "required": true,
+          "unique": true,
+          "maxLength": 40,
+          "ui": {
+            "label": "Request number"
+          }
+        },
+        {
+          "name": "document",
+          "type": "reference",
+          "required": true,
+          "reference": {
+            "target": "documents::Document",
+            "displayField": "title",
+            "onDelete": "restrict"
+          },
+          "access": {
+            "write": "$user.roles.contains('ADMIN') || ($user.roles.contains(role('documentAdmin')) || $user.roles.contains(role('documentEditor'))) && status != 'SENT' && status != 'PARTIALLY_SIGNED' && status != 'COMPLETED' && status != 'DECLINED' && status != 'EXPIRED' && status != 'CANCELLED'"
+          },
+          "ui": {
+            "label": "Document"
+          }
+        },
+        {
+          "name": "documentVersion",
+          "type": "reference",
+          "reference": {
+            "target": "documents::DocumentVersion",
+            "displayField": "fileName",
+            "onDelete": "restrict"
+          },
+          "access": {
+            "write": "$user.roles.contains('ADMIN') || ($user.roles.contains(role('documentAdmin')) || $user.roles.contains(role('documentEditor'))) && status != 'SENT' && status != 'PARTIALLY_SIGNED' && status != 'COMPLETED' && status != 'DECLINED' && status != 'EXPIRED' && status != 'CANCELLED'"
+          },
+          "ui": {
+            "label": "File version to sign"
+          }
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": true,
+          "maxLength": 200,
+          "ui": {
+            "label": "Title"
+          }
+        },
+        {
+          "name": "legalLevel",
+          "type": "enum",
+          "required": true,
+          "enumValues": [
+            "SIMPLE",
+            "ADVANCED",
+            "QUALIFIED"
+          ],
+          "default": "SIMPLE",
+          "access": {
+            "write": "$user.roles.contains('ADMIN') || ($user.roles.contains(role('documentAdmin')) || $user.roles.contains(role('documentEditor'))) && status != 'SENT' && status != 'PARTIALLY_SIGNED' && status != 'COMPLETED' && status != 'DECLINED' && status != 'EXPIRED' && status != 'CANCELLED'"
+          },
+          "ui": {
+            "label": "Legal level"
+          }
+        },
+        {
+          "name": "expiresInDays",
+          "type": "integer",
+          "min": 1,
+          "max": 120,
+          "access": {
+            "write": "$user.roles.contains('ADMIN') || ($user.roles.contains(role('documentAdmin')) || $user.roles.contains(role('documentEditor'))) && status != 'SENT' && status != 'PARTIALLY_SIGNED' && status != 'COMPLETED' && status != 'DECLINED' && status != 'EXPIRED' && status != 'CANCELLED'"
+          },
+          "ui": {
+            "label": "Expires after (days)"
+          }
+        },
+        {
+          "name": "envelopeId",
+          "type": "string",
+          "maxLength": 100,
+          "ui": {
+            "label": "Provider envelope id"
+          }
+        },
+        {
+          "name": "sentAt",
+          "type": "datetime",
+          "ui": {
+            "label": "Sent at"
+          }
+        },
+        {
+          "name": "expiresAt",
+          "type": "datetime",
+          "ui": {
+            "label": "Expires at"
+          }
+        },
+        {
+          "name": "completedAt",
+          "type": "datetime",
+          "ui": {
+            "label": "Completed at"
+          }
+        },
+        {
+          "name": "providerErrorCode",
+          "type": "string",
+          "maxLength": 80,
+          "ui": {
+            "label": "Provider error code"
+          }
+        },
+        {
+          "name": "requestedBy",
+          "type": "string",
+          "maxLength": 254,
+          "defaultExpression": "$user.id",
+          "ui": {
+            "label": "Requested by"
+          }
+        },
+        {
+          "name": "status",
+          "type": "enum",
+          "required": true,
+          "enumValues": [
+            "DRAFT",
+            "SENT",
+            "PARTIALLY_SIGNED",
+            "COMPLETED",
+            "DECLINED",
+            "EXPIRED",
+            "CANCELLED"
+          ],
+          "default": "DRAFT",
+          "ui": {
+            "label": "Status"
+          }
+        }
+      ],
+      "invariants": [
+        {
+          "name": "SentHasEnvelope",
+          "expr": "status == 'DRAFT' || status == 'CANCELLED' || envelopeId != null"
+        },
+        {
+          "name": "CompletedNotBeforeSent",
+          "expr": "completedAt == null || sentAt == null || completedAt >= sentAt"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "idx_esignature_signaturerequest_document",
+          "fields": [
+            "document"
+          ]
+        },
+        {
+          "name": "idx_esignature_signaturerequest_status",
+          "fields": [
+            "status"
+          ]
+        },
+        {
+          "name": "idx_esignature_signaturerequest_requestedby",
+          "fields": [
+            "requestedBy"
+          ]
+        }
+      ],
+      "access": {
+        "read": "$user.roles.contains('ADMIN') || $user.roles.contains(role('documentAdmin')) || $user.roles.contains(role('documentEditor')) && requestedBy == $user.id",
+        "write": "$user.roles.contains('ADMIN') || $user.roles.contains(role('documentAdmin')) || $user.roles.contains(role('documentEditor')) && requestedBy == $user.id && status != 'COMPLETED' && status != 'DECLINED' && status != 'EXPIRED' && status != 'CANCELLED' || $user.roles.contains(role('documentEditor')) && requestedBy == null && status != 'COMPLETED' && status != 'DECLINED' && status != 'EXPIRED' && status != 'CANCELLED'"
+      },
+      "lifecycle": {
+        "statusField": "status",
+        "states": [
+          {
+            "value": "DRAFT",
+            "label": "Draft",
+            "initial": true
+          },
+          {
+            "value": "SENT",
+            "label": "Sent"
+          },
+          {
+            "value": "PARTIALLY_SIGNED",
+            "label": "Partially signed"
+          },
+          {
+            "value": "COMPLETED",
+            "label": "Completed",
+            "terminal": true
+          },
+          {
+            "value": "DECLINED",
+            "label": "Declined",
+            "terminal": true
+          },
+          {
+            "value": "EXPIRED",
+            "label": "Expired",
+            "terminal": true
+          },
+          {
+            "value": "CANCELLED",
+            "label": "Cancelled",
+            "terminal": true
+          }
+        ],
+        "transitions": [
+          {
+            "from": "DRAFT",
+            "to": "SENT",
+            "event": "SignatureRequestSent",
+            "actionLabel": "Mark as sent"
+          },
+          {
+            "from": "SENT",
+            "to": "PARTIALLY_SIGNED",
+            "event": "SignatureRequestPartiallySigned",
+            "actionLabel": "Record partial signing",
+            "guard": "$user.roles.contains('ADMIN') || $user.roles.contains(role('documentAdmin'))"
+          },
+          {
+            "from": "SENT",
+            "to": "COMPLETED",
+            "event": "SignatureRequestCompleted",
+            "actionLabel": "Record completion",
+            "guard": "$user.roles.contains('ADMIN') || $user.roles.contains(role('documentAdmin'))"
+          },
+          {
+            "from": "PARTIALLY_SIGNED",
+            "to": "COMPLETED",
+            "event": "SignatureRequestCompleted",
+            "actionLabel": "Record completion",
+            "guard": "$user.roles.contains('ADMIN') || $user.roles.contains(role('documentAdmin'))"
+          },
+          {
+            "from": "SENT",
+            "to": "DECLINED",
+            "event": "SignatureRequestDeclined",
+            "actionLabel": "Record refusal",
+            "guard": "$user.roles.contains('ADMIN') || $user.roles.contains(role('documentAdmin'))"
+          },
+          {
+            "from": "PARTIALLY_SIGNED",
+            "to": "DECLINED",
+            "event": "SignatureRequestDeclined",
+            "actionLabel": "Record refusal",
+            "guard": "$user.roles.contains('ADMIN') || $user.roles.contains(role('documentAdmin'))"
+          },
+          {
+            "from": "SENT",
+            "to": "EXPIRED",
+            "event": "SignatureRequestExpired",
+            "actionLabel": "Record expiry",
+            "guard": "$user.roles.contains('ADMIN') || $user.roles.contains(role('documentAdmin'))"
+          },
+          {
+            "from": "PARTIALLY_SIGNED",
+            "to": "EXPIRED",
+            "event": "SignatureRequestExpired",
+            "actionLabel": "Record expiry",
+            "guard": "$user.roles.contains('ADMIN') || $user.roles.contains(role('documentAdmin'))"
+          },
+          {
+            "from": "DRAFT",
+            "to": "CANCELLED",
+            "event": "SignatureRequestCancelled",
+            "actionLabel": "Cancel",
+            "guard": "$user.roles.contains('ADMIN') || $user.roles.contains(role('documentAdmin'))"
+          },
+          {
+            "from": "SENT",
+            "to": "CANCELLED",
+            "event": "SignatureRequestCancelled",
+            "actionLabel": "Cancel",
+            "guard": "$user.roles.contains('ADMIN') || $user.roles.contains(role('documentAdmin'))"
+          },
+          {
+            "from": "PARTIALLY_SIGNED",
+            "to": "CANCELLED",
+            "event": "SignatureRequestCancelled",
+            "actionLabel": "Cancel",
+            "guard": "$user.roles.contains('ADMIN') || $user.roles.contains(role('documentAdmin'))"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Signer",
+      "truthLevel": "T2",
+      "ui": {
+        "label": "Signer"
+      },
+      "fields": [
+        {
+          "name": "signatureRequest",
+          "type": "reference",
+          "required": true,
+          "reference": {
+            "target": "e-signature::SignatureRequest",
+            "displayField": "requestNumber",
+            "onDelete": "cascade"
+          },
+          "ui": {
+            "label": "Signature request"
+          }
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": true,
+          "maxLength": 120,
+          "ui": {
+            "label": "Name"
+          }
+        },
+        {
+          "name": "email",
+          "type": "string",
+          "required": true,
+          "maxLength": 254,
+          "ui": {
+            "label": "E-mail"
+          }
+        },
+        {
+          "name": "status",
+          "type": "enum",
+          "required": true,
+          "enumValues": [
+            "PENDING",
+            "VIEWED",
+            "SIGNED",
+            "DECLINED"
+          ],
+          "default": "PENDING",
+          "ui": {
+            "label": "Status"
+          }
+        },
+        {
+          "name": "signedAt",
+          "type": "datetime",
+          "ui": {
+            "label": "Signed at"
+          }
+        },
+        {
+          "name": "declineReason",
+          "type": "string",
+          "maxLength": 500,
+          "ui": {
+            "label": "Reason for declining"
+          }
+        },
+        {
+          "name": "requestedBy",
+          "type": "string",
+          "maxLength": 254,
+          "defaultExpression": "$user.id",
+          "ui": {
+            "label": "Requested by"
+          }
+        }
+      ],
+      "invariants": [
+        {
+          "name": "SignedNeedsTime",
+          "expr": "status != 'SIGNED' || signedAt != null"
+        },
+        {
+          "name": "UniqueSignerEmail",
+          "type": "unique",
+          "fields": [
+            "signatureRequest",
+            "email"
+          ]
+        }
+      ],
+      "indexes": [
+        {
+          "name": "idx_esignature_signer_signaturerequest",
+          "fields": [
+            "signatureRequest"
+          ]
+        },
+        {
+          "name": "idx_esignature_signer_status",
+          "fields": [
+            "status"
+          ]
+        },
+        {
+          "name": "idx_esignature_signer_requestedby",
+          "fields": [
+            "requestedBy"
+          ]
+        }
+      ],
+      "access": {
+        "read": "$user.roles.contains('ADMIN') || $user.roles.contains(role('documentAdmin')) || $user.roles.contains(role('documentEditor')) && requestedBy == $user.id",
+        "write": "$user.roles.contains('ADMIN') || $user.roles.contains(role('documentAdmin')) || $user.roles.contains(role('documentEditor')) && requestedBy == $user.id && parentField('signatureRequest', 'requestedBy') == $user.id && parentField('signatureRequest', 'status') == 'DRAFT' || $user.roles.contains(role('documentEditor')) && requestedBy == null && parentField('signatureRequest', 'requestedBy') == $user.id && parentField('signatureRequest', 'status') == 'DRAFT'"
+      },
+      "lifecycle": {
+        "statusField": "status",
+        "states": [
+          {
+            "value": "PENDING",
+            "label": "Pending",
+            "initial": true
+          },
+          {
+            "value": "VIEWED",
+            "label": "Viewed"
+          },
+          {
+            "value": "SIGNED",
+            "label": "Signed",
+            "terminal": true
+          },
+          {
+            "value": "DECLINED",
+            "label": "Declined",
+            "terminal": true
+          }
+        ],
+        "transitions": [
+          {
+            "from": "PENDING",
+            "to": "VIEWED",
+            "event": "SignerViewed",
+            "actionLabel": "Record viewing",
+            "guard": "$user.roles.contains('ADMIN') || $user.roles.contains(role('documentAdmin'))"
+          },
+          {
+            "from": "PENDING",
+            "to": "SIGNED",
+            "event": "SignerSigned",
+            "actionLabel": "Record signature",
+            "guard": "$user.roles.contains('ADMIN') || $user.roles.contains(role('documentAdmin'))"
+          },
+          {
+            "from": "VIEWED",
+            "to": "SIGNED",
+            "event": "SignerSigned",
+            "actionLabel": "Record signature",
+            "guard": "$user.roles.contains('ADMIN') || $user.roles.contains(role('documentAdmin'))"
+          },
+          {
+            "from": "PENDING",
+            "to": "DECLINED",
+            "event": "SignerDeclined",
+            "actionLabel": "Record refusal",
+            "guard": "$user.roles.contains('ADMIN') || $user.roles.contains(role('documentAdmin'))"
+          },
+          {
+            "from": "VIEWED",
+            "to": "DECLINED",
+            "event": "SignerDeclined",
+            "actionLabel": "Record refusal",
+            "guard": "$user.roles.contains('ADMIN') || $user.roles.contains(role('documentAdmin'))"
+          }
+        ]
+      }
+    },
+    {
+      "name": "SignatureEvidence",
+      "truthLevel": "T2",
+      "ui": {
+        "label": "Signature evidence"
+      },
+      "fields": [
+        {
+          "name": "signatureRequest",
+          "type": "reference",
+          "required": true,
+          "unique": true,
+          "reference": {
+            "target": "e-signature::SignatureRequest",
+            "displayField": "requestNumber",
+            "onDelete": "restrict"
+          },
+          "ui": {
+            "label": "Signature request"
+          }
+        },
+        {
+          "name": "signedDocumentSha256",
+          "type": "string",
+          "required": true,
+          "maxLength": 64,
+          "ui": {
+            "label": "Signed file SHA-256"
+          }
+        },
+        {
+          "name": "signedDocumentUrl",
+          "type": "string",
+          "maxLength": 1000,
+          "ui": {
+            "label": "Signed file link"
+          }
+        },
+        {
+          "name": "evidenceUrl",
+          "type": "string",
+          "maxLength": 1000,
+          "ui": {
+            "label": "Evidence package link"
+          }
+        },
+        {
+          "name": "signedDocumentVersion",
+          "type": "reference",
+          "reference": {
+            "target": "documents::DocumentVersion",
+            "displayField": "fileName",
+            "onDelete": "restrict"
+          },
+          "ui": {
+            "label": "Signed file version"
+          }
+        },
+        {
+          "name": "evidenceFile",
+          "type": "file",
+          "file": {
+            "maxSizeBytes": 52428800,
+            "multiple": false
+          },
+          "ui": {
+            "label": "Evidence package"
+          }
+        },
+        {
+          "name": "generatedAt",
+          "type": "datetime",
+          "required": true,
+          "ui": {
+            "label": "Evidence generated at"
+          }
+        },
+        {
+          "name": "providerName",
+          "type": "string",
+          "maxLength": 80,
+          "ui": {
+            "label": "Signature service"
+          }
+        },
+        {
+          "name": "requestedBy",
+          "type": "string",
+          "required": true,
+          "maxLength": 254,
+          "ui": {
+            "label": "Requested by"
+          }
+        }
+      ],
+      "indexes": [
+        {
+          "name": "idx_esignature_signatureevidence_signaturerequest",
+          "fields": [
+            "signatureRequest"
+          ]
+        },
+        {
+          "name": "idx_esignature_signatureevidence_requestedby",
+          "fields": [
+            "requestedBy"
+          ]
+        }
+      ],
+      "access": {
+        "read": "$user.roles.contains('ADMIN') || $user.roles.contains(role('documentAdmin')) || $user.roles.contains(role('documentEditor')) && requestedBy == $user.id",
+        "write": "$user.roles.contains('ADMIN') || $user.roles.contains(role('documentAdmin'))"
+      }
+    }
+  ],
+  "events": [
+    {
+      "name": "SignatureRequestSent",
+      "payload": [
+        "requestNumber",
+        "title"
+      ]
+    },
+    {
+      "name": "SignatureRequestPartiallySigned",
+      "payload": [
+        "requestNumber",
+        "title"
+      ]
+    },
+    {
+      "name": "SignatureRequestCompleted",
+      "payload": [
+        "requestNumber",
+        "title"
+      ]
+    },
+    {
+      "name": "SignatureRequestDeclined",
+      "payload": [
+        "requestNumber",
+        "title"
+      ]
+    },
+    {
+      "name": "SignatureRequestExpired",
+      "payload": [
+        "requestNumber",
+        "title"
+      ]
+    },
+    {
+      "name": "SignatureRequestCancelled",
+      "payload": [
+        "requestNumber",
+        "title"
+      ]
+    },
+    {
+      "name": "SignerViewed",
+      "payload": [
+        "name",
+        "status"
+      ]
+    },
+    {
+      "name": "SignerSigned",
+      "payload": [
+        "name",
+        "status"
+      ]
+    },
+    {
+      "name": "SignerDeclined",
+      "payload": [
+        "name",
+        "status"
+      ]
+    }
+  ],
+  "queries": [
+    {
+      "name": "OpenSignatureRequests",
+      "concept": "SignatureRequest",
+      "where": "status == 'SENT' || status == 'PARTIALLY_SIGNED'",
+      "orderBy": [
+        "expiresAt"
+      ]
+    },
+    {
+      "name": "PendingSigners",
+      "concept": "Signer",
+      "where": "status == 'PENDING'",
+      "orderBy": [
+        "name"
+      ]
+    }
+  ],
+  "screens": [
+    {
+      "name": "e-signature-signature-request-list",
+      "kind": "list",
+      "concept": "SignatureRequest",
+      "columns": [
+        "requestNumber",
+        "document",
+        "title",
+        "legalLevel",
+        "status",
+        "expiresAt"
+      ]
+    },
+    {
+      "name": "e-signature-signer-list",
+      "kind": "list",
+      "concept": "Signer",
+      "columns": [
+        "signatureRequest",
+        "name",
+        "email",
+        "status",
+        "signedAt"
+      ]
+    },
+    {
+      "name": "e-signature-signature-evidence-list",
+      "kind": "list",
+      "concept": "SignatureEvidence",
+      "columns": [
+        "signatureRequest",
+        "signedDocumentSha256",
+        "generatedAt",
+        "providerName"
+      ]
+    }
+  ]
+}
